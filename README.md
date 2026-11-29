@@ -4,7 +4,11 @@
 
 ## 许可证与素材
 
-《极光回路》公开源代码。项目有权授权的原创代码、文档和素材采用 **CC BY-NC 4.0（署名—非商业性使用）**。欢迎为非商业用途运行游戏、修改代码、制作内容包和分享修改版。分享时请保留作者署名，附项目与许可证链接，并说明你的改动。出售游戏或内容包、经营付费服务器等商业用途须另行获得权利人许可。[许可证全文](LICENSE) · [中文说明](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans)
+《极光回路》公开源代码。项目有权授权的原创代码、文档和素材采用 **CC BY-NC 4.0（署名—非商业性使用）**。欢迎为非商业用途运行游戏、修改代码、制作内容包和分享修改版。出售游戏或内容包、经营付费服务器等商业用途须另行获得权利人许可。[许可证全文](LICENSE) · [中文说明](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans)
+
+**如转载或基于本项目再开发，请署名原作者 SwordElucidator。** 分享时请附上原项目和许可证链接。发布修改版时，请简要说明改动。以下署名可直接复制。
+
+> 《极光回路》（Aurora Circuit）原作者 SwordElucidator · [原项目](https://github.com/SwordElucidator/exvsx) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
 
 第三方程序、字体、模型、音效等按各自的许可与署名要求使用。「明日方舟（同人）」中的《明日方舟》角色、名称和游戏原声归相应权利人所有，使用这些内容需遵循权利人的授权。仓库收录的素材可从以下记录追溯来源。[第三方素材与署名](assets/credits/) · [Three.js 许可证](vendor/THREE-LICENSE.txt) · [明日方舟同人包素材记录](media/arknights/README.md)
 
