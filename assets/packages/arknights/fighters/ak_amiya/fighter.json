@@ -1,0 +1,21 @@
+{
+  "id": "ak_amiya",
+  "combat": "moves.json",
+  "assets": {
+    "standard": "models/standard/ak_amiya.glb",
+    "high": "models/high/ak_amiya.glb",
+    "card": "art/card.webp",
+    "full": "art/full.webp",
+    "banner": "art/banner.webp",
+    "voice": "audio/voice.mp3",
+    "voiceIndex": "audio/voice.json"
+  },
+  "icons": {
+    "main_shot": "art/icons/main_shot.webp",
+    "charge_shot": "art/icons/charge_shot.webp",
+    "sub_shot": "art/icons/sub_shot.webp",
+    "special_shot": "art/icons/special_shot.webp",
+    "melee": "art/icons/melee.webp",
+    "special_melee": "art/icons/special_melee.webp"
+  }
+}

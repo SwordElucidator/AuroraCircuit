@@ -17,7 +17,8 @@ function stream(doc,bin,id){
 }
 for(const id of selected.length ? selected : Object.keys(faceLandmarks)){
   if(!faceLandmarks[id])throw Error("Unknown fighter "+id);
-  const bytes=await readFile(new URL("assets/fighters/"+(id==="caster_a"?"high/":"")+id+".glb",base));
+  const modelPath=id==="ak_amiya" ? "assets/packages/arknights/fighters/ak_amiya/models/high/ak_amiya.glb" : "assets/fighters/"+(id==="caster_a"?"high/":"")+id+".glb";
+  const bytes=await readFile(new URL(modelPath,base));
   const end=20+bytes.readUInt32LE(12),doc=JSON.parse(bytes.toString("utf8",20,end)),bin=bytes.subarray(end+8);
   const frame=headFrame(id),contour=new Float32Array(columns).fill(1.20),v=new Vector3();
   for(const node of doc.nodes){

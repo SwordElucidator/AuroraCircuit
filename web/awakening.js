@@ -12,7 +12,9 @@ export function gainAwakening(world, fighter, hundredths) {
 
 // Stages retain the weapon and choreography of their source move. Their resource
 // is the single finisher use shared by all stages and both of Lily's forms.
+import {shadowSword} from "./amiya.js";
 const finishers = {
+  ak_amiya:shadowSword,
   meridian:{name:"子午归零",range:52,note:"双手在胸前扣合两极，将一条六米宽的紫白断面推过战场。掩体可截断射线。",
     stages:[["charge_shot",{portraitCard:true,startup_ticks:33,active_ticks:24,recovery_ticks:38,
       beam_length_m:61,beam_radius_m:3,beam_tick_interval:4,beam_damage_per_tick:54,damage_correction_per_hit_pct:12,

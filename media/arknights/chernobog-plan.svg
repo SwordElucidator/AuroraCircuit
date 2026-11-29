@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="620" viewBox="0 0 1024 620" font-family="PingFang SC,Arial,sans-serif">
+<title>切尔诺伯格 · 断层街区，地形与交战路线</title>
+<defs><pattern id="grid" width="50.8" height="50.8" patternUnits="userSpaceOnUse" x="337" y="309"><path d="M50.8 0 H0 V50.8" fill="none" stroke="#34444a" stroke-width="1"/></pattern><pattern id="steel" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#595246"/><path d="M0 7L7 0" stroke="#9b876b" stroke-width="1"/></pattern></defs>
+<rect width="1024" height="620" fill="#141c21"/><circle cx="337" cy="309" r="264.16" fill="#222e33"/><circle cx="337" cy="309" r="264.16" fill="url(#grid)" stroke="#6f8588" stroke-width="1.6"/>
+<rect x="263.34000000000003" y="306.46" width="15.24" height="30.48" fill="#c38456" stroke="#f4b887" stroke-width="1.5"/>
+<rect x="395.42" y="281.06" width="15.24" height="30.48" fill="#c38456" stroke="#f4b887" stroke-width="1.5"/>
+<rect x="220.16" y="244.23000000000002" width="60.96" height="27.94" fill="#526269" stroke="#b3c2bc" stroke-width="1.5"/>
+<rect x="392.88" y="345.83" width="60.96" height="27.94" fill="#526269" stroke="#b3c2bc" stroke-width="1.5"/>
+<rect x="189.68" y="362.34000000000003" width="50.8" height="25.4" fill="#526269" stroke="#b3c2bc" stroke-width="1.5"/>
+<rect x="433.52" y="230.26" width="50.8" height="25.4" fill="#526269" stroke="#b3c2bc" stroke-width="1.5"/>
+<rect x="295.09" y="168.03" width="33.02" height="38.1" fill="#526269" stroke="#b3c2bc" stroke-width="1.5"/>
+<rect x="345.89" y="411.87" width="33.02" height="38.1" fill="#526269" stroke="#b3c2bc" stroke-width="1.5"/>
+<rect x="375.1" y="164.22" width="45.72" height="15.24" fill="#c38456" stroke="#f4b887" stroke-width="1.5"/>
+<rect x="253.18" y="438.53999999999996" width="45.72" height="15.24" fill="#c38456" stroke="#f4b887" stroke-width="1.5"/>
+<rect x="159.2" y="189.62" width="40.64" height="35.56" fill="#526269" stroke="#b3c2bc" stroke-width="1.5"/>
+<rect x="474.15999999999997" y="392.82" width="40.64" height="35.56" fill="#526269" stroke="#b3c2bc" stroke-width="1.5"/>
+<rect x="128.72" y="339.48" width="20.32" height="30.48" fill="#c38456" stroke="#f4b887" stroke-width="1.5"/>
+<rect x="524.96" y="248.04" width="20.32" height="30.48" fill="#c38456" stroke="#f4b887" stroke-width="1.5"/>
+<rect x="283.65999999999997" y="491.88" width="66.04" height="20.32" fill="#526269" stroke="#b3c2bc" stroke-width="1.5"/>
+<rect x="324.3" y="105.80000000000001" width="66.04" height="20.32" fill="#526269" stroke="#b3c2bc" stroke-width="1.5"/><rect x="316.68" y="248.04" width="40.64" height="121.92" fill="url(#steel)" stroke="#eed2a4" stroke-width="2" />
+<polyline points="189.68,324.24 171.9,344.56 171.9,400.44 462.476,400.44 469.08000000000004,369.96 469.08000000000004,339.48 484.32,293.76" stroke="#82bfb2" stroke-width="3.2" stroke-dasharray="6 5" fill="none" stroke-linejoin="round"/>
+<polyline points="189.68,324.24 225.24,309 245.56,293.76 291.28,293.76 337,309 382.72,324.24 428.44,324.24 448.76,309 484.32,293.76" stroke="#e9c295" stroke-width="3.2" fill="none" stroke-linejoin="round"/><circle cx="188.4254535499655" cy="312.1127176496667" r="3.7" fill="#8bdbce"/><circle cx="190.93454645003447" cy="336.3672823503333" r="3.7" fill="#8bdbce"/><circle cx="189.68" cy="324.24" r="9" fill="#131c21" stroke="#8bdbce" stroke-width="2.4"/><text x="189.68" y="328.04" font-size="11" text-anchor="middle" fill="#8bdbce">A</text><circle cx="483.0654535499655" cy="281.6327176496667" r="3.7" fill="#e18c6a"/><circle cx="485.5745464500345" cy="305.8872823503333" r="3.7" fill="#e18c6a"/><circle cx="484.32" cy="293.76" r="9" fill="#131c21" stroke="#e18c6a" stroke-width="2.4"/><text x="484.32" y="297.56" font-size="11" text-anchor="middle" fill="#e18c6a">B</text>
+<g fill="#bcc9c8" font-size="14"><text x="79" y="73">N ↑</text><path d="M79 555v5h50.8v-5" fill="none" stroke="#becac9" stroke-width="2"/><text x="79" y="580">10 m</text></g>
+<path d="M633 54V568" stroke="#415154"/><g transform="translate(665 0)">
+<text y="112" fill="#e9b184" font-size="15" letter-spacing="3">CHERNOBOG</text><text y="159" fill="#f1ede3" font-size="32" font-weight="bold">切尔诺伯格</text><text y="194" fill="#c0cec9" font-size="21">断层街区</text>
+<g font-size="15" fill="#d5dfda"><text y="244">战区直径　104 m</text><text y="273">桥下净高　4.4 m</text>
+<path d="M0 332h39" stroke="#e9c295" stroke-width="3"/><text x="52" y="337">中路 · 穿过桥下</text>
+<path d="M0 369h39" stroke="#82bfb2" stroke-width="3" stroke-dasharray="6 5"/><text x="52" y="374">南巷 · 绕至街垒侧面</text>
+<rect y="407" width="16" height="12" fill="#526269" stroke="#b3c2bc"/><rect x="22" y="407" width="16" height="12" fill="#c38456"/><text x="52" y="419">残楼 / 低矮街垒</text>
+<rect y="445" width="38" height="12" fill="url(#steel)" stroke="#eed2a4"/><text x="52" y="457">可落脚的高架桥面</text>
+<text y="510" fill="#8bdbce">A</text><text x="24" y="510" fill="#e18c6a">B</text><text x="52" y="510">双方出生点</text>
+<text x="52" y="535" fill="#a8b8b6" font-size="13">两侧小点为 2v2 出生位</text></g></g></svg>

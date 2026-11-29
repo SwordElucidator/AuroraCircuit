@@ -1,0 +1,38 @@
+{
+  "id": "ak_chernobog",
+  "theme": "solar_kiln",
+  "name": "切尔诺伯格 · 断层街区",
+  "callSign": "CHERNOBOG",
+  "brief": "穿过市政高架，沿封锁街巷绕到残楼背面",
+  "radius": 52,
+  "palette": ["#657080", "#c4bab3", "#77797d", "#3e4651", "#ae6545", "#e8b475"],
+  "P1Spawn": [-29, 0, 3],
+  "EnemySpawn": [29, 0, -3],
+  "cover": [
+    [-13, 2.5, 3, 6, 2.15, "screen"],
+    [13, -2.5, 3, 6, 2.15, "screen"],
+    [-17, -10, 12, 5.5, 5.7, "station"],
+    [17, 10, 12, 5.5, 5.7, "station"],
+    [-24, 13, 10, 5, 3.1, "station"],
+    [24, -13, 10, 5, 3.1, "station"],
+    [-5, -24, 6.5, 7.5, 4.4, "station"],
+    [5, 24, 6.5, 7.5, 4.4, "station"],
+    [12, -27, 9, 3, 1.65, "screen"],
+    [-12, 27, 9, 3, 1.65, "screen"],
+    [-31, -20, 8, 7, 7.4, "station"],
+    [31, 20, 8, 7, 7.4, "station"],
+    [-39, 9, 4, 6, 1.5, "screen"],
+    [39, -9, 4, 6, 1.5, "screen"],
+    [-4, 38, 13, 4, 3.7, "station"],
+    [4, -38, 13, 4, 3.7, "station"]
+  ],
+  "crossings": [[0, 0, 8, 24, 4.4, 0.65]],
+  "musicTitle": "断层下的脉搏",
+  "assets": {
+    "preview": "preview.webp",
+    "sky": "sky.webp",
+    "skyCompact": "sky-compact.webp",
+    "architecture": "architecture.webp",
+    "music": "music.mp3"
+  }
+}

@@ -140,7 +140,7 @@ const rules = {
 
 // Some awakening stages reuse the CS slot but are still distinct source skills.
 export function canChargeCancel(move) {
-  return !!move && (move.move_id !== cs || !!move.ultimateName);
+  return !!move && !move.supportShot && (move.move_id !== cs || !!move.ultimateName);
 }
 
 export function prepareRanged(move, rig) {
@@ -157,6 +157,7 @@ export function prepareRanged(move, rig) {
 // the input slot. A defensive stance in a shooting slot is not a gun.
 export function burstLink(type,from,to,confirmed) {
   if (!from || !to || from.ultimateName || to.ultimateName) return false;
+  if (from.variant==="artsNeedle" && to.variant==="artsNeedle") return false;
   const guns=["rifle","burst","vulcan","shortBeam","limbRelay","charged","gerobi","deploy","powerShot"];
   const blades=["melee","branch","finisher"];
   const firing=guns.includes(from.paceClass);

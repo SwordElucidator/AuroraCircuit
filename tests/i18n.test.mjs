@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
+import {readFile} from "node:fs/promises";
+import {loadOfficialPackages} from "../web/fighter-packages.js";
 import test from "node:test";
 import {prepare} from "../web/combat.js";
 import {skillRows} from "../web/armament-hud.js";
@@ -10,7 +11,11 @@ import {moves} from "../web/locales/moves.js";
 import {ui} from "../web/locales/ui.js";
 import {vocalTracks} from "../web/vocal-tracks.js";
 
-const data = prepare(JSON.parse(readFileSync(new URL("../assets/game-data.json", import.meta.url))));
+const json=async path=>JSON.parse(await readFile(new URL("../"+path,import.meta.url)));
+const packages=await loadOfficialPackages(json);
+const data=prepare({defaults:(await json("assets/game-data.json")).defaults,
+  roster:Object.fromEntries(packages.flatMap(p=>p.entries.map(f=>[f.id,f.definition]))),
+  stages:Object.fromEntries(packages.flatMap(p=>p.stageEntries.map(s=>[s.id,s])))},{legacyRoster:false});
 const catalog = {...ui, ...moves, ...guide};
 
 test("explicit language wins, browser regions resolve in order, unknown languages fall back", () => {

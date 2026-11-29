@@ -43,8 +43,26 @@ if(surface==="native-uv"){
   bakeCavity(geometry);
   writeFileSync(join(folder,"cavity.bin"),geometry.getAttribute("cavity").array);
 }
+// The source patch stays verbatim through both portrait tiers. Protect the
+// shared collar vertices when reducing the adjoining body so the seam stays closed.
+let patch, body, boundary;
+if(surface==="portrait-patch"){
+  patch=read("patch.bin",Uint32Array);
+  body=read("body.bin",Uint32Array);
+  boundary=new Uint8Array(xyz.length/3);
+  for(const vertex of patch) boundary[vertex]=1;
+}
 for(const [level,target] of JSON.parse(targets).entries()){
-  if(indices.length > target*3){
+  if(patch && level<2){
+    const remaining=target*3-patch.length;
+    if(remaining<=0)throw Error("Protected source patch exceeds portrait budget");
+    if(body.length>remaining){
+      [body]=opt.simplifyWithAttributes(body,xyz,3,features,weights.length,weights,boundary,remaining,.12,["Permissive","Regularize"]);
+      if(body.length>remaining)throw Error("Protected collar exceeds body budget");
+    }
+    indices=new Uint32Array(patch.length+body.length);
+    indices.set(patch);indices.set(body,patch.length);
+  }else if(indices.length > target*3){
     const locks=read("anchors.bin",Uint8Array);
     let [result]=opt.simplifyWithAttributes(indices,xyz,3,features,weights.length,weights,locks,target*3,.035,["Regularize"]);
     if(result.length>target*3){

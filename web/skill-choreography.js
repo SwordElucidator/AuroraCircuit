@@ -86,6 +86,15 @@ export function scoreFor(rig, m) {
   return branchPhrases[m.variant] || skillBook[rig][m.meleePose || m.move_id];
 }
 export const skillBook = {
+  ak_amiya:{
+    main_shot:phrase("chamber flick lead","rest fold rest",flick,float,1,.8),
+    charge_shot:phrase("open across stab","fold cover guard",brace,thrust,1,1.04),
+    sub_shot:phrase("guard cast fold","open across check",fan,hover,-1,.9),
+    special_shot:phrase("fold cast fan","guard lead open",brace,recoil,1,1.08),
+    melee:phrase("cover check guard","guard stab chamber",lunge,thrust,-1,.94),
+    melee_2:phrase("chamber stab fold","guard cover fold",lunge,recoil,1,1),
+    special_melee:phrase("draw stab open","cover back balance",brace,thrust,1,1.14),
+  },
   sylvie:{
     main_shot:phrase("guard lead check","fold cover guard",flick,float,1,.78),
     charge_shot:phrase("back sweep open","cover guard fold",draw,carve,1,1.05),

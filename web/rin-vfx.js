@@ -3,10 +3,10 @@ import { sayaSeatFrame } from "./rin.js";
 
 // The sheath, hand and steel stay visible inside a moving, hollow flame.
 // UV.x runs around the steel, UV.y runs from the guard to the tip.
-export function buildBladeFire() {
+export function buildBladeFire(crimson=false) {
   const geometry = new T.CylinderGeometry(1,1,1,16,36,true).translate(0,.5,0);
   const material = new T.ShaderMaterial({
-    name:"IaiFlame", uniforms:{tick:{value:0}}, transparent:true, depthWrite:false, side:T.DoubleSide,
+    name:"IaiFlame", uniforms:{tick:{value:0},crimson:{value:Number(crimson)}}, transparent:true, depthWrite:false, side:T.DoubleSide,
     forceSinglePass:true,toneMapped:false,
     vertexShader:`
       uniform float tick;
@@ -23,7 +23,7 @@ export function buildBladeFire() {
         gl_Position = projectionMatrix*modelViewMatrix*vec4(p,1.);
       }`,
     fragmentShader:`
-      uniform float tick;
+      uniform float tick, crimson;
       varying vec2 bladeUV;
       void main() {
         float a = bladeUV.x*6.2831853, t = bladeUV.y;
@@ -31,6 +31,7 @@ export function buildBladeFire() {
         float heat = clamp(.98-.55*t-.57*vein,0.,1.);
         vec3 c = mix(vec3(.98,.045,.005),vec3(1.,.43,.014),smoothstep(.12,.58,heat));
         c = mix(c,vec3(1.,.96,.57),smoothstep(.48,.83,heat));
+        c=mix(c,mix(vec3(.61,.001,.024),vec3(1.,.055,.008),vein)+vec3(.34,.18,.035)*pow(heat,3.),crimson);
         float tongues = .5+.5*sin(5.*a+24.*t-tick*.69+2.8*vein);
         float tear = smoothstep(-.12,.24,1.-t*(1.18+.32*vein)+.19*tongues);
         float seam = pow(max(0.,1.-abs(tongues-vein)),9.)*t;

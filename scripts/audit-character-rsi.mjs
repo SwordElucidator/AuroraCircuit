@@ -135,7 +135,7 @@ async function inventory() {
     const alias = Object.keys(styles).find((k) => styles[k] === kind);
     assert(alias || kind in overrides, "Unmapped projectile " + kind);
     const group = new T.Group(),
-      shot = { type: "bolt", pos: v(), m: { projectile_visual_style: alias, ...overrides[kind] } };
+      shot = { type: "bolt", pos: v(), radius: .4, m: { projectile_range_m: 45, projectile_visual_style: alias, ...overrides[kind] } };
     projectileModel(group, shot, tint);
     if (build) {
       if (!byBuilder.has(build)) byBuilder.set(build, []);

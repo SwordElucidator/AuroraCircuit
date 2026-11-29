@@ -12,6 +12,7 @@ import numpy as np
 portrait = importlib.import_module("refine-portrait-atlas")
 # Each tuple describes the corners, upper arc and lower arc in the frontal chart.
 EYES = {
+    "ak_amiya":[(148,368,306,380,33,52),(459,378,624,360,34,50)],
     "meridian": [(169,377,301,381,19,24),(459,387,607,370,20,25)],
     'sylvie': [(166,362,323,392,15,27),(463,397,606,359,16,27)],
     'noel': [(156,355,309,379,20,59),(455,384,600,365,26,60)],
@@ -88,7 +89,10 @@ if __name__=='__main__':
         result=json.loads(output.read_text().split('export const lidPaints = ',1)[1].strip().removesuffix(';'))
     for name in selected or EYES:
         folder=assets/'high' if name=='caster_a' and (assets/'high').is_dir() else assets
-        doc,binary=portrait.read_model(folder/(name+'.glb'))
+        path=folder/(name+'.glb')
+        if name=='ak_amiya' and not path.exists():
+            path=assets.parent/'packages/arknights/fighters/ak_amiya/models/high/ak_amiya.glb'
+        doc,binary=portrait.read_model(path)
         view=doc['bufferViews'][doc['images'][0]['bufferView']]
         start=view.get('byteOffset',0)
         atlas=np.asarray(Image.open(io.BytesIO(binary[start:start+view['byteLength']])).convert('RGB'))

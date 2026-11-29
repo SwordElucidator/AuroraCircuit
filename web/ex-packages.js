@@ -220,7 +220,8 @@ export async function installedPackages() {
   });
 }
 export async function changePackage(action,id,official,incoming,expected) {
-  if (official.some(p=>p.id===id)) throw Error("官方包受保护");
+  // Only the IndexedDB copy can be removed after a bundled release reserves its ID.
+  if (official.some(p=>p.id===id) && !(action==="remove" && expected)) throw Error("官方包受保护");
   const db=await database();
   return new Promise((resolve,reject)=>{
     const tx=db.transaction("packages","readwrite"), store=tx.objectStore("packages");

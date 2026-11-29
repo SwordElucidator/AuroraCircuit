@@ -8,7 +8,7 @@ import { makeAttackRadar } from "./attack-radar.js";
 import {loadOfficialPackages, mountPackages, checkOwnership} from "./fighter-packages.js";
 import {stagesIn} from "./stage-packages.js";
 import {installedPackages,changePackage,createExDefinition} from "./ex-packages.js";
-import {addPackageFilters,showPackageManager} from "./package-menu.js";
+import {packageLabel,addPackageFilters,showPackageManager} from "./package-menu.js";
 import { assetUrl, setImportedAssets, enableAssetCache, preloadAssets } from "./assets.js";
 import { makeHomePosters } from "./home-posters.js";
 import { Match, prepare, redReticle, yellowLock } from "./combat.js";
@@ -67,6 +67,7 @@ let persistent=true, exPackages=[];
 try { exPackages=await installedPackages(); } catch { persistent=false; }
 
 const fighterProfiles = {
+  ak_amiya: {title:"罗德岛术师", role:"中距离压制"},
   caster_a: {title:"冰晶术师", role:"远射支援"},
   dual_k: {title:"双刀剑士", role:"近战突击"},
   polearm_z: {title:"龙枪武者", role:"防反先锋"},
@@ -193,11 +194,11 @@ function packageMenu(back=home, seat=null) {
   const displayed=packages;
   showPackageManager(page,displayed,async(action,id,incoming)=>{
     if (persistent) {
-      await changePackage(action,id,official,incoming,displayed.find(p=>p.id===id)?.installation);
+      await changePackage(action,id,official,incoming,displayed.find(p=>!p.official && p.id===id)?.installation);
       packageUpdates?.postMessage(id);
       await syncLocalPackages(); return;
     } else {
-      if (official.some(p=>p.id===id)) throw Error(t("官方包受保护"));
+      if (official.some(p=>p.id===id) && !(action==="remove" && exPackages.some(p=>p.id===id))) throw Error(t("官方包受保护"));
       const old=exPackages.find(p=>p.id===id);
       if (incoming) checkOwnership(incoming,[...official,...exPackages],action==="update");
       if (action==="enable" && old) checkOwnership(old,[...official,...exPackages],true);
@@ -681,7 +682,7 @@ function pick(slot, previewId = ids[slot]) {
         "ui_ready",
       );
     const tag=document.createElement("span"), owner=owners.get(id);
-    tag.className="fighter-package"; tag.textContent=(owner.official?t("官方"):"EX")+" · "+owner.name;
+    tag.className="fighter-package"; tag.textContent=packageLabel(owner);
     b.append(tag);
     if (currentLanguage() !== "en") {
       const callsign = document.createElement("span");
@@ -777,7 +778,7 @@ function moveGuide(id, back, alternate = false, player = 0) {
   );
   const box = document.createElement("div");
   box.className = "movesheet";
-  const listsBranches = ["caster_a","polearm_z","knight_x","pyro_f","mecha_s","chloe","melody"].includes(id);
+  const listsBranches = ["ak_amiya","caster_a","polearm_z","knight_x","pyro_f","mecha_s","chloe","melody"].includes(id);
   const guideRows = rows.flatMap(([k,name]) => {
     const move = set[k], branch = move.branch;
     const base = [k,move.variant==="horizonVertical" ? t(move.name) : name,move];
@@ -917,7 +918,7 @@ function maps() {
       );
       row.dataset.stage=s;
       const owner=owners.get(s), tag=document.createElement("span");
-      tag.className="stage-package"; tag.textContent=(owner.official?t("官方"):"EX")+" · "+owner.name;
+      tag.className="stage-package"; tag.textContent=packageLabel(owner);
       row.append(tag);
       const terrain=document.createElement("span");terrain.className="stage-terrain";
       terrain.innerHTML="<b></b><b></b>";

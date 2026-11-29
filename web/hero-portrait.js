@@ -10,6 +10,7 @@ const side = new Vector3(), worldUp = new Vector3(0,1,0), eyeRay = new Vector3()
 // and expression on the model; frame headwear, hands and weapons with the lens.
 const shots = {
   //                 sortie                       burst                        ultimate                      victory
+  ak_amiya:      {sortie:[ .18,.045,1.10,.092], burst:[-.28,.075,1.08,.103], ultimate:[ .32,.04,1.48,-.005], victory:[-.18,.08,1.54,.037]},
   polearm_z:     {sortie:[ .18,.07,1.20,.015], burst:[-.10,.055,1.12,.025], ultimate:[.26,.03,1.25,-.035], victory:[-.35,.11,1.43,-.13]},
   melody:        {sortie:[-.23,.04,1.02,-.025], burst:[-.09,.065,.94,-.013], ultimate:[.23,.035,1.12,-.065], victory:[-.34,.11,1.49,-.17]},
   rin:           {sortie:[ .16,.025,.99,-.03], burst:[-.08,.055,.92,-.02], ultimate:[.30,.045,1.19,-.07], victory:[.34,.09,1.43,-.16]},

@@ -1,3 +1,4 @@
+import {placeChimeraColumn} from "./originium-art.js";
 import {meridianPayload,placeMeridianPayload} from "./meridian-fx.js";
 import { buildPrismSight, placePrismSight, starBead } from "./selene-fx.js";
 import { flyingSilverSword } from "./held-gear.js";
@@ -321,6 +322,8 @@ export function placeWeapon(obj, s) {
   } else {
     obj.quaternion.setFromUnitVectors(forward, s.dir);
     obj.scale.setScalar(s.radius);
+    if (obj.userData.chimeraColumn) placeChimeraColumn(obj.userData.chimeraColumn,s.pos.distanceTo(s.chimeraOrigin)/s.radius);
+    if (s.m.variant==="artsNeedle") obj.rotateZ(.35+s.age*.10);
     if (s.m.crossedBlades) obj.rotateZ(s.index ? -.72 : .72);
     if (s.m.projectile_visual_style === "saya_wave") {
       obj.rotateZ(.13);

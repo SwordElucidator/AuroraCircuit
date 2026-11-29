@@ -1,4 +1,9 @@
 export const ui = {
+  "切尔诺伯格 · 断层街区": ["Chernobog · Fracture District", "チェルノボーグ・断層街区", "체르노보그 · 단층 시가지"],
+  "穿过市政高架，沿封锁街巷绕到残楼背面": ["Cross the municipal viaduct and flank the ruins through the barricaded streets.", "市街高架を抜け、封鎖された路地から廃ビルの裏へ回れ。", "시가지 고가도로를 건너 봉쇄된 골목으로 폐허를 우회하라."],
+  "断层下的脉搏": ["Pulse Beneath the Fault", "断層の下の鼓動", "단층 아래의 맥박"],
+  "罗德岛术师": ["Rhodes Island Caster", "ロドスの術師", "로도스 아일랜드 캐스터"],
+  "中距离压制": ["Midrange pressure", "中距離制圧", "중거리 제압"],
   "该角色不在官方名单中。":["This fighter is not on the official roster.","このキャラクターは公式リストにありません。","공식 명단에 없는 캐릭터입니다."],
   "内容包":["Content packages","コンテンツパック","콘텐츠 팩"],
   "角色与地图":["Fighters and stages","キャラクターとステージ","캐릭터와 전장"],
@@ -9,6 +14,8 @@ export const ui = {
   "包管理":["Manage packs","パック管理","팩 관리"],
   "全部":["All","すべて","전체"],
   "官方":["Official","公式","공식"],
+  "明日方舟（同人）":["Arknights (Fan-made)","アークナイツ（ファン制作）","명일방주 (팬 제작)"],
+  "内置":["Built in","内蔵","내장"],
   "官方 · 内置":["Official · Built in","公式 · 内蔵","공식 · 내장"],
   "已启用":["Enabled","有効","활성"],
   "已停用":["Disabled","無効","비활성"],

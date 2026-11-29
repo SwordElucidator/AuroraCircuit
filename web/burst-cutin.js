@@ -5,6 +5,7 @@ import { BURST_STOP_TICKS } from "./awakening.js";
 
 // Eye positions on the transparent 1024 × 1536 pilot illustrations.
 const eyes = {
+  ak_amiya:[50,20],
   caster_a:[57,12], chloe:[55.6,21.7], dual_k:[59,12], eleanor:[60,12],
   knight_x:[62,13], mecha_s:[65,13], melody:[57,14], polearm_z:[56,13],
   meridian:[51,12.5],

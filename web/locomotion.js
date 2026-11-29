@@ -18,7 +18,8 @@ export const stepToAttackTicks = STEP_TRAVEL + STEP_ATTACK_BRAKE;
 export function jogStride(baseSpeed, speed, id) {
   const period = Math.max(.65, Math.min(.70, .70 - (baseSpeed - 4.5) / 30));
   const pace = speed / baseSpeed;
-  return baseSpeed * period * (id === "noel" ? .70 : 1) * (pace < 1 ? .46 + .54 * pace : 1 + .86 * (pace - 1));
+  const strideScale = id === "noel" ? .70 : id === "ak_amiya" ? .80 : 1;
+  return baseSpeed * period * strideScale * (pace < 1 ? .46 + .54 * pace : 1 + .86 * (pace - 1));
 }
 export function movingState(a, mode = "free") {
   a.mobility = mode;
@@ -103,7 +104,7 @@ export function afterAttackInput(a) {
   if (plantsFeet(a.move) || a.turnShotTicks) {
     movingState(a);
     a.vel.x = a.vel.z = 0;
-  } else if (a.mobility === "bd") movingState(a, "coast");
+  } else if (a.mobility === "bd" && a.move.variant !== "emotionFlare") movingState(a, "coast");
   else if (a.mobility === "stepBrake") movingState(a);
 }
 export function moveSpeed(a) {
@@ -118,7 +119,7 @@ export function frostSprinting(a) {
 }
 // All fighters resolve movement edges before either fighter dispatches an attack.
 export function startMovement(w, a) {
-  if (a.dead || !a.hp || a.down || a.stun || a.stop || a.land) return;
+  if (a.dead || !a.hp || a.down || a.stun || a.stop || a.land || a.move?.supportShot) return;
   if (a.mobility === "shieldRecovery") {
     if (a.motionFrame < SHIELD_RECOVERY) return;
     movingState(a);
@@ -193,7 +194,8 @@ export function startMovement(w, a) {
     w.emit("step", a);
     return;
   }
-  if (!a.queue.has("jump") || a.move) return;
+  const mobileVolley = a.move?.variant === "emotionFlare" && (mode === "bd" || mode === "coast");
+  if (!a.queue.has("jump") || (a.move && !mobileVolley)) return;
   if ((mode === "bd" || mode === "coast") && a.boost >= costs.inertiaJump) {
     a.queue.delete("jump");
     a.impulse.set(a.vel.x, 0, a.vel.z);

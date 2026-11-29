@@ -50,6 +50,7 @@ const dirs = {
   guardWrist: [-0.38, -0.18, 0.82],
 };
 const standing = {
+  ak_amiya:["elbow guide","freeArm loose"],
   sylvie:["elbow chamber","freeArm guardWrist"],
   meridian:["elbow chamber","freeArm guardWrist"],
   noel:["elbow chamber","freeArm guardWrist"],
@@ -70,6 +71,7 @@ const standing = {
 // Width and lead are offsets in leg-length units. Run pitch and airborne bank
 // describe weight and posture without changing acceleration or turn authority.
 const carriage = {
+  ak_amiya:{width:.055,lead:.058,pitch:-.035,waist:.065,bank:.80,carry:.32,free:.24},
   sylvie:{width:.14,lead:.16,pitch:.05,waist:.15,bank:.83,carry:.36,free:.21},
   meridian:{width:.14,lead:.19,pitch:.045,waist:.21,bank:.98,carry:.29,free:.21},
   noel:{width:.11,lead:.14,pitch:.07,waist:.16,bank:1.12,carry:.37,free:.20},
@@ -327,21 +329,23 @@ function runLeg(rig, i, f, along, across, cycleDistance, stancePortion) {
       ((2 * (1 - stancePortion)) / stancePortion) * t * (1-t) * (1-2*t);
   // Strike close to the pelvis and push farther behind it. The heel folds
   // early in recovery, then the knee leads the foot through to the next contact.
-  const travel = lily ? roseAnkleTravel(f, stancePortion) : (stride * .5 - .145) * stancePortion;
+  const amiya = rig.id === "ak_amiya";
+  const travel = lily ? roseAnkleTravel(f, stancePortion) : (stride * .5 - (amiya ? .055 : .145)) * stancePortion;
   const footTravel = travel * cycleDistance / length;
-  const heelRise = lily ? .18 : .14;
+  const heelRise = lily ? .18 : amiya ? .085 : .14;
   const arc = Math.sin(Math.PI * t);
   const knee = sampleKnee(rig.knees[i], (f - .25) * 2 * Math.PI);
   const recoveryLift = lily
     ? arc**1.55 * (.64 - .37*t) * (.98 + .04*knee)
     : arc * arc * (1.15 - .81*t) * (.60 + .035*knee);
   const lift = contact ? heelRise * ease((t - .51) / .49) :
-    heelRise * (1 - ease(t)) + recoveryLift;
+    heelRise * (1 - ease(t)) + recoveryLift * (amiya ? .58 : 1);
   const halfStep = f % .5;
   const load = halfStep < stancePortion ? Math.sin(Math.PI * halfStep / stancePortion) ** 2 : 0;
   const suspended = halfStep > stancePortion ?
     Math.sin(Math.PI * (halfStep - stancePortion) / (.5 - stancePortion)) ** 2 : 0;
-  const hipHeight = lily ? .856 - .035 * load + .03 * suspended : .845 - .066 * load + .042 * suspended;
+  const hipHeight = amiya ? .90 - .038 * load + .018 * suspended :
+    lily ? .856 - .035 * load + .03 * suspended : .845 - .066 * load + .042 * suspended;
   const width = .028 + Math.abs(across)*.052;
   hipToFoot
     .set(
@@ -583,6 +587,7 @@ function solvePose(cur, a, beams) {
   const cycleDistance = jogStride(a.def.move_speed_ground, speed, a.def.character_id);
   const lily = rig.id === "mecha_s_human";
   const volta = rig.id === "dual_k";
+  const amiya = rig.id === "ak_amiya";
   const stancePortion = Math.min(.36, (lily ? .95 : 1.13) * legLength / cycleDistance);
   const selene = rig.id === "caster_a";
   const chloe = rig.id === "chloe", eleanor = rig.id === "eleanor", melody = rig.id === "melody";
@@ -954,6 +959,15 @@ function solvePose(cur, a, beams) {
         goal.set(side * (part ? .035 : .16), -Math.cos(angle), Math.sin(angle))
           .applyQuaternion(plantSpace.copy(orientation).invert().multiply(root.quaternion));
       }
+      if (amiya) {
+        // Both hands are free. Swing from the shoulders, with a soft elbow
+        // and room between the forearm and the edge of the coat.
+        const swing = stride * side * along;
+        const upper = -.085 + .40*swing;
+        const angle = part ? upper + .76 + .11*swing : upper;
+        goal.set(side*(part ? -.055 : .16),-Math.cos(angle),Math.sin(angle))
+          .applyQuaternion(plantSpace.copy(orientation).invert().multiply(root.quaternion));
+      }
       vec.lerp(goal, running);
       // The elbows trail the chest during thrust. The forearms stay flexed;
       // a little asymmetry keeps the two hands readable from the side.
@@ -1198,7 +1212,7 @@ function solvePose(cur, a, beams) {
   for (const [i, foot] of rig.feet.entries()) {
     const footCycle = (cycle + (i ? .5 : 0)) % 1;
     const amount =
-        Math.max(compression, plant, ready, (1 - w) * Math.max(moving, air) * (1 - clamp01(recoil)) * (1 - stagger));
+        Math.max(compression, plant, ready, amiya ? quiet : 0, (1 - w) * Math.max(moving, air) * (1 - clamp01(recoil)) * (1 - stagger));
     if (rig.toes[i]) {
       const push = ease((footCycle/stancePortion-.5)/.5) *
         (1-ease((footCycle-stancePortion)/.20));
@@ -1212,7 +1226,7 @@ function solvePose(cur, a, beams) {
     const pitch = footCycle < stancePortion
       ? -.04 * (1 - ease(footCycle/.08)) + .67 * ease((footCycle/stancePortion-.51)/.49)
       : .67 - .71 * ease((footCycle-stancePortion)/(1-stancePortion));
-    const roll = running * along * pitch + fly * (0.32 + 0.11 * climb);
+    const roll = running * along * pitch * (amiya ? .70 : 1) + fly * (0.32 + 0.11 * climb);
     worldQ
       .premultiply(twistQ.setFromAxisAngle(tempV, roll))
       .multiply(rig.footBind[i]);
@@ -1403,9 +1417,68 @@ function braceGreatsword(cur,a) {
   gripArm(cur,4,pommel.copy(guard).sub(hiltSpan),weight,gripFrame,point);
 }
 
+// A small greeting at shoulder height and a hand over the heart. The wrist
+// follows the elbow so the fingers stay below the eyes in the portrait lens.
+const gestureRest = new Quaternion();
+const castDirection=new Vector3(), castWrist=new Vector3(), castRotation=new Quaternion();
+function extendArtsHand(cur,a) {
+  const m=a.move;
+  if (!m || !(m.chimeraCast || ["artsNeedle","emotionFlare","spiritBurst","artsCrossfire"].includes(m.variant))) return;
+  const release=m.startup_ticks, last=release+m.active_ticks-1;
+  const weight=(release ? ease((a.frame+1)/release) : 1)*(1-ease((a.frame-last)/9));
+  if (!weight) return;
+  cur.root.getWorldQuaternion(castRotation);
+  castDirection.copy(a.face);
+  if (m.chimeraCast && a.chimeraRay) castDirection.copy(a.chimeraRay.dir);
+  else if (a.hadAim) {
+    castDirection.copy(a.aimPoint).sub(a.pos);
+    castDirection.y-=.32;
+    castDirection.y=Math.max(-.577*Math.hypot(castDirection.x,castDirection.z),
+      Math.min(.577*Math.hypot(castDirection.x,castDirection.z),castDirection.y));
+  }
+  castDirection.normalize().applyQuaternion(parentQ.copy(castRotation).invert());
+  const [upper,lower]=cur.rig.limbs;
+  cur.root.worldToLocal(upper.bone.getWorldPosition(castWrist));
+  castWrist.addScaledVector(castDirection,upper.length+lower.length-.001);
+  gripArm(cur,0,castWrist,weight,castRotation,point);
+}
+function poseAmiya(cur,a,beat) {
+  extendArtsHand(cur,a);
+  const victory=beat?.kind==="victory", greeting=beat?.kind==="sortie";
+  if (!victory && (a.move || a.down || a.dead || a.stun || !a.ground || a.mobility!=="free" || a.land)) return;
+  const settle=victory ? 1 : 1-ease(a.gaitSpeed);
+  if (!settle) return;
+  const time=beat?.age ?? a.time, breath=Math.sin(time*.053);
+  const hello=greeting ? ease((time+3)/13)*(1-ease((time-25)/12)) : 0;
+  const thanks=victory ? ease((time+6)/26) : 0;
+  const rig=cur.rig;
+  rig.head.rotateZ(settle*(.032+.09*hello+.075*thanks+.012*breath));
+  rig.head.rotateX(settle*(.015+.045*thanks));
+  rig.chest.rotateZ(-settle*(.012+.028*hello+.025*thanks));
+  function arm(i,x,y,z,amount){
+    const limb=rig.limbs[i];
+    gestureRest.copy(limb.bone.quaternion);
+    point(limb,x,y,z,cur.root.quaternion);
+    limb.bone.quaternion.slerp(gestureRest,1-amount);
+  }
+  const lift=Math.max(hello,thanks), weight=settle*(.72+.28*lift);
+  if (greeting || victory) {
+    arm(0,-.24-.34*hello,-.93+.48*hello,.25+.13*thanks,weight);
+    arm(1,.30-.40*hello,.13+.84*lift,.84-.57*lift,weight);
+    arm(4,.20,-.94,.16,settle*.82);
+    arm(5,-.31-.23*thanks,-.64+1.27*thanks,.50,settle*.78);
+  } else {
+    arm(0,-.18,-.98,.10+.012*breath,settle);
+    arm(1,.16,-.70,.68,settle);
+    arm(4,.21,-.98,-.01,settle);
+    arm(5,-.065,-.92,.37+.018*breath,settle);
+  }
+  rig.limbs[1].tip.rotateZ(settle*hello*(.10+.12*Math.sin(time*.35)));
+}
+
 // Reconstruct the outgoing pose at its exact simulation tick once per cancel.
 // The blend depends on the combat clock, including on a display that skips frames.
-export function poseFighter(cur, a, beams = []) {
+export function poseFighter(cur, a, beams = [], beat = null) {
   const transition = a.poseTransition;
   const rig = cur.rig;
   // Keep the first exact contact pose while the combat clock is held, even if
@@ -1424,6 +1497,7 @@ export function poseFighter(cur, a, beams = []) {
     if (rig.id === "chloe" || rig.id === "sylvie" || from.move?.radiantBlade) braceGreatsword(cur,from);
     if (rig.id === "suzune") playGuitarPose(cur,from,point);
     if (rig.id === "melody") aimFinger(cur,from,point);
+    if (rig.id === "ak_amiya") extendArtsHand(cur,from);
     if (rig.id === "rin") poseSaya(cur,from);
     if (rig.id === "mecha_s_human") braceLilyGun(cur,from);
     if (rig.id === "mecha_s_mecha") braceCannons(cur,from,from.beams,point);
@@ -1462,6 +1536,7 @@ export function poseFighter(cur, a, beams = []) {
   if (rig.id === "mecha_s_human") braceLilyGun(cur,a);
   if (rig.id === "mecha_s_mecha") braceCannons(cur,a,beams,point);
   if (transition && rig.id === "dual_k" && !a.move?.travel?.roll) trackLock(rig,a,1,0,true);
+  if (rig.id==="ak_amiya") poseAmiya(cur,a,beat);
   cur.heldProne = prone;
   return prone;
 }

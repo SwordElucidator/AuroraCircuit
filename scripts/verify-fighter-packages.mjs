@@ -81,7 +81,8 @@ try {
   await b.locator(".menu-list .row").filter({hasText:"线上对战"}).click();
   if (!game.startsWith("file:")) {
     const allowed=b.locator("select[data-fighter-picker] option"); await allowed.first().waitFor({state:"attached"});
-    assert.equal((await allowed.evaluateAll(rows=>rows.map(r=>r.value))).filter(id=>!id.startsWith("random")).length,15);
+    assert.equal((await allowed.evaluateAll(rows=>rows.map(r=>r.value))).filter(id=>!id.startsWith("random")).length,16);
+    assert.ok(await allowed.evaluateAll(rows=>rows.some(r=>r.value==="ak_amiya")));
     assert.equal(await b.locator('option[value="harbor_tide"]').count(),0);
     await b.locator(".menu-list .row").filter({hasText:"好友房间"}).click();
     await b.locator(".menu-list .row").filter({hasText:"创建 1v1 房间"}).click();

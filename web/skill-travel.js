@@ -37,6 +37,14 @@ const crossedBlades = {
   red_lock_range_m:30, homing_turn_rate_rad_per_sec:0, directional_dash:true,
 };
 const branches = {
+  ak_amiya:{
+    special_shot:{input:"side",name:"精神爆发·交叉射线",variant:"artsCrossfire",
+      startup_ticks:14,active_ticks:13,recovery_ticks:26,damage:47,down_value:25,burst_count:4,burst_spread_angle_deg:8,
+      note:"横＋特射，向输入侧滑出 2.6 米，分两轮各射四枚黑晶压制横移。与精神爆发共用装填。"},
+    special_melee:{input:"back",name:"奇美拉·裂扇",variant:"chimeraFan",chimeraCast:true,
+      startup_ticks:19,aim_commit_tick:7,active_ticks:1,recovery_ticks:16,damage:125,down_value:100,projectile_range_m:23,
+      note:"后＋特格，消耗三格情绪。黄锁起手后三列黑色方晶向前方扇形延伸，近身解围。"}
+  },
   suzune: {special_melee: [{input:"side", name:"滑音回旋", variant:"glissandoSpin",
     startup_ticks:9, active_ticks:16, recovery_ticks:30, is_ashidome:false,
     directional_dash:true, dash_direction_mode:"lateral", dash_distance_m:4.6, travel:{start:1.45,end:.12},

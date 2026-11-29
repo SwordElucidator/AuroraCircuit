@@ -70,6 +70,12 @@
 - `scripts/restore-fbx-surface.py` 的位置参数为 archive、rig、out，依赖三份特定角色的源脸锚点及已绑定供体。它以位置和法线插值权重。`scripts/restore-chloe.py` 同样接收 archive、rig、out，依赖 Chloe 七部件供体，封口后重排顶点缓存。两者可用来对照表面配准和部件所有权。
 - `scripts/import-assets.py` 接收源项目目录，`--fighters-only` 后可跟原六人 id，按指定母本恢复。处理新角色要在独立母本上建自己的入库映射。`scripts/separate_shoes.py` 的 `separate_shoes(doc, blob)` 是修粘鞋的库函数，参考其焊合查询与同侧权重回填。严禁新人形直接用全局 `-si` 暴减面，严禁缩小 4K 原画掩盖 UV 错位。
 
+### 阿米娅的长耳、手指与原模压缩
+
+阿米娅 V2 的 FBX 与底色 CRC32 分别为 `1b1a0ac1` 和 `04e03690`。同名内部文件要验这两个值再套用脸部锚点、贴图和骨架映射。从原始 FBX 的 position / normal / UV 三套索引重建角点。以衣领为界保留原头、双耳和刘海，共 406,272 个原三角。衣领边界在两次身体减面中都锁定，随后独立生成战斗距离索引。标准与高清均使用原 4K 底色分辨率。阿米娅的胜利特写另留 51,654 个手部原三角，在绑定姿态下按各指横截面收细并同步变换法线。袖口和腿脚的归属按焊合 UV 缝后的网格连通性判定，腋下贴合处沿表面距离过渡。检查整屏出击的耳尖、眼睛和抬手，在胜利动作检查袖后长发与手指末端的权重。若 A 姿正确而一挥手就出尖刺，先在抬手帧追查被拉回腰部的顶点。两档 GLB 的 bufferView 长度须按实际简化结果计算，工具有时会比目标少两个三角。
+
+阿米娅的原模构建入口是 `python3 scripts/import-amiya.py <Meshy_AI_Amiya_v2_fbx.zip>`。面部注册后用 `python3 scripts/bake-eyelids.py assets/fighters web/lid-paints.js ak_amiya` 和 `node scripts/bake-fringe-profile.mjs ak_amiya` 单独更新她的派生数据。选角横幅、手势和实战弹体的截图验收见 [角色创作流程](../../exvsx-create/references/fighter.md)。
+
 ### 公共烘焙顺序与通过条件
 
 从与新 id 同名的 A 姿 GLB 母本开始。人形交付到 `assets/fighters/<model>.glb`、`assets/fighters/<model>.lod` 和 `assets/fighters/<model>.weave`。普通人形的 `<model>` 为角色 id，Lily 人形为 `mecha_s_human`。使用最终顶点顺序、三角索引和按 primitive 对应的 POSITION／NORMAL／TEXCOORD_0／JOINTS_0／WEIGHTS_0。现有图集工具读取首张内嵌图片作为人形底色并转 RGB。多材质原模须先核对 UV／底图，独立透明发片、蕾丝的 Alpha 要单独保全并验证，必要时适配烘焙器。武器刚体与人形烘焙分开，服装脚本要求对应 mesh 具有 skin。
@@ -96,7 +102,7 @@
 | 产物与次序 | 构图和裁切 | 实机检查 |
 |---|---|---|
 | ① `assets/selection/full/<id>.webp`，1024 × 1536 | 透明全身竖幅。冠顶约 3%，双眼约 17%，近鞋底约 96%。保发尖、双鞋、手势、枪尖，肢体间隙透明。 | 解码导出 WebP，查四条最外边 Alpha 全为 0。对深浅两底看晕边，在卡栏上方同时看到脸、手与招牌装备。 |
-| ② `assets/selection/<id>.webp`，1536 × 1024 | 用定稿脸重画临湾场景，人物靠右，左 1/3 留低对比的安静暗部给菜单。 | 开实际菜单。文字可读，盾缘或发尾不与 UI 混在一起。 |
+| ② `assets/selection/<id>.webp`，包内 `assets.banner`，3:2 | 用定稿脸单独画角色所属场景，人物靠右，左 1/3 留低对比暗部给菜单。基准为 1536 × 1024，高像素密度屏可导出 3072 × 2048。 | 按目标视口高度与 DPR 检查真正显示的像素，在 P1 和对手页检查耳尖、脸、持械轮廓与文字。 |
 | ③ `assets/selection/cards/<id>.webp`，448 × 448 | 从清晰定稿横幅选方裁框，保完整双眼、额前识别点和少许肩线，记录原像素 x、y、边长。 | 在选人网格、队友卡、锁定 HUD 按实际尺寸看。觉醒卡使用透明竖幅，另量其眼位百分比。 |
 
 两张脸在小卡和必杀特写中应能互认。把参考图顺序、实际提示词、原版与导出尺寸、Alpha 和裁切坐标追加到 `artwork/generation-prompts.md`。Chloe 的 17% 实测值和 Eleanor 的方卡原裁框可在那里复查。

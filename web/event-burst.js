@@ -244,6 +244,10 @@ export const eventBurstStyles={
   warp:{duration:.24,layers:[layer("ring",.78,.76,{tilt:1.45}),layer("star",.65,.94,{spin:.46})]},
   active:{duration:.29,layers:[layer("collar",.83,.67,{tilt:1.31}),layer("star",.54,.87,{spin:-.38})]},
   respawn:{duration:.45,layers:[layer("dome",.8,.22),layer("ring",.93,.68,{rise:.48}),layer("column",.72,.54,{height:6.5})]},
+  chimeraFracture:{duration:.26,layers:[
+    layer("diamonds",.96,.94,{spin:.48,rise:.12,color:0x783642}),
+    layer("cinders",.76,.82,{spin:-.21,color:0xf08668}),
+  ]},
   wallImpact:{duration:.26,layers:[layer("cinders",.84,.75,{color:0xffcf89}),layer("collar",.76,.34,{tilt:1.45,color:0xcbbd9f})]},
   land:{duration:.28,layers:[layer("ring",1,.52),layer("rays",.78,.47,{height:.18})]},
   inertiaJump:{duration:.30,layers:[layer("collar",.76,.65,{tilt:.38}),layer("rays",.78,.63,{rise:.25})]},

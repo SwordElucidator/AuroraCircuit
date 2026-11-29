@@ -1,11 +1,13 @@
+import {chimeraSeed} from "./originium-art.js";
+import {buildChimeraArray,placeChimeraArray} from "./chimera-array.js";
 import {spatialCast} from "./meridian-fx.js";
 import { placeSeleneCast } from "./selene-fx.js";
 import { castSigil, gravityCane } from "./court-magic-art.js";
 // All actor-attached tells sample the same fractional action frame as the skeleton.
 // Released shock fronts instead belong to the world and survive the caster moving away.
 import {
-  BufferGeometry, CircleGeometry, Color, DoubleSide, Float32BufferAttribute, Group, Mesh,
-  LineBasicMaterial, LineSegments, MeshBasicMaterial, PlaneGeometry, ShaderMaterial, SphereGeometry, Vector3,
+  BufferGeometry, CircleGeometry, Color, TorusGeometry, DoubleSide, Float32BufferAttribute, Group, Mesh,
+  LineBasicMaterial, LineSegments, MeshBasicMaterial, OctahedronGeometry, PlaneGeometry, ShaderMaterial, SphereGeometry, Vector3,
 } from "three";
 import { crimsonWings, energyWings, placeCrimsonCrescent } from "./seraphina-fx.js";
 import { placeRinInk } from "./rin-vfx.js";
@@ -21,6 +23,7 @@ const red = new Color(0xff2847), gold = new Color(0xffb64e);
 const ice = new Color(0x8deaff), light = new Color(0xfff3ce);
 const palette = new Color(), anchor = new Vector3(), source = new Vector3(), forward = new Vector3(0,0,1);
 const blood = new Color(0xf34475);
+const emotionJade=new Color(0x79e5ee), palmAmethyst=new Color(0x665064);
 
 // Each strip is two-tone on either side of a bright ridge. Tapered ends keep
 // the direction readable against both sunlit concrete and a dark sky.
@@ -285,6 +288,194 @@ function lightHand(cur, glint, m, a) {
   else cur.rig.limbs[1].tip.getWorldPosition(anchor);
   glint.position.copy(cur.root.worldToLocal(anchor));
 }
+function buildArtsField(root) {
+  const group=new Group(), halo=new TorusGeometry(1,.033,8,52), gem=new OctahedronGeometry(1);
+  const black=new MeshBasicMaterial({color:0x171020,toneMapped:false});
+  const violet=new MeshBasicMaterial({color:0xce87ff,toneMapped:false});
+  const white=new MeshBasicMaterial({color:0xffecff,toneMapped:false});
+  const rings=[violet,white].map(mat=>new Mesh(halo,mat));
+  const shards=Array.from({length:9},(_,i)=>new Mesh(gem,i%3===0 ? violet : black));
+  const seed=chimeraSeed(), wings=[chimeraSeed(),chimeraSeed()];
+  group.add(...rings,...shards,seed,...wings);
+  root.add(group);
+  return {group,rings,shards,seed,wings};
+}
+function placeArtsField(cur,a,actor) {
+  const fx=cur.skillFx, m=a.move, age=a.time-actor.arts.flashAt;
+  const charging=!!m?.chimeraCast && a.frame<m.startup_ticks;
+  const flash=age>=0 && age<20;
+  const support=a.time<actor.arts.chantUntil;
+  if (!charging && !flash && !support) return;
+  const field=fx.artsField ??= buildArtsField(fx.root);
+  const {group,rings,shards,seed,wings}=field;
+  const fan=charging ? m.variant==="chimeraFan" : flash && actor.arts.fanFlash;
+  group.visible=true;
+  const power=charging ? clamp((a.frame+2)/m.startup_ticks) : 1;
+  const flare=flash && !charging ? 1-age/20 : 0;
+  const casting=charging || flash;
+  if (casting) {
+    const crest=field.crest ??= buildChimeraArray(group);
+    crest.root.visible=true;
+    placeChimeraArray(crest,power,charging ? 0 : age/20,fan);
+  } else if (field.crest) field.crest.root.visible=false;
+  const hue=cur.palette.skillRim.value;
+  if (casting) hue.set(.67,.09,.14,.22+.18*(charging ? power : flare));
+  else hue.set(.22,.42,1,.48);
+  const ringSize=1.03+.06*Math.sin(a.time*.13);
+  rings.forEach((ring,i)=>{
+    ring.visible=!casting;
+    ring.position.set(0,.97,0);
+    ring.rotation.set(1.22+.44*i,.20*Math.sin(a.time*.06),a.time*.05);
+    ring.scale.setScalar(ringSize*(i?.77:1));
+  });
+  shards.forEach((shard,i)=>{
+    shard.visible=!casting || i%3!==0;
+    if (fan) {
+      const lane=i%3-1, along=(1+Math.floor(i/3))*.15;
+      const spread=charging ? power*.52 : .52+age*.045;
+      shard.position.set(-.16+lane*(spread+along),1.31+.07*Math.sin(i*3),.46+along+(flash ? age*.035 : 0));
+      shard.rotation.set(.36,lane*.32,-lane*.42);
+      shard.scale.setScalar((charging ? .06*power : .08*flare));
+      return;
+    }
+    const angle=i*tau/shards.length+a.time*(charging ? .12 : .036);
+    const radius=charging ? 1.24-.64*power : flash ? .45+age*.098 : .83;
+    shard.position.set(Math.cos(angle)*radius,1.08+Math.sin(angle)*(charging||flash ? radius : .39),
+      charging ? .32+power*.41 : flash ? .40+.042*age : Math.sin(angle)*.62);
+    shard.rotation.set(.36,angle,angle-.95);
+    const size=casting ? .029+.021*(charging ? power : flare) : .072;
+    shard.scale.set(size,size*(casting ? 2.35 : 3.4),size);
+  });
+  seed.visible=charging;
+  seed.position.set(-.16,1.32,.56+.20*power);
+  seed.rotation.set(.46,a.frame*.035,.54);
+  seed.scale.setScalar(.075+.18*power);
+  for(const [i,wing] of wings.entries()) {
+    wing.visible=fan && charging;
+    if(!wing.visible) continue;
+    const side=i ? 1 : -1;
+    wing.position.set(-.16+side*(.11+.24*power),1.33,.56+.11*power);
+    wing.rotation.set(.30,side*(.30+.34*power),side*.64);
+    wing.scale.setScalar(.055+.095*power);
+  }
+  if(fan && charging) {
+    seed.position.set(-.16,1.32,.59+.13*power);
+    seed.scale.setScalar(.075+.13*power);
+  }
+}
+function placeAmiyaArts(cur,a,actor) {
+  const fx=cur.skillFx, m=a.move;
+  if (!fx.artsCrystals) {
+    const geometry=new OctahedronGeometry(1);
+    const material=new MeshBasicMaterial({color:0x79e5ee,toneMapped:false});
+    fx.artsCrystals=Array.from({length:8},()=>{
+      const shard=new Mesh(geometry,material);
+      fx.root.add(shard);
+      return shard;
+    });
+  }
+  cur.rig.limbs[1].tip.getWorldPosition(anchor);
+  cur.root.worldToLocal(anchor);
+  const palm=m?.variant==="artsPalm" || m?.variant==="artsPush";
+  const shade=palm ? 1-clamp((a.frame-m.startup_ticks)/7) : 0;
+  fx.artsCrystals[0].material.color.copy(emotionJade).lerp(palmAmethyst,shade);
+  fx.artsCrystals.forEach((shard,i)=>{
+    const charging=(m?.variant==="spiritBurst" || m?.variant==="artsCrossfire") && a.frame<m.startup_ticks+(i<4?0:12);
+    const flare=m?.variant==="emotionFlare" && i<5 && a.frame<m.startup_ticks+i*m.burst_interval_ticks;
+    const ring=i<actor.arts.emotion;
+    shard.visible=charging || flare || ring;
+    if (flare) {
+      const angle=i*tau/5+a.frame*.11;
+      shard.position.copy(anchor);
+      shard.position.x+=.17*Math.cos(angle);shard.position.y+=.17*Math.sin(angle);
+      shard.position.z+=.035*i;
+      shard.scale.set(.036,.095,.033);shard.rotation.z=angle-1.2;
+    } else if (charging) {
+      const side=i%2?1:-1, j=Math.floor(i/2);
+      shard.position.set(side*(.44+.18*j),1.42+.14*(j%2),.14-.09*j);
+      const remaining=m.startup_ticks+(i<4?0:12)-a.frame;
+      shard.position.lerp(anchor,clamp(1-remaining/7));
+      shard.scale.set(.06,.19,.043);
+      shard.rotation.z=side*(.36+.12*j);
+    } else if (ring) {
+      const angle=a.time*.065+i*tau/3;
+      shard.position.copy(anchor);
+      shard.position.x+=.085*Math.cos(angle); shard.position.y+=.045;
+      shard.position.z+=.085*Math.sin(angle);shard.scale.set(.023,.040,.023);
+    }
+  });
+  placeArtsField(cur,a,actor);
+  if (!m?.chimeraCast || a.frame<m.aim_commit_tick || a.frame>=m.startup_ticks || !actor.chimeraRay) return;
+  if (!fx.chimeraSight) {
+    const geometry=new BufferGeometry();
+    geometry.setAttribute("position",new Float32BufferAttribute(18,3));
+    fx.chimeraSight=new LineSegments(geometry,new LineBasicMaterial({color:0xff9985,transparent:true,opacity:.84,toneMapped:false}));
+    fx.chimeraSight.frustumCulled=false;fx.root.add(fx.chimeraSight);
+  }
+  const points=fx.chimeraSight.geometry.attributes.position;
+  const ray=actor.chimeraRay, lanes=ray.fan ?? [ray];
+  for (const [i,lane] of lanes.entries()) {
+    cur.root.worldToLocal(anchor.copy(ray.pos));
+    points.setXYZ(2*i,anchor.x,anchor.y,anchor.z);
+    cur.root.worldToLocal(anchor.copy(lane.end));
+    points.setXYZ(2*i+1,anchor.x,anchor.y,anchor.z);
+  }
+  fx.chimeraSight.geometry.setDrawRange(0,2*lanes.length);
+  fx.chimeraSight.material.opacity=ray.fan ? .48 : .84;
+  points.needsUpdate=true;fx.chimeraSight.visible=true;
+}
+// A dark mineral catches a sliver of light at its edge as the hand closes.
+// Follow the actual palm so that the small tell survives the two-hand combo.
+function placeArtsPalm(cur,a,age) {
+  if (age>=3) return;
+  const fx=cur.skillFx;
+  if (!fx.palmTrace) {
+    const group=new Group(), core=chimeraSeed();
+    core.scale.set(.061,.088,.051);
+    core.rotation.set(.35,.47,.32);
+    const rim=new Mesh(new TorusGeometry(.101,.007,5,28,Math.PI*1.42),new MeshBasicMaterial({
+      color:0xa07a96,transparent:true,opacity:.5,depthWrite:false,toneMapped:false}));
+    rim.rotation.set(.44,.5,-.74);
+    const mist=new Mesh(quad,new ShaderMaterial({
+      transparent:true,depthWrite:false,toneMapped:false,
+      uniforms:{phase:{value:0}},
+      vertexShader:`
+        varying vec2 p;
+        void main() {
+          p=2.*uv-1.;
+          vec4 eye=modelViewMatrix*vec4(0.,0.,0.,1.);
+          eye.xy+=position.xy*.39*length(modelViewMatrix[0].xyz);
+          gl_Position=projectionMatrix*eye;
+        }`,
+      fragmentShader:`
+        varying vec2 p;
+        uniform float phase;
+        void main() {
+          float r=length(p), a=atan(p.y,p.x);
+          float fold=.56+.085*sin(3.*a+phase)+.047*cos(5.*a-phase);
+          float shadow=.46*(1.-smoothstep(.20,.95,r));
+          float vein=(1.-smoothstep(.012,.09,abs(r-fold)))*(.5+.5*cos(a+phase));
+          float alpha=shadow+.28*vein;
+          if(alpha<.01) discard;
+          gl_FragColor=vec4(mix(vec3(.023,.013,.032),vec3(.17,.093,.15),vein),alpha);
+          #include <colorspace_fragment>
+        }`,
+    }));
+    group.add(mist,core,rim);
+    fx.root.add(group);
+    fx.palmTrace={group,rim,mist};
+  }
+  const {group,rim,mist}=fx.palmTrace, left=a.move.variant==="artsPalm";
+  cur.rig.limbs[left ? 5 : 1].tip.localToWorld(anchor.set(0,-.045,.047));
+  group.position.copy(cur.root.worldToLocal(anchor));
+  const arc=clamp((a.frame+1)/Math.max(1,a.move.startup_ticks));
+  const scale=(.36+.64*arc)*(age<0 ? 1 : 1-age/3);
+  group.scale.setScalar(scale);
+  group.rotation.set(.10,a.frame*.086,(left ? 1 : -1)*(.32+arc*.65));
+  mist.material.uniforms.phase.value=a.frame*.105;
+  rim.material.opacity=(.16+.34*arc)*scale;
+  group.visible=true;
+}
 export function placeSkillFx(cur,a,state,world,actor=a) {
   const fx=cur.skillFx, m=a.move;
   for (const mesh of fx.root.children) mesh.visible=false;
@@ -298,8 +489,9 @@ export function placeSkillFx(cur,a,state,world,actor=a) {
   const wingMove=m && (m.ultimateName || m.is_beam || m.move_id==="special_melee" || m.variant==="crimsonStep" || m.swordStroke==="uppercut");
   const winged=cur.rig.id==="knight_x" && !a.cloak && (a.awake || wingMove);
   const shielding = a.mobility === "shield";
-  fx.root.visible=!a.dead && !a.down && !!(cur.rig.id==="meridian" || m || shielding || winged || bit || a.frozen || paralyzed || draining || a.broken || a.distracted || a.dispirited || priming);
+  fx.root.visible=!a.dead && !a.down && !!(actor.arts?.emotion || (actor.arts && (a.time<actor.arts.chantUntil || a.time-actor.arts.flashAt<20)) || cur.rig.id==="meridian" || m || shielding || winged || bit || a.frozen || paralyzed || draining || a.broken || a.distracted || a.dispirited || priming);
   if (!fx.root.visible) return;
+  if (actor.arts) placeAmiyaArts(cur,a,actor);
   if (cur.rig.id==="meridian") spatialCast(cur,a);
   if (cur.rig.id==="caster_a" && !a.stun) placeSeleneCast(cur,a);
   if (m?.swordStroke==="crescent") placeCrimsonCrescent(fx,a.frame,m);
@@ -439,6 +631,11 @@ export function placeSkillFx(cur,a,state,world,actor=a) {
   const f=a.frame, start=Math.max(1,m.startup_ticks), age=f-start;
   const active=age>=0 && age<m.active_ticks;
   const charge=clamp(f/start);
+  if (!m.ultimateName && (m.variant==="artsPalm" || m.variant==="artsPush")) {
+    placeArtsPalm(cur,a,age);
+    return;
+  }
+  if (m.chimeraCast) return;
   if (cur.rig.id==="caster_a" && age<0 && (m.ultimateName || m.move_id==="charge_shot" ||
       m.move_id==="special_shot" || m.wingArray || m.variant==="frostOrbit" || m.variant==="flankBeams")) {
     const runes=fx.castRunes ??= [runeMesh(fx.root),runeMesh(fx.root)];

@@ -25,6 +25,21 @@
 
 `theme` 从基础包现有场景风格中选择，几何布局由本图定义。尺寸用米，半径范围 24–128。掩体顺序为 `[x,z,宽,深,高,可选类型]`，桥为 `[x,z,宽,深,净高,桥面厚度]`。出生点位于场内地面，并为 2v2 队友的侧向出生留出空间。图中的掩体、桥面和主要通道要与试玩一致。附加的天空、反射和建筑材质按游戏仓库的 `web/stage-packages.js` 声明。
 
+## 高清天空全景
+
+地图有自己的天空时，沿用基础地图的制作流程。准备一张覆盖完整 360° × 180° 的 2:1 经纬全景。用 ImageGen 参考已有构图重绘细节，保持地平线在正中，四个方向安排能区分方位的地标。左右边的天色与建筑轮廓要接得上。把太阳或月亮的圆盘交给游戏灯光绘制。[基础地图的原画提示词](../../../artwork/generation-prompts.md)
+
+1. 从原图右侧复制一条边接在左端，再从左侧复制同宽的一条接在右端。例如两侧各补 96 像素。使用 Real-ESRGAN 的 `realesrgan-x4plus-anime` 放大 4 倍，随后从左右各裁掉 384 像素。环绕填充给超分模型提供接缝两侧的上下文。[Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)
+2. 将裁好的经纬全景转换为与渲染器匹配的等面积圆柱投影。以下命令从同一张超分母图制作桌面与紧凑两档。工作用 PNG 放在包外，WebP 放在地图目录。
+
+   ```sh
+   ffmpeg -i "$SKY_MASTER" -vf 'v360=input=equirect:output=cylindricalea:w=6144:h=2048:interp=lanczos' -frames:v 1 "$SKY_WORK/equal-area.png"
+   cwebp -mt -sharp_yuv -q 94 "$SKY_WORK/equal-area.png" -o "$STAGE_DIR/sky.webp"
+   cwebp -mt -sharp_yuv -q 91 -resize 4096 1024 "$SKY_WORK/equal-area.png" -o "$STAGE_DIR/sky-compact.webp"
+   ```
+
+3. 在 `stage.json` 的 `assets` 里把 `sky` 和 `skyCompact` 分别指向上述两档。导入最终 ZIP 后，用桌面高画质检查 6144 × 2048，用默认画质检查 4096 × 1024。窄屏触控或纹理上限不足的设备也会选紧凑图。查看实际解码或上传到 WebGL 的图像尺寸，转过接缝并在锁敌机位看远处地标，确认没有竖线、重影或轮廓发糊。画质条件见 [arena-lighting.js](../../../web/arena-lighting.js)。
+
 ## 配乐来源
 
 **作者提供文件。** 接收本地附件或文件路径，确认曲名。MP3 可直接放入地图目录。WAV、FLAC 或其他可解码格式，保留原件并转成独立 MP3。此路径只需要本地音频工具。

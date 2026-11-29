@@ -12,9 +12,9 @@ const read = path => readFileSync(new URL("../"+path,import.meta.url));
 
 // Preserve skins, mesh bounds and animation samplers, skipping only material/texture loading.
 // GLTFLoader then applies the same accessor decoding, bind transforms and clip naming as View.
-export async function loadRig(form) {
+export async function loadRig(form, assetPath) {
   const custom = form === "mecha_s_mecha",
-    file = "assets/fighters/" + (custom ? "iron_angel" : form) + ".glb";
+    file = assetPath ?? ("assets/fighters/" + (custom ? "iron_angel" : form) + ".glb");
   const raw = read(file),
     n = raw.readUInt32LE(12),
     doc = JSON.parse(raw.subarray(20, 20 + n));

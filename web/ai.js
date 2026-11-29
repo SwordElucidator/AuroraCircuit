@@ -90,6 +90,7 @@ export class Cpu {
       hp = a.hp / a.def.hp_max,
       bg = a.boost / a.def.boost_max;
     const profiles = {
+      ak_amiya:[mid,melee*.72,dist>6 && dist<35 ? 1.55 : .58,dist>8 ? 1.20 : .45],
       sylvie:[mid*.69,melee*1.36,dist<15 ? 1.44 : .42,dist>5 && dist<20 ? 1.18 : .38],
       meridian:[mid*.83,melee*1.14,dist<35 && dist>8 ? 1.15 : .40,dist<23 ? 1.27 : .18],
       noel: [mid*.86,melee*1.1,b.land || b.mobility==="shield" ? 1.48 : mid*.58,dist<13 ? 1.08 : .22],

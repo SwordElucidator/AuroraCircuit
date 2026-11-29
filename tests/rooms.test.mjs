@@ -107,15 +107,16 @@ for (const count of [2,4]) test(`online ${count}-seat room synchronizes loading,
   }
   const full = await client(url,{type:"join",code},clients);
   assert.match((await full.take("ended")).reason,/已满/);
-  host.send({type:"stage",stage:"prism_relay"});
-  host.send({type:"pick",fighter:"sylvie"});
+  const stage=count===2?"ak_chernobog":"prism_relay", fighter=count===2?"ak_amiya":"sylvie";
+  host.send({type:"stage",stage});
+  host.send({type:"pick",fighter});
   seats.at(-1).send({type:"pick",fighter:"chloe"});
-  await host.take("lobby",m=>m.stage==="prism_relay" && m.seats[0]?.fighter==="sylvie" && m.seats.at(-1)?.fighter==="chloe");
+  await host.take("lobby",m=>m.stage===stage && m.seats[0]?.fighter===fighter && m.seats.at(-1)?.fighter==="chloe");
   for(const peer of seats) peer.send({type:"ready",ready:true});
   for(const peer of seats) {
     const msg = await peer.take("load");
-    assert.equal(msg.ids.length,count); assert.equal(msg.ids.at(-1),"chloe");assert.equal(msg.ids[0],"sylvie");
-    assert.equal(msg.stage,"prism_relay");
+    assert.equal(msg.ids.length,count); assert.equal(msg.ids.at(-1),"chloe");assert.equal(msg.ids[0],fighter);
+    assert.equal(msg.stage,stage);
   }
   for(const peer of seats.slice(0,-1)) peer.send({type:"loaded"});
   seats.at(-1).send({type:"loaded"});

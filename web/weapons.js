@@ -29,6 +29,9 @@ function muzzle(w, a, side = 0, height = 1.19, reach = .62) {
     Math.max(0, Math.min(length, clear) - 0.015),
   );
 }
+function artsPalmPort(w,a,spread=0) {
+  return muzzle(w,a,-.16+spread,1.32,.55);
+}
 function beamSpacing(m,index) {
   if(m.variant==="giltRay") return .23;
   return m.beam_count > 1 ? (index/(m.beam_count-1)-.5)*(m.variant==="flankBeams" ? 7.6 : .78) : 0;
@@ -51,6 +54,8 @@ const maxAimPitch = m => m.fullPitchAim || m.prismVolley ? Math.PI/2 : MAX_PITCH
 const beamPitchFloor = m => m.beam_holds_altitude ? -Math.PI/2 : -maxAimPitch(m);
 const yawOf = (d) => Math.atan2(d.x, d.z);
 const pitchOf = (d) => Math.atan2(d.y, Math.hypot(d.x, d.z));
+// Offsets in metres at the aim plane. Both room clients use the same five beats.
+const emotionSpread = [[-1.35,.38],[.83,1.12],[0,0],[1.52,-.42],[-.58,.79]];
 function direction(out, yaw, pitch) {
   return out.set(
     Math.sin(yaw) * Math.cos(pitch),
@@ -156,7 +161,8 @@ function bolt(w, a, b, m, yaw = 0, index = 0, funnel = null, origin = null, cast
       origin || funnel?.pos.clone() ||
       (m.variant==="frostFanVault" ? muzzle(w,a,0,1.0,.32) : null) ||
       (m.spiritSword ? muzzle(w,a,.42,1.17,.55) : null) ||
-      (m.crossedBlades ? muzzle(w,a,index ? 1.02 : -1.02,index ? 1.36 : 1.08) : null) ||
+     (m.variant==="artsNeedle" || m.variant==="emotionFlare" || m.variant==="artsCrossfire" ? artsPalmPort(w,a) : null) ||
+     (m.crossedBlades ? muzzle(w,a,index ? 1.02 : -1.02,index ? 1.36 : 1.08) : null) ||
       (m.variant === "wingPulseBackflip" ? muzzle(w,a,(index<2 ? -1 : 1)*.48,1.5,-.12) : null) ||
       (m.variant === "microMissileArc" ? muzzle(w,a,(index%2 ? 1 : -1)*.59,1.62,-.09) : null) ||
       (m.variant === "roseSnipe" ? muzzle(w,a,-.22,1.22,1.88) : null) ||
@@ -174,6 +180,12 @@ function bolt(w, a, b, m, yaw = 0, index = 0, funnel = null, origin = null, cast
   if (m.variant==="mirageBackflip" && locked)
     yaw=Math.sign(yaw)*Math.min(Math.abs(yaw),Math.atan2(.44,pos.distanceTo(eye(b)))/rad);
   dir.applyAxisAngle(up, yaw * rad);
+  if (m.variant==="emotionFlare") {
+    const [side,height]=emotionSpread[index];
+    const range=locked ? Math.max(4,pos.distanceTo(eye(b))) : 18;
+    direction(dir,yawOf(dir)+Math.atan2(side,range),
+      clamp(pitchOf(dir)+Math.atan2(height,range),-MAX_PITCH,MAX_PITCH));
+  }
   // The pair covers the lane below the vault even on a high or broken lock.
   if (m.variant === "vaultRoll" || m.variant === "mirageBackflip" || m.variant === "wingPulseBackflip" || m.variant === "frostFanVault")
     direction(dir, yawOf(dir), Math.min(locked ? -.025 : -.10, pitchOf(dir)));
@@ -197,6 +209,7 @@ function bolt(w, a, b, m, yaw = 0, index = 0, funnel = null, origin = null, cast
     minPitch: podAimed ? -Math.PI/2 : -maxAimPitch(m),
     speed,
     fuseLeft: m.blast_ticks ? (locked ? Math.min(m.airburst_range_m, pos.distanceTo(eye(b))) : m.airburst_range_m) : Infinity,
+    ...(m.projectile_visual_style==="originium_spear" && {chimeraOrigin:pos.clone()}),
     waveOrigin: m.projectile_span_m ? pos.clone() : undefined,
     ...(m.variant==="wingPulseBackflip" && {wingPulseCast:a.wingPulseCast}),
     tracerStart: m.variant === "twinRail" || m.variant === "vsbrPair" || m.variant==="harmonica" || m.variant==="harmonicaRush" ? pos.clone() : undefined,
@@ -460,7 +473,45 @@ function deployFunnels(w,a,b,m) {
     });
   }
 }
+export function freezeChimeraRay(w,a,b,m) {
+  const pos=artsPalmPort(w,a), {dir}=aim(a,b,m,pos);
+  const length=w.terrain.clip?.(pos,dir,m.projectile_range_m) ?? m.projectile_range_m;
+  const ray={pos,dir,end:pos.clone().addScaledVector(dir,length)};
+  if (m.variant==="chimeraFan") {
+    ray.fan=[-.32,0,.32].map(angle=>{
+      const lane=dir.clone().applyAxisAngle(up,angle);
+      const range=w.terrain.clip?.(pos,lane,m.projectile_range_m) ?? m.projectile_range_m;
+      return {dir:lane,end:pos.clone().addScaledVector(lane,range)};
+    });
+  }
+  return ray;
+}
+function fireSpiritVolley(w,a,b,m,second) {
+  if (m.variant==="artsCrossfire") {
+    for (let i=0;i<4;i++) bolt(w,a,b,m,(i-1.5)*3,i+(second?4:0));
+    return;
+  }
+  for (let i=0;i<4;i++) {
+    const lane=i-1.5, index=second?i+4:i;
+    const origin=artsPalmPort(w,a,lane*(second?.04:.08));
+    const payload=index===7 ? {...m,down_value:100} : m;
+    // Re-sample this opponent for the second volley. Each released shard then flies straight.
+    const cast=second ? {...m} : m;
+    bolt(w,a,b,payload,lane*(second?.18:.70),index,null,origin,cast);
+  }
+}
 export function dispatch(w, a, b, m) {
+  if (m.variant==="spiritBurst" || m.variant==="artsCrossfire") {
+    fireSpiritVolley(w,a,b,m,false);
+    w.weapons.push({type:"pending",a,b,m,pos:eye(a),age:0,dueFrame:a.frame+12});
+    return;
+  }
+  if (m.chimeraCast) {
+    const ray=a.chimeraRay ?? freezeChimeraRay(w,a,b,m);
+    for(const lane of ray.fan ?? [ray])
+      bolt(w,a,b,m,0,0,{fixedDirection:true,dir:lane.dir.clone(),locked:false},ray.pos.clone());
+    return;
+  }
   if (m.cloak_ticks > 0) {
     if (m.directional_dash) a.launchDir.copy(a.castAxis).normalize();
     a.cloak = m.cloak_ticks;
@@ -985,7 +1036,8 @@ function update(w, s) {
     case "pending":
       if (a.dead || a.move !== m) return false;
       if (a.frame < s.dueFrame) return true;
-      if (m.variant==="harmonicaRush") fireHarmonica(w,a,b,m,s.bearing);
+      if (m.variant==="spiritBurst" || m.variant==="artsCrossfire") fireSpiritVolley(w,a,b,m,true);
+      else if (m.variant==="harmonicaRush") fireHarmonica(w,a,b,m,s.bearing);
       else if (m.variant==="frostFanVault") {
         for (let i=0;i<m.burst_count;i++)
           bolt(w,a,b,m,(i/(m.burst_count-1)-.5)*m.burst_spread_angle_deg,i);

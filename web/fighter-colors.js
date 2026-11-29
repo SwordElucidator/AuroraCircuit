@@ -1,4 +1,5 @@
 export const fighterPalettes = {
+  ak_amiya:{circuit:"#61d8e7",circuitPaint:"#b6edf4",solidCircuit:.36,accent:"#85e9f4",shadow:"#16212e",glow:"#386c85"},
   sylvie:{circuit:"#2ef2a4",circuitPaint:"#9effd8",solidCircuit:.48,accent:"#ffe09a",shadow:"#122621",glow:"#22966d"},
   meridian:{circuit:"#9cc9ff",circuitPaint:"#d5e8ff",solidCircuit:.35,accent:"#ab91ff",shadow:"#191b38",glow:"#6952a2"},
   noel:{circuit:"#6ae4ff",circuitPaint:"#b8f4ff",solidCircuit:.42,accent:"#ffb3df",shadow:"#1b1d36",glow:"#4284b5"},

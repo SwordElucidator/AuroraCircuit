@@ -21,6 +21,7 @@ const hilt = new Vector3(),
   point = new Vector3(),
   local = new Vector3(), white = new Color(0xfff8e6);
 const sizes = {
+  ak_amiya:[.13,2.47],
   sylvie:[.15,1.24],
   meridian:[.015,.29],
   noel:[.10,1.12],
@@ -40,6 +41,7 @@ const sizes = {
 function style(core,mid,ink,frequency,erosion) { return {core,mid,ink,frequency,erosion}; }
 const rose = style(0xfff3ed,0xf265a4,0x761f50,14,.30);
 export const ribbonStyles = {
+  ak_amiya:style(0xffc38c,0xff3218,0x811127,15,.39),
   caster_a:{...style(0xe9ffff,0x60ffef,0x182863,17,.27),engraving:frostRibbonEngraving},
   dual_k:style(0xf0fcff,0x71e8ff,0x38248c,26,.43),
   polearm_z:style(0xffe690,0xe74823,0x8d1231,16,.24),

@@ -24,7 +24,7 @@ test("official base and a portable, stage-only ZIP share one ownership registry"
     {...ex,stages:["constructor"]},{...ex,id:"base"}]) assert.throws(()=>checkOwnership(pkg,official,true));
   assert.throws(()=>checkOwnership({...ex,id:"other"},[...official,{...ex,enabled:false}]),/地图代号/);
   assert.doesNotThrow(()=>checkOwnership(ex,[...official,ex],true));
-  assert.equal(Object.keys(stagesIn([...official,{...ex,enabled:false}])).length,8);
+  assert.deepEqual(Object.keys(stagesIn([...official,{...ex,enabled:false}])),official.flatMap(p=>p.stages));
 });
 test("imported layouts drive collision, default soundtrack, custom media and clean unmount",()=>{
   const terrain=new ArenaTerrain().setStage(dock,dock.id);

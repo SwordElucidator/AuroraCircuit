@@ -1,4 +1,5 @@
 import * as T from "three";
+import {addOriginium} from "./originium-art.js";
 import { shellGeometry } from "./anime-modeling.js";
 import { ProjectileModel, bodyMaterial, energyEdgeMaterial, metal, light, plasma, crystalGlow, darkRunic, holoTech } from "./projectile-surface.js";
 
@@ -330,6 +331,7 @@ function sayaWave(model) {
 const styles={
   butterfly_pulse:"butterflyBuster", phantom_wave:"phantomWave",
   noel_rifle:"pulseNeedle", vsbr_lance:"vsbr", vsbr_heavy:"zoomBeam",
+  originium_shard:"originium",originium_volley:"originiumVolley",originium_lance:"originiumLance",originium_spear:"originiumSpear",
   cafe_note:"cafeNote",
   crystal_lance:"crystalLance",
   lunar_claw:"moonClaw", lunar_pair:"moonPair",
@@ -348,6 +350,10 @@ const styles={
 const {ice, sparks, petals, stars, lightning: arcs, feathers, crescent, notes, flame} = particleFamilies;
 const iceWake = {edgeColor:0xb39bff, spiral:1.3, secondaryFamily:stars, coreWhite:.24};
 const art = {
+  originium:[null,[0xa6a0bd,4,.12,.115,-.74,sparks,{edgeColor:0x79738c,coreWhite:.08}]],
+  originiumVolley:[null,[0xa682b6,5,.25,.20,-1.25,sparks,{edgeColor:0x453056,coreWhite:.12}]],
+  originiumLance:[null,[0xad79dc,7,.38,.26,-1.8,sparks,{edgeColor:0x483257,coreWhite:.14}]],
+  originiumSpear:[null,[0xce97c9,6,.55,.30,-.38,sparks,{edgeColor:0x593848,coreWhite:.12}]],
   cafeNote: [eighthNote,[0xffd6ad,9,.88,.44,-.35,notes,{edgeColor:0x47e0c4,spiral:.8,coreWhite:.28}]],
   butterflyBuster:[model=>model.turned([[-3.8,.018],[-1.1,.14],[.6,.19],[1.9,.015]],0xc9ffe1,plasma),
     [0x86ffb7,8,.29,.60,-2,sparks,{edgeColor:0x23e28a,secondaryFamily:flame}]],
@@ -439,9 +445,11 @@ export function projectileModel(group,s,tint) {
   const minor=kind==="cafeNote" && m.variant==="minorChord";
   const [build,palette]=art[kind] ?? art.pulse;
   if (kind==="sayaWave") group.add(group.userData.sayaInk=sayaInk());
-  if(build) {
+  if (kind.startsWith("originium")) addOriginium(group,kind,s);
+  else if(build) {
     const layer=bladeEdges[kind];
-    group.add(new T.Mesh(baked(minor ? minorNotes : build,kind),(layer || solid.has(kind)) ? bodyMaterial(tint,kind==="votive" || kind==="judgment") : energyEdge(tint)));
+    const surface=(layer || solid.has(kind)) ? bodyMaterial(tint,kind==="votive" || kind==="judgment") : energyEdge(tint);
+    group.add(new T.Mesh(baked(minor ? minorNotes : build,kind),surface));
     if (m.variant==="twinRail") group.children[0].scale.set(1.9,1.9,1.65);
     if (kind==="frostChain") group.add(iceCrystal(kind));
     if (layer) {

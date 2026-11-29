@@ -684,6 +684,12 @@ export class View extends ArenaTerrain {
         }
         if (crimson || ice || e.move?.travel?.forwardBlink) continue;
       }
+      if (e.move?.variant==="chimeraFan" && (e.type==="hit" || e.type==="wall")) {
+        const fracture=buildEventBurst({...e,type:"chimeraFracture",radius:e.type==="wall" ? .76 : 1.12});
+        if (e.type==="wall") fracture.mesh.position.copy(e.pos);
+        this.scene.add(fracture.mesh);this.fx.push(fracture);
+        if (e.type==="wall") continue;
+      }
       if (e.type === "hit" || e.type === "counter") {
         if (e.shatter && !ice) {
           const nova=buildEventBurst(e);
@@ -856,15 +862,16 @@ export class View extends ArenaTerrain {
         : [];
       const icePilot=cur.rig.id==="pyro_f";
       if(icePilot) cur.body.scale.y=1;
-      const prone = poseFighter(cur, a, beams);
+      const beat = finish?.victory && i === seats[0] ? {kind:"victory",light:1,age:finish.ticks}
+        : beats.get(i);
+      const prone = poseFighter(cur, a, beams, beat);
       const submerged=icePilot ? frostSprintDepth(a) : 0;
       if(icePilot) {
         cur.body.scale.y=1-.94*submerged;
         cur.body.visible=submerged<.98;
         placeFrostStream(cur,a,submerged);
       }
-      const beat = finish?.victory && i === seats[0] ? {kind:"victory",light:1}
-        : beats.get(i);
+
       // The original atlas already defines the eyes and mouth. Hero shots hold
       // that expression for their short camera beat; ordinary play can blink.
       const expression = expressionPose(a,Boolean(beat || finish?.victory));
@@ -916,7 +923,7 @@ export class View extends ArenaTerrain {
       cur.palette.circuit.value.w=circuitPulse;
       cur.auraTime=a.time;
       cur.glowAwake=!!a.awake&&!a.cloak&&!a.dead;
-      const redGlow=cleaverGlow(a);
+      const redGlow=a.move?.variant==="shadowSword" ? 1 : cleaverGlow(a);
       placeAwakeningWake(cur,frame,seats.length,this.reducedMotion.matches,redGlow);
       if(a.move?.variant==="meridianNull") cur.awakeningWake.visible=false;
       placeGuardField(base.guardField,cur,a,frame,seats.length,this.reducedMotion.matches);
@@ -1326,9 +1333,10 @@ export class View extends ArenaTerrain {
       }
     }
     return this.renderSeat(state,a,b,actors,H,frame,lens,portraitModel,
-      portraitModel && this.models[portrait.slot].phantom?.plate);
+      portraitModel && this.models[portrait.slot].phantom?.plate,
+      portraitModel?.rig.id==="ak_amiya" && portrait.beat.kind==="ultimate" && portraitModel.gear[0].group);
   }
-  renderSeat(state,a,b,actors,H,frame,lens,portraitModel,closePlate) {
+  renderSeat(state,a,b,actors,H,frame,lens,portraitModel,closePlate,heroWeapon) {
     const camera = state.camera;
     this.renderFighters(lens, H, frame);
     shareLodHistory(lens,camera);
@@ -1338,6 +1346,7 @@ export class View extends ArenaTerrain {
     }
     const closeUp = Boolean(portraitModel);
     if (closePlate) closePlate.layers.disable(1);
+    if (heroWeapon) heroWeapon.traverse(node=>node.layers.enable(1));
     if (closeUp) lens.layers.set(1);
     this.portraitSubject = portraitModel?.root;
     try { this.renderer.render(this.scene, lens); }
@@ -1345,6 +1354,7 @@ export class View extends ArenaTerrain {
       this.portraitSubject = null;
       if (closeUp) lens.layers.mask = camera.layers.mask;
       if (closePlate) closePlate.layers.enable(1);
+      if (heroWeapon) heroWeapon.traverse(node=>node.layers.disable(1));
     }
     // Close-ups reuse one camera across viewports. Capture the pose the renderer used for this seat.
     const listener = state.listener ??= {position:v(), matrixWorld:new T.Matrix4()};

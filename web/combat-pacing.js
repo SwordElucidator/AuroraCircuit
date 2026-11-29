@@ -100,6 +100,7 @@ function paceWeapons(m,type) {
 function retime(m,ultimateOpener,timing) {
   const s=m.startup_ticks, a=m.active_ticks, r=m.recovery_ticks;
   const type=m.paceClass=category(m);
+  if (m.authoredTiming) return;
   // Bind durations are measured from each successful application. Multi-hit
   // weapons keep their existing rules for which hit can apply the bind.
   for (const key of ["applies_stun_ticks","counter_stun_ticks","entry_stun_ticks"])
@@ -219,7 +220,9 @@ export function applyCombatPacing(kit,ultimate,timing) {
   for(const m of Object.values(kit)) visit(m);
   visit(ultimate,true);
   const main=kit.main_shot;
-  if (main?.cancel_window_end) {
+  // Amiya’s instant support buff and ordinary shot each use their own route
+  // commitment. The longer one must not close the other input window.
+  if (main?.cancel_window_end && main.variant!=="artsNeedle") {
     const followups=[kit.sub_shot,kit.special_shot].filter(m=>m && main.cancel_routes?.includes(m.move_id));
     for (const follow of followups)
       main.cancel_window_start=Math.max(main.cancel_window_start,main.startup_ticks+20-follow.startup_ticks);

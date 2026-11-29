@@ -4,6 +4,9 @@ const button=(label,action)=>{
   const b=document.createElement("button"); b.className="minor"; b.textContent=t(label); b.onclick=action;
   return b;
 };
+const arknights = p => p.official && p.id==="arknights";
+export const packageLabel = p => arknights(p) ? t(p.name) : (p.official?t("官方"):"EX")+" · "+p.name;
+
 export function showPackageManager(page,packages,change,persistent) {
   const panel=document.createElement("section"); panel.className="package-panel";
   const input=document.createElement("input");
@@ -33,13 +36,14 @@ export function showPackageManager(page,packages,change,persistent) {
   for (const pkg of packages) {
     const row=document.createElement("article"), detail=document.createElement("div");
     const name=document.createElement("strong"), meta=document.createElement("small");
-    name.textContent=pkg.name;
-    meta.textContent=[pkg.official?t("官方 · 内置"):"EX",pkg.version,t("{0} 名角色",pkg.fighters.length),t("{0} 张地图",pkg.stages?.length??0),
+    name.textContent=arknights(pkg) ? t(pkg.name) : pkg.name;
+    meta.textContent=[pkg.official?t(arknights(pkg) ? "内置" : "官方 · 内置"):"EX",pkg.version,t("{0} 名角色",pkg.fighters.length),t("{0} 张地图",pkg.stages?.length??0),
       pkg.enabled?t("已启用"):t("已停用")].join(" · ");
     detail.append(name,meta);row.append(detail);
     if (pkg.conflict) { const why=document.createElement("small"); why.textContent=pkg.conflict;detail.append(why); }
     if (!pkg.official) {
-      row.append(button(pkg.enabled?"停用":"启用",()=>run(()=>change(pkg.enabled?"disable":"enable",pkg.id))),
+      if (!pkg.conflict) row.append(button(pkg.enabled?"停用":"启用",()=>run(()=>change(pkg.enabled?"disable":"enable",pkg.id))));
+      row.append(
         button("导出 ZIP",()=>{
           const url=URL.createObjectURL(pkg.zip), link=document.createElement("a");
           link.href=url; link.download=pkg.id+".zip";link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
@@ -58,7 +62,7 @@ export function addPackageFilters(grid,packages,selected,onPick,manage,kind) {
   grid.before(wrap);
   const rail=document.createElement("nav"); rail.className="package-tags";rail.setAttribute("aria-label",t(label));
   for (const [id,name] of [["",t("全部")],...packages.filter(p=>p.enabled && p[kind]?.length).map(p=>
-    [p.id,(p.official?t("官方"):"EX")+" · "+p.name])]) {
+    [p.id,packageLabel(p)])]) {
     const tag=button(name,()=>onPick(id));
     tag.dataset.packageId=id;tag.setAttribute("aria-pressed",String(id===selected));rail.append(tag);
   }

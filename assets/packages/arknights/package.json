@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "id": "arknights",
+  "name": "明日方舟（同人）",
+  "version": "1.0.3",
+  "fighters": [
+    "ak_amiya"
+  ],
+  "stages": [
+    "ak_chernobog"
+  ]
+}

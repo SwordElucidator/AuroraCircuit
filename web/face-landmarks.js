@@ -1,6 +1,7 @@
 // Left eye, right eye and mouth in the shipped mesh's bind space (metres).
 // Eye half-width, half-height and lip half-width differ even on the same rig.
 export const faceLandmarks = {
+  ak_amiya:[[-.042857,1.521048,.051844],[.045306,1.530844,.052341],[.007347,1.472069,.077327],.023,.0165,.0145],
   meridian:[[-.03263,1.74095,.05440],[.02895,1.74253,.05571],[0,1.68358,.07303],.018,.007,.014],
   sylvie: [[-.0498777,1.5161968,.0563956],[.0341977,1.5112139,.0563956],[-.0140806,1.4567577,.0716841],.023,.012,.013],
   noel: [[-.08375,1.4450,.06122],[.00101,1.4635,.09415],[-.03843,1.3997,.09708],.0218,.0164,.009],
@@ -21,6 +22,7 @@ export const faceLandmarks = {
 // Tilted scans need independently placed upper and lower lids. Values are
 // centres and radii in the same frontal chart used to bake the complexion.
 export const lidContours = {
+  ak_amiya:[[229,378,80,44,.08],[540,376,82,42,-.13]],
   pyro_f: [[230,379,80,34,.17],[555,380,85,35,-.18]],
   rin: [[228,381,78,28,.22],[540,381,82,28,-.22]],
   meridian:[[234,378,66,21,.04],[534,378,77,22,-.11]],
@@ -35,6 +37,7 @@ export const lidContours = {
 // Mouth seam centre, half width and tilt in the frontal portrait chart.
 // Melody's scan already includes the painted interior of her open mouth.
 export const mouthContours = {
+  ak_amiya:[385,526,48,-.018],
   meridian:[384,528,66,-.035],
   sylvie:[379,526,47,.035],
   noel:[376,528,24,.008],

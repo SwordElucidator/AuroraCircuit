@@ -38,6 +38,11 @@ export function blockWithShield(w, a, b, move, delivery, incoming) {
   const dir = (!attached && incoming) || b.pos.clone().sub(a.pos);
   if (!shieldFaces(b, dir)) return false;
   shieldImpact(w,b);
+  if (attached && move.swordBeat===1) {
+    a.frame=move.startup_ticks+move.active_ticks;
+    a.vel.set(0,0,0);
+    return true;
+  }
   if (attached && !a.escapeGuard && a.pos.distanceToSquared(b.pos) < 5.2 ** 2) {
     a.stun = Math.max(a.stun, 16);
     w.interrupt(a, 0, b.face, "light");

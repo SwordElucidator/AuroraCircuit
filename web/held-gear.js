@@ -389,6 +389,11 @@ export function buildGear(root, model, id) {
         new T.MeshBasicMaterial({color,opacity,transparent:opacity<1,depthWrite:opacity===1,toneMapped:false}));
       blade.position.y=.685;g.add(blade);
     }
+  } else if (id === "ak_amiya") {
+    const hand=add("Right");
+    sword(hand,2.18,.114,.15,0x32131c,0xff6c3e);
+    tools[0].fire=buildBladeFire(true);
+    hand.add(tools[0].fire);
   } else if (id === "rin") {
     const g = add("Right");
     tools[0].sheathed = model.getObjectByName("SheathedGrip") ?? fitRinScabbard(model.getObjectByName("RinSayaMount"));
@@ -530,6 +535,16 @@ export function placeGear(cur, a, prone = 0) {
     for (const ev of m?.weapon_frame_events || [])
       if (ev.tick <= a.frame) show = ev.action === "draw";
     if (id==="dual_k" && index===0 && (cur.silverAway || m?.variant==="nightfallCut")) show=false;
+    if(id==="ak_amiya") {
+      show=m?.variant==="shadowSword";
+      gear.fire.visible=show;
+      if(show) {
+        const draw=m.swordBeat===1 ? Math.min(1,(a.frame+2)/12) : 1;
+        const last=m.swordBeat===10 ? 1.15 : 1;
+        gear.fire.scale.set(2.9*draw,2.18*draw*last,2.5*draw);
+        gear.fire.material.uniforms.tick.value=a.time;
+      }
+    }
     if(id==="noel") show=m?.move_id!=="main_shot";
     if(id==="melody") show=m?.variant==="phaseSaber";
     if (gear.armour) {
@@ -648,6 +663,11 @@ export function placeGear(cur, a, prone = 0) {
       tip.lerp(sacredBladeBearing(m,a.frame,edgeTarget),actionPhase(m,a.frame).weight).normalize();
     } else if(m?.variant==="horizon" || m?.variant==="horizonVertical") {
       tip.lerp(cleaverBearing(m,a.frame,edgeTarget),actionPhase(m,a.frame).weight).normalize();
+    }
+    if (id === "ak_amiya" && m?.variant === "shadowSword" && m.swordBeat === 1 && a.frame < m.startup_ticks) {
+      // Present the burning edge outside the face, then carry it into the lunge.
+      const draw = 1 - T.MathUtils.smoothstep(a.frame, 10, m.startup_ticks);
+      tip.lerp(edgeTarget.set(-.86,.34,-.29).normalize(), draw).normalize();
     }
     group.quaternion.setFromUnitVectors(up, tip);
     if (m?.radiantBlade && a.frame<m.startup_ticks) {

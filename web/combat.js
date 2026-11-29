@@ -1,5 +1,5 @@
 import { balanceWeapon, comboDamage, MIN_COMBO_RATE, COMBO_RESET_TICKS } from "./damage-balance.js";
-import {zoomFinish} from "./weapons.js";
+import {freezeChimeraRay,zoomFinish} from "./weapons.js";
 // Fixed 60 Hz match simulation. Inputs are frame snapshots, graphics consume events.
 import {
   collectMovement,
@@ -20,6 +20,7 @@ import {
 // always supplies the stages from its release snapshot and has no authoring assets.
 const arenas = globalThis.process?.argv?.includes("--release") ? undefined : (await import("./arena-layouts.js")).arenas;
 import { keepInsideArena } from "./arena-collision.js";
+import {freshArts, amiyaCast, canUseArts, spendArts, absorbEmotion, artsSupport} from "./amiya.js";
 import { contactMove } from "./move-style.js";
 import { DOWN_LIMIT, prepareRanged, burstLink, shotLinkPace, canChargeCancel } from "./ranged-rules.js";
 import { prepareSkill, selectSkill, advanceSkillTravel } from "./skill-travel.js";
@@ -48,7 +49,7 @@ export const v = (x = 0, y = 0, z = 0) => new Vector3(x, y, z);
 export const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export const isMelee = contactMove;
 export const lockRange = (m, a) =>
-  (m.red_lock_range_m ||
+  artsSupport(a) ? Infinity : (m.red_lock_range_m ||
     {
       main_shot: 35,
       charge_shot: 42,
@@ -60,7 +61,7 @@ export const lockRange = (m, a) =>
 export const CHARGE_TICKS = 60;
 const firingArcCos = Math.cos(110 * Math.PI / 180);
 export const WAKE_GUARD_FRAMES = 12;
-export const yellowLock = (a) => !!(a.down || a.wake || a.spawnGuard || a.escapeGuard || a.cloak);
+export const yellowLock = (a) => !!(a.down || a.wake || a.spawnGuard || a.escapeGuard || a.cloak || (a.move?.chimeraCast && a.frame<=a.move.startup_ticks));
 // Timed lock breaks and move-bound protection suppress guidance, not contact.
 export const lockBroken = target => !!(target.broken || target.move?.sustainedLockBreak);
 export function canAimAt(a, b, m, origin = a.pos) {
@@ -127,6 +128,7 @@ export function prepare(data, {legacyRoster = true} = {}) {
         if (key === "charge_shot")
           Object.assign(kit[key], { ammo_max: 0, ammo_recover_ticks: 0, cooldown_ticks: 0 });
         if (def.has_mecha_form) kit[key].audioForm = kit === def.mecha ? rig : "mecha_s";
+        if (rig==="ak_amiya") kit[key].authoredTiming=true;
         prepareSkill(kit[key],rig);
         for (const move of [kit[key], kit[key].branch, ...(kit[key].extraBranches ?? []), kit[key].followup])
           if (move) { prepareRanged(move,rig); balanceWeapon(move,rig); }
@@ -184,6 +186,7 @@ export class Fighter {
       impulse: v(),
       hp: def.hp_max,
       respawnHp: def.hp_max,
+      arts:def.character_id==="ak_amiya" ? freshArts() : null,
       boost: def.boost_max,
       aw: 0,
       awake: 0,
@@ -311,9 +314,11 @@ export class Fighter {
     this.hot = false;
   }
   available(k, m = this.kit[k], weaponCancel = false) {
+    if (this.move?.supportShot) return false;
     if (k === "ultimate") return !!(this.awake && !this.ultimateUsed && this.ultimate && !needsDockedParts(this.ultimate,this));
     const a = this.ammo[k];
     if (!m || !a || (m.requires_mecha_form && !this.form)) return false;
+    if (this.arts && !canUseArts(this,m)) return false;
     const recall = weaponCancel && m.variant === "bindArray" && canChargeCancel(this.move);
     if (!recall && needsDockedParts(m,this)) return false;
     if (m.triggers_mecha_form_toggle) return this.form > 0 || this.formCD === 0;
@@ -341,6 +346,7 @@ export class Fighter {
   spendMove() {
     if (this.moveSpent) return;
     const m = this.move;
+    if (this.arts) spendArts(this,m);
     if (m.variant==="harmonicaRush") this.sailRushReadyAt=this.time+m.cooldown_ticks;
     else if (!m.ultimateName) {
       const r = this.ammo[m.move_id];
@@ -375,6 +381,7 @@ export class Fighter {
     if (this.frame>=m.cancel_window_start && this.frame<m.cancel_window_end) return m.cancel_routes;
   }
   weaponCancelRoutes() {
+    if (this.move?.supportShot) return [];
     const routes=this.windowedWeaponRoutes();
     if (canChargeCancel(this.move) && (this.charge >= CHARGE_TICKS || this.queue.has("charge_shot")) &&
         !routes?.includes("charge_shot")) return [...(routes ?? []),"charge_shot"];
@@ -464,6 +471,7 @@ export class Fighter {
     return this.startMove(move, axis, target, (!!followup && this.moveSpent) || this.wingKickLink(move), shootingLink, pace?.windup);
   }
   startMove(move, axis, opponent, alreadySpent = false, shootingLink = false, windup = move.startup_ticks) {
+    if (this.arts) move=amiyaCast(this,move,axis);
     if (this.phantomTicks && !move.ultimateName && move.move_id.startsWith("melee"))
       move={...move,melee_hitbox_radius_m:move.melee_hitbox_radius_m+.52,ember:true};
     this.savedRedLock = shootingLink && this.castRed && this.castOpponent === opponent &&
@@ -521,7 +529,7 @@ export class Fighter {
     // A moving pivot plants the feet for longer than a standing turn.
     const directShot = move.move_id.endsWith("_shot") && !plantsFeet(move) &&
       !move.funnel_count && !move.places_trap && !move.cloak_ticks && move.damage > 0;
-    const rearShot = directShot && this.castRed && this.face.dot(this.castBearing) < firingArcCos;
+    const rearShot = directShot && move.variant!=="emotionFlare" && this.castRed && this.face.dot(this.castBearing) < firingArcCos;
     const pivotTicks = Math.hypot(this.vel.x, this.vel.z) > .8 ? 9 : 6;
     this.turnShotTicks = rearShot ? (move.faceLockOnCast ? 1 : pivotTicks) : 0;
     if (move.faceLockOnCast && this.castRed && this.castBearing.lengthSq()) this.face.copy(this.castBearing);
@@ -700,6 +708,7 @@ export class Match {
     if (contact && a.def.character_id==="noel" && m.meleeBranch==="finish") zoomFinish(this,a,b,m);
     const impact=this.comboHit(a,b,power,m.damage_correction_per_hit_pct);
     const {hpLost,damage:dmg}=impact;
+    if (hpLost && m.absorption) absorbEmotion(a,m);
     if (contact && m.ember && b.hp) b.ember={source:a,remaining:10};
     b.dv += m.down_value;
     const healed = Math.min(a.def.hp_max-a.hp, Math.round(hpLost*m.lifesteal_pct));
@@ -718,6 +727,7 @@ export class Match {
     }
     if (m.applies_stun_ticks) b.stun = Math.max(b.stun, m.applies_stun_ticks);
     if (b.dv >= DOWN_LIMIT) {
+      if (b.arts) b.arts.emotion=Math.min(3,b.arts.emotion+1);
       b.down = 102;
       b.downLandedAt = null;
       b.trackEpoch++;
@@ -1017,6 +1027,7 @@ export class Match {
         turnToward(a.face, a.opponent.pos.clone().sub(a.pos), Math.PI);
         a.vel.set(0, 0, 0);
         a.hp = a.respawnHp;
+        if (a.arts) a.arts=freshArts();
         a.stop = a.down = a.stun = a.dv = a.combo = a.comboDamage = a.flash = 0;
         a.rate = 100;
         a.wake = 0;
@@ -1088,12 +1099,12 @@ export class Match {
       if (r.cd) r.cd--;
       const reloadTicks=r.reloadTicks ?? m.ammo_recover_ticks;
       if (
-        r.n < m.ammo_max &&
+        (m.emptyReload ? r.n===0 : r.n < m.ammo_max) &&
         reloadTicks &&
         ++r.reload >= reloadTicks
       ) {
-        r.n++;
-        if (r.n === 1) this.emit("ammoReload", a, { key: k });
+        r.n=m.emptyReload ? m.ammo_max : r.n+1;
+        if (m.emptyReload || r.n === 1) this.emit("ammoReload", a, { key: k });
         r.reload = 0;
         delete r.reloadTicks;
       }
@@ -1200,6 +1211,8 @@ export class Match {
         // The cast starts immediately. Its four emitters can deploy once every limb is home.
         if (!(m.variant === "bindArray" && nextFrame === startup && a.partsAway)) a.frame=nextFrame;
       }
+      if (m.chimeraCast && previousFrame<m.aim_commit_tick && a.frame>=m.aim_commit_tick)
+        a.chimeraRay=freezeChimeraRay(this,a,b,m);
       if (previousFrame===0 && a.frame>0) {
         const cue=openingSkillCall(m);
         if (cue) this.emit("skillCall",a,{move:m,cue});
@@ -1319,6 +1332,11 @@ export class Match {
     a.pos.addScaledVector(a.vel, 1 / 60);
     const intendedX=a.pos.x, intendedZ=a.pos.z, intendedY=a.pos.y;
     this.terrain.slide?.(old, a.pos);
+    if (m?.swordBeat===1 && strikeMove && Math.hypot(a.pos.x-intendedX,a.pos.z-intendedZ)>.01) {
+      a.frame=m.startup_ticks+m.active_ticks;
+      a.vel.set(0,0,0);
+      strikeMove=null;
+    }
     if (a.vel.y > 0 && a.pos.y < intendedY - 1e-6) a.vel.y = 0;
     keepInsideArena(a.pos, this.stage.arena_radius || this.stage.radius);
     const collision = a.down && Math.hypot(a.pos.x-intendedX,a.pos.z-intendedZ)>.006;
@@ -1387,7 +1405,7 @@ export class Match {
       const to = a.pos.clone().addScaledVector(heading, reach);
       // Confirmed rushes stay with their victim. Ordinary swings test both enemies.
       const rush = m.variant === "twinRush";
-      for (const victim of rush || m.onHitRush || m.variant==="nightfallCut" ? [b] : this.enemies(a)) {
+      for (const victim of rush || m.swordBeat || m.onHitRush || m.variant==="nightfallCut" ? [b] : this.enemies(a)) {
         const last = a.struckAt.get(victim.slot);
         if (!rush && last !== undefined &&
             (!m.melee_rehit_interval_ticks || a.frame-last < m.melee_rehit_interval_ticks)) continue;
@@ -1401,6 +1419,7 @@ export class Match {
         if (touching && this.hit(a,victim,strikeMove,"contact",incoming)) {
           a.struckAt.set(victim.slot,a.frame);
           if (m.stop_on_contact) a.vel.set(0,0,0);
+          if (m.swordBeat===1) a.frame=m.startup_ticks+m.active_ticks;
           if (m.variant==="meteorKick") a.frame=m.startup_ticks+m.active_ticks;
           if (m.swordStroke==="uppercut" && victim.stun) {
             // Carry the two bodies up together for the hook at the top of the rise.

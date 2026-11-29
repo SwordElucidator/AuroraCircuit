@@ -7,6 +7,7 @@ import { skillIconUrl, preloadSkillIcons } from "./ui-skin.js";
 
 export function skillRows(id, alternate = false) {
   const moveNames = {
+    ak_amiya:["术针","情绪迸发","战术咏唱·γ型","精神爆发","近身解围","奇美拉"],
     sylvie:["引航灯枪","裂潮刃波","破浪盾冲","掠海回旋","护航佩剑","满帆超载"],
     meridian:["银钉","双极裂线","坠星引","逆潮掌","量距拳","错拍共振"],
     noel:["航标光枪","凝光重炮","并翼贯穿炮","回旋剑盾","折光短剑","猫猫合击"],
@@ -54,6 +55,7 @@ export function skillRows(id, alternate = false) {
     pyro_f: ["冰刃双弹", "冰链锁", "雪雾步", "霜华雪轮", "雪舞三段", "瞬霜闪袭"],
   };
   const combo = {
+    ak_amiya:["左掌格开","右掌术震"],
     sylvie:["起帆斩","返潮斩","焰轮击飞"],
     meridian:["点胸","挑肘","沉掌"],
     noel:["掠光","折返","回旋下劈"],
@@ -79,7 +81,7 @@ export function skillRows(id, alternate = false) {
     ["special_shot", t(moveNames[id][3])],
     ["melee", t(moveNames[id][4]) + " · " + t(combo[0])],
     ["melee_2", t("二段 · {0}", t(combo[1]))],
-    ["melee_3", t("三段 · {0}", t(combo[2]))],
+    ...(combo[2] ? [["melee_3", t("三段 · {0}", t(combo[2]))]] : []),
     ["special_melee", t(moveNames[id][5])],
   ];
 }
@@ -265,6 +267,8 @@ export function makeArmamentHud(panel, actor, player) {
       const route = band && a.move?.chainStep ? a.move : null;
       const unlimited = m.triggers_mecha_form_toggle || !m.ammo_max;
       if (m.variant==="harmonicaRush") write(ammo,a.sailRushReadyAt>a.time ? ((a.sailRushReadyAt-a.time)/60).toFixed(1)+"s" : t("就绪"));
+      else if (m.variant==="chimera") write(ammo,a.time<a.arts.lockUntil ? ((a.arts.lockUntil-a.time)/60).toFixed(1)+"s" : a.arts.emotion+"/3");
+      else if (m.variant==="tacticalChant" && a.time<a.arts.chantUntil) write(ammo,"∞ "+((a.arts.chantUntil-a.time)/60).toFixed(1)+"s");
       else if(m.variant==="phantomLight" && !a.ammo[key].n) write(ammo,((m.ammo_recover_ticks-a.ammo[key].reload)/60).toFixed(1)+"s");
       else if (m.variant==="meridianSync" && a.syncTicks) write(ammo,(a.syncTicks/60).toFixed(1)+"s");
       else if (m.variant==="mepe" && a.mepeTicks) write(ammo,(a.mepeTicks/60).toFixed(1)+"s");

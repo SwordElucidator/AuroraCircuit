@@ -172,18 +172,19 @@ test("portrait LOD belongs to the focused seat, and four seats share the middle 
   assert.equal(geo.drawRange.start,ranges[2][0]);
 });
 
-test("all 15 native-source assets express actual triangle budgets in both tiers",async()=>{
+test("all 16 native-source assets express actual triangle budgets in both tiers",async()=>{
   const {open}=await import("node:fs/promises");
   const nativeReplacements={
-    eleanor:["Eleanor_v2",3137748], rin:["Rin_v2",1605856], sylvie:["sylvie_v2",4815292],
+    ak_amiya:["Amiya_v2",2592878], eleanor:["Eleanor_v2",3137748], rin:["Rin_v2",1605856], sylvie:["sylvie_v2",4815292],
     meridian:["Silver_Meridian_20261128_texture",1477956],
     polearm_z:["queue_v2",3465102],suzune:["Suzune_v2",4232280],dual_k:["Volta_v2",947098],yura:["Yura_v2",3563988],
     mecha_s_human:["Lily_v2",2896406],knight_x:["Mareel",4235726],pyro_f:["Yuki_v2",2861678],
   };
   for(const [tier,caps] of [["standard",[600000,80000,30000,10000]],["high",[2300000,120000,40000,15000]]]){
-    assert.equal(Object.keys(faceLandmarks).length,15);
+    assert.equal(Object.keys(faceLandmarks).length,16);
     for(const id of Object.keys(faceLandmarks)){
-      const file=await open(new URL("../assets/fighters/"+tier+"/"+id+".glb",import.meta.url));
+      const path=id==="ak_amiya" ? "../assets/packages/arknights/fighters/ak_amiya/models/"+tier+"/ak_amiya.glb" : "../assets/fighters/"+tier+"/"+id+".glb";
+      const file=await open(new URL(path,import.meta.url));
       try{
         const head=Buffer.alloc(20);await file.read(head,0,20,0);
         const json=Buffer.alloc(head.readUInt32LE(12));await file.read(json,0,json.length,20);
@@ -202,13 +203,19 @@ test("all 15 native-source assets express actual triangle budgets in both tiers"
           assert.equal(meta.original.archive,"Meshy_AI_"+label+"_fbx.zip");
           assert.equal(meta.original.originalTriangles,sourceCount);
           assert.equal(meta.nativeFaceV2,true);
+          if(id==="ak_amiya"){
+            assert.equal(meta.original.fbxCrc32,"1b1a0ac1");
+            assert.equal(meta.original.diffuseCrc32,"04e03690");
+            assert.equal(meta.protectedHandTriangles,51654);
+            assert.equal(meta.protectedHeadTriangles,406272);
+          }
           if(id==="eleanor"){
             assert.match(meta.original.fbx,/Celestial_Scholar/);
             const material=d.materials[d.meshes[0].primitives[0].material];
             assert.equal(d.images[d.textures[material.normalTexture.index].source].name,"Celestial Scholar tangent normal");
             assert.equal(d.images[d.textures[material.pbrMetallicRoughness.metallicRoughnessTexture.index].source].name,"Celestial Scholar metal and roughness");
           }
-          if(id==="dual_k")assert.ok(Number.isSafeInteger(meta.sculptedVertices) && meta.sculptedVertices>0);
+          if(id==="dual_k" || id==="ak_amiya")assert.ok(Number.isSafeInteger(meta.sculptedVertices) && meta.sculptedVertices>0);
           else assert.equal(meta.sculptedVertices,0);
           assert.equal(meta.portraitJawV1,undefined);
           if(sourceCount<=caps[0])assert.equal(meta.triangles[0],sourceCount);
