@@ -1,0 +1,20 @@
+{
+  "lilyReturn": ["mecha_s", "私は帰って来た！", "[determined] わたしは、かえってきた！"],
+  "lilySight": ["mecha_s", "息を止めて……そこっ！", "[focused] いきをとめて……そこっ！"],
+  "lilySky": ["mecha_s", "この空、私が照らす！", "[determined] この空、私が照らす！"],
+  "voltaPartner": ["dual_k", "相棒。……もう一度、二人で！", "[earnest] あいぼう。……もういちど、ふたりで！"],
+  "seleneColors": ["caster_a", "今度は三色。抜けられます？", "[soft, playful] こんどはさんしょく。ぬけられます？"],
+  "melodyPair": ["melody", "せーのっ、二発！", "[cheerful] せーのっ、にはつ！"],
+  "melodyOffbeat": ["melody", "裏拍でっ！", "[confident] うらはくで！"],
+  "rinPrick": ["rin", "ちくっとしますよ。", "[gentle] ちくっとしますよ。"],
+  "rinLine": ["rin", "……そこか。", "[quiet, focused] そこか。"],
+  "mareelTide": ["knight_x", "この剣で――潮を断つ！", "[commanding] このけんで――しおをたつ！"],
+  "snowInhale": ["pyro_f", "〔吸気〕", "[soft inhale] すぅ……"],
+  "snowPetals": ["pyro_f", "ひとひら、ふたひら……舞え。", "[quiet, resolute] ひとひら、ふたひら……まえ。"],
+  "courtReturn": ["eleanor", "お返しいたしますわ。", "[gently, playful] おかえしいたしますわ。"],
+  "courtRay": ["eleanor", "一発で結構ですわ。", "[softly, focused] いっぱつでけっこうですわ。"],
+  "courtGravity": ["eleanor", "ご覧あそばせ。光まで落ちますわ。", "[very softly, tender smile] ごらんあそばせ。ひかりまでおちますわ。"],
+  "courtCrown": ["eleanor", "どうぞ、そのまま。", "[gentle, smiling] どうぞ、そのまま。"],
+  "maskGasp": ["suzune", "えっ。", "[startled] えっ。"],
+  "maskAside": ["suzune", "……私、弾けないのに。", "[confused, softly] わたし、ひけないのに。"]
+}

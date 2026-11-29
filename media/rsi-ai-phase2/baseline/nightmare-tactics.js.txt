@@ -1,0 +1,184 @@
+// Preferred engagement distance for each weapon kit, in arena metres.
+// Shorter ranges take point. Cost and seat order break ties in mirror teams.
+import { visibleFrom } from "./weapons.js";
+import { canAimAt } from "./combat.js";
+import { mayAttack } from "./locomotion.js";
+
+const ranges = {
+  rin: 5, dual_k: 6, yura: 8, knight_x: 10, polearm_z: 12, mecha_s: 14,
+  suzune: 17, chloe: 19, eleanor: 21, melody: 22, pyro_f: 23, caster_a: 26,
+};
+const rangeOf = a => a.def.has_mecha_form && a.form ? 19 : ranges[a.def.character_id];
+const exposed = a => a.hp > 0 && !a.dead && !a.down && !a.wake && !a.spawnGuard;
+const chest = a => a.pos.clone().setY(a.pos.y + 1);
+const points = (a,b) => rangeOf(a)-rangeOf(b) || b.def.cost-a.def.cost || a.slot-b.slot;
+const clip = (w,p,v,n) => w.terrain.clip?.(p,v,n) ?? n;
+
+function chooseExit(w,a,b,sign) {
+  const p=chest(a), target=chest(b), axis=target.clone().sub(p).setY(0).normalize();
+  const side=axis.clone().set(-axis.z,0,axis.x);
+  let best, bestScore=-Infinity;
+  // Test both ends of a wall. Keep a reachable intermediate corner for L-shaped cover.
+  for (const reach of [4,9,16]) for (const angle of [1.15,-1.15,.72,-.72,1.62,-1.62,2.1,-2.1,0]) {
+    const dir=axis.clone().multiplyScalar(Math.cos(angle)).addScaledVector(side,sign*Math.sin(angle));
+    const ray=p.clone().addScaledVector(dir,.05);
+    const travel=Math.min(reach,clip(w,ray,dir,reach)-.85);
+    if (travel<1) continue;
+    const end=p.clone().addScaledVector(dir,travel);
+    const clear=visibleFrom(w,end,target);
+    const score=(clear ? 45-travel : travel*.55) - end.distanceTo(target)*.35;
+    if (score>bestScore) {bestScore=score;best={end,climb:false};}
+  }
+  if (a.boost>=45 && clip(w,p,axis,8)<8) {
+    const up=axis.clone().set(0,1,0);
+    for (const rise of [2.5,4.5,6]) {
+      if (clip(w,p,up,rise)<rise) break;
+      const top=p.clone().addScaledVector(up,rise);
+      const end=top.clone().addScaledVector(axis,Math.min(5,Math.max(0,clip(w,top,axis,5)-.8)));
+      if (visibleFrom(w,end,target) && 45-rise*1.8-end.distanceTo(target)*.35>bestScore)
+        return {end,climb:true};
+    }
+  }
+  return best ?? {end:p.clone().addScaledVector(side,sign*3),climb:false};
+}
+
+function incoming(w,a,enemy) {
+  const origin=chest(a);
+  for (const shot of w.weapons) {
+    if (shot.a!==enemy || shot.type!=="bolt" || shot.returning || !shot.dir) continue;
+    const delta=origin.clone().sub(shot.pos), along=delta.dot(shot.dir);
+    if (along>0 && along<13 && delta.lengthSq()-along*along<4 &&
+        visibleFrom(w,shot.pos,origin)) return shot.dir;
+  }
+  const move=enemy.move;
+  if (!enemy.cloak && enemy.castOpponent===a && move && enemy.frame<move.startup_ticks+move.active_ticks &&
+      (move.damage || move.is_beam || move.rush_distance_m || move.beam_damage_per_tick) &&
+      enemy.pos.distanceTo(a.pos)<(move.is_beam ? 30 : move.rush_distance_m ? 13 : 18) &&
+      visibleFrom(w,chest(enemy),origin)) return origin.sub(chest(enemy)).normalize();
+  return null;
+}
+
+function landingWindow(w,a,b,gap) {
+  if (b.land) return true;
+  if (b.ground || b.vel.y>=-.6 || !exposed(b)) return false;
+  const height=Math.max(0,b.pos.y-(w.terrain.height?.(b.pos,b.pos) ?? 0));
+  const ticks=60*(b.vel.y+Math.sqrt(b.vel.y*b.vel.y+36*height))/18;
+  const gun=a.kit.main_shot;
+  const arrival=gun.startup_ticks+60*gap/Math.max(15,gun.projectile_speed_mps || 65);
+  return ticks<arrival+5 && ticks>arrival-24;
+}
+
+export class NightmareTactics {
+  constructor() {
+    this.exit=null; this.replan=0; this.scanAt=18;
+    this.lockedSlot=null; this.holdTargetUntil=0; this.preferredSince=null;
+    this.shelterUntil=0; this.nextShelter=0;
+    this.nextDash=20; this.defendAt=0; this.nextShot=0; this.side=1;
+  }
+  input(cpu,w,a,weaponInput) {
+    const b=a.opponent, f=w.frame, mate=w.teams[a.team].find(p=>p!==a);
+    // A KO can change the lock in Match.tick without a pilot input.
+    if (this.lockedSlot!==b.slot) {
+      if (this.lockedSlot!==null) this.holdTargetUntil=f+210;
+      this.lockedSlot=b.slot;
+      this.preferredSince=null;
+    }
+    const rear=mate && mate.hp>0 && !mate.dead && points(a,mate)>0;
+    const held={main_shot:!!a.chargeHeld};
+    const steer=(axis,press=[],keys=held)=>({x:axis.x,z:axis.z,held:{...keys},press});
+    if (!a.hp || a.dead || a.down || a.wake || a.stop || a.stun || a.spawnGuard || a.land ||
+        a.mobility.startsWith("shield") || a.move?.ultimateName) return weaponInput;
+    const enemies=w.enemies(a), other=enemies.find(p=>p!==b);
+    const flank=other && exposed(other) && incoming(w,a,other);
+    const axis=b.pos.clone().sub(a.pos).setY(0), gap=axis.length();
+    axis.normalize();
+    if (other && f>=this.scanAt) {
+      this.scanAt=f+10;
+      // Watch both enemies continuously. Only change the targeting input for a
+      // sustained new matchup, or to transfer pressure off a downed opponent.
+      const prefer=exposed(other) && (rear ? other.pos.distanceTo(a.pos)+10<gap : points(other,b)<0);
+      this.preferredSince=prefer ? (this.preferredSince ?? f) : null;
+      const transfer=exposed(other) && (b.down || b.wake || b.spawnGuard);
+      if (f>=this.holdTargetUntil && !a.move && !flank && b.hp && !b.dead &&
+          (transfer || (!b.stun && prefer && f-this.preferredSince>=36))) {
+        this.holdTargetUntil=f+210;
+        this.preferredSince=null;
+        return steer(a.axis,["lock"]);
+      }
+    }
+    if (flank && f>=this.defendAt && !a.hot && a.boost>=25 &&
+        (rear || !a.move || a.confirmedMelee() || a.moveSpent)) {
+      this.defendAt=f+24;
+      const dodge=axis.clone().set(flank.z,0,-flank.x).normalize();
+      if (mate && mate.pos.clone().sub(a.pos).dot(dodge)<0) dodge.negate();
+      const press=[a.move && !a.move.move_id.startsWith("melee") ? "boost" : "step"];
+      return steer(dodge,press);
+    }
+    if (!visibleFrom(w,chest(a),chest(b))) {
+      if (f>=this.nextShelter && !a.move && enemies.some(enemy=>enemy.move && enemy.castOpponent===a &&
+          enemy.frame<enemy.move.startup_ticks+enemy.move.active_ticks)) {
+        this.shelterUntil=f+(rear ? 20 : 10);this.nextShelter=f+110;
+      }
+      if (f<this.shelterUntil) return steer(axis.clone().set(0,0,0));
+      if (!this.exit || this.exitTarget!==b || f>=this.replan || this.exit.end.distanceTo(chest(a))<1) {
+        this.exit=chooseExit(w,a,b,this.side);this.exitTarget=b;this.replan=f+36;
+      }
+      const {end,climb}=this.exit, dir=end.clone().sub(chest(a)).setY(0).normalize();
+      if (!a.move && a.ground && a.boost<a.def.boost_max*.23 && f+16<this.replan) return steer(a.axis.clone().set(0,0,0));
+      if (climb && chest(a).y<end.y-.3 && !a.hot && a.boost>10)
+        return steer(dir,a.ground && !a.held.jump ? ["jump"] : [],{...held,jump:true});
+      if (!climb && f>=this.nextDash && !a.hot && a.boost>62 && !a.land &&
+          a.pos.distanceTo(end)>3 && a.mobility!=="bd") {
+        this.nextDash=f+32;return steer(dir,["boost"]);
+      }
+      return steer(dir);
+    }
+    this.exit=null;
+    if (weaponInput.press?.includes("awaken") || weaponInput.held.awaken || a.mobility.startsWith("step")) return weaponInput;
+    const landing=landingWindow(w,a,b,gap);
+    const side=axis.clone().set(-axis.z,0,axis.x);
+    const range=rangeOf(a), desired=rear ? Math.max(17,range) : range;
+    const radial=gap>desired+2 ? 1 : gap<desired-3 ? -.9 : 0;
+    const travel=axis.clone().multiplyScalar(radial).addScaledVector(side,this.side*(radial ? .65 : 1));
+    if (rear && exposed(mate)) {
+      // Keep the ally between the back gun and the target, with a lateral firing lane.
+      const back=mate.pos.clone().sub(b.pos).setY(0).normalize();
+      const lane=mate.pos.clone().addScaledVector(back,7).sub(a.pos).setY(0);
+      if (lane.length()>5) travel.addScaledVector(lane.normalize(),1.12);
+    }
+    travel.normalize();
+    const defending=rear && incoming(w,a,b);
+    if (defending && f>=this.defendAt && !a.hot && a.boost>=28) {
+      this.defendAt=f+26;
+      return steer(side.multiplyScalar(this.side),[a.move ? "boost" : "step"]);
+    }
+    const shooting=exposed(b) && a.lock && canAimAt(a,b,a.kit.main_shot) && a.available("main_shot");
+    if (landing && shooting && !a.move && mayAttack(a) && f>=this.nextShot && !a.hot && !cpu.charging) {
+      this.nextShot=f+15;return {...steer(travel),releaseShot:true};
+    }
+    if (!a.awake && a.aw>=a.def.awaken_max*.5 && !a.move && exposed(b) &&
+        (a.boost<40 || (a.hp<a.def.hp_max*.45 && (landing || gap<desired+4)))) return steer(travel,["awaken"]);
+    const reserve=rear ? 52 : 33;
+    if (a.mobility==="bd" && !a.move && a.motionFrame>=5 && a.motionFrame<=11 && a.boost>=reserve+12 &&
+        !landing && (rear || gap>desired+3 || b.ground) && this.arc) return steer(travel,["jump"]);
+    const ready=!a.move || (a.moveSpent && a.frame>=a.move.startup_ticks+a.move.active_ticks &&
+        !a.confirmedMelee() && (!b.stun || !a.weaponCancelRoutes()?.length));
+    if (ready && f>=this.nextDash && !a.hot && a.boost>=reserve+25 && !a.chargeHeld && exposed(b) &&
+        (Math.abs(gap-desired)>2 || a.mobility==="inertiaJump" || a.moveSpent) &&
+        (a.mobility!=="bd" || a.motionFrame>=8)) {
+      this.side=cpu.random()<.32 ? -this.side : this.side;
+      this.arc=gap>desired+6 || (rear && !b.land) || cpu.random()<.4;
+      this.nextDash=f+(landing || b.stun || !this.arc ? 12 : 23)+Math.floor(cpu.random()*10);
+      return steer(travel,["boost"]);
+    }
+    if (!a.move && !b.ground && !landing && !b.stun && !a.awake && gap>12 &&
+        (a.mobility==="bd" || a.mobility==="inertiaJump" || a.boost<reserve))
+      return steer(travel,[],{main_shot:!!weaponInput.held.main_shot || !!a.chargeHeld});
+    // Directional skills receive the kit's own chord. Reposition between casts.
+    if (!a.move && !weaponInput.press?.length && !weaponInput.releaseShot &&
+        !Object.keys(weaponInput.held).some(k=>k!=="main_shot" && weaponInput.held[k])) {
+      return {...weaponInput,x:travel.x,z:travel.z};
+    }
+    return weaponInput;
+  }
+}

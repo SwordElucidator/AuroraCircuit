@@ -1,0 +1,253 @@
+{
+  "character_id": "sylvie",
+  "display_name": "Sylvie · 希尔薇",
+  "cost": 3000,
+  "hp_max": 2170,
+  "boost_max": 256,
+  "move_speed_ground": 5.5,
+  "move_speed_air": 6.35,
+  "awaken_type": "assault",
+  "awaken_max": 100,
+  "awaken_duration_ticks": 600,
+  "npr_rim_color": [
+    0.18,
+    0.95,
+    0.64,
+    1
+  ],
+  "npr_shadow_tint": [
+    0.25,
+    0.35,
+    0.31,
+    1
+  ],
+  "mecha": {},
+  "moves": {
+    "main_shot": {
+      "move_id": "main_shot",
+      "animation_name": "main_shot",
+      "startup_ticks": 6,
+      "active_ticks": 4,
+      "recovery_ticks": 16,
+      "damage": 72,
+      "down_value": 35,
+      "visual_color": [
+        0.18,
+        0.95,
+        0.64,
+        1
+      ],
+      "variant": "butterflyBuster",
+      "projectile_visual_style": "butterfly_pulse",
+      "projectile_speed_mps": 34,
+      "projectile_range_m": 61,
+      "red_lock_range_m": 39,
+      "projectile_radius_m": 0.29,
+      "homing_turn_rate_rad_per_sec": 0.72,
+      "ammo_max": 6,
+      "ammo_recover_ticks": 91,
+      "cooldown_ticks": 14,
+      "cancel_window_start": 8,
+      "cancel_window_end": 28,
+      "cancel_routes": [
+        "sub_shot",
+        "special_shot",
+        "special_melee"
+      ],
+      "note": "引航灯枪单束点射。满帆超载期间，双射口同时打出高速翠光。"
+    },
+    "charge_shot": {
+      "move_id": "charge_shot",
+      "animation_name": "charge_shot",
+      "startup_ticks": 13,
+      "active_ticks": 5,
+      "recovery_ticks": 24,
+      "damage": 124,
+      "down_value": 70,
+      "visual_color": [
+        0.18,
+        0.95,
+        0.64,
+        1
+      ],
+      "projectile_visual_style": "phantom_wave",
+      "arc_visual": true,
+      "projectile_speed_mps": 39,
+      "projectile_range_m": 54,
+      "projectile_radius_m": 0.7,
+      "red_lock_range_m": 36,
+      "homing_turn_rate_rad_per_sec": 0.24,
+      "launch_speed": 3.2,
+      "note": "横挥热能刃，弧形焰波覆盖落地和起跳航线。"
+    },
+    "sub_shot": {
+      "move_id": "sub_shot",
+      "animation_name": "sub_shot",
+      "startup_ticks": 8,
+      "active_ticks": 18,
+      "recovery_ticks": 26,
+      "damage": 86,
+      "down_value": 21,
+      "visual_color": [
+        0.18,
+        0.95,
+        0.64,
+        1
+      ],
+      "variant": "phantomBash",
+      "shield_radius_m": 1.24,
+      "rush_distance_m": 12,
+      "rush_speed_mps": 44,
+      "travel": {
+        "start": 1.18,
+        "end": 0.16
+      },
+      "stop_on_contact": true,
+      "melee_hitbox_forward_m": 1.16,
+      "melee_hitbox_radius_m": 1.08,
+      "hitstun_ticks_override": 43,
+      "melee_followup": "hit",
+      "cancel_window_start": 8,
+      "cancel_window_end": 40,
+      "ammo_max": 1,
+      "ammo_recover_ticks": 145,
+      "cooldown_ticks": 30,
+      "note": "举盾突破。生效时挡正面 ±72° 普通射击，撞中可接护航佩剑。格斗、爆风与贯穿束可破盾。"
+    },
+    "special_shot": {
+      "move_id": "special_shot",
+      "animation_name": "special_shot",
+      "startup_ticks": 8,
+      "active_ticks": 22,
+      "recovery_ticks": 33,
+      "damage": 114,
+      "down_value": 68,
+      "visual_color": [
+        0.18,
+        0.95,
+        0.64,
+        1
+      ],
+      "variant": "mirageBird",
+      "startupLockBreak": true,
+      "rush_distance_m": 18,
+      "rush_speed_mps": 58,
+      "travel": {
+        "approach": true,
+        "limit": 18,
+        "exit": -0.72,
+        "arc": 2.4,
+        "start": 0.94,
+        "end": 0.32
+      },
+      "hopHeight": 0.82,
+      "followHeight": true,
+      "impactTick": 16,
+      "melee_hitbox_forward_m": 1.62,
+      "melee_hitbox_radius_m": 1.8,
+      "hitstun_ticks_override": 39,
+      "ammo_max": 1,
+      "ammo_recover_ticks": 178,
+      "cooldown_ticks": 46,
+      "note": "左右选择弧线，机头迎弹减伤，末段展翼旋斩。横向 Step 可闪过已确定的航线。"
+    },
+    "melee": {
+      "move_id": "melee",
+      "animation_name": "melee",
+      "startup_ticks": 8,
+      "active_ticks": 5,
+      "recovery_ticks": 16,
+      "damage": 64,
+      "down_value": 18,
+      "visual_color": [
+        0.18,
+        0.95,
+        0.64,
+        1
+      ],
+      "melee_lunge_max_range_m": 10,
+      "melee_lunge_speed": 31,
+      "melee_lunge_stop_distance_m": 1.42,
+      "melee_hitbox_forward_m": 1.72,
+      "melee_hitbox_radius_m": 1.22,
+      "hitstun_ticks_override": 40,
+      "cancel_window_start": 10,
+      "cancel_window_end": 28
+    },
+    "melee_2": {
+      "move_id": "melee_2",
+      "animation_name": "melee_2",
+      "startup_ticks": 9,
+      "active_ticks": 6,
+      "recovery_ticks": 18,
+      "damage": 74,
+      "down_value": 26,
+      "visual_color": [
+        0.18,
+        0.95,
+        0.64,
+        1
+      ],
+      "melee_lunge_max_range_m": 10,
+      "melee_lunge_speed": 31,
+      "melee_lunge_stop_distance_m": 1.42,
+      "melee_hitbox_forward_m": 1.72,
+      "melee_hitbox_radius_m": 1.22,
+      "hitstun_ticks_override": 40,
+      "cancel_window_start": 11,
+      "cancel_window_end": 30
+    },
+    "melee_3": {
+      "move_id": "melee_3",
+      "animation_name": "melee_3",
+      "startup_ticks": 11,
+      "active_ticks": 8,
+      "recovery_ticks": 24,
+      "damage": 102,
+      "down_value": 56,
+      "visual_color": [
+        0.18,
+        0.95,
+        0.64,
+        1
+      ],
+      "melee_lunge_max_range_m": 10,
+      "melee_lunge_speed": 31,
+      "melee_lunge_stop_distance_m": 1.42,
+      "melee_hitbox_forward_m": 1.72,
+      "melee_hitbox_radius_m": 1.22,
+      "hitstun_ticks_override": 40,
+      "cancel_window_start": 13,
+      "cancel_window_end": 34
+    },
+    "special_melee": {
+      "move_id": "special_melee",
+      "animation_name": "special_melee",
+      "startup_ticks": 3,
+      "active_ticks": 7,
+      "recovery_ticks": 18,
+      "damage": 0,
+      "down_value": 0,
+      "visual_color": [
+        0.18,
+        0.95,
+        0.64,
+        1
+      ],
+      "variant": "phantomLight",
+      "ammo_max": 1,
+      "ammo_recover_ticks": 1080,
+      "cooldown_ticks": 0,
+      "cancel_window_start": 7,
+      "cancel_window_end": 24,
+      "cancel_routes": [
+        "main_shot",
+        "sub_shot",
+        "special_shot",
+        "melee",
+        "special_melee"
+      ],
+      "note": "从常态进入满帆，射击和格斗同时强化。推进提速，主射改为双发，剑击附带灼烧。中立副射延长盾冲，横＋副射挥横鞭，特射换为七联口琴炮。满帆中再按特格可使出口琴炮冲锋散射。满帆结束后回到常态，散热完成即可再次发动。"
+    }
+  }
+}

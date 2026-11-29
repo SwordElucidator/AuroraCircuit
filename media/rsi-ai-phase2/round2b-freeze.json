@@ -1,0 +1,23 @@
+{
+  "sha256": "31e68f042605d08f1d68e72a8c00ff3c8218b058a086f851c6a5f9d519dcfe3d",
+  "files": {
+    "assets/game-data.json": "0c22755ff3fc77c4aea039788c26c30835d61c9997f83da0ae669cc0040c3dee",
+    "media/rsi-ai-phase2/benchmark.mjs": "b28cf96fd691818e1c94aa4fd268aee6200bbc7a6838debea90c1e4aaf9393f4",
+    "media/rsi-ai-phase2/fixtures.json": "39f02f0097fe36bc0e1376e199d0c86cb5cf2b6d07bc70e1b520d8fa83b94d66",
+    "media/rsi-ai-phase2/freeze.mjs": "48c671705bdedf828aefdc4ced847614b6a89815c311b0e3617ec70f5b31929c",
+    "media/rsi-ai-phase2/frozen-round2.mjs": "6ef9b71c6a5ea2fe71332ca300bbbd2fc839df7022f75803f3b9dff05f5fa340",
+    "media/rsi-ai-phase2/frozen.mjs": "75d34d3659b295f73678aa451806013875c8b274d0f836fed718aec41069c02d",
+    "media/rsi-ai-phase2/mirror-fixtures.json": "82d037f1e01cda48cdd3c60f97a9bb3a50f43505161c1d1524f03805e4953216",
+    "web/ai.js": "0c5de69ea52146088a4b5c0a1a3660890a4c1091f7d63cd5d2f374fc36ad37ea",
+    "web/combat-pacing.js": "51afc15b7675fb3568939ce0ef2d6b362d897fb7f52232ff31cafa1d03c8634b",
+    "web/combat.js": "eb12d2a466e0b03afd36b9b5c4c3286b1f7fdc5ced7ae4934881c093e228e2d4",
+    "web/locomotion.js": "164f07b75284d8030fdf55f490bee3ff4d13145c55d6bc938a3ab9c63853c68f",
+    "web/nightmare-awareness.js": "6b412d9f1f384ac22315f7d68032f5808af55c056e0d5107c10b423df1138222",
+    "web/nightmare-crossfire.js": "c56af3534b5b1018d1dba644cf2b4e700a369c643cca86a826e7f5f2d5994633",
+    "web/nightmare-payloads.js": "01d6c8918a7eb5369c7cfec06d60b354f9d9986e2b5a6c01c770b087688e5994",
+    "web/nightmare-punishes.js": "7e9a7c170f2329fb28fdeaf2b2d34419f1284325ee40082044ef856fae819c00",
+    "web/nightmare-tactics.js": "37f73b998e11183265b1bee7706b19565ba08a089054a715dfcf9089df79a458",
+    "web/ranged-rules.js": "02ec3d7579df6abdc0d8d8232147c9d23a3f5126bbf1dc88aa80910d8d6e5e54",
+    "web/weapons.js": "f7f36f69d3601baf1a2067aa23dccd5d76b0a4ecb757d0362ccd79b3de96d7ff"
+  }
+}

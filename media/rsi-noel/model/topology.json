@@ -1,0 +1,1309 @@
+{
+  "sourceVertices": 10930,
+  "sourcePolygons": 11466,
+  "sourceQuads": 6153,
+  "sourceTriangles": 17619,
+  "vertices": 113107,
+  "triangles": 150244,
+  "joints": 24,
+  "swordIslands": [
+    0,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "rightHandIsland": 25,
+  "leftHandIsland": 111,
+  "swordPivot": [
+    -0.34547,
+    0.88587,
+    -0.014474999999999998
+  ],
+  "swordTip": [
+    -0.6407512279130853,
+    0.07259894569404424,
+    -0.05055081394367258
+  ],
+  "body": {
+    "1": {
+      "openBeforeLining": 3446,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 83
+    },
+    "2": {
+      "openBeforeLining": 34,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 1
+    },
+    "3": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "4": {
+      "openBeforeLining": 14,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "5": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "6": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "7": {
+      "openBeforeLining": 16,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "8": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "9": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "10": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "11": {
+      "openBeforeLining": 12,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "12": {
+      "openBeforeLining": 152,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "13": {
+      "openBeforeLining": 8,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "25": {
+      "openBeforeLining": 32,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 2
+    },
+    "26": {
+      "openBeforeLining": 20,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "27": {
+      "openBeforeLining": 14,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "28": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "29": {
+      "openBeforeLining": 14,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "30": {
+      "openBeforeLining": 16,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "31": {
+      "openBeforeLining": 16,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "32": {
+      "openBeforeLining": 40,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "33": {
+      "openBeforeLining": 920,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 4
+    },
+    "34": {
+      "openBeforeLining": 16,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "35": {
+      "openBeforeLining": 16,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "36": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "37": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "38": {
+      "openBeforeLining": 18,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "39": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "40": {
+      "openBeforeLining": 10,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "41": {
+      "openBeforeLining": 16,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "42": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "43": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "44": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "45": {
+      "openBeforeLining": 18,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "46": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "47": {
+      "openBeforeLining": 24,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "48": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "49": {
+      "openBeforeLining": 14,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "50": {
+      "openBeforeLining": 28,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 1
+    },
+    "51": {
+      "openBeforeLining": 10,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "52": {
+      "openBeforeLining": 18,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "53": {
+      "openBeforeLining": 14,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "54": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "55": {
+      "openBeforeLining": 14,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "56": {
+      "openBeforeLining": 6,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "57": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "58": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "59": {
+      "openBeforeLining": 22,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "60": {
+      "openBeforeLining": 20,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "61": {
+      "openBeforeLining": 24,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "62": {
+      "openBeforeLining": 28,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "63": {
+      "openBeforeLining": 32,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "64": {
+      "openBeforeLining": 432,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 2
+    },
+    "65": {
+      "openBeforeLining": 40,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "66": {
+      "openBeforeLining": 738,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 11
+    },
+    "67": {
+      "openBeforeLining": 38,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "68": {
+      "openBeforeLining": 42,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "69": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "70": {
+      "openBeforeLining": 26,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "71": {
+      "openBeforeLining": 30,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "72": {
+      "openBeforeLining": 60,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "73": {
+      "openBeforeLining": 20,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "74": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "75": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "76": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "77": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "78": {
+      "openBeforeLining": 40,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "79": {
+      "openBeforeLining": 38,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "80": {
+      "openBeforeLining": 16,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "81": {
+      "openBeforeLining": 20,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "82": {
+      "openBeforeLining": 24,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "83": {
+      "openBeforeLining": 24,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "84": {
+      "openBeforeLining": 20,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "85": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "86": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "87": {
+      "openBeforeLining": 14,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "88": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "89": {
+      "openBeforeLining": 18,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "90": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "91": {
+      "openBeforeLining": 162,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 1
+    },
+    "92": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "93": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "94": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "95": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "96": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "97": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "98": {
+      "openBeforeLining": 14,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "99": {
+      "openBeforeLining": 18,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "100": {
+      "openBeforeLining": 16,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "101": {
+      "openBeforeLining": 8,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "102": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "103": {
+      "openBeforeLining": 34,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 1
+    },
+    "104": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "105": {
+      "openBeforeLining": 12,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "106": {
+      "openBeforeLining": 20,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "107": {
+      "openBeforeLining": 16,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "108": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "109": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "110": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "111": {
+      "openBeforeLining": 32,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 2
+    },
+    "112": {
+      "openBeforeLining": 26,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "113": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "114": {
+      "openBeforeLining": 6,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "115": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "116": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "117": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "118": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "119": {
+      "openBeforeLining": 26,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "120": {
+      "openBeforeLining": 12,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "121": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "122": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "123": {
+      "openBeforeLining": 12,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "124": {
+      "openBeforeLining": 28,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 1
+    },
+    "125": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "126": {
+      "openBeforeLining": 10,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "127": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "128": {
+      "openBeforeLining": 32,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 4
+    },
+    "129": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "130": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "131": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "132": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "133": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "134": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "135": {
+      "openBeforeLining": 16,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "136": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "137": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "138": {
+      "openBeforeLining": 16,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "139": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "140": {
+      "openBeforeLining": 16,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "141": {
+      "openBeforeLining": 16,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "142": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "143": {
+      "openBeforeLining": 16,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "144": {
+      "openBeforeLining": 18,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "145": {
+      "openBeforeLining": 14,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "146": {
+      "openBeforeLining": 904,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 5
+    },
+    "147": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "148": {
+      "openBeforeLining": 12,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "149": {
+      "openBeforeLining": 8,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "150": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "151": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "152": {
+      "openBeforeLining": 14,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "153": {
+      "openBeforeLining": 8,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "154": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "155": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "156": {
+      "openBeforeLining": 32,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "157": {
+      "openBeforeLining": 32,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "158": {
+      "openBeforeLining": 44,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "159": {
+      "openBeforeLining": 24,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "160": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "161": {
+      "openBeforeLining": 38,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "162": {
+      "openBeforeLining": 26,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "163": {
+      "openBeforeLining": 36,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 5
+    },
+    "164": {
+      "openBeforeLining": 20,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "165": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "166": {
+      "openBeforeLining": 30,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "167": {
+      "openBeforeLining": 48,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "168": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "169": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "170": {
+      "openBeforeLining": 98,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 2
+    },
+    "171": {
+      "openBeforeLining": 34,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "172": {
+      "openBeforeLining": 32,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "173": {
+      "openBeforeLining": 30,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "174": {
+      "openBeforeLining": 84,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 2
+    },
+    "175": {
+      "openBeforeLining": 16,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "176": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "177": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "178": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "179": {
+      "openBeforeLining": 12,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "180": {
+      "openBeforeLining": 8,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "181": {
+      "openBeforeLining": 14,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "182": {
+      "openBeforeLining": 24,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "183": {
+      "openBeforeLining": 40,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "184": {
+      "openBeforeLining": 38,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "185": {
+      "openBeforeLining": 16,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "186": {
+      "openBeforeLining": 20,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "187": {
+      "openBeforeLining": 20,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "188": {
+      "openBeforeLining": 24,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "189": {
+      "openBeforeLining": 16,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "190": {
+      "openBeforeLining": 12,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "191": {
+      "openBeforeLining": 44,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "192": {
+      "openBeforeLining": 16,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "193": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "194": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "195": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "196": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "197": {
+      "openBeforeLining": 12,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "198": {
+      "openBeforeLining": 32,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "199": {
+      "openBeforeLining": 8,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "200": {
+      "openBeforeLining": 8,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "201": {
+      "openBeforeLining": 8,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "202": {
+      "openBeforeLining": 8,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "203": {
+      "openBeforeLining": 8,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "204": {
+      "openBeforeLining": 8,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "205": {
+      "openBeforeLining": 8,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "206": {
+      "openBeforeLining": 8,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "207": {
+      "openBeforeLining": 8,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "208": {
+      "openBeforeLining": 8,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "209": {
+      "openBeforeLining": 44,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    }
+  },
+  "rapier": {
+    "0": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "14": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "15": {
+      "openBeforeLining": 7,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "16": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "17": {
+      "openBeforeLining": 34,
+      "nonManifoldBefore": 29,
+      "openEdges": 0,
+      "nonManifold": 58
+    },
+    "18": {
+      "openBeforeLining": 7,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "19": {
+      "openBeforeLining": 12,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "20": {
+      "openBeforeLining": 7,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "21": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "22": {
+      "openBeforeLining": 5,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "23": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    },
+    "24": {
+      "openBeforeLining": 0,
+      "nonManifoldBefore": 0,
+      "openEdges": 0,
+      "nonManifold": 0
+    }
+  },
+  "swordAxis": [
+    -0.34098360849539744,
+    -0.9391457111649738,
+    -0.041659475967577846
+  ],
+  "gripInRightHand": [
+    -0.05018,
+    -0.012544999999999917,
+    -5.204170427930421e-18
+  ]
+}

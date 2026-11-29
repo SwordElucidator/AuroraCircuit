@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "base",
+  "name": "极光回路",
+  "version": "1.0.0",
+  "fighters": [
+    "caster_a",
+    "dual_k",
+    "polearm_z",
+    "mecha_s",
+    "knight_x",
+    "pyro_f",
+    "chloe",
+    "eleanor",
+    "melody",
+    "rin",
+    "suzune",
+    "yura",
+    "noel",
+    "sylvie",
+    "meridian"
+  ],
+  "stages": [
+    "tidal_lock",
+    "solar_kiln",
+    "cloud_harvest",
+    "verdant_vault",
+    "dune_array",
+    "polar_dock",
+    "prism_relay",
+    "lunar_velodrome"
+  ]
+}

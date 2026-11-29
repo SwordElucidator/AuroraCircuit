@@ -1,0 +1,17 @@
+export const fighterPalettes = {
+  sylvie:{circuit:"#2ef2a4",circuitPaint:"#9effd8",solidCircuit:.48,accent:"#ffe09a",shadow:"#122621",glow:"#22966d"},
+  meridian:{circuit:"#9cc9ff",circuitPaint:"#d5e8ff",solidCircuit:.35,accent:"#ab91ff",shadow:"#191b38",glow:"#6952a2"},
+  noel:{circuit:"#6ae4ff",circuitPaint:"#b8f4ff",solidCircuit:.42,accent:"#ffb3df",shadow:"#1b1d36",glow:"#4284b5"},
+  caster_a: {circuit:"#54ccfa", circuitPaint:"#91dddb", solidCircuit:.62, accent:"#a5eaff", shadow:"#112237", glow:"#397694"},
+  dual_k:   {circuit:"#12dccf", accent:"#68f4e5", shadow:"#091e26", glow:"#146c6e"},
+  polearm_z:{circuit:"#ffaf47", accent:"#ffdc95", shadow:"#201d24", glow:"#846532"},
+  mecha_s:  {circuit:"#ff428c", accent:"#ffaab8", shadow:"#301528", glow:"#9a5569"},
+  knight_x: {circuit:"#dd274b", accent:"#ff8d9c", shadow:"#241421", glow:"#7f263d"},
+  pyro_f:   {circuit:"#579aff", accent:"#afcaff", shadow:"#151e3a", glow:"#495e9a"},
+  chloe:    {circuit:"#499de7", accent:"#86deff", shadow:"#0c1c36", glow:"#215e8e"},
+  eleanor:  {circuit:"#ffb642", accent:"#f2cd87", shadow:"#21172e", glow:"#74507b"},
+  melody:   {circuit:"#32ebee", solidCircuit:.22, accent:"#8bf8eb", shadow:"#141e38", glow:"#456f99"},
+  rin:      {circuit:"#ff651c", accent:"#ffcb93", shadow:"#191d31", glow:"#916044"},
+  suzune:   {circuit:"#fb9a46", accent:"#ffdaaa", shadow:"#301f22", glow:"#ae7548"},
+  yura:     {circuit:"#ba7dfb", accent:"#d9b3ff", shadow:"#19152e", glow:"#70528b"},
+};

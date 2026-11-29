@@ -1,0 +1,63 @@
+{
+  "chrome": "157.0.8103.79",
+  "timingUnits": "ms",
+  "drawCounts": "median per measured frame across all seats and passes",
+  "benchmarks": {},
+  "showcases": [],
+  "webgl2": {
+    "dragonResources": [
+      {
+        "geometries": 22,
+        "textures": 0,
+        "programs": 1
+      },
+      {
+        "geometries": 22,
+        "textures": 0,
+        "programs": 1
+      },
+      {
+        "geometries": 22,
+        "textures": 0,
+        "programs": 1
+      }
+    ],
+    "webglErrors": 0,
+    "webglErrorCodes": [],
+    "shaderErrors": 0,
+    "failedPrograms": 0,
+    "programs": 1,
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "consoleErrors": 0,
+    "pageErrors": 0
+  },
+  "webgl1": {
+    "dragonResources": [
+      {
+        "geometries": 22,
+        "textures": 0,
+        "programs": 1
+      },
+      {
+        "geometries": 22,
+        "textures": 0,
+        "programs": 1
+      },
+      {
+        "geometries": 22,
+        "textures": 0,
+        "programs": 1
+      }
+    ],
+    "webglErrors": 0,
+    "webglErrorCodes": [],
+    "shaderErrors": 0,
+    "failedPrograms": 0,
+    "programs": 1,
+    "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "consoleErrors": 0,
+    "pageErrors": 0
+  }
+}

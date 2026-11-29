@@ -1,0 +1,42 @@
+{
+  "tests": {
+    "total": 696,
+    "pass": 696,
+    "fail": 0,
+    "skip": 0
+  },
+  "smoke": [
+    {
+      "release": "dist",
+      "mode": "1v1",
+      "clock": "2:57",
+      "stage": "白帆海洋实习场",
+      "errors": []
+    },
+    {
+      "release": "dist",
+      "mode": "2v2",
+      "clock": "2:57",
+      "stage": "白帆海洋实习场",
+      "errors": []
+    },
+    {
+      "release": "offline",
+      "mode": "1v1",
+      "clock": "2:57",
+      "stage": "白帆海洋实习场",
+      "errors": []
+    },
+    {
+      "release": "offline",
+      "mode": "2v2",
+      "clock": "2:57",
+      "stage": "白帆海洋实习场",
+      "errors": []
+    }
+  ],
+  "offlineBytes": 259216222,
+  "offlineSHA256": "1bcb3263d41545b6cf6183c16ac2072ca2fbffa63f0f38e621a928d2b40fcc62",
+  "distMainSHA256": "f55cf532605442945ac5a292de504cf5f9717ec1c815ed9226be8bfec98a2cc9",
+  "reproducedCurrentSHA256": "16c00cc4fb33ac61ce505523abc3d96982bcec97ad6eb5b7f7f84b97b890d243"
+}

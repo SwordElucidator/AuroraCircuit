@@ -1,0 +1,44 @@
+{
+  "freeze": "31e68f042605d08f1d68e72a8c00ff3c8218b058a086f851c6a5f9d519dcfe3d",
+  "tests": {
+    "total": 702,
+    "pass": 702,
+    "fail": 0,
+    "skip": 0
+  },
+  "smoke": [
+    {
+      "release": "dist",
+      "mode": "1v1",
+      "clock": "2:57",
+      "stage": "白帆海洋实习场",
+      "errors": []
+    },
+    {
+      "release": "dist",
+      "mode": "2v2",
+      "clock": "2:57",
+      "stage": "白帆海洋实习场",
+      "errors": []
+    },
+    {
+      "release": "offline",
+      "mode": "1v1",
+      "clock": "2:57",
+      "stage": "白帆海洋实习场",
+      "errors": []
+    },
+    {
+      "release": "offline",
+      "mode": "2v2",
+      "clock": "2:57",
+      "stage": "白帆海洋实习场",
+      "errors": []
+    }
+  ],
+  "offlineBytes": 259222320,
+  "offlineSHA256": "8b18a52b9aa4dc0dd6abdc53b3098df578712b9eca75f4a6419450c4e45e0f2c",
+  "distMainSHA256": "e4cbbb48535611f144d32ab335cd059978c4b6a563d6994756cf866c8faa6dd1",
+  "reproducedCurrentSHA256": "ee55dac825ba2fca5b77a724e15621a007ee8c1f982fb094e299474cf615005c",
+  "reproducedRound2SHA256": "16c00cc4fb33ac61ce505523abc3d96982bcec97ad6eb5b7f7f84b97b890d243"
+}

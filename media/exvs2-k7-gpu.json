@@ -1,0 +1,966 @@
+{
+  "chrome": "157.0.8103.79",
+  "timingUnits": "ms",
+  "drawCounts": "median per measured frame across all seats and passes",
+  "benchmarks": {},
+  "showcases": [
+    {
+      "form": "suzune",
+      "stage": "cloud_harvest",
+      "tiles": [
+        {
+          "label": "Stance",
+          "slot": null,
+          "move": null,
+          "tick": 10,
+          "actionFrame": null,
+          "weapons": [],
+          "pngSha256": "309fd689898d9fb854435e9e70bf1fab4e1ef39b6092eb34432093ab3b30d212"
+        },
+        {
+          "label": "Picked eighth · Gem and staff",
+          "slot": "main_shot",
+          "move": "main_shot",
+          "tick": 25,
+          "actionFrame": 12,
+          "weapons": [
+            "bolt"
+          ],
+          "shape": "quaver",
+          "particleFamily": 7,
+          "staffLines": 5,
+          "pngSha256": "dfaebdf1f4d0c778f65031e315029ae8191fbd52e1290f35848ad55ebd136603"
+        },
+        {
+          "label": "Minor chord · Downstroke",
+          "slot": "charge_shot",
+          "move": "minorChord",
+          "tick": 222,
+          "actionFrame": 17,
+          "weapons": [],
+          "pngSha256": "ec8df66b549d06466930fc030626ee7272ea2e49f6fc3e807b4800afffcd0430"
+        },
+        {
+          "label": "Minor chord · Beamed sixteenths",
+          "slot": "charge_shot",
+          "move": "minorChord",
+          "tick": 228,
+          "actionFrame": 23,
+          "weapons": [
+            "bolt",
+            "bolt",
+            "bolt"
+          ],
+          "shape": "sixteenths",
+          "particleFamily": 7,
+          "staffLines": 5,
+          "pngSha256": "5f63444cdc3d0e6f1188d28e08eadb73df99c41529c543454034005f52d0bb63"
+        },
+        {
+          "label": "Pick duet · Cat-ear plectrum",
+          "slot": "sub_shot",
+          "move": "pickDuet",
+          "tick": 372,
+          "actionFrame": 24,
+          "weapons": [
+            "duetPick",
+            "duetPick"
+          ],
+          "pngSha256": "1f849a893c90521300e7ed350b97775917e836689f3d4a47abc4bb217f08420e"
+        },
+        {
+          "label": "Pick duet · Flank deployment",
+          "slot": "sub_shot",
+          "move": "pickDuet",
+          "tick": 372,
+          "actionFrame": 24,
+          "weapons": [
+            "duetPick",
+            "duetPick"
+          ],
+          "pngSha256": "6e8d7882ef443d5efa18413b935b739b82c9305c7ec34cdb9e71e17c71a282d3"
+        },
+        {
+          "label": "Café stage · Conductor cue",
+          "slot": "special_shot",
+          "move": "cafeStage",
+          "tick": 499,
+          "actionFrame": 17,
+          "weapons": [
+            "cafeStage"
+          ],
+          "pngSha256": "20fce89e285bf5592cb37861858cbebcfc1a0010a5629418517c559d413bd38b"
+        },
+        {
+          "label": "Café stage · Countdown",
+          "slot": "special_shot",
+          "move": "cafeStage",
+          "tick": 528,
+          "actionFrame": 46,
+          "weapons": [
+            "cafeStage"
+          ],
+          "pngSha256": "87d505df93a8107d14b17f29cc5bab8b43cb98196fbf6a19ecc7fcd6066717b3"
+        },
+        {
+          "label": "Café stage · Second downbeat",
+          "move": null,
+          "tick": 595,
+          "actionFrame": null,
+          "weapons": [
+            "cafeStage"
+          ],
+          "pngSha256": "79b5108ff37681a781140dc045439aa0a2a4253c6c64a5974fe472c44442730f"
+        },
+        {
+          "label": "Resonance dome · Power chord",
+          "slot": "special_melee",
+          "move": "resonanceDome",
+          "tick": 754,
+          "actionFrame": 14,
+          "weapons": [
+            "resonanceDome"
+          ],
+          "pngSha256": "da2a449afc32a0adc0215a14391dad609cddce59e28e14d04c3de3b044d1acd7"
+        },
+        {
+          "label": "滑音回旋 · Glissando spin",
+          "slot": "special_melee",
+          "move": "glissandoSpin",
+          "tick": 1253,
+          "actionFrame": 23,
+          "weapons": [
+            "bolt",
+            "bolt",
+            "bolt"
+          ],
+          "bolts": 3,
+          "pngSha256": "53b5ab50446d8acec0745db1a5b04a0c84e1d62f0b17781ba6ad7876da4517ba"
+        },
+        {
+          "label": "Power slide · Resonant cone",
+          "slot": "special_melee",
+          "move": "powerSlideStrum",
+          "tick": 1731,
+          "actionFrame": 9,
+          "weapons": [],
+          "pngSha256": "33618e5c46399b2c53ce734aa4b4b49b0a1b2e4668c53744d4314dc1a089dd18"
+        },
+        {
+          "label": "Power slide · Launch",
+          "slot": "special_melee",
+          "move": "powerSlideStrum",
+          "tick": 1745,
+          "actionFrame": 20,
+          "weapons": [],
+          "mode": "clashCloseup",
+          "beat": 0,
+          "cameraOwner": 0,
+          "confirmed": true,
+          "frustum": {
+            "vertices": 39179,
+            "outside": 0,
+            "maxXY": 0.5743456052017955
+          },
+          "rollDeg": -0.96918102315369,
+          "targetFrustum": {
+            "vertices": 39179,
+            "outside": 0,
+            "maxXY": 0.3848257799888345
+          },
+          "pngSha256": "9edee43a429143965db5b6d17c77df3851679b776dfe5e110f97f594789b65d1"
+        },
+        {
+          "label": "Backswing · Five-line staff",
+          "slot": "melee_2",
+          "move": "staffSpin",
+          "tick": 1884,
+          "actionFrame": 13,
+          "weapons": [],
+          "pngSha256": "1e3bd71315b75b5a15cabb1d045e36e6068959eaf0dba4eec3e31494562579cc"
+        },
+        {
+          "label": "Final chord · Jump smash",
+          "slot": "melee_3",
+          "move": "chordSmash",
+          "tick": 1920,
+          "actionFrame": 21,
+          "weapons": [],
+          "mode": "clashCloseup",
+          "beat": 0,
+          "cameraOwner": 0,
+          "confirmed": true,
+          "frustum": {
+            "vertices": 39179,
+            "outside": 0,
+            "maxXY": 0.44906136332230967
+          },
+          "rollDeg": -0.96918102315369,
+          "targetFrustum": {
+            "vertices": 39179,
+            "outside": 0,
+            "maxXY": 0.7435622155000053
+          },
+          "pngSha256": "c73ce223a5d73311e650d5b43b0b6f6f08995b43611a1c73826b91c5a6939594"
+        },
+        {
+          "label": "Final chord · Staves and notes",
+          "slot": "melee_3",
+          "move": "chordSmash",
+          "tick": 1933,
+          "actionFrame": 27,
+          "weapons": [],
+          "pngSha256": "9159bdd4e69ecfc581577513f567272ab36b03d8082209fa71ac48ffde6c81a0"
+        },
+        {
+          "label": "Syncopation · Rising chord",
+          "slot": "melee_2",
+          "move": "risingChord",
+          "tick": 2095,
+          "actionFrame": 17,
+          "weapons": [],
+          "pngSha256": "00dd402c502d3eac30078b3836f5589a6830c5db7c83bfccbbd92d78d36813f5"
+        },
+        {
+          "label": "Directional strum · Staff slash",
+          "slot": "melee",
+          "move": "melee",
+          "tick": 2205,
+          "actionFrame": 12,
+          "weapons": [],
+          "pngSha256": "47e20bbb5491d4dd353a57930deb6dd8e96836b34a925b473f58cee47728b8e6"
+        },
+        {
+          "label": "Third harmonic · Confirmed contact",
+          "slot": "melee_3",
+          "move": "melee_3",
+          "tick": 2376,
+          "actionFrame": 15,
+          "weapons": [],
+          "mode": "clashCloseup",
+          "beat": 0,
+          "cameraOwner": 0,
+          "confirmed": true,
+          "frustum": {
+            "vertices": 65133,
+            "outside": 0,
+            "maxXY": 0.7151079201573342
+          },
+          "rollDeg": -1.0554444785583714,
+          "pngSha256": "a2434d810bf8b36430d0416af4f0e6da9122a1311cdec45dfe3d209edd2e646d"
+        },
+        {
+          "label": "Encore Ⅰ · Power chord",
+          "slot": "special_melee",
+          "move": "resonanceDome",
+          "tick": 2515,
+          "actionFrame": 14,
+          "weapons": [
+            "resonanceDome"
+          ],
+          "mode": "finisherCutin",
+          "beat": 1,
+          "cameraOwner": 0,
+          "confirmed": true,
+          "frustum": {
+            "vertices": 39179,
+            "outside": 0,
+            "maxXY": 0.6325897615033615
+          },
+          "rollDeg": -0.8480333952594786,
+          "pngSha256": "d803d63d86b47a7f20a4dde0fc6f7739fc7aecf864908081ad1841c1be7b107e"
+        },
+        {
+          "label": "Encore Ⅱ · Electric stage",
+          "slot": "special_shot",
+          "move": "cafeStage",
+          "tick": 2545,
+          "actionFrame": 22,
+          "weapons": [
+            "cafeStage"
+          ],
+          "mode": "finisherCutin",
+          "beat": 2,
+          "cameraOwner": 0,
+          "confirmed": true,
+          "frustum": {
+            "vertices": 39179,
+            "outside": 0,
+            "maxXY": 0.6634228400654313
+          },
+          "rollDeg": 0.07008489572363666,
+          "pngSha256": "8c5db8a98ef36384e242076b1836a19d156e88251de3b7a6ead1e0e00ceae3d6"
+        }
+      ],
+      "suzuneResources": [
+        {
+          "geometries": 94,
+          "textures": 20,
+          "programs": 45
+        },
+        {
+          "geometries": 94,
+          "textures": 20,
+          "programs": 45
+        },
+        {
+          "geometries": 94,
+          "textures": 20,
+          "programs": 45
+        }
+      ],
+      "webglErrors": 0,
+      "webglErrorCodes": [],
+      "shaderErrors": 0,
+      "failedPrograms": 0,
+      "programs": 45,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "consoleErrors": 0,
+      "pageErrors": 0
+    }
+  ],
+  "webgl1Showcases": [
+    {
+      "form": "suzune",
+      "stage": "cloud_harvest",
+      "tiles": [
+        {
+          "label": "Stance",
+          "slot": null,
+          "move": null,
+          "tick": 10,
+          "actionFrame": null,
+          "weapons": [],
+          "pngSha256": "8976abc5c741016151dc150712a0d85e8a819937099432ae8e8372bb1f5bc930"
+        },
+        {
+          "label": "Picked eighth · Gem and staff",
+          "slot": "main_shot",
+          "move": "main_shot",
+          "tick": 25,
+          "actionFrame": 12,
+          "weapons": [
+            "bolt"
+          ],
+          "shape": "quaver",
+          "particleFamily": 7,
+          "staffLines": 5,
+          "pngSha256": "50bc8122db38a279353a9e78757735f605f07946d173c1f65c9c33969ba9cfb7"
+        },
+        {
+          "label": "Minor chord · Downstroke",
+          "slot": "charge_shot",
+          "move": "minorChord",
+          "tick": 222,
+          "actionFrame": 17,
+          "weapons": [],
+          "pngSha256": "847c86dd4f0b05211947bdc3c0e48b7f1eb401ad5785ae4d60c0ebcab32f83b3"
+        },
+        {
+          "label": "Minor chord · Beamed sixteenths",
+          "slot": "charge_shot",
+          "move": "minorChord",
+          "tick": 228,
+          "actionFrame": 23,
+          "weapons": [
+            "bolt",
+            "bolt",
+            "bolt"
+          ],
+          "shape": "sixteenths",
+          "particleFamily": 7,
+          "staffLines": 5,
+          "pngSha256": "fcd8614bcdcb6cbac0c1cb700c2f819161cacb6329a6fa8d82370644ca975b4d"
+        },
+        {
+          "label": "Pick duet · Cat-ear plectrum",
+          "slot": "sub_shot",
+          "move": "pickDuet",
+          "tick": 372,
+          "actionFrame": 24,
+          "weapons": [
+            "duetPick",
+            "duetPick"
+          ],
+          "pngSha256": "2915caa672dad63b0344b580ae94f018848bfcef4bbafba8c62ce1c9c78f8258"
+        },
+        {
+          "label": "Pick duet · Flank deployment",
+          "slot": "sub_shot",
+          "move": "pickDuet",
+          "tick": 372,
+          "actionFrame": 24,
+          "weapons": [
+            "duetPick",
+            "duetPick"
+          ],
+          "pngSha256": "aa8fb663decfd85c16a0c458efcd4cba0cf24740ab3e661d25577fb765b883f9"
+        },
+        {
+          "label": "Café stage · Conductor cue",
+          "slot": "special_shot",
+          "move": "cafeStage",
+          "tick": 499,
+          "actionFrame": 17,
+          "weapons": [
+            "cafeStage"
+          ],
+          "pngSha256": "9d7a558dbc9f6c522579886bfc85675752dea9676c051b4cc9ca11fadce3a286"
+        },
+        {
+          "label": "Café stage · Countdown",
+          "slot": "special_shot",
+          "move": "cafeStage",
+          "tick": 528,
+          "actionFrame": 46,
+          "weapons": [
+            "cafeStage"
+          ],
+          "pngSha256": "1a3c2311206c3a09443da21ecaa9ec1c527f171a9a81723e27f7100d8c080dbc"
+        },
+        {
+          "label": "Café stage · Second downbeat",
+          "move": null,
+          "tick": 595,
+          "actionFrame": null,
+          "weapons": [
+            "cafeStage"
+          ],
+          "pngSha256": "3bda5ae1c416ec1983350471da27b3b0deba2d3b4f4b48f214c6e4d22e15240a"
+        },
+        {
+          "label": "Resonance dome · Power chord",
+          "slot": "special_melee",
+          "move": "resonanceDome",
+          "tick": 754,
+          "actionFrame": 14,
+          "weapons": [
+            "resonanceDome"
+          ],
+          "pngSha256": "72d9ff49d804d332be7e7c35548377ffb741a00e7631160f80d4d7e569aa3e94"
+        },
+        {
+          "label": "滑音回旋 · Glissando spin",
+          "slot": "special_melee",
+          "move": "glissandoSpin",
+          "tick": 1253,
+          "actionFrame": 23,
+          "weapons": [
+            "bolt",
+            "bolt",
+            "bolt"
+          ],
+          "bolts": 3,
+          "pngSha256": "6cf33d09ee1c6b677fbefaac60a062f76a895735600a1518ded7202d6a6f97dd"
+        },
+        {
+          "label": "Power slide · Resonant cone",
+          "slot": "special_melee",
+          "move": "powerSlideStrum",
+          "tick": 1731,
+          "actionFrame": 9,
+          "weapons": [],
+          "pngSha256": "47777f7525c297feac539819184ccad7ea6973d138bbcb0520733517d92a97f5"
+        },
+        {
+          "label": "Power slide · Launch",
+          "slot": "special_melee",
+          "move": "powerSlideStrum",
+          "tick": 1745,
+          "actionFrame": 20,
+          "weapons": [],
+          "mode": "clashCloseup",
+          "beat": 0,
+          "cameraOwner": 0,
+          "confirmed": true,
+          "frustum": {
+            "vertices": 39179,
+            "outside": 0,
+            "maxXY": 0.5743456052017955
+          },
+          "rollDeg": -0.96918102315369,
+          "targetFrustum": {
+            "vertices": 39179,
+            "outside": 0,
+            "maxXY": 0.3848257799888345
+          },
+          "pngSha256": "99afae89046259bb45945f2b9597aaa7902af135f3306a430c13399a9600294d"
+        },
+        {
+          "label": "Backswing · Five-line staff",
+          "slot": "melee_2",
+          "move": "staffSpin",
+          "tick": 1884,
+          "actionFrame": 13,
+          "weapons": [],
+          "pngSha256": "1a8d2a12bc7bf5bce8b5aafbc01fe480138caa9ac2b2f1e796cefe034d31ecc0"
+        },
+        {
+          "label": "Final chord · Jump smash",
+          "slot": "melee_3",
+          "move": "chordSmash",
+          "tick": 1920,
+          "actionFrame": 21,
+          "weapons": [],
+          "mode": "clashCloseup",
+          "beat": 0,
+          "cameraOwner": 0,
+          "confirmed": true,
+          "frustum": {
+            "vertices": 39179,
+            "outside": 0,
+            "maxXY": 0.44906136332230967
+          },
+          "rollDeg": -0.96918102315369,
+          "targetFrustum": {
+            "vertices": 39179,
+            "outside": 0,
+            "maxXY": 0.7435622155000053
+          },
+          "pngSha256": "5139a660d6d57288461cf5d07b7f9d6ded9b55d9340c5e9922ddc42c46d66102"
+        },
+        {
+          "label": "Final chord · Staves and notes",
+          "slot": "melee_3",
+          "move": "chordSmash",
+          "tick": 1933,
+          "actionFrame": 27,
+          "weapons": [],
+          "pngSha256": "e945ed630d7c929c4d6bbde882cfcdd5c85b5fc7eeb5c156831ae3bd77419fe0"
+        },
+        {
+          "label": "Syncopation · Rising chord",
+          "slot": "melee_2",
+          "move": "risingChord",
+          "tick": 2095,
+          "actionFrame": 17,
+          "weapons": [],
+          "pngSha256": "08c4cdf60600afc92ff10ac0fd030ff668aca023fb4acc66dc468b3ba7fefc2f"
+        },
+        {
+          "label": "Directional strum · Staff slash",
+          "slot": "melee",
+          "move": "melee",
+          "tick": 2205,
+          "actionFrame": 12,
+          "weapons": [],
+          "pngSha256": "599846fffc8e15f66ea5d5d5b36a7d879cc75529f86e83d0606a9887d76cde3f"
+        },
+        {
+          "label": "Third harmonic · Confirmed contact",
+          "slot": "melee_3",
+          "move": "melee_3",
+          "tick": 2376,
+          "actionFrame": 15,
+          "weapons": [],
+          "mode": "clashCloseup",
+          "beat": 0,
+          "cameraOwner": 0,
+          "confirmed": true,
+          "frustum": {
+            "vertices": 65133,
+            "outside": 0,
+            "maxXY": 0.7151079201573342
+          },
+          "rollDeg": -1.0554444785583714,
+          "pngSha256": "3af56cba2c142ce00a60bf5117af140ba0cc77c690e92bc5f75b1b8ff2cee316"
+        },
+        {
+          "label": "Encore Ⅰ · Power chord",
+          "slot": "special_melee",
+          "move": "resonanceDome",
+          "tick": 2515,
+          "actionFrame": 14,
+          "weapons": [
+            "resonanceDome"
+          ],
+          "mode": "finisherCutin",
+          "beat": 1,
+          "cameraOwner": 0,
+          "confirmed": true,
+          "frustum": {
+            "vertices": 39179,
+            "outside": 0,
+            "maxXY": 0.6325897615033615
+          },
+          "rollDeg": -0.8480333952594786,
+          "pngSha256": "96feba5b6b30b311f34d065fb73b94b6eb64cb964f8318710afd216052f09591"
+        },
+        {
+          "label": "Encore Ⅱ · Electric stage",
+          "slot": "special_shot",
+          "move": "cafeStage",
+          "tick": 2545,
+          "actionFrame": 22,
+          "weapons": [
+            "cafeStage"
+          ],
+          "mode": "finisherCutin",
+          "beat": 2,
+          "cameraOwner": 0,
+          "confirmed": true,
+          "frustum": {
+            "vertices": 39179,
+            "outside": 0,
+            "maxXY": 0.6634228400654313
+          },
+          "rollDeg": 0.07008489572363666,
+          "pngSha256": "3b6d8d5afda05deeed8c8d10da79794cd7f3240a93698c70f6197f22a363c61c"
+        }
+      ],
+      "suzuneResources": [
+        {
+          "geometries": 92,
+          "textures": 16,
+          "programs": 41
+        },
+        {
+          "geometries": 92,
+          "textures": 16,
+          "programs": 41
+        },
+        {
+          "geometries": 92,
+          "textures": 16,
+          "programs": 41
+        }
+      ],
+      "legacyAuraMotes": 6,
+      "webglErrors": 0,
+      "webglErrorCodes": [],
+      "shaderErrors": 0,
+      "failedPrograms": 0,
+      "programs": 41,
+      "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "consoleErrors": 0,
+      "pageErrors": 0
+    }
+  ],
+  "webgl1": {
+    "form": "suzune",
+    "stage": "cloud_harvest",
+    "tiles": [
+      {
+        "label": "Stance",
+        "slot": null,
+        "move": null,
+        "tick": 10,
+        "actionFrame": null,
+        "weapons": [],
+        "pngSha256": "8976abc5c741016151dc150712a0d85e8a819937099432ae8e8372bb1f5bc930"
+      },
+      {
+        "label": "Picked eighth · Gem and staff",
+        "slot": "main_shot",
+        "move": "main_shot",
+        "tick": 25,
+        "actionFrame": 12,
+        "weapons": [
+          "bolt"
+        ],
+        "shape": "quaver",
+        "particleFamily": 7,
+        "staffLines": 5,
+        "pngSha256": "50bc8122db38a279353a9e78757735f605f07946d173c1f65c9c33969ba9cfb7"
+      },
+      {
+        "label": "Minor chord · Downstroke",
+        "slot": "charge_shot",
+        "move": "minorChord",
+        "tick": 222,
+        "actionFrame": 17,
+        "weapons": [],
+        "pngSha256": "847c86dd4f0b05211947bdc3c0e48b7f1eb401ad5785ae4d60c0ebcab32f83b3"
+      },
+      {
+        "label": "Minor chord · Beamed sixteenths",
+        "slot": "charge_shot",
+        "move": "minorChord",
+        "tick": 228,
+        "actionFrame": 23,
+        "weapons": [
+          "bolt",
+          "bolt",
+          "bolt"
+        ],
+        "shape": "sixteenths",
+        "particleFamily": 7,
+        "staffLines": 5,
+        "pngSha256": "fcd8614bcdcb6cbac0c1cb700c2f819161cacb6329a6fa8d82370644ca975b4d"
+      },
+      {
+        "label": "Pick duet · Cat-ear plectrum",
+        "slot": "sub_shot",
+        "move": "pickDuet",
+        "tick": 372,
+        "actionFrame": 24,
+        "weapons": [
+          "duetPick",
+          "duetPick"
+        ],
+        "pngSha256": "2915caa672dad63b0344b580ae94f018848bfcef4bbafba8c62ce1c9c78f8258"
+      },
+      {
+        "label": "Pick duet · Flank deployment",
+        "slot": "sub_shot",
+        "move": "pickDuet",
+        "tick": 372,
+        "actionFrame": 24,
+        "weapons": [
+          "duetPick",
+          "duetPick"
+        ],
+        "pngSha256": "aa8fb663decfd85c16a0c458efcd4cba0cf24740ab3e661d25577fb765b883f9"
+      },
+      {
+        "label": "Café stage · Conductor cue",
+        "slot": "special_shot",
+        "move": "cafeStage",
+        "tick": 499,
+        "actionFrame": 17,
+        "weapons": [
+          "cafeStage"
+        ],
+        "pngSha256": "9d7a558dbc9f6c522579886bfc85675752dea9676c051b4cc9ca11fadce3a286"
+      },
+      {
+        "label": "Café stage · Countdown",
+        "slot": "special_shot",
+        "move": "cafeStage",
+        "tick": 528,
+        "actionFrame": 46,
+        "weapons": [
+          "cafeStage"
+        ],
+        "pngSha256": "1a3c2311206c3a09443da21ecaa9ec1c527f171a9a81723e27f7100d8c080dbc"
+      },
+      {
+        "label": "Café stage · Second downbeat",
+        "move": null,
+        "tick": 595,
+        "actionFrame": null,
+        "weapons": [
+          "cafeStage"
+        ],
+        "pngSha256": "3bda5ae1c416ec1983350471da27b3b0deba2d3b4f4b48f214c6e4d22e15240a"
+      },
+      {
+        "label": "Resonance dome · Power chord",
+        "slot": "special_melee",
+        "move": "resonanceDome",
+        "tick": 754,
+        "actionFrame": 14,
+        "weapons": [
+          "resonanceDome"
+        ],
+        "pngSha256": "72d9ff49d804d332be7e7c35548377ffb741a00e7631160f80d4d7e569aa3e94"
+      },
+      {
+        "label": "滑音回旋 · Glissando spin",
+        "slot": "special_melee",
+        "move": "glissandoSpin",
+        "tick": 1253,
+        "actionFrame": 23,
+        "weapons": [
+          "bolt",
+          "bolt",
+          "bolt"
+        ],
+        "bolts": 3,
+        "pngSha256": "6cf33d09ee1c6b677fbefaac60a062f76a895735600a1518ded7202d6a6f97dd"
+      },
+      {
+        "label": "Power slide · Resonant cone",
+        "slot": "special_melee",
+        "move": "powerSlideStrum",
+        "tick": 1731,
+        "actionFrame": 9,
+        "weapons": [],
+        "pngSha256": "47777f7525c297feac539819184ccad7ea6973d138bbcb0520733517d92a97f5"
+      },
+      {
+        "label": "Power slide · Launch",
+        "slot": "special_melee",
+        "move": "powerSlideStrum",
+        "tick": 1745,
+        "actionFrame": 20,
+        "weapons": [],
+        "mode": "clashCloseup",
+        "beat": 0,
+        "cameraOwner": 0,
+        "confirmed": true,
+        "frustum": {
+          "vertices": 39179,
+          "outside": 0,
+          "maxXY": 0.5743456052017955
+        },
+        "rollDeg": -0.96918102315369,
+        "targetFrustum": {
+          "vertices": 39179,
+          "outside": 0,
+          "maxXY": 0.3848257799888345
+        },
+        "pngSha256": "99afae89046259bb45945f2b9597aaa7902af135f3306a430c13399a9600294d"
+      },
+      {
+        "label": "Backswing · Five-line staff",
+        "slot": "melee_2",
+        "move": "staffSpin",
+        "tick": 1884,
+        "actionFrame": 13,
+        "weapons": [],
+        "pngSha256": "1a8d2a12bc7bf5bce8b5aafbc01fe480138caa9ac2b2f1e796cefe034d31ecc0"
+      },
+      {
+        "label": "Final chord · Jump smash",
+        "slot": "melee_3",
+        "move": "chordSmash",
+        "tick": 1920,
+        "actionFrame": 21,
+        "weapons": [],
+        "mode": "clashCloseup",
+        "beat": 0,
+        "cameraOwner": 0,
+        "confirmed": true,
+        "frustum": {
+          "vertices": 39179,
+          "outside": 0,
+          "maxXY": 0.44906136332230967
+        },
+        "rollDeg": -0.96918102315369,
+        "targetFrustum": {
+          "vertices": 39179,
+          "outside": 0,
+          "maxXY": 0.7435622155000053
+        },
+        "pngSha256": "5139a660d6d57288461cf5d07b7f9d6ded9b55d9340c5e9922ddc42c46d66102"
+      },
+      {
+        "label": "Final chord · Staves and notes",
+        "slot": "melee_3",
+        "move": "chordSmash",
+        "tick": 1933,
+        "actionFrame": 27,
+        "weapons": [],
+        "pngSha256": "e945ed630d7c929c4d6bbde882cfcdd5c85b5fc7eeb5c156831ae3bd77419fe0"
+      },
+      {
+        "label": "Syncopation · Rising chord",
+        "slot": "melee_2",
+        "move": "risingChord",
+        "tick": 2095,
+        "actionFrame": 17,
+        "weapons": [],
+        "pngSha256": "08c4cdf60600afc92ff10ac0fd030ff668aca023fb4acc66dc468b3ba7fefc2f"
+      },
+      {
+        "label": "Directional strum · Staff slash",
+        "slot": "melee",
+        "move": "melee",
+        "tick": 2205,
+        "actionFrame": 12,
+        "weapons": [],
+        "pngSha256": "599846fffc8e15f66ea5d5d5b36a7d879cc75529f86e83d0606a9887d76cde3f"
+      },
+      {
+        "label": "Third harmonic · Confirmed contact",
+        "slot": "melee_3",
+        "move": "melee_3",
+        "tick": 2376,
+        "actionFrame": 15,
+        "weapons": [],
+        "mode": "clashCloseup",
+        "beat": 0,
+        "cameraOwner": 0,
+        "confirmed": true,
+        "frustum": {
+          "vertices": 65133,
+          "outside": 0,
+          "maxXY": 0.7151079201573342
+        },
+        "rollDeg": -1.0554444785583714,
+        "pngSha256": "3af56cba2c142ce00a60bf5117af140ba0cc77c690e92bc5f75b1b8ff2cee316"
+      },
+      {
+        "label": "Encore Ⅰ · Power chord",
+        "slot": "special_melee",
+        "move": "resonanceDome",
+        "tick": 2515,
+        "actionFrame": 14,
+        "weapons": [
+          "resonanceDome"
+        ],
+        "mode": "finisherCutin",
+        "beat": 1,
+        "cameraOwner": 0,
+        "confirmed": true,
+        "frustum": {
+          "vertices": 39179,
+          "outside": 0,
+          "maxXY": 0.6325897615033615
+        },
+        "rollDeg": -0.8480333952594786,
+        "pngSha256": "96feba5b6b30b311f34d065fb73b94b6eb64cb964f8318710afd216052f09591"
+      },
+      {
+        "label": "Encore Ⅱ · Electric stage",
+        "slot": "special_shot",
+        "move": "cafeStage",
+        "tick": 2545,
+        "actionFrame": 22,
+        "weapons": [
+          "cafeStage"
+        ],
+        "mode": "finisherCutin",
+        "beat": 2,
+        "cameraOwner": 0,
+        "confirmed": true,
+        "frustum": {
+          "vertices": 39179,
+          "outside": 0,
+          "maxXY": 0.6634228400654313
+        },
+        "rollDeg": 0.07008489572363666,
+        "pngSha256": "3b6d8d5afda05deeed8c8d10da79794cd7f3240a93698c70f6197f22a363c61c"
+      }
+    ],
+    "suzuneResources": [
+      {
+        "geometries": 92,
+        "textures": 16,
+        "programs": 41
+      },
+      {
+        "geometries": 92,
+        "textures": 16,
+        "programs": 41
+      },
+      {
+        "geometries": 92,
+        "textures": 16,
+        "programs": 41
+      }
+    ],
+    "legacyAuraMotes": 6,
+    "webglErrors": 0,
+    "webglErrorCodes": [],
+    "shaderErrors": 0,
+    "failedPrograms": 0,
+    "programs": 41,
+    "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "consoleErrors": 0,
+    "pageErrors": 0
+  },
+  "sheet": {
+    "path": "media/exvs2-k7-sheet.webp",
+    "width": 1560,
+    "height": 2540,
+    "tileSize": [
+      512,
+      320
+    ]
+  }
+}

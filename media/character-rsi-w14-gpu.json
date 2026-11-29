@@ -1,0 +1,786 @@
+{
+  "chrome": "157.0.8103.79",
+  "timingUnits": "ms",
+  "drawCounts": "median per measured frame across all seats and passes",
+  "benchmarks": {},
+  "showcases": [
+    {
+      "form": "yura",
+      "stage": "cloud_harvest",
+      "tiles": [
+        {
+          "label": "Stance",
+          "slot": null,
+          "move": null,
+          "tick": 10,
+          "actionFrame": null,
+          "weapons": [],
+          "crystalBlades": 4,
+          "pngSha256": "a78388cb4733081e2132d68d95d310bad1acd08f7f4cb1f6c42de803f9292adc"
+        },
+        {
+          "label": "Moon Claw · sleeve crescent",
+          "slot": "main_shot",
+          "move": "main_shot",
+          "tick": 56,
+          "actionFrame": 14,
+          "weapons": [
+            "bolt"
+          ],
+          "lens": "studio",
+          "projectile": "lunar_claw",
+          "age": 6,
+          "pngSha256": "5a37de8f96fbb59b7b703aa62aea7c395943ae683bdac683257f0c915ac3e369"
+        },
+        {
+          "label": "Moon Pair · interlocked throw",
+          "slot": "charge_shot",
+          "move": "charge_shot",
+          "tick": 288,
+          "actionFrame": 21,
+          "weapons": [
+            "bolt",
+            "bolt"
+          ],
+          "lens": "studio",
+          "projectile": "lunar_pair",
+          "age": 6,
+          "pngSha256": "749b0d14be32a141388c08e9530b07ccd9fab0aaba6dd96a4fbe881b05d6f203"
+        },
+        {
+          "label": "Crescent Guard · four petals",
+          "slot": "sub_shot",
+          "move": "crescentGuard",
+          "tick": 444,
+          "actionFrame": 9,
+          "weapons": [],
+          "lens": "studio",
+          "pngSha256": "d0272c9e6d87430bee855357fefd37e406bb1837b9b9e1c4c20fdc5c2dd5939a"
+        },
+        {
+          "label": "Crescent Guard · bolt absorption",
+          "slot": "sub_shot",
+          "move": "crescentGuard",
+          "tick": 456,
+          "actionFrame": 21,
+          "weapons": [],
+          "lens": "action",
+          "mode": "parrySnap",
+          "beat": 0,
+          "cameraOwner": 0,
+          "confirmed": false,
+          "frustum": {
+            "vertices": 406820,
+            "outside": 0,
+            "maxXY": 0.6326959149916039
+          },
+          "wardAge": 4,
+          "pngSha256": "215dfc0f70b63988f824ac42d91c9c9aeb392772b3bed94f6adc5a34dc30b6cd"
+        },
+        {
+          "label": "月环瞬护 · Lunar Ward Pulse",
+          "slot": "sub_shot",
+          "move": "crescentGuard",
+          "tick": 647,
+          "actionFrame": 8,
+          "weapons": [],
+          "lens": "studio",
+          "branch": "月环瞬护",
+          "radius": 3.4,
+          "retreat": -1.0998250728862975,
+          "pngSha256": "1fa2a4e5e112273d7bd95099fa743163d968fb22a536f69853098c6e5bab70c3"
+        },
+        {
+          "label": "Moon Vault · apex",
+          "slot": "special_shot",
+          "move": "moonVault",
+          "tick": 778,
+          "actionFrame": 16,
+          "weapons": [],
+          "lens": "studio",
+          "pngSha256": "c89250f6f4d21f84a7104430ca15f0b3a3cb8547ececec0b56bb4dd0a40aaaa7"
+        },
+        {
+          "label": "Moon Pass · bank 1",
+          "slot": "special_melee",
+          "move": "moonPass",
+          "tick": 791,
+          "actionFrame": 13,
+          "weapons": [],
+          "lens": "studio",
+          "corner": 1,
+          "phantom": true,
+          "pngSha256": "e5ab2583c064df920d2b9d5b3f3bda86340ae4e3e884a5806d74e04ce92189f6"
+        },
+        {
+          "label": "Moon Pass · bank 2",
+          "slot": "special_melee",
+          "move": "moonPass",
+          "tick": 799,
+          "actionFrame": 21,
+          "weapons": [],
+          "lens": "studio",
+          "corner": 2,
+          "phantom": true,
+          "pngSha256": "05056acd237d0fb9aa6e0cbcd452250370ca60b7a30f80758fdca1c22d7a3a51"
+        },
+        {
+          "label": "Moon Pass · bank 3",
+          "slot": "special_melee",
+          "move": "moonPass",
+          "tick": 806,
+          "actionFrame": 28,
+          "weapons": [],
+          "lens": "studio",
+          "corner": 3,
+          "phantom": true,
+          "pngSha256": "b8b12250d142b5943f06e4bc24991b0ec186508f85fdf541f9917c1dd2e23124"
+        },
+        {
+          "label": "Crossing · confirmed orbit",
+          "slot": "special_melee",
+          "move": "moonPass",
+          "tick": 815,
+          "actionFrame": 33,
+          "weapons": [],
+          "lens": "action",
+          "mode": "rushOrbit",
+          "beat": 0,
+          "cameraOwner": 0,
+          "confirmed": true,
+          "frustum": {
+            "vertices": 406820,
+            "outside": 0,
+            "maxXY": 0.5585647371433741
+          },
+          "pngSha256": "c55dc91a442e63f6f7c38c7c98afafe4c9434df8774a72cbefe072354bded02b"
+        },
+        {
+          "label": "Return · confirmed orbit",
+          "slot": "melee_2",
+          "move": "moonReturn",
+          "tick": 837,
+          "actionFrame": 10,
+          "weapons": [],
+          "lens": "action",
+          "mode": "rushOrbit",
+          "beat": 0,
+          "cameraOwner": 0,
+          "confirmed": true,
+          "frustum": {
+            "vertices": 406820,
+            "outside": 0,
+            "maxXY": 0.7923729116864597
+          },
+          "pngSha256": "cb938d957b0d6e67b6d0a890d9bca03e51eccdeba60dcf5178e9b22769cfaf4c"
+        },
+        {
+          "label": "Scissor finish · confirmed orbit",
+          "slot": "melee_3",
+          "move": "moonFinish",
+          "tick": 874,
+          "actionFrame": 15,
+          "weapons": [],
+          "lens": "action",
+          "mode": "rushOrbit",
+          "beat": 0,
+          "cameraOwner": 0,
+          "confirmed": true,
+          "frustum": {
+            "vertices": 406820,
+            "outside": 0,
+            "maxXY": 0.651659985127629
+          },
+          "pngSha256": "2321c5477895b0cd2089179792c2719e4d40ba9711bbc55a3c4f007bf3611004"
+        },
+        {
+          "label": "弦月回廊 Ⅰ · moon shield",
+          "slot": "sub_shot",
+          "move": "crescentGuard",
+          "tick": 1032,
+          "actionFrame": 5,
+          "weapons": [],
+          "lens": "action",
+          "mode": "finisherCutin",
+          "beat": 1,
+          "cameraOwner": 0,
+          "confirmed": false,
+          "frustum": {
+            "vertices": 406820,
+            "outside": 0,
+            "maxXY": 0.7002823860563916
+          },
+          "pngSha256": "7dbce1c9d94da7f91596670c47a3dd91e45a932276bf9acd37d2080176327044"
+        },
+        {
+          "label": "弦月回廊 Ⅱ · crossing blades",
+          "slot": "melee_2",
+          "move": "melee_2",
+          "tick": 1076,
+          "actionFrame": 10,
+          "weapons": [],
+          "lens": "action",
+          "mode": "finisherCutin",
+          "beat": 2,
+          "cameraOwner": 0,
+          "confirmed": true,
+          "frustum": {
+            "vertices": 406820,
+            "outside": 0,
+            "maxXY": 0.5595276295426661
+          },
+          "pngSha256": "8e0b81d53a461688c241a48aa4401bf7c5d823b04fa16e1ecc1b362b47809224"
+        }
+      ],
+      "yuraResources": [
+        {
+          "geometries": 55,
+          "textures": 14,
+          "programs": 37
+        },
+        {
+          "geometries": 55,
+          "textures": 14,
+          "programs": 37
+        },
+        {
+          "geometries": 55,
+          "textures": 14,
+          "programs": 37
+        }
+      ],
+      "webglErrors": 0,
+      "webglErrorCodes": [],
+      "shaderErrors": 0,
+      "failedPrograms": 0,
+      "programs": 37,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "consoleErrors": 0,
+      "pageErrors": 0
+    }
+  ],
+  "webgl1Showcases": [
+    {
+      "form": "yura",
+      "stage": "cloud_harvest",
+      "tiles": [
+        {
+          "label": "Stance",
+          "slot": null,
+          "move": null,
+          "tick": 10,
+          "actionFrame": null,
+          "weapons": [],
+          "crystalBlades": 4,
+          "pngSha256": "0bb14e452754022835fe385ad28546ed860fc5fb03ece6398376d17e5fe0a6c8"
+        },
+        {
+          "label": "Moon Claw · sleeve crescent",
+          "slot": "main_shot",
+          "move": "main_shot",
+          "tick": 56,
+          "actionFrame": 14,
+          "weapons": [
+            "bolt"
+          ],
+          "lens": "studio",
+          "projectile": "lunar_claw",
+          "age": 6,
+          "pngSha256": "0f4e0fe53b4407e76f127076be9ad6b270cbdc1741282e5cdb3c05f826e5f552"
+        },
+        {
+          "label": "Moon Pair · interlocked throw",
+          "slot": "charge_shot",
+          "move": "charge_shot",
+          "tick": 288,
+          "actionFrame": 21,
+          "weapons": [
+            "bolt",
+            "bolt"
+          ],
+          "lens": "studio",
+          "projectile": "lunar_pair",
+          "age": 6,
+          "pngSha256": "248613a5290f37310d3009eaf7bd18d5520c803f7d7772c8d4ac1e9895a1af0a"
+        },
+        {
+          "label": "Crescent Guard · four petals",
+          "slot": "sub_shot",
+          "move": "crescentGuard",
+          "tick": 444,
+          "actionFrame": 9,
+          "weapons": [],
+          "lens": "studio",
+          "pngSha256": "06b1cbe18f817a7e585887b75cbc84525ac3def03718deaa35e8c0ba1238d2ea"
+        },
+        {
+          "label": "Crescent Guard · bolt absorption",
+          "slot": "sub_shot",
+          "move": "crescentGuard",
+          "tick": 456,
+          "actionFrame": 21,
+          "weapons": [],
+          "lens": "action",
+          "mode": "parrySnap",
+          "beat": 0,
+          "cameraOwner": 0,
+          "confirmed": false,
+          "frustum": {
+            "vertices": 406820,
+            "outside": 0,
+            "maxXY": 0.6326959149916039
+          },
+          "wardAge": 4,
+          "pngSha256": "0fc171cdfea4506023a6732bcc6b83038390e49aedbf67ff701855943d0c49ef"
+        },
+        {
+          "label": "月环瞬护 · Lunar Ward Pulse",
+          "slot": "sub_shot",
+          "move": "crescentGuard",
+          "tick": 647,
+          "actionFrame": 8,
+          "weapons": [],
+          "lens": "studio",
+          "branch": "月环瞬护",
+          "radius": 3.4,
+          "retreat": -1.0998250728862975,
+          "pngSha256": "9881841f37d5dfa9b514cca703045239953b3b3d834adfbfd469b99b71e0dfbc"
+        },
+        {
+          "label": "Moon Vault · apex",
+          "slot": "special_shot",
+          "move": "moonVault",
+          "tick": 778,
+          "actionFrame": 16,
+          "weapons": [],
+          "lens": "studio",
+          "pngSha256": "34fe3c1e08aaa284aa687cf45e1d4493a9be01dd9a558c8c5e1502390940b66c"
+        },
+        {
+          "label": "Moon Pass · bank 1",
+          "slot": "special_melee",
+          "move": "moonPass",
+          "tick": 791,
+          "actionFrame": 13,
+          "weapons": [],
+          "lens": "studio",
+          "corner": 1,
+          "phantom": true,
+          "pngSha256": "87e63f428db4b8f0fa9ae76bb95582a26dfbcee187c404c40047d7622d76fc2e"
+        },
+        {
+          "label": "Moon Pass · bank 2",
+          "slot": "special_melee",
+          "move": "moonPass",
+          "tick": 799,
+          "actionFrame": 21,
+          "weapons": [],
+          "lens": "studio",
+          "corner": 2,
+          "phantom": true,
+          "pngSha256": "ef7fdb0f9ced400b0b5490d58d11f23c260ec9d15ea6317658ae6773b8d316f5"
+        },
+        {
+          "label": "Moon Pass · bank 3",
+          "slot": "special_melee",
+          "move": "moonPass",
+          "tick": 806,
+          "actionFrame": 28,
+          "weapons": [],
+          "lens": "studio",
+          "corner": 3,
+          "phantom": true,
+          "pngSha256": "38589708d54104adca38c125b1f794b77f1dc7ae59410147922f6b60138dc9b1"
+        },
+        {
+          "label": "Crossing · confirmed orbit",
+          "slot": "special_melee",
+          "move": "moonPass",
+          "tick": 815,
+          "actionFrame": 33,
+          "weapons": [],
+          "lens": "action",
+          "mode": "rushOrbit",
+          "beat": 0,
+          "cameraOwner": 0,
+          "confirmed": true,
+          "frustum": {
+            "vertices": 406820,
+            "outside": 0,
+            "maxXY": 0.5585647371433741
+          },
+          "pngSha256": "0788951238a4c64c0290953cbfa1d62388bf3dd65eabebe2e4759a3bcd5bc22f"
+        },
+        {
+          "label": "Return · confirmed orbit",
+          "slot": "melee_2",
+          "move": "moonReturn",
+          "tick": 837,
+          "actionFrame": 10,
+          "weapons": [],
+          "lens": "action",
+          "mode": "rushOrbit",
+          "beat": 0,
+          "cameraOwner": 0,
+          "confirmed": true,
+          "frustum": {
+            "vertices": 406820,
+            "outside": 0,
+            "maxXY": 0.7923729116864597
+          },
+          "pngSha256": "e89086b1443301492f6d4069cc00e120042a8677636a5daff5520da89cb72377"
+        },
+        {
+          "label": "Scissor finish · confirmed orbit",
+          "slot": "melee_3",
+          "move": "moonFinish",
+          "tick": 874,
+          "actionFrame": 15,
+          "weapons": [],
+          "lens": "action",
+          "mode": "rushOrbit",
+          "beat": 0,
+          "cameraOwner": 0,
+          "confirmed": true,
+          "frustum": {
+            "vertices": 406820,
+            "outside": 0,
+            "maxXY": 0.651659985127629
+          },
+          "pngSha256": "269b3aa53e1d3bbd9286ea5517b0f004bfc62d5bda16140f7a09c724ace19023"
+        },
+        {
+          "label": "弦月回廊 Ⅰ · moon shield",
+          "slot": "sub_shot",
+          "move": "crescentGuard",
+          "tick": 1032,
+          "actionFrame": 5,
+          "weapons": [],
+          "lens": "action",
+          "mode": "finisherCutin",
+          "beat": 1,
+          "cameraOwner": 0,
+          "confirmed": false,
+          "frustum": {
+            "vertices": 406820,
+            "outside": 0,
+            "maxXY": 0.7002823860563916
+          },
+          "pngSha256": "fe2c961b4b077665414d1ea745aaf1608fc3e1280044c3d824376c30f87753c2"
+        },
+        {
+          "label": "弦月回廊 Ⅱ · crossing blades",
+          "slot": "melee_2",
+          "move": "melee_2",
+          "tick": 1076,
+          "actionFrame": 10,
+          "weapons": [],
+          "lens": "action",
+          "mode": "finisherCutin",
+          "beat": 2,
+          "cameraOwner": 0,
+          "confirmed": true,
+          "frustum": {
+            "vertices": 406820,
+            "outside": 0,
+            "maxXY": 0.5595276295426661
+          },
+          "pngSha256": "9edb23748230634113e481a48535bfdf94f9cdce02652b7a9b43b56e18b0f993"
+        }
+      ],
+      "yuraResources": [
+        {
+          "geometries": 53,
+          "textures": 10,
+          "programs": 33
+        },
+        {
+          "geometries": 53,
+          "textures": 10,
+          "programs": 33
+        },
+        {
+          "geometries": 53,
+          "textures": 10,
+          "programs": 33
+        }
+      ],
+      "legacyAuraMotes": 6,
+      "webglErrors": 0,
+      "webglErrorCodes": [],
+      "shaderErrors": 0,
+      "failedPrograms": 0,
+      "programs": 33,
+      "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "consoleErrors": 0,
+      "pageErrors": 0
+    }
+  ],
+  "webgl1": {
+    "form": "yura",
+    "stage": "cloud_harvest",
+    "tiles": [
+      {
+        "label": "Stance",
+        "slot": null,
+        "move": null,
+        "tick": 10,
+        "actionFrame": null,
+        "weapons": [],
+        "crystalBlades": 4,
+        "pngSha256": "0bb14e452754022835fe385ad28546ed860fc5fb03ece6398376d17e5fe0a6c8"
+      },
+      {
+        "label": "Moon Claw · sleeve crescent",
+        "slot": "main_shot",
+        "move": "main_shot",
+        "tick": 56,
+        "actionFrame": 14,
+        "weapons": [
+          "bolt"
+        ],
+        "lens": "studio",
+        "projectile": "lunar_claw",
+        "age": 6,
+        "pngSha256": "0f4e0fe53b4407e76f127076be9ad6b270cbdc1741282e5cdb3c05f826e5f552"
+      },
+      {
+        "label": "Moon Pair · interlocked throw",
+        "slot": "charge_shot",
+        "move": "charge_shot",
+        "tick": 288,
+        "actionFrame": 21,
+        "weapons": [
+          "bolt",
+          "bolt"
+        ],
+        "lens": "studio",
+        "projectile": "lunar_pair",
+        "age": 6,
+        "pngSha256": "248613a5290f37310d3009eaf7bd18d5520c803f7d7772c8d4ac1e9895a1af0a"
+      },
+      {
+        "label": "Crescent Guard · four petals",
+        "slot": "sub_shot",
+        "move": "crescentGuard",
+        "tick": 444,
+        "actionFrame": 9,
+        "weapons": [],
+        "lens": "studio",
+        "pngSha256": "06b1cbe18f817a7e585887b75cbc84525ac3def03718deaa35e8c0ba1238d2ea"
+      },
+      {
+        "label": "Crescent Guard · bolt absorption",
+        "slot": "sub_shot",
+        "move": "crescentGuard",
+        "tick": 456,
+        "actionFrame": 21,
+        "weapons": [],
+        "lens": "action",
+        "mode": "parrySnap",
+        "beat": 0,
+        "cameraOwner": 0,
+        "confirmed": false,
+        "frustum": {
+          "vertices": 406820,
+          "outside": 0,
+          "maxXY": 0.6326959149916039
+        },
+        "wardAge": 4,
+        "pngSha256": "0fc171cdfea4506023a6732bcc6b83038390e49aedbf67ff701855943d0c49ef"
+      },
+      {
+        "label": "月环瞬护 · Lunar Ward Pulse",
+        "slot": "sub_shot",
+        "move": "crescentGuard",
+        "tick": 647,
+        "actionFrame": 8,
+        "weapons": [],
+        "lens": "studio",
+        "branch": "月环瞬护",
+        "radius": 3.4,
+        "retreat": -1.0998250728862975,
+        "pngSha256": "9881841f37d5dfa9b514cca703045239953b3b3d834adfbfd469b99b71e0dfbc"
+      },
+      {
+        "label": "Moon Vault · apex",
+        "slot": "special_shot",
+        "move": "moonVault",
+        "tick": 778,
+        "actionFrame": 16,
+        "weapons": [],
+        "lens": "studio",
+        "pngSha256": "34fe3c1e08aaa284aa687cf45e1d4493a9be01dd9a558c8c5e1502390940b66c"
+      },
+      {
+        "label": "Moon Pass · bank 1",
+        "slot": "special_melee",
+        "move": "moonPass",
+        "tick": 791,
+        "actionFrame": 13,
+        "weapons": [],
+        "lens": "studio",
+        "corner": 1,
+        "phantom": true,
+        "pngSha256": "87e63f428db4b8f0fa9ae76bb95582a26dfbcee187c404c40047d7622d76fc2e"
+      },
+      {
+        "label": "Moon Pass · bank 2",
+        "slot": "special_melee",
+        "move": "moonPass",
+        "tick": 799,
+        "actionFrame": 21,
+        "weapons": [],
+        "lens": "studio",
+        "corner": 2,
+        "phantom": true,
+        "pngSha256": "ef7fdb0f9ced400b0b5490d58d11f23c260ec9d15ea6317658ae6773b8d316f5"
+      },
+      {
+        "label": "Moon Pass · bank 3",
+        "slot": "special_melee",
+        "move": "moonPass",
+        "tick": 806,
+        "actionFrame": 28,
+        "weapons": [],
+        "lens": "studio",
+        "corner": 3,
+        "phantom": true,
+        "pngSha256": "38589708d54104adca38c125b1f794b77f1dc7ae59410147922f6b60138dc9b1"
+      },
+      {
+        "label": "Crossing · confirmed orbit",
+        "slot": "special_melee",
+        "move": "moonPass",
+        "tick": 815,
+        "actionFrame": 33,
+        "weapons": [],
+        "lens": "action",
+        "mode": "rushOrbit",
+        "beat": 0,
+        "cameraOwner": 0,
+        "confirmed": true,
+        "frustum": {
+          "vertices": 406820,
+          "outside": 0,
+          "maxXY": 0.5585647371433741
+        },
+        "pngSha256": "0788951238a4c64c0290953cbfa1d62388bf3dd65eabebe2e4759a3bcd5bc22f"
+      },
+      {
+        "label": "Return · confirmed orbit",
+        "slot": "melee_2",
+        "move": "moonReturn",
+        "tick": 837,
+        "actionFrame": 10,
+        "weapons": [],
+        "lens": "action",
+        "mode": "rushOrbit",
+        "beat": 0,
+        "cameraOwner": 0,
+        "confirmed": true,
+        "frustum": {
+          "vertices": 406820,
+          "outside": 0,
+          "maxXY": 0.7923729116864597
+        },
+        "pngSha256": "e89086b1443301492f6d4069cc00e120042a8677636a5daff5520da89cb72377"
+      },
+      {
+        "label": "Scissor finish · confirmed orbit",
+        "slot": "melee_3",
+        "move": "moonFinish",
+        "tick": 874,
+        "actionFrame": 15,
+        "weapons": [],
+        "lens": "action",
+        "mode": "rushOrbit",
+        "beat": 0,
+        "cameraOwner": 0,
+        "confirmed": true,
+        "frustum": {
+          "vertices": 406820,
+          "outside": 0,
+          "maxXY": 0.651659985127629
+        },
+        "pngSha256": "269b3aa53e1d3bbd9286ea5517b0f004bfc62d5bda16140f7a09c724ace19023"
+      },
+      {
+        "label": "弦月回廊 Ⅰ · moon shield",
+        "slot": "sub_shot",
+        "move": "crescentGuard",
+        "tick": 1032,
+        "actionFrame": 5,
+        "weapons": [],
+        "lens": "action",
+        "mode": "finisherCutin",
+        "beat": 1,
+        "cameraOwner": 0,
+        "confirmed": false,
+        "frustum": {
+          "vertices": 406820,
+          "outside": 0,
+          "maxXY": 0.7002823860563916
+        },
+        "pngSha256": "fe2c961b4b077665414d1ea745aaf1608fc3e1280044c3d824376c30f87753c2"
+      },
+      {
+        "label": "弦月回廊 Ⅱ · crossing blades",
+        "slot": "melee_2",
+        "move": "melee_2",
+        "tick": 1076,
+        "actionFrame": 10,
+        "weapons": [],
+        "lens": "action",
+        "mode": "finisherCutin",
+        "beat": 2,
+        "cameraOwner": 0,
+        "confirmed": true,
+        "frustum": {
+          "vertices": 406820,
+          "outside": 0,
+          "maxXY": 0.5595276295426661
+        },
+        "pngSha256": "9edb23748230634113e481a48535bfdf94f9cdce02652b7a9b43b56e18b0f993"
+      }
+    ],
+    "yuraResources": [
+      {
+        "geometries": 53,
+        "textures": 10,
+        "programs": 33
+      },
+      {
+        "geometries": 53,
+        "textures": 10,
+        "programs": 33
+      },
+      {
+        "geometries": 53,
+        "textures": 10,
+        "programs": 33
+      }
+    ],
+    "legacyAuraMotes": 6,
+    "webglErrors": 0,
+    "webglErrorCodes": [],
+    "shaderErrors": 0,
+    "failedPrograms": 0,
+    "programs": 33,
+    "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "consoleErrors": 0,
+    "pageErrors": 0
+  },
+  "sheet": {
+    "path": "media/character-rsi-w14-sheet.webp",
+    "width": 1560,
+    "height": 1816,
+    "tileSize": [
+      512,
+      320
+    ]
+  }
+}

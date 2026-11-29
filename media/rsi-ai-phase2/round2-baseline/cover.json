@@ -1,0 +1,4430 @@
+[
+  {
+    "id": "tidal_lock",
+    "index": 0,
+    "axis": "x",
+    "sign": -1,
+    "open": 70,
+    "attack": 83
+  },
+  {
+    "id": "tidal_lock",
+    "index": 0,
+    "axis": "z",
+    "sign": -1,
+    "open": 37,
+    "attack": 52
+  },
+  {
+    "id": "tidal_lock",
+    "index": 0,
+    "axis": "x",
+    "sign": 1,
+    "open": 70,
+    "attack": 83
+  },
+  {
+    "id": "tidal_lock",
+    "index": 0,
+    "axis": "z",
+    "sign": 1,
+    "open": 37,
+    "attack": 52
+  },
+  {
+    "id": "tidal_lock",
+    "index": 1,
+    "axis": "x",
+    "sign": -1,
+    "open": 70,
+    "attack": 83
+  },
+  {
+    "id": "tidal_lock",
+    "index": 1,
+    "axis": "z",
+    "sign": -1,
+    "open": 37,
+    "attack": 52
+  },
+  {
+    "id": "tidal_lock",
+    "index": 1,
+    "axis": "x",
+    "sign": 1,
+    "open": 70,
+    "attack": 83
+  },
+  {
+    "id": "tidal_lock",
+    "index": 1,
+    "axis": "z",
+    "sign": 1,
+    "open": 37,
+    "attack": 52
+  },
+  {
+    "id": "tidal_lock",
+    "index": 2,
+    "axis": "x",
+    "sign": -1,
+    "open": 25,
+    "attack": 35
+  },
+  {
+    "id": "tidal_lock",
+    "index": 2,
+    "axis": "z",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "tidal_lock",
+    "index": 2,
+    "axis": "x",
+    "sign": 1,
+    "open": 25,
+    "attack": 35
+  },
+  {
+    "id": "tidal_lock",
+    "index": 2,
+    "axis": "z",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "tidal_lock",
+    "index": 3,
+    "axis": "x",
+    "sign": -1,
+    "open": 25,
+    "attack": 35
+  },
+  {
+    "id": "tidal_lock",
+    "index": 3,
+    "axis": "z",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "tidal_lock",
+    "index": 3,
+    "axis": "x",
+    "sign": 1,
+    "open": 25,
+    "attack": 35
+  },
+  {
+    "id": "tidal_lock",
+    "index": 3,
+    "axis": "z",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "tidal_lock",
+    "index": 4,
+    "axis": "x",
+    "sign": -1,
+    "open": 93,
+    "attack": 103
+  },
+  {
+    "id": "tidal_lock",
+    "index": 4,
+    "axis": "z",
+    "sign": -1,
+    "open": 95,
+    "attack": 105
+  },
+  {
+    "id": "tidal_lock",
+    "index": 4,
+    "axis": "x",
+    "sign": 1,
+    "open": 93,
+    "attack": 103
+  },
+  {
+    "id": "tidal_lock",
+    "index": 4,
+    "axis": "z",
+    "sign": 1,
+    "open": 95,
+    "attack": 105
+  },
+  {
+    "id": "tidal_lock",
+    "index": 5,
+    "axis": "x",
+    "sign": -1,
+    "open": 93,
+    "attack": 103
+  },
+  {
+    "id": "tidal_lock",
+    "index": 5,
+    "axis": "z",
+    "sign": -1,
+    "open": 95,
+    "attack": 105
+  },
+  {
+    "id": "tidal_lock",
+    "index": 5,
+    "axis": "x",
+    "sign": 1,
+    "open": 93,
+    "attack": 103
+  },
+  {
+    "id": "tidal_lock",
+    "index": 5,
+    "axis": "z",
+    "sign": 1,
+    "open": 95,
+    "attack": 105
+  },
+  {
+    "id": "tidal_lock",
+    "index": 6,
+    "axis": "x",
+    "sign": -1,
+    "open": 99,
+    "attack": 109
+  },
+  {
+    "id": "tidal_lock",
+    "index": 6,
+    "axis": "z",
+    "sign": -1,
+    "open": 97,
+    "attack": 107
+  },
+  {
+    "id": "tidal_lock",
+    "index": 6,
+    "axis": "x",
+    "sign": 1,
+    "open": 99,
+    "attack": 109
+  },
+  {
+    "id": "tidal_lock",
+    "index": 6,
+    "axis": "z",
+    "sign": 1,
+    "open": 97,
+    "attack": 107
+  },
+  {
+    "id": "tidal_lock",
+    "index": 7,
+    "axis": "x",
+    "sign": -1,
+    "open": 99,
+    "attack": 109
+  },
+  {
+    "id": "tidal_lock",
+    "index": 7,
+    "axis": "z",
+    "sign": -1,
+    "open": 97,
+    "attack": 107
+  },
+  {
+    "id": "tidal_lock",
+    "index": 7,
+    "axis": "x",
+    "sign": 1,
+    "open": 99,
+    "attack": 109
+  },
+  {
+    "id": "tidal_lock",
+    "index": 7,
+    "axis": "z",
+    "sign": 1,
+    "open": 97,
+    "attack": 107
+  },
+  {
+    "id": "tidal_lock",
+    "index": 8,
+    "axis": "x",
+    "sign": -1,
+    "open": 92,
+    "attack": 102
+  },
+  {
+    "id": "tidal_lock",
+    "index": 8,
+    "axis": "z",
+    "sign": -1,
+    "open": 32,
+    "attack": 42
+  },
+  {
+    "id": "tidal_lock",
+    "index": 8,
+    "axis": "x",
+    "sign": 1,
+    "open": 93,
+    "attack": 103
+  },
+  {
+    "id": "tidal_lock",
+    "index": 8,
+    "axis": "z",
+    "sign": 1,
+    "open": 32,
+    "attack": 42
+  },
+  {
+    "id": "tidal_lock",
+    "index": 9,
+    "axis": "x",
+    "sign": -1,
+    "open": 93,
+    "attack": 103
+  },
+  {
+    "id": "tidal_lock",
+    "index": 9,
+    "axis": "z",
+    "sign": -1,
+    "open": 32,
+    "attack": 42
+  },
+  {
+    "id": "tidal_lock",
+    "index": 9,
+    "axis": "x",
+    "sign": 1,
+    "open": 92,
+    "attack": 102
+  },
+  {
+    "id": "tidal_lock",
+    "index": 9,
+    "axis": "z",
+    "sign": 1,
+    "open": 32,
+    "attack": 42
+  },
+  {
+    "id": "tidal_lock",
+    "index": 10,
+    "axis": "x",
+    "sign": -1,
+    "open": 72,
+    "attack": 82
+  },
+  {
+    "id": "tidal_lock",
+    "index": 10,
+    "axis": "z",
+    "sign": -1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "tidal_lock",
+    "index": 10,
+    "axis": "x",
+    "sign": 1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "tidal_lock",
+    "index": 10,
+    "axis": "z",
+    "sign": 1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "tidal_lock",
+    "index": 11,
+    "axis": "x",
+    "sign": -1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "tidal_lock",
+    "index": 11,
+    "axis": "z",
+    "sign": -1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "tidal_lock",
+    "index": 11,
+    "axis": "x",
+    "sign": 1,
+    "open": 72,
+    "attack": 82
+  },
+  {
+    "id": "tidal_lock",
+    "index": 11,
+    "axis": "z",
+    "sign": 1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "tidal_lock",
+    "index": 12,
+    "axis": "x",
+    "sign": -1,
+    "open": 93,
+    "attack": 103
+  },
+  {
+    "id": "tidal_lock",
+    "index": 12,
+    "axis": "z",
+    "sign": -1,
+    "open": 34,
+    "attack": 44
+  },
+  {
+    "id": "tidal_lock",
+    "index": 12,
+    "axis": "x",
+    "sign": 1,
+    "open": 93,
+    "attack": 103
+  },
+  {
+    "id": "tidal_lock",
+    "index": 12,
+    "axis": "z",
+    "sign": 1,
+    "open": 34,
+    "attack": 44
+  },
+  {
+    "id": "tidal_lock",
+    "index": 13,
+    "axis": "x",
+    "sign": -1,
+    "open": 93,
+    "attack": 103
+  },
+  {
+    "id": "tidal_lock",
+    "index": 13,
+    "axis": "z",
+    "sign": -1,
+    "open": 34,
+    "attack": 44
+  },
+  {
+    "id": "tidal_lock",
+    "index": 13,
+    "axis": "x",
+    "sign": 1,
+    "open": 93,
+    "attack": 103
+  },
+  {
+    "id": "tidal_lock",
+    "index": 13,
+    "axis": "z",
+    "sign": 1,
+    "open": 34,
+    "attack": 44
+  },
+  {
+    "id": "tidal_lock",
+    "index": 14,
+    "axis": "x",
+    "sign": -1,
+    "open": 8,
+    "attack": 18
+  },
+  {
+    "id": "tidal_lock",
+    "index": 14,
+    "axis": "z",
+    "sign": -1,
+    "open": 10,
+    "attack": 20
+  },
+  {
+    "id": "tidal_lock",
+    "index": 14,
+    "axis": "x",
+    "sign": 1,
+    "open": 8,
+    "attack": 18
+  },
+  {
+    "id": "tidal_lock",
+    "index": 14,
+    "axis": "z",
+    "sign": 1,
+    "open": 10,
+    "attack": 20
+  },
+  {
+    "id": "tidal_lock",
+    "index": 15,
+    "axis": "x",
+    "sign": -1,
+    "open": 8,
+    "attack": 18
+  },
+  {
+    "id": "tidal_lock",
+    "index": 15,
+    "axis": "z",
+    "sign": -1,
+    "open": 10,
+    "attack": 20
+  },
+  {
+    "id": "tidal_lock",
+    "index": 15,
+    "axis": "x",
+    "sign": 1,
+    "open": 8,
+    "attack": 18
+  },
+  {
+    "id": "tidal_lock",
+    "index": 15,
+    "axis": "z",
+    "sign": 1,
+    "open": 10,
+    "attack": 20
+  },
+  {
+    "id": "tidal_lock",
+    "index": 16,
+    "axis": "x",
+    "sign": -1,
+    "skipped": "below chest line"
+  },
+  {
+    "id": "tidal_lock",
+    "index": 16,
+    "axis": "z",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "tidal_lock",
+    "index": 16,
+    "axis": "x",
+    "sign": 1,
+    "skipped": "below chest line"
+  },
+  {
+    "id": "tidal_lock",
+    "index": 16,
+    "axis": "z",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "tidal_lock",
+    "index": 17,
+    "axis": "x",
+    "sign": -1,
+    "skipped": "below chest line"
+  },
+  {
+    "id": "tidal_lock",
+    "index": 17,
+    "axis": "z",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "tidal_lock",
+    "index": 17,
+    "axis": "x",
+    "sign": 1,
+    "skipped": "below chest line"
+  },
+  {
+    "id": "tidal_lock",
+    "index": 17,
+    "axis": "z",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "solar_kiln",
+    "index": 0,
+    "axis": "x",
+    "sign": -1,
+    "open": 67,
+    "attack": 77
+  },
+  {
+    "id": "solar_kiln",
+    "index": 0,
+    "axis": "z",
+    "sign": -1,
+    "open": 66,
+    "attack": 76
+  },
+  {
+    "id": "solar_kiln",
+    "index": 0,
+    "axis": "x",
+    "sign": 1,
+    "open": 67,
+    "attack": 77
+  },
+  {
+    "id": "solar_kiln",
+    "index": 0,
+    "axis": "z",
+    "sign": 1,
+    "open": 66,
+    "attack": 76
+  },
+  {
+    "id": "solar_kiln",
+    "index": 1,
+    "axis": "x",
+    "sign": -1,
+    "open": 67,
+    "attack": 77
+  },
+  {
+    "id": "solar_kiln",
+    "index": 1,
+    "axis": "z",
+    "sign": -1,
+    "open": 66,
+    "attack": 76
+  },
+  {
+    "id": "solar_kiln",
+    "index": 1,
+    "axis": "x",
+    "sign": 1,
+    "open": 67,
+    "attack": 77
+  },
+  {
+    "id": "solar_kiln",
+    "index": 1,
+    "axis": "z",
+    "sign": 1,
+    "open": 66,
+    "attack": 76
+  },
+  {
+    "id": "solar_kiln",
+    "index": 2,
+    "axis": "x",
+    "sign": -1,
+    "open": 41,
+    "attack": 53
+  },
+  {
+    "id": "solar_kiln",
+    "index": 2,
+    "axis": "z",
+    "sign": -1,
+    "open": 26,
+    "attack": 36
+  },
+  {
+    "id": "solar_kiln",
+    "index": 2,
+    "axis": "x",
+    "sign": 1,
+    "open": 41,
+    "attack": 53
+  },
+  {
+    "id": "solar_kiln",
+    "index": 2,
+    "axis": "z",
+    "sign": 1,
+    "open": 26,
+    "attack": 36
+  },
+  {
+    "id": "solar_kiln",
+    "index": 3,
+    "axis": "x",
+    "sign": -1,
+    "open": 41,
+    "attack": 53
+  },
+  {
+    "id": "solar_kiln",
+    "index": 3,
+    "axis": "z",
+    "sign": -1,
+    "open": 26,
+    "attack": 36
+  },
+  {
+    "id": "solar_kiln",
+    "index": 3,
+    "axis": "x",
+    "sign": 1,
+    "open": 41,
+    "attack": 53
+  },
+  {
+    "id": "solar_kiln",
+    "index": 3,
+    "axis": "z",
+    "sign": 1,
+    "open": 26,
+    "attack": 36
+  },
+  {
+    "id": "solar_kiln",
+    "index": 4,
+    "axis": "x",
+    "sign": -1,
+    "open": 73,
+    "attack": 83
+  },
+  {
+    "id": "solar_kiln",
+    "index": 4,
+    "axis": "z",
+    "sign": -1,
+    "open": 39,
+    "attack": 53
+  },
+  {
+    "id": "solar_kiln",
+    "index": 4,
+    "axis": "x",
+    "sign": 1,
+    "open": 73,
+    "attack": 83
+  },
+  {
+    "id": "solar_kiln",
+    "index": 4,
+    "axis": "z",
+    "sign": 1,
+    "open": 39,
+    "attack": 53
+  },
+  {
+    "id": "solar_kiln",
+    "index": 5,
+    "axis": "x",
+    "sign": -1,
+    "open": 73,
+    "attack": 83
+  },
+  {
+    "id": "solar_kiln",
+    "index": 5,
+    "axis": "z",
+    "sign": -1,
+    "open": 39,
+    "attack": 53
+  },
+  {
+    "id": "solar_kiln",
+    "index": 5,
+    "axis": "x",
+    "sign": 1,
+    "open": 73,
+    "attack": 83
+  },
+  {
+    "id": "solar_kiln",
+    "index": 5,
+    "axis": "z",
+    "sign": 1,
+    "open": 39,
+    "attack": 53
+  },
+  {
+    "id": "solar_kiln",
+    "index": 6,
+    "axis": "x",
+    "sign": -1,
+    "open": 67,
+    "attack": 77
+  },
+  {
+    "id": "solar_kiln",
+    "index": 6,
+    "axis": "z",
+    "sign": -1,
+    "open": 68,
+    "attack": 78
+  },
+  {
+    "id": "solar_kiln",
+    "index": 6,
+    "axis": "x",
+    "sign": 1,
+    "open": 67,
+    "attack": 77
+  },
+  {
+    "id": "solar_kiln",
+    "index": 6,
+    "axis": "z",
+    "sign": 1,
+    "open": 68,
+    "attack": 78
+  },
+  {
+    "id": "solar_kiln",
+    "index": 7,
+    "axis": "x",
+    "sign": -1,
+    "open": 67,
+    "attack": 77
+  },
+  {
+    "id": "solar_kiln",
+    "index": 7,
+    "axis": "z",
+    "sign": -1,
+    "open": 68,
+    "attack": 78
+  },
+  {
+    "id": "solar_kiln",
+    "index": 7,
+    "axis": "x",
+    "sign": 1,
+    "open": 67,
+    "attack": 77
+  },
+  {
+    "id": "solar_kiln",
+    "index": 7,
+    "axis": "z",
+    "sign": 1,
+    "open": 68,
+    "attack": 78
+  },
+  {
+    "id": "solar_kiln",
+    "index": 8,
+    "axis": "x",
+    "sign": -1,
+    "open": 64,
+    "attack": 74
+  },
+  {
+    "id": "solar_kiln",
+    "index": 8,
+    "axis": "z",
+    "sign": -1,
+    "open": 41,
+    "attack": 53
+  },
+  {
+    "id": "solar_kiln",
+    "index": 8,
+    "axis": "x",
+    "sign": 1,
+    "open": 64,
+    "attack": 74
+  },
+  {
+    "id": "solar_kiln",
+    "index": 8,
+    "axis": "z",
+    "sign": 1,
+    "open": 41,
+    "attack": 53
+  },
+  {
+    "id": "solar_kiln",
+    "index": 9,
+    "axis": "x",
+    "sign": -1,
+    "open": 64,
+    "attack": 74
+  },
+  {
+    "id": "solar_kiln",
+    "index": 9,
+    "axis": "z",
+    "sign": -1,
+    "open": 41,
+    "attack": 53
+  },
+  {
+    "id": "solar_kiln",
+    "index": 9,
+    "axis": "x",
+    "sign": 1,
+    "open": 64,
+    "attack": 74
+  },
+  {
+    "id": "solar_kiln",
+    "index": 9,
+    "axis": "z",
+    "sign": 1,
+    "open": 41,
+    "attack": 53
+  },
+  {
+    "id": "solar_kiln",
+    "index": 10,
+    "axis": "x",
+    "sign": -1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "solar_kiln",
+    "index": 10,
+    "axis": "z",
+    "sign": -1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "solar_kiln",
+    "index": 10,
+    "axis": "x",
+    "sign": 1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "solar_kiln",
+    "index": 10,
+    "axis": "z",
+    "sign": 1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "solar_kiln",
+    "index": 11,
+    "axis": "x",
+    "sign": -1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "solar_kiln",
+    "index": 11,
+    "axis": "z",
+    "sign": -1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "solar_kiln",
+    "index": 11,
+    "axis": "x",
+    "sign": 1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "solar_kiln",
+    "index": 11,
+    "axis": "z",
+    "sign": 1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "solar_kiln",
+    "index": 12,
+    "axis": "x",
+    "sign": -1,
+    "open": 10,
+    "attack": 20
+  },
+  {
+    "id": "solar_kiln",
+    "index": 12,
+    "axis": "z",
+    "sign": -1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "solar_kiln",
+    "index": 12,
+    "axis": "x",
+    "sign": 1,
+    "open": 10,
+    "attack": 20
+  },
+  {
+    "id": "solar_kiln",
+    "index": 12,
+    "axis": "z",
+    "sign": 1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "solar_kiln",
+    "index": 13,
+    "axis": "x",
+    "sign": -1,
+    "open": 10,
+    "attack": 20
+  },
+  {
+    "id": "solar_kiln",
+    "index": 13,
+    "axis": "z",
+    "sign": -1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "solar_kiln",
+    "index": 13,
+    "axis": "x",
+    "sign": 1,
+    "open": 10,
+    "attack": 20
+  },
+  {
+    "id": "solar_kiln",
+    "index": 13,
+    "axis": "z",
+    "sign": 1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "solar_kiln",
+    "index": 14,
+    "axis": "x",
+    "sign": -1,
+    "open": 73,
+    "attack": 83
+  },
+  {
+    "id": "solar_kiln",
+    "index": 14,
+    "axis": "z",
+    "sign": -1,
+    "open": 38,
+    "attack": 53
+  },
+  {
+    "id": "solar_kiln",
+    "index": 14,
+    "axis": "x",
+    "sign": 1,
+    "open": 73,
+    "attack": 83
+  },
+  {
+    "id": "solar_kiln",
+    "index": 14,
+    "axis": "z",
+    "sign": 1,
+    "open": 38,
+    "attack": 53
+  },
+  {
+    "id": "solar_kiln",
+    "index": 15,
+    "axis": "x",
+    "sign": -1,
+    "open": 73,
+    "attack": 83
+  },
+  {
+    "id": "solar_kiln",
+    "index": 15,
+    "axis": "z",
+    "sign": -1,
+    "open": 38,
+    "attack": 53
+  },
+  {
+    "id": "solar_kiln",
+    "index": 15,
+    "axis": "x",
+    "sign": 1,
+    "open": 73,
+    "attack": 83
+  },
+  {
+    "id": "solar_kiln",
+    "index": 15,
+    "axis": "z",
+    "sign": 1,
+    "open": 38,
+    "attack": 53
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 0,
+    "axis": "x",
+    "sign": -1,
+    "open": 45,
+    "attack": 55
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 0,
+    "axis": "z",
+    "sign": -1,
+    "open": 35,
+    "attack": 45
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 0,
+    "axis": "x",
+    "sign": 1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 0,
+    "axis": "z",
+    "sign": 1,
+    "open": 35,
+    "attack": 45
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 1,
+    "axis": "x",
+    "sign": -1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 1,
+    "axis": "z",
+    "sign": -1,
+    "open": 35,
+    "attack": 45
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 1,
+    "axis": "x",
+    "sign": 1,
+    "open": 45,
+    "attack": 55
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 1,
+    "axis": "z",
+    "sign": 1,
+    "open": 35,
+    "attack": 45
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 2,
+    "axis": "x",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 2,
+    "axis": "z",
+    "sign": -1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 2,
+    "axis": "x",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 2,
+    "axis": "z",
+    "sign": 1,
+    "open": 72,
+    "attack": 82
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 3,
+    "axis": "x",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 3,
+    "axis": "z",
+    "sign": -1,
+    "open": 72,
+    "attack": 82
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 3,
+    "axis": "x",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 3,
+    "axis": "z",
+    "sign": 1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 4,
+    "axis": "x",
+    "sign": -1,
+    "open": 24,
+    "attack": 82
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 4,
+    "axis": "z",
+    "sign": -1,
+    "open": 11,
+    "attack": 21
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 4,
+    "axis": "x",
+    "sign": 1,
+    "open": 24,
+    "attack": 82
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 4,
+    "axis": "z",
+    "sign": 1,
+    "open": 11,
+    "attack": 21
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 5,
+    "axis": "x",
+    "sign": -1,
+    "open": 24,
+    "attack": 82
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 5,
+    "axis": "z",
+    "sign": -1,
+    "open": 11,
+    "attack": 21
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 5,
+    "axis": "x",
+    "sign": 1,
+    "open": 24,
+    "attack": 82
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 5,
+    "axis": "z",
+    "sign": 1,
+    "open": 11,
+    "attack": 21
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 6,
+    "axis": "x",
+    "sign": -1,
+    "open": 46,
+    "attack": 56
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 6,
+    "axis": "z",
+    "sign": -1,
+    "open": 74,
+    "attack": 100
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 6,
+    "axis": "x",
+    "sign": 1,
+    "open": 46,
+    "attack": 56
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 6,
+    "axis": "z",
+    "sign": 1,
+    "open": 70,
+    "attack": 80
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 7,
+    "axis": "x",
+    "sign": -1,
+    "open": 46,
+    "attack": 56
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 7,
+    "axis": "z",
+    "sign": -1,
+    "open": 70,
+    "attack": 80
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 7,
+    "axis": "x",
+    "sign": 1,
+    "open": 46,
+    "attack": 56
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 7,
+    "axis": "z",
+    "sign": 1,
+    "open": 74,
+    "attack": 100
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 8,
+    "axis": "x",
+    "sign": -1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 8,
+    "axis": "z",
+    "sign": -1,
+    "open": 41,
+    "attack": 53
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 8,
+    "axis": "x",
+    "sign": 1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 8,
+    "axis": "z",
+    "sign": 1,
+    "open": 41,
+    "attack": 53
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 9,
+    "axis": "x",
+    "sign": -1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 9,
+    "axis": "z",
+    "sign": -1,
+    "open": 41,
+    "attack": 53
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 9,
+    "axis": "x",
+    "sign": 1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 9,
+    "axis": "z",
+    "sign": 1,
+    "open": 41,
+    "attack": 53
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 10,
+    "axis": "x",
+    "sign": -1,
+    "open": 98,
+    "attack": 108
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 10,
+    "axis": "z",
+    "sign": -1,
+    "open": 97,
+    "attack": 107
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 10,
+    "axis": "x",
+    "sign": 1,
+    "open": 98,
+    "attack": 108
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 10,
+    "axis": "z",
+    "sign": 1,
+    "open": 97,
+    "attack": 107
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 11,
+    "axis": "x",
+    "sign": -1,
+    "open": 98,
+    "attack": 108
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 11,
+    "axis": "z",
+    "sign": -1,
+    "open": 97,
+    "attack": 107
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 11,
+    "axis": "x",
+    "sign": 1,
+    "open": 98,
+    "attack": 108
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 11,
+    "axis": "z",
+    "sign": 1,
+    "open": 97,
+    "attack": 107
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 12,
+    "axis": "x",
+    "sign": -1,
+    "open": 70,
+    "attack": 80
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 12,
+    "axis": "z",
+    "sign": -1,
+    "open": 38,
+    "attack": 53
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 12,
+    "axis": "x",
+    "sign": 1,
+    "open": 70,
+    "attack": 80
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 12,
+    "axis": "z",
+    "sign": 1,
+    "open": 38,
+    "attack": 53
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 13,
+    "axis": "x",
+    "sign": -1,
+    "open": 70,
+    "attack": 80
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 13,
+    "axis": "z",
+    "sign": -1,
+    "open": 38,
+    "attack": 53
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 13,
+    "axis": "x",
+    "sign": 1,
+    "open": 70,
+    "attack": 80
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 13,
+    "axis": "z",
+    "sign": 1,
+    "open": 38,
+    "attack": 53
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 14,
+    "axis": "x",
+    "sign": -1,
+    "open": 29,
+    "attack": 39
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 14,
+    "axis": "z",
+    "sign": -1,
+    "open": 49,
+    "attack": 59
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 14,
+    "axis": "x",
+    "sign": 1,
+    "open": 29,
+    "attack": 39
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 14,
+    "axis": "z",
+    "sign": 1,
+    "open": 49,
+    "attack": 59
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 15,
+    "axis": "x",
+    "sign": -1,
+    "open": 29,
+    "attack": 39
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 15,
+    "axis": "z",
+    "sign": -1,
+    "open": 49,
+    "attack": 59
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 15,
+    "axis": "x",
+    "sign": 1,
+    "open": 29,
+    "attack": 39
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 15,
+    "axis": "z",
+    "sign": 1,
+    "open": 49,
+    "attack": 59
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 16,
+    "axis": "x",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 16,
+    "axis": "z",
+    "sign": -1,
+    "open": 145,
+    "attack": 168
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 16,
+    "axis": "x",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 16,
+    "axis": "z",
+    "sign": 1,
+    "open": 78,
+    "attack": 88
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 17,
+    "axis": "x",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 17,
+    "axis": "z",
+    "sign": -1,
+    "open": 78,
+    "attack": 88
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 17,
+    "axis": "x",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 17,
+    "axis": "z",
+    "sign": 1,
+    "open": 145,
+    "attack": 168
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 18,
+    "axis": "x",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 18,
+    "axis": "z",
+    "sign": -1,
+    "open": 14,
+    "attack": 24
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 18,
+    "axis": "x",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 18,
+    "axis": "z",
+    "sign": 1,
+    "open": 14,
+    "attack": 24
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 19,
+    "axis": "x",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 19,
+    "axis": "z",
+    "sign": -1,
+    "open": 14,
+    "attack": 24
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 19,
+    "axis": "x",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 19,
+    "axis": "z",
+    "sign": 1,
+    "open": 14,
+    "attack": 24
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 20,
+    "axis": "x",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 20,
+    "axis": "z",
+    "sign": -1,
+    "open": 2,
+    "attack": 12
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 20,
+    "axis": "x",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 20,
+    "axis": "z",
+    "sign": 1,
+    "open": 2,
+    "attack": 12
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 21,
+    "axis": "x",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 21,
+    "axis": "z",
+    "sign": -1,
+    "open": 2,
+    "attack": 12
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 21,
+    "axis": "x",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "cloud_harvest",
+    "index": 21,
+    "axis": "z",
+    "sign": 1,
+    "open": 2,
+    "attack": 12
+  },
+  {
+    "id": "verdant_vault",
+    "index": 0,
+    "axis": "x",
+    "sign": -1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "verdant_vault",
+    "index": 0,
+    "axis": "z",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "verdant_vault",
+    "index": 0,
+    "axis": "x",
+    "sign": 1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "verdant_vault",
+    "index": 0,
+    "axis": "z",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "verdant_vault",
+    "index": 1,
+    "axis": "x",
+    "sign": -1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "verdant_vault",
+    "index": 1,
+    "axis": "z",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "verdant_vault",
+    "index": 1,
+    "axis": "x",
+    "sign": 1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "verdant_vault",
+    "index": 1,
+    "axis": "z",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "verdant_vault",
+    "index": 2,
+    "axis": "x",
+    "sign": -1,
+    "open": 66,
+    "attack": 76
+  },
+  {
+    "id": "verdant_vault",
+    "index": 2,
+    "axis": "z",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "verdant_vault",
+    "index": 2,
+    "axis": "x",
+    "sign": 1,
+    "open": 66,
+    "attack": 76
+  },
+  {
+    "id": "verdant_vault",
+    "index": 2,
+    "axis": "z",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "verdant_vault",
+    "index": 3,
+    "axis": "x",
+    "sign": -1,
+    "open": 66,
+    "attack": 76
+  },
+  {
+    "id": "verdant_vault",
+    "index": 3,
+    "axis": "z",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "verdant_vault",
+    "index": 3,
+    "axis": "x",
+    "sign": 1,
+    "open": 66,
+    "attack": 76
+  },
+  {
+    "id": "verdant_vault",
+    "index": 3,
+    "axis": "z",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "verdant_vault",
+    "index": 4,
+    "axis": "x",
+    "sign": -1,
+    "open": 74,
+    "attack": 91
+  },
+  {
+    "id": "verdant_vault",
+    "index": 4,
+    "axis": "z",
+    "sign": -1,
+    "open": 88,
+    "attack": 98
+  },
+  {
+    "id": "verdant_vault",
+    "index": 4,
+    "axis": "x",
+    "sign": 1,
+    "open": 74,
+    "attack": 91
+  },
+  {
+    "id": "verdant_vault",
+    "index": 4,
+    "axis": "z",
+    "sign": 1,
+    "open": 88,
+    "attack": 98
+  },
+  {
+    "id": "verdant_vault",
+    "index": 5,
+    "axis": "x",
+    "sign": -1,
+    "open": 74,
+    "attack": 91
+  },
+  {
+    "id": "verdant_vault",
+    "index": 5,
+    "axis": "z",
+    "sign": -1,
+    "open": 88,
+    "attack": 98
+  },
+  {
+    "id": "verdant_vault",
+    "index": 5,
+    "axis": "x",
+    "sign": 1,
+    "open": 74,
+    "attack": 91
+  },
+  {
+    "id": "verdant_vault",
+    "index": 5,
+    "axis": "z",
+    "sign": 1,
+    "open": 88,
+    "attack": 98
+  },
+  {
+    "id": "verdant_vault",
+    "index": 6,
+    "axis": "x",
+    "sign": -1,
+    "open": 46,
+    "attack": 56
+  },
+  {
+    "id": "verdant_vault",
+    "index": 6,
+    "axis": "z",
+    "sign": -1,
+    "open": 92,
+    "attack": 102
+  },
+  {
+    "id": "verdant_vault",
+    "index": 6,
+    "axis": "x",
+    "sign": 1,
+    "open": 46,
+    "attack": 56
+  },
+  {
+    "id": "verdant_vault",
+    "index": 6,
+    "axis": "z",
+    "sign": 1,
+    "open": 93,
+    "attack": 103
+  },
+  {
+    "id": "verdant_vault",
+    "index": 7,
+    "axis": "x",
+    "sign": -1,
+    "open": 46,
+    "attack": 56
+  },
+  {
+    "id": "verdant_vault",
+    "index": 7,
+    "axis": "z",
+    "sign": -1,
+    "open": 93,
+    "attack": 103
+  },
+  {
+    "id": "verdant_vault",
+    "index": 7,
+    "axis": "x",
+    "sign": 1,
+    "open": 46,
+    "attack": 56
+  },
+  {
+    "id": "verdant_vault",
+    "index": 7,
+    "axis": "z",
+    "sign": 1,
+    "open": 92,
+    "attack": 102
+  },
+  {
+    "id": "verdant_vault",
+    "index": 8,
+    "axis": "x",
+    "sign": -1,
+    "open": 74,
+    "attack": 91
+  },
+  {
+    "id": "verdant_vault",
+    "index": 8,
+    "axis": "z",
+    "sign": -1,
+    "open": 30,
+    "attack": 40
+  },
+  {
+    "id": "verdant_vault",
+    "index": 8,
+    "axis": "x",
+    "sign": 1,
+    "open": 74,
+    "attack": 125
+  },
+  {
+    "id": "verdant_vault",
+    "index": 8,
+    "axis": "z",
+    "sign": 1,
+    "open": 30,
+    "attack": 40
+  },
+  {
+    "id": "verdant_vault",
+    "index": 9,
+    "axis": "x",
+    "sign": -1,
+    "open": 74,
+    "attack": 125
+  },
+  {
+    "id": "verdant_vault",
+    "index": 9,
+    "axis": "z",
+    "sign": -1,
+    "open": 30,
+    "attack": 40
+  },
+  {
+    "id": "verdant_vault",
+    "index": 9,
+    "axis": "x",
+    "sign": 1,
+    "open": 74,
+    "attack": 91
+  },
+  {
+    "id": "verdant_vault",
+    "index": 9,
+    "axis": "z",
+    "sign": 1,
+    "open": 30,
+    "attack": 40
+  },
+  {
+    "id": "verdant_vault",
+    "index": 10,
+    "axis": "x",
+    "sign": -1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "verdant_vault",
+    "index": 10,
+    "axis": "z",
+    "sign": -1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "verdant_vault",
+    "index": 10,
+    "axis": "x",
+    "sign": 1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "verdant_vault",
+    "index": 10,
+    "axis": "z",
+    "sign": 1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "verdant_vault",
+    "index": 11,
+    "axis": "x",
+    "sign": -1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "verdant_vault",
+    "index": 11,
+    "axis": "z",
+    "sign": -1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "verdant_vault",
+    "index": 11,
+    "axis": "x",
+    "sign": 1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "verdant_vault",
+    "index": 11,
+    "axis": "z",
+    "sign": 1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "verdant_vault",
+    "index": 12,
+    "axis": "x",
+    "sign": -1,
+    "open": 41,
+    "attack": 53
+  },
+  {
+    "id": "verdant_vault",
+    "index": 12,
+    "axis": "z",
+    "sign": -1,
+    "open": 88,
+    "attack": 98
+  },
+  {
+    "id": "verdant_vault",
+    "index": 12,
+    "axis": "x",
+    "sign": 1,
+    "open": 41,
+    "attack": 53
+  },
+  {
+    "id": "verdant_vault",
+    "index": 12,
+    "axis": "z",
+    "sign": 1,
+    "open": 88,
+    "attack": 98
+  },
+  {
+    "id": "verdant_vault",
+    "index": 13,
+    "axis": "x",
+    "sign": -1,
+    "open": 41,
+    "attack": 53
+  },
+  {
+    "id": "verdant_vault",
+    "index": 13,
+    "axis": "z",
+    "sign": -1,
+    "open": 88,
+    "attack": 98
+  },
+  {
+    "id": "verdant_vault",
+    "index": 13,
+    "axis": "x",
+    "sign": 1,
+    "open": 41,
+    "attack": 53
+  },
+  {
+    "id": "verdant_vault",
+    "index": 13,
+    "axis": "z",
+    "sign": 1,
+    "open": 88,
+    "attack": 98
+  },
+  {
+    "id": "verdant_vault",
+    "index": 14,
+    "axis": "x",
+    "sign": -1,
+    "open": 21,
+    "attack": 31
+  },
+  {
+    "id": "verdant_vault",
+    "index": 14,
+    "axis": "z",
+    "sign": -1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "verdant_vault",
+    "index": 14,
+    "axis": "x",
+    "sign": 1,
+    "open": 21,
+    "attack": 31
+  },
+  {
+    "id": "verdant_vault",
+    "index": 14,
+    "axis": "z",
+    "sign": 1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "verdant_vault",
+    "index": 15,
+    "axis": "x",
+    "sign": -1,
+    "open": 21,
+    "attack": 31
+  },
+  {
+    "id": "verdant_vault",
+    "index": 15,
+    "axis": "z",
+    "sign": -1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "verdant_vault",
+    "index": 15,
+    "axis": "x",
+    "sign": 1,
+    "open": 21,
+    "attack": 31
+  },
+  {
+    "id": "verdant_vault",
+    "index": 15,
+    "axis": "z",
+    "sign": 1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "dune_array",
+    "index": 0,
+    "axis": "x",
+    "sign": -1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "dune_array",
+    "index": 0,
+    "axis": "z",
+    "sign": -1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "dune_array",
+    "index": 0,
+    "axis": "x",
+    "sign": 1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "dune_array",
+    "index": 0,
+    "axis": "z",
+    "sign": 1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "dune_array",
+    "index": 1,
+    "axis": "x",
+    "sign": -1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "dune_array",
+    "index": 1,
+    "axis": "z",
+    "sign": -1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "dune_array",
+    "index": 1,
+    "axis": "x",
+    "sign": 1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "dune_array",
+    "index": 1,
+    "axis": "z",
+    "sign": 1,
+    "open": 71,
+    "attack": 81
+  },
+  {
+    "id": "dune_array",
+    "index": 2,
+    "axis": "x",
+    "sign": -1,
+    "open": 38,
+    "attack": 53
+  },
+  {
+    "id": "dune_array",
+    "index": 2,
+    "axis": "z",
+    "sign": -1,
+    "open": 41,
+    "attack": 53
+  },
+  {
+    "id": "dune_array",
+    "index": 2,
+    "axis": "x",
+    "sign": 1,
+    "open": 38,
+    "attack": 53
+  },
+  {
+    "id": "dune_array",
+    "index": 2,
+    "axis": "z",
+    "sign": 1,
+    "open": 41,
+    "attack": 53
+  },
+  {
+    "id": "dune_array",
+    "index": 3,
+    "axis": "x",
+    "sign": -1,
+    "open": 38,
+    "attack": 53
+  },
+  {
+    "id": "dune_array",
+    "index": 3,
+    "axis": "z",
+    "sign": -1,
+    "open": 41,
+    "attack": 53
+  },
+  {
+    "id": "dune_array",
+    "index": 3,
+    "axis": "x",
+    "sign": 1,
+    "open": 38,
+    "attack": 53
+  },
+  {
+    "id": "dune_array",
+    "index": 3,
+    "axis": "z",
+    "sign": 1,
+    "open": 41,
+    "attack": 53
+  },
+  {
+    "id": "dune_array",
+    "index": 4,
+    "axis": "x",
+    "sign": -1,
+    "open": 28,
+    "attack": 38
+  },
+  {
+    "id": "dune_array",
+    "index": 4,
+    "axis": "z",
+    "sign": -1,
+    "open": 17,
+    "attack": 27
+  },
+  {
+    "id": "dune_array",
+    "index": 4,
+    "axis": "x",
+    "sign": 1,
+    "open": 28,
+    "attack": 38
+  },
+  {
+    "id": "dune_array",
+    "index": 4,
+    "axis": "z",
+    "sign": 1,
+    "open": 17,
+    "attack": 27
+  },
+  {
+    "id": "dune_array",
+    "index": 5,
+    "axis": "x",
+    "sign": -1,
+    "open": 28,
+    "attack": 38
+  },
+  {
+    "id": "dune_array",
+    "index": 5,
+    "axis": "z",
+    "sign": -1,
+    "open": 17,
+    "attack": 27
+  },
+  {
+    "id": "dune_array",
+    "index": 5,
+    "axis": "x",
+    "sign": 1,
+    "open": 28,
+    "attack": 38
+  },
+  {
+    "id": "dune_array",
+    "index": 5,
+    "axis": "z",
+    "sign": 1,
+    "open": 17,
+    "attack": 27
+  },
+  {
+    "id": "dune_array",
+    "index": 6,
+    "axis": "x",
+    "sign": -1,
+    "open": 64,
+    "attack": 83
+  },
+  {
+    "id": "dune_array",
+    "index": 6,
+    "axis": "z",
+    "sign": -1,
+    "open": 65,
+    "attack": 75
+  },
+  {
+    "id": "dune_array",
+    "index": 6,
+    "axis": "x",
+    "sign": 1,
+    "open": 68,
+    "attack": 78
+  },
+  {
+    "id": "dune_array",
+    "index": 6,
+    "axis": "z",
+    "sign": 1,
+    "open": 65,
+    "attack": 75
+  },
+  {
+    "id": "dune_array",
+    "index": 7,
+    "axis": "x",
+    "sign": -1,
+    "open": 68,
+    "attack": 78
+  },
+  {
+    "id": "dune_array",
+    "index": 7,
+    "axis": "z",
+    "sign": -1,
+    "open": 65,
+    "attack": 75
+  },
+  {
+    "id": "dune_array",
+    "index": 7,
+    "axis": "x",
+    "sign": 1,
+    "open": 64,
+    "attack": 83
+  },
+  {
+    "id": "dune_array",
+    "index": 7,
+    "axis": "z",
+    "sign": 1,
+    "open": 65,
+    "attack": 75
+  },
+  {
+    "id": "dune_array",
+    "index": 8,
+    "axis": "x",
+    "sign": -1,
+    "open": 46,
+    "attack": 56
+  },
+  {
+    "id": "dune_array",
+    "index": 8,
+    "axis": "z",
+    "sign": -1,
+    "open": 97,
+    "attack": 107
+  },
+  {
+    "id": "dune_array",
+    "index": 8,
+    "axis": "x",
+    "sign": 1,
+    "open": 46,
+    "attack": 56
+  },
+  {
+    "id": "dune_array",
+    "index": 8,
+    "axis": "z",
+    "sign": 1,
+    "open": 97,
+    "attack": 107
+  },
+  {
+    "id": "dune_array",
+    "index": 9,
+    "axis": "x",
+    "sign": -1,
+    "open": 46,
+    "attack": 56
+  },
+  {
+    "id": "dune_array",
+    "index": 9,
+    "axis": "z",
+    "sign": -1,
+    "open": 97,
+    "attack": 107
+  },
+  {
+    "id": "dune_array",
+    "index": 9,
+    "axis": "x",
+    "sign": 1,
+    "open": 46,
+    "attack": 56
+  },
+  {
+    "id": "dune_array",
+    "index": 9,
+    "axis": "z",
+    "sign": 1,
+    "open": 97,
+    "attack": 107
+  },
+  {
+    "id": "dune_array",
+    "index": 10,
+    "axis": "x",
+    "sign": -1,
+    "open": 98,
+    "attack": 108
+  },
+  {
+    "id": "dune_array",
+    "index": 10,
+    "axis": "z",
+    "sign": -1,
+    "open": 98,
+    "attack": 108
+  },
+  {
+    "id": "dune_array",
+    "index": 10,
+    "axis": "x",
+    "sign": 1,
+    "open": 98,
+    "attack": 108
+  },
+  {
+    "id": "dune_array",
+    "index": 10,
+    "axis": "z",
+    "sign": 1,
+    "open": 98,
+    "attack": 108
+  },
+  {
+    "id": "dune_array",
+    "index": 11,
+    "axis": "x",
+    "sign": -1,
+    "open": 98,
+    "attack": 108
+  },
+  {
+    "id": "dune_array",
+    "index": 11,
+    "axis": "z",
+    "sign": -1,
+    "open": 98,
+    "attack": 108
+  },
+  {
+    "id": "dune_array",
+    "index": 11,
+    "axis": "x",
+    "sign": 1,
+    "open": 98,
+    "attack": 108
+  },
+  {
+    "id": "dune_array",
+    "index": 11,
+    "axis": "z",
+    "sign": 1,
+    "open": 98,
+    "attack": 108
+  },
+  {
+    "id": "dune_array",
+    "index": 12,
+    "axis": "x",
+    "sign": -1,
+    "open": 14,
+    "attack": 24
+  },
+  {
+    "id": "dune_array",
+    "index": 12,
+    "axis": "z",
+    "sign": -1,
+    "open": 11,
+    "attack": 21
+  },
+  {
+    "id": "dune_array",
+    "index": 12,
+    "axis": "x",
+    "sign": 1,
+    "open": 14,
+    "attack": 24
+  },
+  {
+    "id": "dune_array",
+    "index": 12,
+    "axis": "z",
+    "sign": 1,
+    "open": 11,
+    "attack": 21
+  },
+  {
+    "id": "dune_array",
+    "index": 13,
+    "axis": "x",
+    "sign": -1,
+    "open": 14,
+    "attack": 24
+  },
+  {
+    "id": "dune_array",
+    "index": 13,
+    "axis": "z",
+    "sign": -1,
+    "open": 11,
+    "attack": 21
+  },
+  {
+    "id": "dune_array",
+    "index": 13,
+    "axis": "x",
+    "sign": 1,
+    "open": 14,
+    "attack": 24
+  },
+  {
+    "id": "dune_array",
+    "index": 13,
+    "axis": "z",
+    "sign": 1,
+    "open": 11,
+    "attack": 21
+  },
+  {
+    "id": "dune_array",
+    "index": 14,
+    "axis": "x",
+    "sign": -1,
+    "open": 97,
+    "attack": 107
+  },
+  {
+    "id": "dune_array",
+    "index": 14,
+    "axis": "z",
+    "sign": -1,
+    "open": 38,
+    "attack": 53
+  },
+  {
+    "id": "dune_array",
+    "index": 14,
+    "axis": "x",
+    "sign": 1,
+    "open": 97,
+    "attack": 107
+  },
+  {
+    "id": "dune_array",
+    "index": 14,
+    "axis": "z",
+    "sign": 1,
+    "open": 38,
+    "attack": 53
+  },
+  {
+    "id": "dune_array",
+    "index": 15,
+    "axis": "x",
+    "sign": -1,
+    "open": 97,
+    "attack": 107
+  },
+  {
+    "id": "dune_array",
+    "index": 15,
+    "axis": "z",
+    "sign": -1,
+    "open": 38,
+    "attack": 53
+  },
+  {
+    "id": "dune_array",
+    "index": 15,
+    "axis": "x",
+    "sign": 1,
+    "open": 97,
+    "attack": 107
+  },
+  {
+    "id": "dune_array",
+    "index": 15,
+    "axis": "z",
+    "sign": 1,
+    "open": 38,
+    "attack": 53
+  },
+  {
+    "id": "polar_dock",
+    "index": 0,
+    "axis": "x",
+    "sign": -1,
+    "open": 103,
+    "attack": 122
+  },
+  {
+    "id": "polar_dock",
+    "index": 0,
+    "axis": "z",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "polar_dock",
+    "index": 0,
+    "axis": "x",
+    "sign": 1,
+    "open": 103,
+    "attack": 122
+  },
+  {
+    "id": "polar_dock",
+    "index": 0,
+    "axis": "z",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "polar_dock",
+    "index": 1,
+    "axis": "x",
+    "sign": -1,
+    "open": 103,
+    "attack": 122
+  },
+  {
+    "id": "polar_dock",
+    "index": 1,
+    "axis": "z",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "polar_dock",
+    "index": 1,
+    "axis": "x",
+    "sign": 1,
+    "open": 103,
+    "attack": 122
+  },
+  {
+    "id": "polar_dock",
+    "index": 1,
+    "axis": "z",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "polar_dock",
+    "index": 2,
+    "axis": "x",
+    "sign": -1,
+    "open": 19,
+    "attack": 29
+  },
+  {
+    "id": "polar_dock",
+    "index": 2,
+    "axis": "z",
+    "sign": -1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "polar_dock",
+    "index": 2,
+    "axis": "x",
+    "sign": 1,
+    "open": 19,
+    "attack": 29
+  },
+  {
+    "id": "polar_dock",
+    "index": 2,
+    "axis": "z",
+    "sign": 1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "polar_dock",
+    "index": 3,
+    "axis": "x",
+    "sign": -1,
+    "open": 19,
+    "attack": 29
+  },
+  {
+    "id": "polar_dock",
+    "index": 3,
+    "axis": "z",
+    "sign": -1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "polar_dock",
+    "index": 3,
+    "axis": "x",
+    "sign": 1,
+    "open": 19,
+    "attack": 29
+  },
+  {
+    "id": "polar_dock",
+    "index": 3,
+    "axis": "z",
+    "sign": 1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "polar_dock",
+    "index": 4,
+    "axis": "x",
+    "sign": -1,
+    "open": 74,
+    "attack": 98
+  },
+  {
+    "id": "polar_dock",
+    "index": 4,
+    "axis": "z",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "polar_dock",
+    "index": 4,
+    "axis": "x",
+    "sign": 1,
+    "open": 74,
+    "attack": 107
+  },
+  {
+    "id": "polar_dock",
+    "index": 4,
+    "axis": "z",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "polar_dock",
+    "index": 5,
+    "axis": "x",
+    "sign": -1,
+    "open": 74,
+    "attack": 107
+  },
+  {
+    "id": "polar_dock",
+    "index": 5,
+    "axis": "z",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "polar_dock",
+    "index": 5,
+    "axis": "x",
+    "sign": 1,
+    "open": 74,
+    "attack": 98
+  },
+  {
+    "id": "polar_dock",
+    "index": 5,
+    "axis": "z",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "polar_dock",
+    "index": 6,
+    "axis": "x",
+    "sign": -1,
+    "open": 45,
+    "attack": 55
+  },
+  {
+    "id": "polar_dock",
+    "index": 6,
+    "axis": "z",
+    "sign": -1,
+    "open": 73,
+    "attack": 83
+  },
+  {
+    "id": "polar_dock",
+    "index": 6,
+    "axis": "x",
+    "sign": 1,
+    "open": 45,
+    "attack": 55
+  },
+  {
+    "id": "polar_dock",
+    "index": 6,
+    "axis": "z",
+    "sign": 1,
+    "open": 73,
+    "attack": 83
+  },
+  {
+    "id": "polar_dock",
+    "index": 7,
+    "axis": "x",
+    "sign": -1,
+    "open": 45,
+    "attack": 55
+  },
+  {
+    "id": "polar_dock",
+    "index": 7,
+    "axis": "z",
+    "sign": -1,
+    "open": 73,
+    "attack": 83
+  },
+  {
+    "id": "polar_dock",
+    "index": 7,
+    "axis": "x",
+    "sign": 1,
+    "open": 45,
+    "attack": 55
+  },
+  {
+    "id": "polar_dock",
+    "index": 7,
+    "axis": "z",
+    "sign": 1,
+    "open": 73,
+    "attack": 83
+  },
+  {
+    "id": "polar_dock",
+    "index": 8,
+    "axis": "x",
+    "sign": -1,
+    "open": 73,
+    "attack": 83
+  },
+  {
+    "id": "polar_dock",
+    "index": 8,
+    "axis": "z",
+    "sign": -1,
+    "open": 69,
+    "attack": 79
+  },
+  {
+    "id": "polar_dock",
+    "index": 8,
+    "axis": "x",
+    "sign": 1,
+    "open": 73,
+    "attack": 83
+  },
+  {
+    "id": "polar_dock",
+    "index": 8,
+    "axis": "z",
+    "sign": 1,
+    "open": 69,
+    "attack": 79
+  },
+  {
+    "id": "polar_dock",
+    "index": 9,
+    "axis": "x",
+    "sign": -1,
+    "open": 73,
+    "attack": 83
+  },
+  {
+    "id": "polar_dock",
+    "index": 9,
+    "axis": "z",
+    "sign": -1,
+    "open": 69,
+    "attack": 79
+  },
+  {
+    "id": "polar_dock",
+    "index": 9,
+    "axis": "x",
+    "sign": 1,
+    "open": 73,
+    "attack": 83
+  },
+  {
+    "id": "polar_dock",
+    "index": 9,
+    "axis": "z",
+    "sign": 1,
+    "open": 69,
+    "attack": 79
+  },
+  {
+    "id": "polar_dock",
+    "index": 10,
+    "axis": "x",
+    "sign": -1,
+    "open": 44,
+    "attack": 54
+  },
+  {
+    "id": "polar_dock",
+    "index": 10,
+    "axis": "z",
+    "sign": -1,
+    "open": 97,
+    "attack": 107
+  },
+  {
+    "id": "polar_dock",
+    "index": 10,
+    "axis": "x",
+    "sign": 1,
+    "open": 44,
+    "attack": 54
+  },
+  {
+    "id": "polar_dock",
+    "index": 10,
+    "axis": "z",
+    "sign": 1,
+    "open": 97,
+    "attack": 107
+  },
+  {
+    "id": "polar_dock",
+    "index": 11,
+    "axis": "x",
+    "sign": -1,
+    "open": 44,
+    "attack": 54
+  },
+  {
+    "id": "polar_dock",
+    "index": 11,
+    "axis": "z",
+    "sign": -1,
+    "open": 97,
+    "attack": 107
+  },
+  {
+    "id": "polar_dock",
+    "index": 11,
+    "axis": "x",
+    "sign": 1,
+    "open": 44,
+    "attack": 54
+  },
+  {
+    "id": "polar_dock",
+    "index": 11,
+    "axis": "z",
+    "sign": 1,
+    "open": 97,
+    "attack": 107
+  },
+  {
+    "id": "polar_dock",
+    "index": 12,
+    "axis": "x",
+    "sign": -1,
+    "open": 89,
+    "attack": 99
+  },
+  {
+    "id": "polar_dock",
+    "index": 12,
+    "axis": "z",
+    "sign": -1,
+    "open": 74,
+    "attack": 98
+  },
+  {
+    "id": "polar_dock",
+    "index": 12,
+    "axis": "x",
+    "sign": 1,
+    "open": 89,
+    "attack": 99
+  },
+  {
+    "id": "polar_dock",
+    "index": 12,
+    "axis": "z",
+    "sign": 1,
+    "open": 74,
+    "attack": 107
+  },
+  {
+    "id": "polar_dock",
+    "index": 13,
+    "axis": "x",
+    "sign": -1,
+    "open": 89,
+    "attack": 99
+  },
+  {
+    "id": "polar_dock",
+    "index": 13,
+    "axis": "z",
+    "sign": -1,
+    "open": 74,
+    "attack": 107
+  },
+  {
+    "id": "polar_dock",
+    "index": 13,
+    "axis": "x",
+    "sign": 1,
+    "open": 89,
+    "attack": 99
+  },
+  {
+    "id": "polar_dock",
+    "index": 13,
+    "axis": "z",
+    "sign": 1,
+    "open": 74,
+    "attack": 98
+  },
+  {
+    "id": "polar_dock",
+    "index": 14,
+    "axis": "x",
+    "sign": -1,
+    "open": 93,
+    "attack": 103
+  },
+  {
+    "id": "polar_dock",
+    "index": 14,
+    "axis": "z",
+    "sign": -1,
+    "open": 36,
+    "attack": 46
+  },
+  {
+    "id": "polar_dock",
+    "index": 14,
+    "axis": "x",
+    "sign": 1,
+    "open": 92,
+    "attack": 102
+  },
+  {
+    "id": "polar_dock",
+    "index": 14,
+    "axis": "z",
+    "sign": 1,
+    "open": 36,
+    "attack": 46
+  },
+  {
+    "id": "polar_dock",
+    "index": 15,
+    "axis": "x",
+    "sign": -1,
+    "open": 92,
+    "attack": 102
+  },
+  {
+    "id": "polar_dock",
+    "index": 15,
+    "axis": "z",
+    "sign": -1,
+    "open": 36,
+    "attack": 46
+  },
+  {
+    "id": "polar_dock",
+    "index": 15,
+    "axis": "x",
+    "sign": 1,
+    "open": 93,
+    "attack": 103
+  },
+  {
+    "id": "polar_dock",
+    "index": 15,
+    "axis": "z",
+    "sign": 1,
+    "open": 36,
+    "attack": 46
+  },
+  {
+    "id": "polar_dock",
+    "index": 16,
+    "axis": "x",
+    "sign": -1,
+    "open": 8,
+    "attack": 18
+  },
+  {
+    "id": "polar_dock",
+    "index": 16,
+    "axis": "z",
+    "sign": -1,
+    "open": 6,
+    "attack": 16
+  },
+  {
+    "id": "polar_dock",
+    "index": 16,
+    "axis": "x",
+    "sign": 1,
+    "open": 8,
+    "attack": 18
+  },
+  {
+    "id": "polar_dock",
+    "index": 16,
+    "axis": "z",
+    "sign": 1,
+    "open": 6,
+    "attack": 16
+  },
+  {
+    "id": "polar_dock",
+    "index": 17,
+    "axis": "x",
+    "sign": -1,
+    "open": 8,
+    "attack": 18
+  },
+  {
+    "id": "polar_dock",
+    "index": 17,
+    "axis": "z",
+    "sign": -1,
+    "open": 6,
+    "attack": 16
+  },
+  {
+    "id": "polar_dock",
+    "index": 17,
+    "axis": "x",
+    "sign": 1,
+    "open": 8,
+    "attack": 18
+  },
+  {
+    "id": "polar_dock",
+    "index": 17,
+    "axis": "z",
+    "sign": 1,
+    "open": 6,
+    "attack": 16
+  },
+  {
+    "id": "polar_dock",
+    "index": 18,
+    "axis": "x",
+    "sign": -1,
+    "open": 16,
+    "attack": 26
+  },
+  {
+    "id": "polar_dock",
+    "index": 18,
+    "axis": "z",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "polar_dock",
+    "index": 18,
+    "axis": "x",
+    "sign": 1,
+    "open": 16,
+    "attack": 26
+  },
+  {
+    "id": "polar_dock",
+    "index": 18,
+    "axis": "z",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "polar_dock",
+    "index": 19,
+    "axis": "x",
+    "sign": -1,
+    "open": 16,
+    "attack": 26
+  },
+  {
+    "id": "polar_dock",
+    "index": 19,
+    "axis": "z",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "polar_dock",
+    "index": 19,
+    "axis": "x",
+    "sign": 1,
+    "open": 16,
+    "attack": 26
+  },
+  {
+    "id": "polar_dock",
+    "index": 19,
+    "axis": "z",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "polar_dock",
+    "index": 20,
+    "axis": "x",
+    "sign": -1,
+    "open": 47,
+    "attack": 57
+  },
+  {
+    "id": "polar_dock",
+    "index": 20,
+    "axis": "z",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "polar_dock",
+    "index": 20,
+    "axis": "x",
+    "sign": 1,
+    "open": 47,
+    "attack": 57
+  },
+  {
+    "id": "polar_dock",
+    "index": 20,
+    "axis": "z",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "polar_dock",
+    "index": 21,
+    "axis": "x",
+    "sign": -1,
+    "open": 47,
+    "attack": 57
+  },
+  {
+    "id": "polar_dock",
+    "index": 21,
+    "axis": "z",
+    "sign": -1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "polar_dock",
+    "index": 21,
+    "axis": "x",
+    "sign": 1,
+    "open": 47,
+    "attack": 57
+  },
+  {
+    "id": "polar_dock",
+    "index": 21,
+    "axis": "z",
+    "sign": 1,
+    "skipped": "no valid ground approach"
+  },
+  {
+    "id": "prism_relay",
+    "index": 0,
+    "axis": "x",
+    "sign": -1,
+    "open": 68,
+    "attack": 78
+  },
+  {
+    "id": "prism_relay",
+    "index": 0,
+    "axis": "z",
+    "sign": -1,
+    "open": 68,
+    "attack": 78
+  },
+  {
+    "id": "prism_relay",
+    "index": 0,
+    "axis": "x",
+    "sign": 1,
+    "open": 68,
+    "attack": 78
+  },
+  {
+    "id": "prism_relay",
+    "index": 0,
+    "axis": "z",
+    "sign": 1,
+    "open": 68,
+    "attack": 78
+  },
+  {
+    "id": "prism_relay",
+    "index": 1,
+    "axis": "x",
+    "sign": -1,
+    "open": 68,
+    "attack": 78
+  },
+  {
+    "id": "prism_relay",
+    "index": 1,
+    "axis": "z",
+    "sign": -1,
+    "open": 68,
+    "attack": 78
+  },
+  {
+    "id": "prism_relay",
+    "index": 1,
+    "axis": "x",
+    "sign": 1,
+    "open": 68,
+    "attack": 78
+  },
+  {
+    "id": "prism_relay",
+    "index": 1,
+    "axis": "z",
+    "sign": 1,
+    "open": 68,
+    "attack": 78
+  },
+  {
+    "id": "prism_relay",
+    "index": 2,
+    "axis": "x",
+    "sign": -1,
+    "open": 39,
+    "attack": 53
+  },
+  {
+    "id": "prism_relay",
+    "index": 2,
+    "axis": "z",
+    "sign": -1,
+    "open": 39,
+    "attack": 53
+  },
+  {
+    "id": "prism_relay",
+    "index": 2,
+    "axis": "x",
+    "sign": 1,
+    "open": 39,
+    "attack": 53
+  },
+  {
+    "id": "prism_relay",
+    "index": 2,
+    "axis": "z",
+    "sign": 1,
+    "open": 39,
+    "attack": 53
+  },
+  {
+    "id": "prism_relay",
+    "index": 3,
+    "axis": "x",
+    "sign": -1,
+    "open": 39,
+    "attack": 53
+  },
+  {
+    "id": "prism_relay",
+    "index": 3,
+    "axis": "z",
+    "sign": -1,
+    "open": 39,
+    "attack": 53
+  },
+  {
+    "id": "prism_relay",
+    "index": 3,
+    "axis": "x",
+    "sign": 1,
+    "open": 39,
+    "attack": 53
+  },
+  {
+    "id": "prism_relay",
+    "index": 3,
+    "axis": "z",
+    "sign": 1,
+    "open": 39,
+    "attack": 53
+  },
+  {
+    "id": "prism_relay",
+    "index": 4,
+    "axis": "x",
+    "sign": -1,
+    "open": 19,
+    "attack": 29
+  },
+  {
+    "id": "prism_relay",
+    "index": 4,
+    "axis": "z",
+    "sign": -1,
+    "open": 14,
+    "attack": 24
+  },
+  {
+    "id": "prism_relay",
+    "index": 4,
+    "axis": "x",
+    "sign": 1,
+    "open": 19,
+    "attack": 29
+  },
+  {
+    "id": "prism_relay",
+    "index": 4,
+    "axis": "z",
+    "sign": 1,
+    "open": 14,
+    "attack": 24
+  },
+  {
+    "id": "prism_relay",
+    "index": 5,
+    "axis": "x",
+    "sign": -1,
+    "open": 19,
+    "attack": 29
+  },
+  {
+    "id": "prism_relay",
+    "index": 5,
+    "axis": "z",
+    "sign": -1,
+    "open": 14,
+    "attack": 24
+  },
+  {
+    "id": "prism_relay",
+    "index": 5,
+    "axis": "x",
+    "sign": 1,
+    "open": 19,
+    "attack": 29
+  },
+  {
+    "id": "prism_relay",
+    "index": 5,
+    "axis": "z",
+    "sign": 1,
+    "open": 14,
+    "attack": 24
+  },
+  {
+    "id": "prism_relay",
+    "index": 6,
+    "axis": "x",
+    "sign": -1,
+    "open": 46,
+    "attack": 56
+  },
+  {
+    "id": "prism_relay",
+    "index": 6,
+    "axis": "z",
+    "sign": -1,
+    "open": 64,
+    "attack": 74
+  },
+  {
+    "id": "prism_relay",
+    "index": 6,
+    "axis": "x",
+    "sign": 1,
+    "open": 46,
+    "attack": 56
+  },
+  {
+    "id": "prism_relay",
+    "index": 6,
+    "axis": "z",
+    "sign": 1,
+    "open": 64,
+    "attack": 74
+  },
+  {
+    "id": "prism_relay",
+    "index": 7,
+    "axis": "x",
+    "sign": -1,
+    "open": 46,
+    "attack": 56
+  },
+  {
+    "id": "prism_relay",
+    "index": 7,
+    "axis": "z",
+    "sign": -1,
+    "open": 64,
+    "attack": 74
+  },
+  {
+    "id": "prism_relay",
+    "index": 7,
+    "axis": "x",
+    "sign": 1,
+    "open": 46,
+    "attack": 56
+  },
+  {
+    "id": "prism_relay",
+    "index": 7,
+    "axis": "z",
+    "sign": 1,
+    "open": 64,
+    "attack": 74
+  },
+  {
+    "id": "prism_relay",
+    "index": 8,
+    "axis": "x",
+    "sign": -1,
+    "open": 74,
+    "attack": 91
+  },
+  {
+    "id": "prism_relay",
+    "index": 8,
+    "axis": "z",
+    "sign": -1,
+    "open": 74,
+    "attack": 91
+  },
+  {
+    "id": "prism_relay",
+    "index": 8,
+    "axis": "x",
+    "sign": 1,
+    "open": 74,
+    "attack": 91
+  },
+  {
+    "id": "prism_relay",
+    "index": 8,
+    "axis": "z",
+    "sign": 1,
+    "open": 74,
+    "attack": 91
+  },
+  {
+    "id": "prism_relay",
+    "index": 9,
+    "axis": "x",
+    "sign": -1,
+    "open": 74,
+    "attack": 91
+  },
+  {
+    "id": "prism_relay",
+    "index": 9,
+    "axis": "z",
+    "sign": -1,
+    "open": 74,
+    "attack": 91
+  },
+  {
+    "id": "prism_relay",
+    "index": 9,
+    "axis": "x",
+    "sign": 1,
+    "open": 74,
+    "attack": 91
+  },
+  {
+    "id": "prism_relay",
+    "index": 9,
+    "axis": "z",
+    "sign": 1,
+    "open": 74,
+    "attack": 91
+  },
+  {
+    "id": "prism_relay",
+    "index": 10,
+    "axis": "x",
+    "sign": -1,
+    "open": 67,
+    "attack": 77
+  },
+  {
+    "id": "prism_relay",
+    "index": 10,
+    "axis": "z",
+    "sign": -1,
+    "open": 42,
+    "attack": 53
+  },
+  {
+    "id": "prism_relay",
+    "index": 10,
+    "axis": "x",
+    "sign": 1,
+    "open": 67,
+    "attack": 77
+  },
+  {
+    "id": "prism_relay",
+    "index": 10,
+    "axis": "z",
+    "sign": 1,
+    "open": 42,
+    "attack": 53
+  },
+  {
+    "id": "prism_relay",
+    "index": 11,
+    "axis": "x",
+    "sign": -1,
+    "open": 67,
+    "attack": 77
+  },
+  {
+    "id": "prism_relay",
+    "index": 11,
+    "axis": "z",
+    "sign": -1,
+    "open": 42,
+    "attack": 53
+  },
+  {
+    "id": "prism_relay",
+    "index": 11,
+    "axis": "x",
+    "sign": 1,
+    "open": 67,
+    "attack": 77
+  },
+  {
+    "id": "prism_relay",
+    "index": 11,
+    "axis": "z",
+    "sign": 1,
+    "open": 42,
+    "attack": 53
+  },
+  {
+    "id": "prism_relay",
+    "index": 12,
+    "axis": "x",
+    "sign": -1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "prism_relay",
+    "index": 12,
+    "axis": "z",
+    "sign": -1,
+    "open": 16,
+    "attack": 26
+  },
+  {
+    "id": "prism_relay",
+    "index": 12,
+    "axis": "x",
+    "sign": 1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "prism_relay",
+    "index": 12,
+    "axis": "z",
+    "sign": 1,
+    "open": 16,
+    "attack": 26
+  },
+  {
+    "id": "prism_relay",
+    "index": 13,
+    "axis": "x",
+    "sign": -1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "prism_relay",
+    "index": 13,
+    "axis": "z",
+    "sign": -1,
+    "open": 16,
+    "attack": 26
+  },
+  {
+    "id": "prism_relay",
+    "index": 13,
+    "axis": "x",
+    "sign": 1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "prism_relay",
+    "index": 13,
+    "axis": "z",
+    "sign": 1,
+    "open": 16,
+    "attack": 26
+  },
+  {
+    "id": "prism_relay",
+    "index": 14,
+    "axis": "x",
+    "sign": -1,
+    "open": 70,
+    "attack": 80
+  },
+  {
+    "id": "prism_relay",
+    "index": 14,
+    "axis": "z",
+    "sign": -1,
+    "open": 36,
+    "attack": 46
+  },
+  {
+    "id": "prism_relay",
+    "index": 14,
+    "axis": "x",
+    "sign": 1,
+    "open": 70,
+    "attack": 80
+  },
+  {
+    "id": "prism_relay",
+    "index": 14,
+    "axis": "z",
+    "sign": 1,
+    "open": 36,
+    "attack": 46
+  },
+  {
+    "id": "prism_relay",
+    "index": 15,
+    "axis": "x",
+    "sign": -1,
+    "open": 70,
+    "attack": 80
+  },
+  {
+    "id": "prism_relay",
+    "index": 15,
+    "axis": "z",
+    "sign": -1,
+    "open": 36,
+    "attack": 46
+  },
+  {
+    "id": "prism_relay",
+    "index": 15,
+    "axis": "x",
+    "sign": 1,
+    "open": 70,
+    "attack": 80
+  },
+  {
+    "id": "prism_relay",
+    "index": 15,
+    "axis": "z",
+    "sign": 1,
+    "open": 36,
+    "attack": 46
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 0,
+    "axis": "x",
+    "sign": -1,
+    "open": 14,
+    "attack": 24
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 0,
+    "axis": "z",
+    "sign": -1,
+    "open": 10,
+    "attack": 20
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 0,
+    "axis": "x",
+    "sign": 1,
+    "open": 14,
+    "attack": 24
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 0,
+    "axis": "z",
+    "sign": 1,
+    "open": 10,
+    "attack": 20
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 1,
+    "axis": "x",
+    "sign": -1,
+    "open": 14,
+    "attack": 24
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 1,
+    "axis": "z",
+    "sign": -1,
+    "open": 10,
+    "attack": 20
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 1,
+    "axis": "x",
+    "sign": 1,
+    "open": 14,
+    "attack": 24
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 1,
+    "axis": "z",
+    "sign": 1,
+    "open": 10,
+    "attack": 20
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 2,
+    "axis": "x",
+    "sign": -1,
+    "open": 70,
+    "attack": 83
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 2,
+    "axis": "z",
+    "sign": -1,
+    "open": 34,
+    "attack": 44
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 2,
+    "axis": "x",
+    "sign": 1,
+    "open": 70,
+    "attack": 83
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 2,
+    "axis": "z",
+    "sign": 1,
+    "open": 34,
+    "attack": 44
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 3,
+    "axis": "x",
+    "sign": -1,
+    "open": 70,
+    "attack": 83
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 3,
+    "axis": "z",
+    "sign": -1,
+    "open": 34,
+    "attack": 44
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 3,
+    "axis": "x",
+    "sign": 1,
+    "open": 70,
+    "attack": 83
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 3,
+    "axis": "z",
+    "sign": 1,
+    "open": 34,
+    "attack": 44
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 4,
+    "axis": "x",
+    "sign": -1,
+    "open": 68,
+    "attack": 78
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 4,
+    "axis": "z",
+    "sign": -1,
+    "open": 68,
+    "attack": 78
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 4,
+    "axis": "x",
+    "sign": 1,
+    "open": 68,
+    "attack": 78
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 4,
+    "axis": "z",
+    "sign": 1,
+    "open": 68,
+    "attack": 78
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 5,
+    "axis": "x",
+    "sign": -1,
+    "open": 68,
+    "attack": 78
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 5,
+    "axis": "z",
+    "sign": -1,
+    "open": 68,
+    "attack": 78
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 5,
+    "axis": "x",
+    "sign": 1,
+    "open": 68,
+    "attack": 78
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 5,
+    "axis": "z",
+    "sign": 1,
+    "open": 68,
+    "attack": 78
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 6,
+    "axis": "x",
+    "sign": -1,
+    "open": 66,
+    "attack": 76
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 6,
+    "axis": "z",
+    "sign": -1,
+    "open": 38,
+    "attack": 53
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 6,
+    "axis": "x",
+    "sign": 1,
+    "open": 66,
+    "attack": 76
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 6,
+    "axis": "z",
+    "sign": 1,
+    "open": 38,
+    "attack": 53
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 7,
+    "axis": "x",
+    "sign": -1,
+    "open": 66,
+    "attack": 76
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 7,
+    "axis": "z",
+    "sign": -1,
+    "open": 38,
+    "attack": 53
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 7,
+    "axis": "x",
+    "sign": 1,
+    "open": 66,
+    "attack": 76
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 7,
+    "axis": "z",
+    "sign": 1,
+    "open": 38,
+    "attack": 53
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 8,
+    "axis": "x",
+    "sign": -1,
+    "open": 65,
+    "attack": 75
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 8,
+    "axis": "z",
+    "sign": -1,
+    "open": 65,
+    "attack": 75
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 8,
+    "axis": "x",
+    "sign": 1,
+    "open": 65,
+    "attack": 75
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 8,
+    "axis": "z",
+    "sign": 1,
+    "open": 65,
+    "attack": 75
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 9,
+    "axis": "x",
+    "sign": -1,
+    "open": 65,
+    "attack": 75
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 9,
+    "axis": "z",
+    "sign": -1,
+    "open": 65,
+    "attack": 75
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 9,
+    "axis": "x",
+    "sign": 1,
+    "open": 65,
+    "attack": 75
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 9,
+    "axis": "z",
+    "sign": 1,
+    "open": 65,
+    "attack": 75
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 10,
+    "axis": "x",
+    "sign": -1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 10,
+    "axis": "z",
+    "sign": -1,
+    "open": 16,
+    "attack": 26
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 10,
+    "axis": "x",
+    "sign": 1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 10,
+    "axis": "z",
+    "sign": 1,
+    "open": 16,
+    "attack": 26
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 11,
+    "axis": "x",
+    "sign": -1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 11,
+    "axis": "z",
+    "sign": -1,
+    "open": 16,
+    "attack": 26
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 11,
+    "axis": "x",
+    "sign": 1,
+    "open": 12,
+    "attack": 22
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 11,
+    "axis": "z",
+    "sign": 1,
+    "open": 16,
+    "attack": 26
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 12,
+    "axis": "x",
+    "sign": -1,
+    "open": 46,
+    "attack": 56
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 12,
+    "axis": "z",
+    "sign": -1,
+    "open": 30,
+    "attack": 40
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 12,
+    "axis": "x",
+    "sign": 1,
+    "open": 46,
+    "attack": 56
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 12,
+    "axis": "z",
+    "sign": 1,
+    "open": 30,
+    "attack": 40
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 13,
+    "axis": "x",
+    "sign": -1,
+    "open": 46,
+    "attack": 56
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 13,
+    "axis": "z",
+    "sign": -1,
+    "open": 30,
+    "attack": 40
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 13,
+    "axis": "x",
+    "sign": 1,
+    "open": 46,
+    "attack": 56
+  },
+  {
+    "id": "lunar_velodrome",
+    "index": 13,
+    "axis": "z",
+    "sign": 1,
+    "open": 30,
+    "attack": 40
+  }
+]

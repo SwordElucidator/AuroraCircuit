@@ -1,0 +1,1428 @@
+{
+  "chrome": "157.0.8103.79",
+  "timingUnits": "ms",
+  "drawCounts": "median per measured frame across all seats and passes",
+  "benchmarks": {},
+  "showcases": [
+    {
+      "form": "chloe",
+      "stage": "cloud_harvest",
+      "tiles": [
+        {
+          "label": "Stance",
+          "slot": null,
+          "move": null,
+          "tick": 10,
+          "actionFrame": null,
+          "weapons": [],
+          "pngSha256": "ce641944a48221bef33648bee7b927fa7e030b23f22a949155c7b81984be8350"
+        },
+        {
+          "label": "Rocket Relay",
+          "slot": "main_shot",
+          "move": "relay",
+          "tick": 27,
+          "actionFrame": 11,
+          "weapons": [
+            "limb",
+            "limb"
+          ],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "frustum": {
+            "vertices": 68543,
+            "outside": 0,
+            "maxXY": 0.6998916517433237
+          },
+          "rollDeg": 0,
+          "detachedFrusta": [
+            {
+              "vertices": 2041,
+              "outside": 0,
+              "maxXY": 0.4280814521327849
+            },
+            {
+              "vertices": 1558,
+              "outside": 0,
+              "maxXY": 0.5043770094592825
+            }
+          ],
+          "dockedParts": 3,
+          "pngSha256": "d09672be74561ac0d04766f75b72340472f24a53507a8b929110457301745f59"
+        },
+        {
+          "label": "Tidal Lattice",
+          "slot": "charge_shot",
+          "move": "bindArray",
+          "tick": 242,
+          "actionFrame": 33,
+          "weapons": [
+            "limb",
+            "limb",
+            "limb",
+            "limb"
+          ],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "frustum": {
+            "vertices": 64856,
+            "outside": 0,
+            "maxXY": 0.7029608436164152
+          },
+          "rollDeg": 0,
+          "detachedFrusta": [
+            {
+              "vertices": 2041,
+              "outside": 0,
+              "maxXY": 0.8992509102051968
+            },
+            {
+              "vertices": 2199,
+              "outside": 0,
+              "maxXY": 0.5851065817448439
+            },
+            {
+              "vertices": 1488,
+              "outside": 0,
+              "maxXY": 0.8030975998852874
+            },
+            {
+              "vertices": 1558,
+              "outside": 0,
+              "maxXY": 0.5892814695128483
+            }
+          ],
+          "dockedParts": 0,
+          "pngSha256": "72cccf2ef5adf9847ff18b67ef88071a558a113b8ee458d34f8b16c49f1bd32f"
+        },
+        {
+          "label": "Satellite Service",
+          "slot": "special_shot",
+          "move": "satellites",
+          "tick": 411,
+          "actionFrame": 27,
+          "weapons": [
+            "limb",
+            "limb",
+            "limb",
+            "limb",
+            "limb",
+            "limb"
+          ],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "frustum": {
+            "vertices": 23875,
+            "outside": 0,
+            "maxXY": 0.7516186164159508
+          },
+          "rollDeg": 0,
+          "detachedFrusta": [
+            {
+              "vertices": 2041,
+              "outside": 0,
+              "maxXY": 0.28481901959846007
+            },
+            {
+              "vertices": 2199,
+              "outside": 0,
+              "maxXY": 0.22599838473789785
+            },
+            {
+              "vertices": 633,
+              "outside": 0,
+              "maxXY": 0.5065524275358688
+            },
+            {
+              "vertices": 692,
+              "outside": 0,
+              "maxXY": 0.45910820568328253
+            },
+            {
+              "vertices": 855,
+              "outside": 0,
+              "maxXY": 0.23265266367215995
+            },
+            {
+              "vertices": 866,
+              "outside": 0,
+              "maxXY": 0.10242267889684085
+            }
+          ],
+          "dockedParts": 0,
+          "pngSha256": "7fc31f5abbcfc7ae9ff29c3d26341bc47a821d0ffdd55becdb6d9a0e13cd2299"
+        },
+        {
+          "label": "Satellite firing stations",
+          "slot": "special_shot",
+          "move": "satellites",
+          "tick": 447,
+          "actionFrame": 63,
+          "weapons": [
+            "limb",
+            "limb",
+            "bolt",
+            "limb",
+            "limb",
+            "limb",
+            "limb"
+          ],
+          "pngSha256": "b622f2efb240a9eb1a234e8258863d68147bed41b638fd4c54ad4f6df6cd02ef"
+        },
+        {
+          "label": "Flanking telemetry dart",
+          "slot": "special_shot",
+          "move": "satellites",
+          "tick": 447,
+          "actionFrame": 63,
+          "weapons": [
+            "limb",
+            "limb",
+            "bolt",
+            "limb",
+            "limb",
+            "limb",
+            "limb"
+          ],
+          "payload": "satellitePulse",
+          "vertices": 1392,
+          "pngSha256": "80043469a71a77a770bfc3a607097c732b52b07642baec54cf0416d0d9695372"
+        },
+        {
+          "label": "Overhead prism slug",
+          "move": null,
+          "tick": 491,
+          "actionFrame": null,
+          "weapons": [
+            "bolt",
+            "limb"
+          ],
+          "payload": "overheadPulse",
+          "vertices": 468,
+          "pngSha256": "f81ea7ad4259959f5d505b9d061f1386dad64ca15f6a199c51ff731dee297bc2"
+        },
+        {
+          "label": "Optical Cloak · Veil",
+          "slot": "sub_shot",
+          "move": "veil",
+          "tick": 665,
+          "actionFrame": 14,
+          "weapons": [],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "frustum": {
+            "vertices": 31161,
+            "outside": 0,
+            "maxXY": 0.8190207989124845
+          },
+          "rollDeg": 0,
+          "detachedFrusta": [],
+          "dockedParts": 6,
+          "pngSha256": "3acae80bf9ff7d91f8cefb8711304c662ad396fe9b83aac01146733093f1ff94"
+        },
+        {
+          "label": "Veil · Rematerialize",
+          "move": null,
+          "tick": 772,
+          "actionFrame": null,
+          "weapons": [],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "frustum": {
+            "vertices": 31161,
+            "outside": 0,
+            "maxXY": 0.8186963568293698
+          },
+          "rollDeg": 0,
+          "detachedFrusta": [],
+          "dockedParts": 6,
+          "pngSha256": "2867fad6b58cfbf030742ae2543a6b9537714a12d304079659d0fcfa3d145350"
+        },
+        {
+          "label": "Horizon Cleaver · Windup",
+          "slot": "special_melee",
+          "move": "horizon",
+          "tick": 792,
+          "actionFrame": 14,
+          "weapons": [],
+          "lens": "chase",
+          "mode": null,
+          "beat": 0,
+          "frustum": {
+            "vertices": 41650,
+            "outside": 0,
+            "maxXY": 0.8024581143302353
+          },
+          "rollDeg": 0,
+          "detachedFrusta": [],
+          "dockedParts": 6,
+          "pngSha256": "7be0e0ff79e8a98a10e814f18fbbd339122e712a6ff00fbda4ac5e59dab22ae8"
+        },
+        {
+          "label": "Horizon Cleaver · Sweep",
+          "slot": "special_melee",
+          "move": "horizon",
+          "tick": 835,
+          "actionFrame": 52,
+          "weapons": [
+            "horizon"
+          ],
+          "lens": "action",
+          "mode": "clashCloseup",
+          "beat": 0,
+          "frustum": {
+            "vertices": 41650,
+            "outside": 0,
+            "maxXY": 0.6069501764175725
+          },
+          "rollDeg": -1.7679786438621283,
+          "detachedFrusta": [],
+          "dockedParts": 6,
+          "pngSha256": "941e49c8f170193682bee0d0fbb75e8687f67744a24b8f96a0b5db8b2e4cdcfe"
+        },
+        {
+          "label": "Horizon Cleaver · Plasma edge",
+          "slot": "special_melee",
+          "move": "horizon",
+          "tick": 835,
+          "actionFrame": 52,
+          "weapons": [
+            "horizon"
+          ],
+          "clippedLength": 31.573605361584686,
+          "pngSha256": "6b89ea757599c5624cd3a7baab8551a10a184963cea67329b2716d44efe971b8"
+        },
+        {
+          "label": "地平线回斩 Ⅰ · Draw",
+          "slot": "special_melee",
+          "move": "horizon",
+          "tick": 980,
+          "actionFrame": 14,
+          "weapons": [],
+          "lens": "action",
+          "mode": "finisherCutin",
+          "beat": 1,
+          "frustum": {
+            "vertices": 31161,
+            "outside": 0,
+            "maxXY": 0.8277032192340465
+          },
+          "rollDeg": -1.5399936573733903,
+          "detachedFrusta": [],
+          "dockedParts": 6,
+          "pngSha256": "150797af5f4df88c825c225acc57a18f31bde1079e4340bbfb63b4002062cddd"
+        },
+        {
+          "label": "地平线回斩 Ⅱ · Return",
+          "slot": "special_melee",
+          "move": "horizon",
+          "tick": 1046,
+          "actionFrame": 16,
+          "weapons": [
+            "horizon"
+          ],
+          "lens": "action",
+          "mode": "finisherCutin",
+          "beat": 2,
+          "frustum": {
+            "vertices": 41650,
+            "outside": 0,
+            "maxXY": 0.8605343566029183
+          },
+          "rollDeg": -2.125199999983802,
+          "detachedFrusta": [],
+          "dockedParts": 6,
+          "pngSha256": "05ab6dd3249ed5943843789201cc29b2c578fb64809923f19e9a35b1a3a9b21f"
+        },
+        {
+          "label": "瞬隐滑步 · Veil Sidestep",
+          "slot": "sub_shot",
+          "move": "veilSidestep",
+          "tick": 1194,
+          "actionFrame": 12,
+          "weapons": [],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "frustum": {
+            "vertices": 31161,
+            "outside": 0,
+            "maxXY": 0.7889586937410974
+          },
+          "rollDeg": -0.05806837494498372,
+          "detachedFrusta": [],
+          "dockedParts": 6,
+          "pngSha256": "e03ad242f177d35e8dde1e9df1a71aef4a6154d6c1c96e3474b9d458ecc9c9bd"
+        },
+        {
+          "label": "地平线纵劈 · Overhead edge",
+          "slot": "special_melee",
+          "move": "horizonVertical",
+          "tick": 1265,
+          "actionFrame": 35,
+          "weapons": [
+            "horizon"
+          ],
+          "pngSha256": "f28b6b75709c422954bb3259c32078356f40161531b104cfdbc5e983973735d6"
+        },
+        {
+          "label": "地平线纵劈 · Air intercept",
+          "slot": "special_melee",
+          "move": "horizonVertical",
+          "tick": 1284,
+          "actionFrame": 46,
+          "weapons": [
+            "horizon"
+          ],
+          "lens": "action",
+          "mode": "clashCloseup",
+          "beat": 0,
+          "frustum": {
+            "vertices": 31161,
+            "outside": 0,
+            "maxXY": 0.5670805048079401
+          },
+          "rollDeg": -2.1117938127993856,
+          "detachedFrusta": [],
+          "dockedParts": 6,
+          "pngSha256": "4a5f425728ba297f558783edc5cb14a4f5e2094f8cc4b446098b97342866e490"
+        },
+        {
+          "label": "地平线纵劈 · Ground strike",
+          "slot": "special_melee",
+          "move": "horizonVertical",
+          "tick": 1293,
+          "actionFrame": 49,
+          "weapons": [
+            "horizon"
+          ],
+          "pngSha256": "6e0fd68393459948363a8b36146de5816dd8d23195cd0d3a58f16a61f34fcdb6"
+        },
+        {
+          "label": "旋臂断潮 · Rocket arc",
+          "slot": "melee_2",
+          "move": "orbitCut",
+          "tick": 1459,
+          "actionFrame": 14,
+          "weapons": [
+            "limb"
+          ],
+          "pngSha256": "6f1f89b043ff42a82c79c8fed236f7b6f6a581ba0c8e99fb5f4ea0e19e23b5eb"
+        },
+        {
+          "label": "旋臂断潮 · Sword-arm return",
+          "slot": "melee_2",
+          "move": "orbitCut",
+          "tick": 1474,
+          "actionFrame": 25,
+          "weapons": [
+            "limb"
+          ],
+          "pngSha256": "a9b192d124c08af291e748ca39f80505364090ce2660afb2e33289acab30e289"
+        },
+        {
+          "label": "断层落刃 · Impact",
+          "slot": "melee_3",
+          "move": "melee_3",
+          "tick": 1504,
+          "actionFrame": 21,
+          "weapons": [],
+          "lens": "action",
+          "mode": "clashCloseup",
+          "beat": 0,
+          "frustum": {
+            "vertices": 72142,
+            "outside": 0,
+            "maxXY": 0.8011653049032009
+          },
+          "rollDeg": -2.1117938127993856,
+          "detachedFrusta": [],
+          "dockedParts": 6,
+          "pngSha256": "fb06d6d057c211aeb510691115a53b0d88dac25cbab7b003819b1557cfcc50cc"
+        }
+      ],
+      "chloeResources": [
+        {
+          "geometries": 64,
+          "textures": 28,
+          "programs": 44
+        },
+        {
+          "geometries": 64,
+          "textures": 28,
+          "programs": 44
+        },
+        {
+          "geometries": 64,
+          "textures": 28,
+          "programs": 44
+        }
+      ],
+      "webglErrors": 0,
+      "webglErrorCodes": [],
+      "shaderErrors": 0,
+      "failedPrograms": 0,
+      "programs": 44,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "consoleErrors": 0,
+      "pageErrors": 0
+    }
+  ],
+  "webgl1Showcases": [
+    {
+      "form": "chloe",
+      "stage": "cloud_harvest",
+      "tiles": [
+        {
+          "label": "Stance",
+          "slot": null,
+          "move": null,
+          "tick": 10,
+          "actionFrame": null,
+          "weapons": [],
+          "pngSha256": "922b9eb1b25bd0b5fdf8ab5ebc44ee41ee4645a93bfea2e459b335148ab306db"
+        },
+        {
+          "label": "Rocket Relay",
+          "slot": "main_shot",
+          "move": "relay",
+          "tick": 27,
+          "actionFrame": 11,
+          "weapons": [
+            "limb",
+            "limb"
+          ],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "frustum": {
+            "vertices": 68543,
+            "outside": 0,
+            "maxXY": 0.6998916517433237
+          },
+          "rollDeg": 0,
+          "detachedFrusta": [
+            {
+              "vertices": 2041,
+              "outside": 0,
+              "maxXY": 0.4280814521327849
+            },
+            {
+              "vertices": 1558,
+              "outside": 0,
+              "maxXY": 0.5043770094592825
+            }
+          ],
+          "dockedParts": 3,
+          "pngSha256": "815b85203574de3dd98f5840f4770cd2447b5db73b3bb4c95a4737304f0bb0bc"
+        },
+        {
+          "label": "Tidal Lattice",
+          "slot": "charge_shot",
+          "move": "bindArray",
+          "tick": 242,
+          "actionFrame": 33,
+          "weapons": [
+            "limb",
+            "limb",
+            "limb",
+            "limb"
+          ],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "frustum": {
+            "vertices": 64856,
+            "outside": 0,
+            "maxXY": 0.7029608436164152
+          },
+          "rollDeg": 0,
+          "detachedFrusta": [
+            {
+              "vertices": 2041,
+              "outside": 0,
+              "maxXY": 0.8992509102051968
+            },
+            {
+              "vertices": 2199,
+              "outside": 0,
+              "maxXY": 0.5851065817448439
+            },
+            {
+              "vertices": 1488,
+              "outside": 0,
+              "maxXY": 0.8030975998852874
+            },
+            {
+              "vertices": 1558,
+              "outside": 0,
+              "maxXY": 0.5892814695128483
+            }
+          ],
+          "dockedParts": 0,
+          "pngSha256": "6a2c8e0e23d0588d115bd4448e2788affa8406ae391b34d80d838be6a6a94c37"
+        },
+        {
+          "label": "Satellite Service",
+          "slot": "special_shot",
+          "move": "satellites",
+          "tick": 411,
+          "actionFrame": 27,
+          "weapons": [
+            "limb",
+            "limb",
+            "limb",
+            "limb",
+            "limb",
+            "limb"
+          ],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "frustum": {
+            "vertices": 23875,
+            "outside": 0,
+            "maxXY": 0.7516186164159508
+          },
+          "rollDeg": 0,
+          "detachedFrusta": [
+            {
+              "vertices": 2041,
+              "outside": 0,
+              "maxXY": 0.28481901959846007
+            },
+            {
+              "vertices": 2199,
+              "outside": 0,
+              "maxXY": 0.22599838473789785
+            },
+            {
+              "vertices": 633,
+              "outside": 0,
+              "maxXY": 0.5065524275358688
+            },
+            {
+              "vertices": 692,
+              "outside": 0,
+              "maxXY": 0.45910820568328253
+            },
+            {
+              "vertices": 855,
+              "outside": 0,
+              "maxXY": 0.23265266367215995
+            },
+            {
+              "vertices": 866,
+              "outside": 0,
+              "maxXY": 0.10242267889684085
+            }
+          ],
+          "dockedParts": 0,
+          "pngSha256": "e9529ce7a29bede35d2c94cb8f2a33d4e1b0dd305d8bf4925a07b859a1aa3c63"
+        },
+        {
+          "label": "Satellite firing stations",
+          "slot": "special_shot",
+          "move": "satellites",
+          "tick": 447,
+          "actionFrame": 63,
+          "weapons": [
+            "limb",
+            "limb",
+            "bolt",
+            "limb",
+            "limb",
+            "limb",
+            "limb"
+          ],
+          "pngSha256": "4196c0e5e09f2dd41d0be3a90f05f9b387634ddb02ec417aa1942a14204c7c7e"
+        },
+        {
+          "label": "Flanking telemetry dart",
+          "slot": "special_shot",
+          "move": "satellites",
+          "tick": 447,
+          "actionFrame": 63,
+          "weapons": [
+            "limb",
+            "limb",
+            "bolt",
+            "limb",
+            "limb",
+            "limb",
+            "limb"
+          ],
+          "payload": "satellitePulse",
+          "vertices": 1392,
+          "pngSha256": "c661b8fc9d97c25f064c6eedb8e1fbc7a1503d33fe3db8085ed83ec22b047263"
+        },
+        {
+          "label": "Overhead prism slug",
+          "move": null,
+          "tick": 491,
+          "actionFrame": null,
+          "weapons": [
+            "bolt",
+            "limb"
+          ],
+          "payload": "overheadPulse",
+          "vertices": 468,
+          "pngSha256": "4757234b0169884645da94ff0763539c58245bf7226e781bd1ab5db3e3edef08"
+        },
+        {
+          "label": "Optical Cloak · Veil",
+          "slot": "sub_shot",
+          "move": "veil",
+          "tick": 665,
+          "actionFrame": 14,
+          "weapons": [],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "frustum": {
+            "vertices": 31161,
+            "outside": 0,
+            "maxXY": 0.8190207989124845
+          },
+          "rollDeg": 0,
+          "detachedFrusta": [],
+          "dockedParts": 6,
+          "pngSha256": "98d87f82925ffa3e2a824c2ac8386551ef12aa0f8370c4fbbc8e2549484e94ad"
+        },
+        {
+          "label": "Veil · Rematerialize",
+          "move": null,
+          "tick": 772,
+          "actionFrame": null,
+          "weapons": [],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "frustum": {
+            "vertices": 31161,
+            "outside": 0,
+            "maxXY": 0.8186963568293698
+          },
+          "rollDeg": 0,
+          "detachedFrusta": [],
+          "dockedParts": 6,
+          "pngSha256": "bda558736cce7767498fb7cda0b82d7ae62ca310a497b49afd4997c9a6f9f318"
+        },
+        {
+          "label": "Horizon Cleaver · Windup",
+          "slot": "special_melee",
+          "move": "horizon",
+          "tick": 792,
+          "actionFrame": 14,
+          "weapons": [],
+          "lens": "chase",
+          "mode": null,
+          "beat": 0,
+          "frustum": {
+            "vertices": 41650,
+            "outside": 0,
+            "maxXY": 0.8024581143302353
+          },
+          "rollDeg": 0,
+          "detachedFrusta": [],
+          "dockedParts": 6,
+          "pngSha256": "bf413b5d98a1d624293e565b9d520988913307f45d822642f6a5a1c20df15625"
+        },
+        {
+          "label": "Horizon Cleaver · Sweep",
+          "slot": "special_melee",
+          "move": "horizon",
+          "tick": 835,
+          "actionFrame": 52,
+          "weapons": [
+            "horizon"
+          ],
+          "lens": "action",
+          "mode": "clashCloseup",
+          "beat": 0,
+          "frustum": {
+            "vertices": 41650,
+            "outside": 0,
+            "maxXY": 0.6069501764175725
+          },
+          "rollDeg": -1.7679786438621283,
+          "detachedFrusta": [],
+          "dockedParts": 6,
+          "pngSha256": "b1d99b977689fa2a158a44d7edb18ac8e4f3d6b569b42777ce6a6ddd07c32519"
+        },
+        {
+          "label": "Horizon Cleaver · Plasma edge",
+          "slot": "special_melee",
+          "move": "horizon",
+          "tick": 835,
+          "actionFrame": 52,
+          "weapons": [
+            "horizon"
+          ],
+          "clippedLength": 31.573605361584686,
+          "pngSha256": "e8c202a08eb592841098fe4e74e1bf863f19ff9fd9f944c0f0f3cc53deba0121"
+        },
+        {
+          "label": "地平线回斩 Ⅰ · Draw",
+          "slot": "special_melee",
+          "move": "horizon",
+          "tick": 980,
+          "actionFrame": 14,
+          "weapons": [],
+          "lens": "action",
+          "mode": "finisherCutin",
+          "beat": 1,
+          "frustum": {
+            "vertices": 31161,
+            "outside": 0,
+            "maxXY": 0.8277032192340465
+          },
+          "rollDeg": -1.5399936573733903,
+          "detachedFrusta": [],
+          "dockedParts": 6,
+          "pngSha256": "9b7ee0a5d9b41068669e776c4dff89b37d79e4a956950f30e037c8d8532fa5a0"
+        },
+        {
+          "label": "地平线回斩 Ⅱ · Return",
+          "slot": "special_melee",
+          "move": "horizon",
+          "tick": 1046,
+          "actionFrame": 16,
+          "weapons": [
+            "horizon"
+          ],
+          "lens": "action",
+          "mode": "finisherCutin",
+          "beat": 2,
+          "frustum": {
+            "vertices": 41650,
+            "outside": 0,
+            "maxXY": 0.8605343566029183
+          },
+          "rollDeg": -2.125199999983802,
+          "detachedFrusta": [],
+          "dockedParts": 6,
+          "pngSha256": "d831a9066dde5161bf46564ae022d4a48c04c4e12e01ff7e6a181ec642ae6977"
+        },
+        {
+          "label": "瞬隐滑步 · Veil Sidestep",
+          "slot": "sub_shot",
+          "move": "veilSidestep",
+          "tick": 1194,
+          "actionFrame": 12,
+          "weapons": [],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "frustum": {
+            "vertices": 31161,
+            "outside": 0,
+            "maxXY": 0.7889586937410974
+          },
+          "rollDeg": -0.05806837494498372,
+          "detachedFrusta": [],
+          "dockedParts": 6,
+          "pngSha256": "710cf88c59e56d838c977e65ea58366d42ba95d2e72da53ea0520027d226c9f3"
+        },
+        {
+          "label": "地平线纵劈 · Overhead edge",
+          "slot": "special_melee",
+          "move": "horizonVertical",
+          "tick": 1265,
+          "actionFrame": 35,
+          "weapons": [
+            "horizon"
+          ],
+          "pngSha256": "68fe1ab9a19730444ed3bb2cb24afd0d6ae90c59fee5e0fb973072ec9d092a24"
+        },
+        {
+          "label": "地平线纵劈 · Air intercept",
+          "slot": "special_melee",
+          "move": "horizonVertical",
+          "tick": 1284,
+          "actionFrame": 46,
+          "weapons": [
+            "horizon"
+          ],
+          "lens": "action",
+          "mode": "clashCloseup",
+          "beat": 0,
+          "frustum": {
+            "vertices": 31161,
+            "outside": 0,
+            "maxXY": 0.5670805048079401
+          },
+          "rollDeg": -2.1117938127993856,
+          "detachedFrusta": [],
+          "dockedParts": 6,
+          "pngSha256": "1dcc82953e604b0a3b9352782f132a13653202d35bf194586fd4606e89bf408b"
+        },
+        {
+          "label": "地平线纵劈 · Ground strike",
+          "slot": "special_melee",
+          "move": "horizonVertical",
+          "tick": 1293,
+          "actionFrame": 49,
+          "weapons": [
+            "horizon"
+          ],
+          "pngSha256": "8942ac1e9cd95e651b9a5d9b8772339e1ed7bf0a25d45e844487044589ea2d6f"
+        },
+        {
+          "label": "旋臂断潮 · Rocket arc",
+          "slot": "melee_2",
+          "move": "orbitCut",
+          "tick": 1459,
+          "actionFrame": 14,
+          "weapons": [
+            "limb"
+          ],
+          "pngSha256": "737f5ba43c7e1bff73223e0f8a64c3899ac031198bf0339a5c60e207124f38ea"
+        },
+        {
+          "label": "旋臂断潮 · Sword-arm return",
+          "slot": "melee_2",
+          "move": "orbitCut",
+          "tick": 1474,
+          "actionFrame": 25,
+          "weapons": [
+            "limb"
+          ],
+          "pngSha256": "2c51bd4ce1b027de6b32a268294c36dbbbe367a337ab0d2ec045b79d2bb7023a"
+        },
+        {
+          "label": "断层落刃 · Impact",
+          "slot": "melee_3",
+          "move": "melee_3",
+          "tick": 1504,
+          "actionFrame": 21,
+          "weapons": [],
+          "lens": "action",
+          "mode": "clashCloseup",
+          "beat": 0,
+          "frustum": {
+            "vertices": 72142,
+            "outside": 0,
+            "maxXY": 0.8011653049032009
+          },
+          "rollDeg": -2.1117938127993856,
+          "detachedFrusta": [],
+          "dockedParts": 6,
+          "pngSha256": "55ca6e3f6f890d9a0c88c6e105841d58b1584423d247a9e7941a14fa120024fd"
+        }
+      ],
+      "chloeResources": [
+        {
+          "geometries": 62,
+          "textures": 24,
+          "programs": 41
+        },
+        {
+          "geometries": 62,
+          "textures": 24,
+          "programs": 41
+        },
+        {
+          "geometries": 62,
+          "textures": 24,
+          "programs": 41
+        }
+      ],
+      "legacyAuraMotes": 6,
+      "webglErrors": 0,
+      "webglErrorCodes": [],
+      "shaderErrors": 0,
+      "failedPrograms": 0,
+      "programs": 41,
+      "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "consoleErrors": 0,
+      "pageErrors": 0
+    }
+  ],
+  "webgl1": {
+    "form": "chloe",
+    "stage": "cloud_harvest",
+    "tiles": [
+      {
+        "label": "Stance",
+        "slot": null,
+        "move": null,
+        "tick": 10,
+        "actionFrame": null,
+        "weapons": [],
+        "pngSha256": "922b9eb1b25bd0b5fdf8ab5ebc44ee41ee4645a93bfea2e459b335148ab306db"
+      },
+      {
+        "label": "Rocket Relay",
+        "slot": "main_shot",
+        "move": "relay",
+        "tick": 27,
+        "actionFrame": 11,
+        "weapons": [
+          "limb",
+          "limb"
+        ],
+        "lens": "studio",
+        "mode": null,
+        "beat": 0,
+        "frustum": {
+          "vertices": 68543,
+          "outside": 0,
+          "maxXY": 0.6998916517433237
+        },
+        "rollDeg": 0,
+        "detachedFrusta": [
+          {
+            "vertices": 2041,
+            "outside": 0,
+            "maxXY": 0.4280814521327849
+          },
+          {
+            "vertices": 1558,
+            "outside": 0,
+            "maxXY": 0.5043770094592825
+          }
+        ],
+        "dockedParts": 3,
+        "pngSha256": "815b85203574de3dd98f5840f4770cd2447b5db73b3bb4c95a4737304f0bb0bc"
+      },
+      {
+        "label": "Tidal Lattice",
+        "slot": "charge_shot",
+        "move": "bindArray",
+        "tick": 242,
+        "actionFrame": 33,
+        "weapons": [
+          "limb",
+          "limb",
+          "limb",
+          "limb"
+        ],
+        "lens": "studio",
+        "mode": null,
+        "beat": 0,
+        "frustum": {
+          "vertices": 64856,
+          "outside": 0,
+          "maxXY": 0.7029608436164152
+        },
+        "rollDeg": 0,
+        "detachedFrusta": [
+          {
+            "vertices": 2041,
+            "outside": 0,
+            "maxXY": 0.8992509102051968
+          },
+          {
+            "vertices": 2199,
+            "outside": 0,
+            "maxXY": 0.5851065817448439
+          },
+          {
+            "vertices": 1488,
+            "outside": 0,
+            "maxXY": 0.8030975998852874
+          },
+          {
+            "vertices": 1558,
+            "outside": 0,
+            "maxXY": 0.5892814695128483
+          }
+        ],
+        "dockedParts": 0,
+        "pngSha256": "6a2c8e0e23d0588d115bd4448e2788affa8406ae391b34d80d838be6a6a94c37"
+      },
+      {
+        "label": "Satellite Service",
+        "slot": "special_shot",
+        "move": "satellites",
+        "tick": 411,
+        "actionFrame": 27,
+        "weapons": [
+          "limb",
+          "limb",
+          "limb",
+          "limb",
+          "limb",
+          "limb"
+        ],
+        "lens": "studio",
+        "mode": null,
+        "beat": 0,
+        "frustum": {
+          "vertices": 23875,
+          "outside": 0,
+          "maxXY": 0.7516186164159508
+        },
+        "rollDeg": 0,
+        "detachedFrusta": [
+          {
+            "vertices": 2041,
+            "outside": 0,
+            "maxXY": 0.28481901959846007
+          },
+          {
+            "vertices": 2199,
+            "outside": 0,
+            "maxXY": 0.22599838473789785
+          },
+          {
+            "vertices": 633,
+            "outside": 0,
+            "maxXY": 0.5065524275358688
+          },
+          {
+            "vertices": 692,
+            "outside": 0,
+            "maxXY": 0.45910820568328253
+          },
+          {
+            "vertices": 855,
+            "outside": 0,
+            "maxXY": 0.23265266367215995
+          },
+          {
+            "vertices": 866,
+            "outside": 0,
+            "maxXY": 0.10242267889684085
+          }
+        ],
+        "dockedParts": 0,
+        "pngSha256": "e9529ce7a29bede35d2c94cb8f2a33d4e1b0dd305d8bf4925a07b859a1aa3c63"
+      },
+      {
+        "label": "Satellite firing stations",
+        "slot": "special_shot",
+        "move": "satellites",
+        "tick": 447,
+        "actionFrame": 63,
+        "weapons": [
+          "limb",
+          "limb",
+          "bolt",
+          "limb",
+          "limb",
+          "limb",
+          "limb"
+        ],
+        "pngSha256": "4196c0e5e09f2dd41d0be3a90f05f9b387634ddb02ec417aa1942a14204c7c7e"
+      },
+      {
+        "label": "Flanking telemetry dart",
+        "slot": "special_shot",
+        "move": "satellites",
+        "tick": 447,
+        "actionFrame": 63,
+        "weapons": [
+          "limb",
+          "limb",
+          "bolt",
+          "limb",
+          "limb",
+          "limb",
+          "limb"
+        ],
+        "payload": "satellitePulse",
+        "vertices": 1392,
+        "pngSha256": "c661b8fc9d97c25f064c6eedb8e1fbc7a1503d33fe3db8085ed83ec22b047263"
+      },
+      {
+        "label": "Overhead prism slug",
+        "move": null,
+        "tick": 491,
+        "actionFrame": null,
+        "weapons": [
+          "bolt",
+          "limb"
+        ],
+        "payload": "overheadPulse",
+        "vertices": 468,
+        "pngSha256": "4757234b0169884645da94ff0763539c58245bf7226e781bd1ab5db3e3edef08"
+      },
+      {
+        "label": "Optical Cloak · Veil",
+        "slot": "sub_shot",
+        "move": "veil",
+        "tick": 665,
+        "actionFrame": 14,
+        "weapons": [],
+        "lens": "studio",
+        "mode": null,
+        "beat": 0,
+        "frustum": {
+          "vertices": 31161,
+          "outside": 0,
+          "maxXY": 0.8190207989124845
+        },
+        "rollDeg": 0,
+        "detachedFrusta": [],
+        "dockedParts": 6,
+        "pngSha256": "98d87f82925ffa3e2a824c2ac8386551ef12aa0f8370c4fbbc8e2549484e94ad"
+      },
+      {
+        "label": "Veil · Rematerialize",
+        "move": null,
+        "tick": 772,
+        "actionFrame": null,
+        "weapons": [],
+        "lens": "studio",
+        "mode": null,
+        "beat": 0,
+        "frustum": {
+          "vertices": 31161,
+          "outside": 0,
+          "maxXY": 0.8186963568293698
+        },
+        "rollDeg": 0,
+        "detachedFrusta": [],
+        "dockedParts": 6,
+        "pngSha256": "bda558736cce7767498fb7cda0b82d7ae62ca310a497b49afd4997c9a6f9f318"
+      },
+      {
+        "label": "Horizon Cleaver · Windup",
+        "slot": "special_melee",
+        "move": "horizon",
+        "tick": 792,
+        "actionFrame": 14,
+        "weapons": [],
+        "lens": "chase",
+        "mode": null,
+        "beat": 0,
+        "frustum": {
+          "vertices": 41650,
+          "outside": 0,
+          "maxXY": 0.8024581143302353
+        },
+        "rollDeg": 0,
+        "detachedFrusta": [],
+        "dockedParts": 6,
+        "pngSha256": "bf413b5d98a1d624293e565b9d520988913307f45d822642f6a5a1c20df15625"
+      },
+      {
+        "label": "Horizon Cleaver · Sweep",
+        "slot": "special_melee",
+        "move": "horizon",
+        "tick": 835,
+        "actionFrame": 52,
+        "weapons": [
+          "horizon"
+        ],
+        "lens": "action",
+        "mode": "clashCloseup",
+        "beat": 0,
+        "frustum": {
+          "vertices": 41650,
+          "outside": 0,
+          "maxXY": 0.6069501764175725
+        },
+        "rollDeg": -1.7679786438621283,
+        "detachedFrusta": [],
+        "dockedParts": 6,
+        "pngSha256": "b1d99b977689fa2a158a44d7edb18ac8e4f3d6b569b42777ce6a6ddd07c32519"
+      },
+      {
+        "label": "Horizon Cleaver · Plasma edge",
+        "slot": "special_melee",
+        "move": "horizon",
+        "tick": 835,
+        "actionFrame": 52,
+        "weapons": [
+          "horizon"
+        ],
+        "clippedLength": 31.573605361584686,
+        "pngSha256": "e8c202a08eb592841098fe4e74e1bf863f19ff9fd9f944c0f0f3cc53deba0121"
+      },
+      {
+        "label": "地平线回斩 Ⅰ · Draw",
+        "slot": "special_melee",
+        "move": "horizon",
+        "tick": 980,
+        "actionFrame": 14,
+        "weapons": [],
+        "lens": "action",
+        "mode": "finisherCutin",
+        "beat": 1,
+        "frustum": {
+          "vertices": 31161,
+          "outside": 0,
+          "maxXY": 0.8277032192340465
+        },
+        "rollDeg": -1.5399936573733903,
+        "detachedFrusta": [],
+        "dockedParts": 6,
+        "pngSha256": "9b7ee0a5d9b41068669e776c4dff89b37d79e4a956950f30e037c8d8532fa5a0"
+      },
+      {
+        "label": "地平线回斩 Ⅱ · Return",
+        "slot": "special_melee",
+        "move": "horizon",
+        "tick": 1046,
+        "actionFrame": 16,
+        "weapons": [
+          "horizon"
+        ],
+        "lens": "action",
+        "mode": "finisherCutin",
+        "beat": 2,
+        "frustum": {
+          "vertices": 41650,
+          "outside": 0,
+          "maxXY": 0.8605343566029183
+        },
+        "rollDeg": -2.125199999983802,
+        "detachedFrusta": [],
+        "dockedParts": 6,
+        "pngSha256": "d831a9066dde5161bf46564ae022d4a48c04c4e12e01ff7e6a181ec642ae6977"
+      },
+      {
+        "label": "瞬隐滑步 · Veil Sidestep",
+        "slot": "sub_shot",
+        "move": "veilSidestep",
+        "tick": 1194,
+        "actionFrame": 12,
+        "weapons": [],
+        "lens": "studio",
+        "mode": null,
+        "beat": 0,
+        "frustum": {
+          "vertices": 31161,
+          "outside": 0,
+          "maxXY": 0.7889586937410974
+        },
+        "rollDeg": -0.05806837494498372,
+        "detachedFrusta": [],
+        "dockedParts": 6,
+        "pngSha256": "710cf88c59e56d838c977e65ea58366d42ba95d2e72da53ea0520027d226c9f3"
+      },
+      {
+        "label": "地平线纵劈 · Overhead edge",
+        "slot": "special_melee",
+        "move": "horizonVertical",
+        "tick": 1265,
+        "actionFrame": 35,
+        "weapons": [
+          "horizon"
+        ],
+        "pngSha256": "68fe1ab9a19730444ed3bb2cb24afd0d6ae90c59fee5e0fb973072ec9d092a24"
+      },
+      {
+        "label": "地平线纵劈 · Air intercept",
+        "slot": "special_melee",
+        "move": "horizonVertical",
+        "tick": 1284,
+        "actionFrame": 46,
+        "weapons": [
+          "horizon"
+        ],
+        "lens": "action",
+        "mode": "clashCloseup",
+        "beat": 0,
+        "frustum": {
+          "vertices": 31161,
+          "outside": 0,
+          "maxXY": 0.5670805048079401
+        },
+        "rollDeg": -2.1117938127993856,
+        "detachedFrusta": [],
+        "dockedParts": 6,
+        "pngSha256": "1dcc82953e604b0a3b9352782f132a13653202d35bf194586fd4606e89bf408b"
+      },
+      {
+        "label": "地平线纵劈 · Ground strike",
+        "slot": "special_melee",
+        "move": "horizonVertical",
+        "tick": 1293,
+        "actionFrame": 49,
+        "weapons": [
+          "horizon"
+        ],
+        "pngSha256": "8942ac1e9cd95e651b9a5d9b8772339e1ed7bf0a25d45e844487044589ea2d6f"
+      },
+      {
+        "label": "旋臂断潮 · Rocket arc",
+        "slot": "melee_2",
+        "move": "orbitCut",
+        "tick": 1459,
+        "actionFrame": 14,
+        "weapons": [
+          "limb"
+        ],
+        "pngSha256": "737f5ba43c7e1bff73223e0f8a64c3899ac031198bf0339a5c60e207124f38ea"
+      },
+      {
+        "label": "旋臂断潮 · Sword-arm return",
+        "slot": "melee_2",
+        "move": "orbitCut",
+        "tick": 1474,
+        "actionFrame": 25,
+        "weapons": [
+          "limb"
+        ],
+        "pngSha256": "2c51bd4ce1b027de6b32a268294c36dbbbe367a337ab0d2ec045b79d2bb7023a"
+      },
+      {
+        "label": "断层落刃 · Impact",
+        "slot": "melee_3",
+        "move": "melee_3",
+        "tick": 1504,
+        "actionFrame": 21,
+        "weapons": [],
+        "lens": "action",
+        "mode": "clashCloseup",
+        "beat": 0,
+        "frustum": {
+          "vertices": 72142,
+          "outside": 0,
+          "maxXY": 0.8011653049032009
+        },
+        "rollDeg": -2.1117938127993856,
+        "detachedFrusta": [],
+        "dockedParts": 6,
+        "pngSha256": "55ca6e3f6f890d9a0c88c6e105841d58b1584423d247a9e7941a14fa120024fd"
+      }
+    ],
+    "chloeResources": [
+      {
+        "geometries": 62,
+        "textures": 24,
+        "programs": 41
+      },
+      {
+        "geometries": 62,
+        "textures": 24,
+        "programs": 41
+      },
+      {
+        "geometries": 62,
+        "textures": 24,
+        "programs": 41
+      }
+    ],
+    "legacyAuraMotes": 6,
+    "webglErrors": 0,
+    "webglErrorCodes": [],
+    "shaderErrors": 0,
+    "failedPrograms": 0,
+    "programs": 41,
+    "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "consoleErrors": 0,
+    "pageErrors": 0
+  },
+  "sheet": {
+    "path": "media/exvs2-k10-sheet.webp",
+    "width": 1560,
+    "height": 2540,
+    "tileSize": [
+      512,
+      320
+    ]
+  }
+}

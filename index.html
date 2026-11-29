@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0a1026" />
+    <link id="brand-icon" rel="icon" type="image/png" sizes="192x192" href="data:," />
+    <title>Aurora Circuit · 极光回路</title>
+    <link rel="stylesheet" href="web/ui.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./node_modules/three/build/three.module.js",
+          "three/addons/": "./node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <a class="wordmark" href="#home" aria-label="返回首页" data-i18n-label="返回首页"
+        ><img id="brand-logo" alt="Aurora Circuit" lang="en" /></a
+      ><span class="header-divider"></span><span id="breadcrumb" data-i18n="主菜单">主菜单</span>
+      <div id="poster-picker" role="group" aria-label="首页海报" data-i18n-label="首页海报" hidden></div>
+      <select id="home-language" aria-label="界面语言" data-i18n-label="界面语言"></select>
+      <button id="settingsShortcut" aria-label="游戏设置" data-i18n-label="游戏设置">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h7m5 0h4M4 17h4m5 0h7"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="10.5" cy="17" r="2.5"/></svg><span data-i18n="设置">设置</span>
+      </button>
+    </header>
+    <main id="menu">
+      <div class="scenery" aria-hidden="true">
+        <div class="summon-orbit"><i class="orbit-beacon"></i></div>
+      </div>
+      <div id="art" aria-hidden="true"></div>
+      <div id="fighter-art" aria-hidden="true"></div>
+      <div id="home-posters" aria-hidden="true">
+        <div class="home-poster current" data-poster="breakwater" data-title="逆潮破晓"></div>
+        <div class="home-poster" data-poster="eclipse" data-title="黑日折光"></div>
+        <div class="home-poster" data-poster="encore" data-title="港湾安可"></div>
+        <div class="home-poster" data-poster="skyhook" data-title="天穹换翼"></div>
+      </div>
+      <div class="starlight" aria-hidden="true">
+        <i class="meteor"></i><i class="meteor"></i><i class="meteor"></i>
+      </div>
+      <section id="page"></section>
+      <aside id="caption"></aside>
+    </main>
+    <template id="load-meter"><section class="load-meter" aria-label="战前资源准备" data-i18n-label="战前资源准备">
+      <strong role="status"></strong><span><span data-i18n="阵容文件">阵容文件</span>　<output>0 MB</output></span><b></b>
+      <progress max="100" value="0" aria-label="战前准备进度" data-i18n-label="战前准备进度"></progress>
+    </section></template>
+    <section id="battle" hidden>
+      <canvas id="viewport"></canvas>
+      <div id="hud"></div>
+      <div id="notice" role="log" aria-live="polite"></div>
+      <div id="sortie-banner" hidden><small></small><b></b><strong></strong></div>
+      <div id="burst-cutin" hidden></div>
+      <div id="finish-overlay" role="status">
+        <div class="finish-caption"><strong id="finish-title"></strong><span id="finish-credit"></span></div>
+      </div>
+      <div id="touch"></div>
+      <button id="pause" aria-label="暂停" data-i18n-label="暂停"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg></button>
+    </section>
+    <footer>
+      <span><b class="dot"></b> <span id="location" data-i18n="极光回路">极光回路</span></span>
+      <div id="footHint"><kbd>↑ ↓</kbd> <span data-i18n="选择">选择</span>　 <kbd>Enter</kbd> <span data-i18n="确认">确认</span></div>
+    </footer>
+    <div id="modal" hidden></div>
+    <script type="module" src="web/main.js"></script>
+  </body>
+</html>

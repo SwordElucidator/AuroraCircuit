@@ -1,0 +1,48 @@
+import {payloads} from "./nightmare-payloads.js";
+import {canAimAt,CHARGE_TICKS} from "./combat.js";
+
+const keys=["main_shot","charge_shot","sub_shot","special_shot","special_melee","melee"];
+// Estimate actual delivered damage (including delayed rounds) for an ally's
+// firing opportunity, rather than ranking a gerobi by one tick of damage.
+export function crossfireInput(a,b,axis,travel,gap,defensive=false,routes){
+  const cells=payloads[a.def.character_id+(a.def.has_mecha_form && a.form?"_armor":"")];
+  const band=gap<6.5?0:gap<12.5?1:gap<20?2:gap<29?3:4;
+  const lateral=b.vel.z*axis.x-b.vel.x*axis.z;
+  const moving=!b.land && !b.stun && Math.abs(lateral)>2;
+  const side=Math.sign(lateral)||1;
+  const dirs=[{x:0,z:0},axis,{x:-axis.z*side,z:axis.x*side},{x:-axis.x,z:-axis.z}];
+  for(const [code,score] of cells[band*2+Number(moving)]){
+    if(score<12)break;
+    const slot=Math.floor(code/4),chord=code%4,k=keys[slot],m=a.kit[k];
+    if(routes && !routes.includes(k))continue;
+    const input=["neutral","front","side","back"][chord];
+    const selected=(slot===5?a.meleeFor(chord===2?"left":input):
+      [m.branch,...(m.extraBranches||[])].find(q=>q?.input===input))||m;
+    if(!a.available(k,selected) || !canAimAt(a,b,selected) || (slot===1 && a.charge<CHARGE_TICKS))continue;
+    if((slot===5 || m.rush_distance_m) && (Math.abs(a.pos.y-b.pos.y)>1.75 || defensive))continue;
+    if(slot===0 && a.charge>=CHARGE_TICKS)continue;
+    const dir=dirs[chord], held={main_shot:!!a.chargeHeld && slot>1};
+    if(slot===0)return {x:travel.x,z:travel.z,held,releaseShot:true};
+    if(slot===1)return {x:dir.x,z:dir.z,held,releaseShot:true};
+    const aim=k==="special_melee"?{specialMeleeAxis:dir}:k==="sub_shot"?{subAxis:dir}:{};
+    const drift=slot===2 || slot===4 ? travel : dir;
+    return {x:drift.x,z:drift.z,held,press:[k],...aim};
+  }
+}
+
+// Time-to-contact matters more than total damage when an ally is being juggled.
+export function cutInput(a,b,gap,routes,axis){
+  let best=null,eta=Infinity;
+  for(const key of ["main_shot","sub_shot","special_shot"]){
+    const m=a.kit[key];
+    if((a.move && !routes.includes(key)) || !a.available(key,m,!!a.move) || !canAimAt(a,b,m) ||
+        (!m.damage && !m.beam_damage_per_tick) || m.funnel_count || m.rush_distance_m || m.cloak_ticks ||
+        m.places_trap || m.field_radius_m || m.sword_length_m || m.counter_stun_ticks)continue;
+    if(m.is_beam && gap>m.beam_length_m)continue;
+    const ticks=m.startup_ticks+(m.is_beam?0:60*gap/(m.projectile_speed_mps||34));
+    if(ticks<eta){best=key;eta=ticks;}
+  }
+  if(!best)return;
+  if(best==="main_shot")return {x:axis.x,z:axis.z,held:{},releaseShot:true};
+  return {x:0,z:0,held:{main_shot:!!a.chargeHeld},press:[best]};
+}

@@ -1,0 +1,828 @@
+{
+  "chrome": "157.0.8103.79",
+  "timingUnits": "ms",
+  "drawCounts": "median per measured frame across all seats and passes",
+  "benchmarks": {},
+  "showcases": [
+    {
+      "form": "melody",
+      "stage": "cloud_harvest",
+      "tiles": [
+        {
+          "label": "Stance",
+          "slot": null,
+          "move": null,
+          "tick": 10,
+          "actionFrame": null,
+          "weapons": [],
+          "pngSha256": "bcb56f24fffe0ed68ef394e3e7df1884323f3f19a85d2e1f3c06bd59a28f8823"
+        },
+        {
+          "label": "Fingertip · Pulse Needle",
+          "slot": "main_shot",
+          "move": "main_shot",
+          "tick": 20,
+          "actionFrame": 9,
+          "weapons": [
+            "bolt"
+          ],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "sights": 0,
+          "beams": 0,
+          "bolts": 1,
+          "confirmed": false,
+          "pngSha256": "57cf9abdb00da17d62515882cdacc0912e1a5625a4f59fd71dbd9319bb168e39"
+        },
+        {
+          "label": "Fingertip · Chord Prism",
+          "slot": "charge_shot",
+          "move": "prismChord",
+          "tick": 220,
+          "actionFrame": 20,
+          "weapons": [
+            "bolt",
+            "bolt",
+            "bolt"
+          ],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "sights": 0,
+          "beams": 0,
+          "bolts": 3,
+          "confirmed": false,
+          "pngSha256": "fb918f3b9f82844470bc2ee6c13a0f5c44d15625c915e87a4a3c2d5cd48559ef"
+        },
+        {
+          "label": "Chord Prism · Three-lane spread",
+          "slot": "charge_shot",
+          "move": "prismChord",
+          "tick": 227,
+          "actionFrame": 27,
+          "weapons": [
+            "bolt",
+            "bolt",
+            "bolt"
+          ],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "sights": 0,
+          "beams": 0,
+          "bolts": 3,
+          "confirmed": false,
+          "pngSha256": "c269ede399fcc65325058bf55a9da132a4ea01fc0656c57394aa6ab18451e796"
+        },
+        {
+          "label": "Hip wings · Twin Rail",
+          "slot": "sub_shot",
+          "move": "twinRail",
+          "tick": 348,
+          "actionFrame": 15,
+          "weapons": [
+            "bolt",
+            "bolt"
+          ],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "sights": 0,
+          "beams": 0,
+          "bolts": 2,
+          "confirmed": false,
+          "pngSha256": "154911ebecdd0a3a26c36da791261cb856f38477b2bcbd57bb94a6665c686c59"
+        },
+        {
+          "label": "跃升翻滚 · Covering pair",
+          "slot": "special_melee",
+          "move": "vaultRoll",
+          "tick": 492,
+          "actionFrame": 17,
+          "weapons": [
+            "bolt",
+            "bolt"
+          ],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "sights": 0,
+          "beams": 0,
+          "bolts": 2,
+          "confirmed": false,
+          "height": 2.549632516174818,
+          "pngSha256": "c07b38e2de277a7c623619e80f21bbc6ce13771bde59d5de6fc3363e7bd3dae6"
+        },
+        {
+          "label": "Full Spectrum · Five-point lock",
+          "slot": "special_shot",
+          "move": "fullSpectrum",
+          "tick": 574,
+          "actionFrame": 31,
+          "weapons": [],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "sights": 5,
+          "beams": 0,
+          "bolts": 0,
+          "confirmed": false,
+          "pngSha256": "6bea3ad2c029148d05ad5430b3da039c7a18ee1a64cc41a8205d94be6419a7a8"
+        },
+        {
+          "label": "Full Spectrum · Five-port ignition",
+          "slot": "special_shot",
+          "move": "fullSpectrum",
+          "tick": 576,
+          "actionFrame": 33,
+          "weapons": [
+            "beam",
+            "beam",
+            "beam",
+            "beam",
+            "beam"
+          ],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "sights": 5,
+          "beams": 5,
+          "bolts": 0,
+          "confirmed": false,
+          "pngSha256": "d5c6a3e7f509cac25cf41357279e7c56b1fc8d8e9b586f40db93360afdff1dab"
+        },
+        {
+          "label": "Full Spectrum · Convergence",
+          "slot": "special_shot",
+          "move": "fullSpectrum",
+          "tick": 579,
+          "actionFrame": 36,
+          "weapons": [
+            "beam",
+            "beam",
+            "beam",
+            "beam",
+            "beam"
+          ],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "sights": 0,
+          "beams": 5,
+          "bolts": 0,
+          "confirmed": false,
+          "pngSha256": "91165cc1c7dce717f003fd4ed4661c12d2ec6acbde870a5bda185442b8f99f62"
+        },
+        {
+          "label": "Phase sabers · Confirmed third strike",
+          "slot": "melee_3",
+          "move": "phaseSaber",
+          "tick": 766,
+          "actionFrame": 16,
+          "weapons": [],
+          "lens": "action",
+          "mode": "clashCloseup",
+          "beat": 0,
+          "frustum": {
+            "vertices": 67153,
+            "outside": 0,
+            "maxXY": 0.7925908532671279
+          },
+          "sights": 0,
+          "beams": 0,
+          "bolts": 0,
+          "confirmed": true,
+          "pngSha256": "58e4fef8f9cbbc395ebe7a801c086cd2d767cade36247f4acf69cd36229093f9"
+        },
+        {
+          "label": "终曲 Ⅰ · Spectrum wings",
+          "slot": "sub_shot",
+          "move": "twinRail",
+          "tick": 902,
+          "actionFrame": 14,
+          "weapons": [],
+          "lens": "action",
+          "mode": "finisherCutin",
+          "beat": 1,
+          "frustum": {
+            "vertices": 67153,
+            "outside": 0,
+            "maxXY": 0.5578855854343147
+          },
+          "wingExtent": 0.780311619066497,
+          "sights": 5,
+          "beams": 0,
+          "bolts": 0,
+          "confirmed": false,
+          "pngSha256": "284a4ece0ea1b2668815fce5c62431735e8141d11cb9c8518c49e7ba0a47ee24"
+        },
+        {
+          "label": "终曲 Ⅱ · Full burst",
+          "slot": "special_shot",
+          "move": "fullSpectrum",
+          "tick": 925,
+          "actionFrame": 18,
+          "weapons": [
+            "beam",
+            "beam",
+            "beam",
+            "beam",
+            "beam"
+          ],
+          "lens": "action",
+          "mode": "finisherCutin",
+          "beat": 2,
+          "frustum": {
+            "vertices": 41711,
+            "outside": 0,
+            "maxXY": 0.9235227400729077
+          },
+          "wingExtent": 0.8706989599001815,
+          "sights": 5,
+          "beams": 5,
+          "bolts": 0,
+          "confirmed": false,
+          "pngSha256": "bfda60ada1243aa89bdba590ed93a058a2b4b214d9af1fa746740886e7722500"
+        }
+      ],
+      "melodyResources": [
+        {
+          "geometries": 66,
+          "textures": 15,
+          "programs": 41
+        },
+        {
+          "geometries": 66,
+          "textures": 15,
+          "programs": 41
+        },
+        {
+          "geometries": 66,
+          "textures": 15,
+          "programs": 41
+        }
+      ],
+      "webglErrors": 0,
+      "webglErrorCodes": [],
+      "shaderErrors": 0,
+      "failedPrograms": 0,
+      "programs": 41,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "consoleErrors": 0,
+      "pageErrors": 0
+    }
+  ],
+  "webgl1Showcases": [
+    {
+      "form": "melody",
+      "stage": "cloud_harvest",
+      "tiles": [
+        {
+          "label": "Stance",
+          "slot": null,
+          "move": null,
+          "tick": 10,
+          "actionFrame": null,
+          "weapons": [],
+          "pngSha256": "af27e4769df24ebe7fd9d693565eb614de8c830c639bdbdfb44d730927d50e24"
+        },
+        {
+          "label": "Fingertip · Pulse Needle",
+          "slot": "main_shot",
+          "move": "main_shot",
+          "tick": 20,
+          "actionFrame": 9,
+          "weapons": [
+            "bolt"
+          ],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "sights": 0,
+          "beams": 0,
+          "bolts": 1,
+          "confirmed": false,
+          "pngSha256": "39cd13b242659927bb0b948463c2cb6e31f38f5810be30196bcc0bd35d0a3865"
+        },
+        {
+          "label": "Fingertip · Chord Prism",
+          "slot": "charge_shot",
+          "move": "prismChord",
+          "tick": 220,
+          "actionFrame": 20,
+          "weapons": [
+            "bolt",
+            "bolt",
+            "bolt"
+          ],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "sights": 0,
+          "beams": 0,
+          "bolts": 3,
+          "confirmed": false,
+          "pngSha256": "f3ef53432355621bbede2219af625c8ba81412a198c6c868f050ce980928aaca"
+        },
+        {
+          "label": "Chord Prism · Three-lane spread",
+          "slot": "charge_shot",
+          "move": "prismChord",
+          "tick": 227,
+          "actionFrame": 27,
+          "weapons": [
+            "bolt",
+            "bolt",
+            "bolt"
+          ],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "sights": 0,
+          "beams": 0,
+          "bolts": 3,
+          "confirmed": false,
+          "pngSha256": "cd184371e984080763fe4aebecb9ca2b10a1ec3e1af6f79d9d12a1b554a0e515"
+        },
+        {
+          "label": "Hip wings · Twin Rail",
+          "slot": "sub_shot",
+          "move": "twinRail",
+          "tick": 348,
+          "actionFrame": 15,
+          "weapons": [
+            "bolt",
+            "bolt"
+          ],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "sights": 0,
+          "beams": 0,
+          "bolts": 2,
+          "confirmed": false,
+          "pngSha256": "3464faffc1693ff1231564bd2dc9de172e375efa1149b27bdbd6cc29d8b9d7a3"
+        },
+        {
+          "label": "跃升翻滚 · Covering pair",
+          "slot": "special_melee",
+          "move": "vaultRoll",
+          "tick": 492,
+          "actionFrame": 17,
+          "weapons": [
+            "bolt",
+            "bolt"
+          ],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "sights": 0,
+          "beams": 0,
+          "bolts": 2,
+          "confirmed": false,
+          "height": 2.549632516174818,
+          "pngSha256": "cc55b135fa15df9b02e94755905179f1b24dd4b02f0caf8b0a31267aa138f6ce"
+        },
+        {
+          "label": "Full Spectrum · Five-point lock",
+          "slot": "special_shot",
+          "move": "fullSpectrum",
+          "tick": 574,
+          "actionFrame": 31,
+          "weapons": [],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "sights": 5,
+          "beams": 0,
+          "bolts": 0,
+          "confirmed": false,
+          "pngSha256": "74ab810c2cf0dbd52030a06c24b9d6316180f194a9f756b4ffa698a9edf2f8ec"
+        },
+        {
+          "label": "Full Spectrum · Five-port ignition",
+          "slot": "special_shot",
+          "move": "fullSpectrum",
+          "tick": 576,
+          "actionFrame": 33,
+          "weapons": [
+            "beam",
+            "beam",
+            "beam",
+            "beam",
+            "beam"
+          ],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "sights": 5,
+          "beams": 5,
+          "bolts": 0,
+          "confirmed": false,
+          "pngSha256": "d8dc3ed22b7482974ea7d680d817ad421e2843feee9ce8a2478a2185c865a46a"
+        },
+        {
+          "label": "Full Spectrum · Convergence",
+          "slot": "special_shot",
+          "move": "fullSpectrum",
+          "tick": 579,
+          "actionFrame": 36,
+          "weapons": [
+            "beam",
+            "beam",
+            "beam",
+            "beam",
+            "beam"
+          ],
+          "lens": "studio",
+          "mode": null,
+          "beat": 0,
+          "sights": 0,
+          "beams": 5,
+          "bolts": 0,
+          "confirmed": false,
+          "pngSha256": "1f2969bc97d7cb2caad559a11982cfdb77432a0e2505b83b5af09535fac94435"
+        },
+        {
+          "label": "Phase sabers · Confirmed third strike",
+          "slot": "melee_3",
+          "move": "phaseSaber",
+          "tick": 766,
+          "actionFrame": 16,
+          "weapons": [],
+          "lens": "action",
+          "mode": "clashCloseup",
+          "beat": 0,
+          "frustum": {
+            "vertices": 67153,
+            "outside": 0,
+            "maxXY": 0.7925908532671279
+          },
+          "sights": 0,
+          "beams": 0,
+          "bolts": 0,
+          "confirmed": true,
+          "pngSha256": "b11e5e066bbd3d7abde9f4bbdfa28e87fe6462b5656dbc436d0d3c7e18af9c0d"
+        },
+        {
+          "label": "终曲 Ⅰ · Spectrum wings",
+          "slot": "sub_shot",
+          "move": "twinRail",
+          "tick": 902,
+          "actionFrame": 14,
+          "weapons": [],
+          "lens": "action",
+          "mode": "finisherCutin",
+          "beat": 1,
+          "frustum": {
+            "vertices": 67153,
+            "outside": 0,
+            "maxXY": 0.5578855854343147
+          },
+          "wingExtent": 0.780311619066497,
+          "sights": 5,
+          "beams": 0,
+          "bolts": 0,
+          "confirmed": false,
+          "pngSha256": "7b19c4de7a9ec27765557037dcf0c49d7a5381646b820fd798ff667ffd249620"
+        },
+        {
+          "label": "终曲 Ⅱ · Full burst",
+          "slot": "special_shot",
+          "move": "fullSpectrum",
+          "tick": 925,
+          "actionFrame": 18,
+          "weapons": [
+            "beam",
+            "beam",
+            "beam",
+            "beam",
+            "beam"
+          ],
+          "lens": "action",
+          "mode": "finisherCutin",
+          "beat": 2,
+          "frustum": {
+            "vertices": 41711,
+            "outside": 0,
+            "maxXY": 0.9235227400729077
+          },
+          "wingExtent": 0.8706989599001815,
+          "sights": 5,
+          "beams": 5,
+          "bolts": 0,
+          "confirmed": false,
+          "pngSha256": "b7ac7a4f97c69edea24db0b26f1291e5b09822928ed707dc0b692f2df9f11c82"
+        }
+      ],
+      "melodyResources": [
+        {
+          "geometries": 64,
+          "textures": 11,
+          "programs": 37
+        },
+        {
+          "geometries": 64,
+          "textures": 11,
+          "programs": 37
+        },
+        {
+          "geometries": 64,
+          "textures": 11,
+          "programs": 37
+        }
+      ],
+      "legacyAuraMotes": 6,
+      "webglErrors": 0,
+      "webglErrorCodes": [],
+      "shaderErrors": 0,
+      "failedPrograms": 0,
+      "programs": 37,
+      "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "consoleErrors": 0,
+      "pageErrors": 0
+    }
+  ],
+  "webgl1": {
+    "form": "melody",
+    "stage": "cloud_harvest",
+    "tiles": [
+      {
+        "label": "Stance",
+        "slot": null,
+        "move": null,
+        "tick": 10,
+        "actionFrame": null,
+        "weapons": [],
+        "pngSha256": "af27e4769df24ebe7fd9d693565eb614de8c830c639bdbdfb44d730927d50e24"
+      },
+      {
+        "label": "Fingertip · Pulse Needle",
+        "slot": "main_shot",
+        "move": "main_shot",
+        "tick": 20,
+        "actionFrame": 9,
+        "weapons": [
+          "bolt"
+        ],
+        "lens": "studio",
+        "mode": null,
+        "beat": 0,
+        "sights": 0,
+        "beams": 0,
+        "bolts": 1,
+        "confirmed": false,
+        "pngSha256": "39cd13b242659927bb0b948463c2cb6e31f38f5810be30196bcc0bd35d0a3865"
+      },
+      {
+        "label": "Fingertip · Chord Prism",
+        "slot": "charge_shot",
+        "move": "prismChord",
+        "tick": 220,
+        "actionFrame": 20,
+        "weapons": [
+          "bolt",
+          "bolt",
+          "bolt"
+        ],
+        "lens": "studio",
+        "mode": null,
+        "beat": 0,
+        "sights": 0,
+        "beams": 0,
+        "bolts": 3,
+        "confirmed": false,
+        "pngSha256": "f3ef53432355621bbede2219af625c8ba81412a198c6c868f050ce980928aaca"
+      },
+      {
+        "label": "Chord Prism · Three-lane spread",
+        "slot": "charge_shot",
+        "move": "prismChord",
+        "tick": 227,
+        "actionFrame": 27,
+        "weapons": [
+          "bolt",
+          "bolt",
+          "bolt"
+        ],
+        "lens": "studio",
+        "mode": null,
+        "beat": 0,
+        "sights": 0,
+        "beams": 0,
+        "bolts": 3,
+        "confirmed": false,
+        "pngSha256": "cd184371e984080763fe4aebecb9ca2b10a1ec3e1af6f79d9d12a1b554a0e515"
+      },
+      {
+        "label": "Hip wings · Twin Rail",
+        "slot": "sub_shot",
+        "move": "twinRail",
+        "tick": 348,
+        "actionFrame": 15,
+        "weapons": [
+          "bolt",
+          "bolt"
+        ],
+        "lens": "studio",
+        "mode": null,
+        "beat": 0,
+        "sights": 0,
+        "beams": 0,
+        "bolts": 2,
+        "confirmed": false,
+        "pngSha256": "3464faffc1693ff1231564bd2dc9de172e375efa1149b27bdbd6cc29d8b9d7a3"
+      },
+      {
+        "label": "跃升翻滚 · Covering pair",
+        "slot": "special_melee",
+        "move": "vaultRoll",
+        "tick": 492,
+        "actionFrame": 17,
+        "weapons": [
+          "bolt",
+          "bolt"
+        ],
+        "lens": "studio",
+        "mode": null,
+        "beat": 0,
+        "sights": 0,
+        "beams": 0,
+        "bolts": 2,
+        "confirmed": false,
+        "height": 2.549632516174818,
+        "pngSha256": "cc55b135fa15df9b02e94755905179f1b24dd4b02f0caf8b0a31267aa138f6ce"
+      },
+      {
+        "label": "Full Spectrum · Five-point lock",
+        "slot": "special_shot",
+        "move": "fullSpectrum",
+        "tick": 574,
+        "actionFrame": 31,
+        "weapons": [],
+        "lens": "studio",
+        "mode": null,
+        "beat": 0,
+        "sights": 5,
+        "beams": 0,
+        "bolts": 0,
+        "confirmed": false,
+        "pngSha256": "74ab810c2cf0dbd52030a06c24b9d6316180f194a9f756b4ffa698a9edf2f8ec"
+      },
+      {
+        "label": "Full Spectrum · Five-port ignition",
+        "slot": "special_shot",
+        "move": "fullSpectrum",
+        "tick": 576,
+        "actionFrame": 33,
+        "weapons": [
+          "beam",
+          "beam",
+          "beam",
+          "beam",
+          "beam"
+        ],
+        "lens": "studio",
+        "mode": null,
+        "beat": 0,
+        "sights": 5,
+        "beams": 5,
+        "bolts": 0,
+        "confirmed": false,
+        "pngSha256": "d8dc3ed22b7482974ea7d680d817ad421e2843feee9ce8a2478a2185c865a46a"
+      },
+      {
+        "label": "Full Spectrum · Convergence",
+        "slot": "special_shot",
+        "move": "fullSpectrum",
+        "tick": 579,
+        "actionFrame": 36,
+        "weapons": [
+          "beam",
+          "beam",
+          "beam",
+          "beam",
+          "beam"
+        ],
+        "lens": "studio",
+        "mode": null,
+        "beat": 0,
+        "sights": 0,
+        "beams": 5,
+        "bolts": 0,
+        "confirmed": false,
+        "pngSha256": "1f2969bc97d7cb2caad559a11982cfdb77432a0e2505b83b5af09535fac94435"
+      },
+      {
+        "label": "Phase sabers · Confirmed third strike",
+        "slot": "melee_3",
+        "move": "phaseSaber",
+        "tick": 766,
+        "actionFrame": 16,
+        "weapons": [],
+        "lens": "action",
+        "mode": "clashCloseup",
+        "beat": 0,
+        "frustum": {
+          "vertices": 67153,
+          "outside": 0,
+          "maxXY": 0.7925908532671279
+        },
+        "sights": 0,
+        "beams": 0,
+        "bolts": 0,
+        "confirmed": true,
+        "pngSha256": "b11e5e066bbd3d7abde9f4bbdfa28e87fe6462b5656dbc436d0d3c7e18af9c0d"
+      },
+      {
+        "label": "终曲 Ⅰ · Spectrum wings",
+        "slot": "sub_shot",
+        "move": "twinRail",
+        "tick": 902,
+        "actionFrame": 14,
+        "weapons": [],
+        "lens": "action",
+        "mode": "finisherCutin",
+        "beat": 1,
+        "frustum": {
+          "vertices": 67153,
+          "outside": 0,
+          "maxXY": 0.5578855854343147
+        },
+        "wingExtent": 0.780311619066497,
+        "sights": 5,
+        "beams": 0,
+        "bolts": 0,
+        "confirmed": false,
+        "pngSha256": "7b19c4de7a9ec27765557037dcf0c49d7a5381646b820fd798ff667ffd249620"
+      },
+      {
+        "label": "终曲 Ⅱ · Full burst",
+        "slot": "special_shot",
+        "move": "fullSpectrum",
+        "tick": 925,
+        "actionFrame": 18,
+        "weapons": [
+          "beam",
+          "beam",
+          "beam",
+          "beam",
+          "beam"
+        ],
+        "lens": "action",
+        "mode": "finisherCutin",
+        "beat": 2,
+        "frustum": {
+          "vertices": 41711,
+          "outside": 0,
+          "maxXY": 0.9235227400729077
+        },
+        "wingExtent": 0.8706989599001815,
+        "sights": 5,
+        "beams": 5,
+        "bolts": 0,
+        "confirmed": false,
+        "pngSha256": "b7ac7a4f97c69edea24db0b26f1291e5b09822928ed707dc0b692f2df9f11c82"
+      }
+    ],
+    "melodyResources": [
+      {
+        "geometries": 64,
+        "textures": 11,
+        "programs": 37
+      },
+      {
+        "geometries": 64,
+        "textures": 11,
+        "programs": 37
+      },
+      {
+        "geometries": 64,
+        "textures": 11,
+        "programs": 37
+      }
+    ],
+    "legacyAuraMotes": 6,
+    "webglErrors": 0,
+    "webglErrorCodes": [],
+    "shaderErrors": 0,
+    "failedPrograms": 0,
+    "programs": 37,
+    "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "consoleErrors": 0,
+    "pageErrors": 0
+  },
+  "sheet": {
+    "path": "media/character-rsi-w11-sheet.webp",
+    "width": 1560,
+    "height": 1454,
+    "tileSize": [
+      512,
+      320
+    ]
+  }
+}

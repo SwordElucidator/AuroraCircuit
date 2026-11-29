@@ -1,0 +1,22 @@
+{
+  "name": "aurora-circuit-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "start:online": "node scripts/serve.mjs --release",
+    "test": "node --test --test-concurrency=3 tests/*.test.mjs",
+    "build": "node scripts/package.mjs",
+    "offline": "npm run build && node scripts/offline.mjs"
+  },
+  "dependencies": {
+    "three": "0.160.0",
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "gltfpack": "^1.3.0",
+    "meshoptimizer": "^1.1.1",
+    "playwright": "1.65.1"
+  }
+}

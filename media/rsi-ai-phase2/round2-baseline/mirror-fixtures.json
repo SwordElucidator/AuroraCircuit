@@ -1,0 +1,218 @@
+[
+  {
+    "stage": "tidal_lock",
+    "ids": [
+      "caster_a",
+      "caster_a"
+    ],
+    "seed": 311342
+  },
+  {
+    "stage": "solar_kiln",
+    "ids": [
+      "dual_k",
+      "dual_k"
+    ],
+    "seed": 311439
+  },
+  {
+    "stage": "cloud_harvest",
+    "ids": [
+      "polearm_z",
+      "polearm_z"
+    ],
+    "seed": 311536
+  },
+  {
+    "stage": "verdant_vault",
+    "ids": [
+      "mecha_s",
+      "mecha_s"
+    ],
+    "seed": 311633
+  },
+  {
+    "stage": "dune_array",
+    "ids": [
+      "knight_x",
+      "knight_x"
+    ],
+    "seed": 311730
+  },
+  {
+    "stage": "polar_dock",
+    "ids": [
+      "pyro_f",
+      "pyro_f"
+    ],
+    "seed": 311827
+  },
+  {
+    "stage": "prism_relay",
+    "ids": [
+      "chloe",
+      "chloe"
+    ],
+    "seed": 311924
+  },
+  {
+    "stage": "lunar_velodrome",
+    "ids": [
+      "eleanor",
+      "eleanor"
+    ],
+    "seed": 312021
+  },
+  {
+    "stage": "tidal_lock",
+    "ids": [
+      "melody",
+      "melody"
+    ],
+    "seed": 312118
+  },
+  {
+    "stage": "solar_kiln",
+    "ids": [
+      "rin",
+      "rin"
+    ],
+    "seed": 312215
+  },
+  {
+    "stage": "cloud_harvest",
+    "ids": [
+      "suzune",
+      "suzune"
+    ],
+    "seed": 312312
+  },
+  {
+    "stage": "verdant_vault",
+    "ids": [
+      "yura",
+      "yura"
+    ],
+    "seed": 312409
+  },
+  {
+    "stage": "dune_array",
+    "ids": [
+      "caster_a",
+      "caster_a",
+      "pyro_f",
+      "pyro_f"
+    ],
+    "seed": 312506
+  },
+  {
+    "stage": "polar_dock",
+    "ids": [
+      "dual_k",
+      "dual_k",
+      "chloe",
+      "chloe"
+    ],
+    "seed": 312603
+  },
+  {
+    "stage": "prism_relay",
+    "ids": [
+      "polearm_z",
+      "polearm_z",
+      "eleanor",
+      "eleanor"
+    ],
+    "seed": 312700
+  },
+  {
+    "stage": "lunar_velodrome",
+    "ids": [
+      "mecha_s",
+      "mecha_s",
+      "melody",
+      "melody"
+    ],
+    "seed": 312797
+  },
+  {
+    "stage": "tidal_lock",
+    "ids": [
+      "knight_x",
+      "knight_x",
+      "rin",
+      "rin"
+    ],
+    "seed": 312894
+  },
+  {
+    "stage": "solar_kiln",
+    "ids": [
+      "pyro_f",
+      "pyro_f",
+      "suzune",
+      "suzune"
+    ],
+    "seed": 312991
+  },
+  {
+    "stage": "cloud_harvest",
+    "ids": [
+      "chloe",
+      "chloe",
+      "yura",
+      "yura"
+    ],
+    "seed": 313088
+  },
+  {
+    "stage": "verdant_vault",
+    "ids": [
+      "eleanor",
+      "eleanor",
+      "caster_a",
+      "caster_a"
+    ],
+    "seed": 313185
+  },
+  {
+    "stage": "dune_array",
+    "ids": [
+      "melody",
+      "melody",
+      "dual_k",
+      "dual_k"
+    ],
+    "seed": 313282
+  },
+  {
+    "stage": "polar_dock",
+    "ids": [
+      "rin",
+      "rin",
+      "polearm_z",
+      "polearm_z"
+    ],
+    "seed": 313379
+  },
+  {
+    "stage": "prism_relay",
+    "ids": [
+      "suzune",
+      "suzune",
+      "mecha_s",
+      "mecha_s"
+    ],
+    "seed": 313476
+  },
+  {
+    "stage": "lunar_velodrome",
+    "ids": [
+      "yura",
+      "yura",
+      "knight_x",
+      "knight_x"
+    ],
+    "seed": 313573
+  }
+]

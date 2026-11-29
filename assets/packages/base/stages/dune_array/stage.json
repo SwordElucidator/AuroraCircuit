@@ -1,0 +1,38 @@
+{
+  "id": "dune_array",
+  "theme": "dune_array",
+  "name": "赤砂野外观测站",
+  "callSign": "MESA SURVEY",
+  "brief": "岩层剖面 · 天线测线",
+  "radius": 70,
+  "palette": ["#c3a4a2", "#ffe4b4", "#bd9980", "#70585e", "#d16444", "#b5efed"],
+  "cover": [
+    [-9, 8, 8, 7, 3.5],
+    [9, -8, 8, 7, 3.5],
+    [-24, 3, 6, 7, 2.4, "screen"],
+    [24, -3, 6, 7, 2.4, "screen"],
+    [-2, -25, 14, 6, 1.5],
+    [2, 25, 14, 6, 1.5],
+    [-14, -19, 7, 6, 4.8, "station"],
+    [14, 19, 7, 6, 4.8, "station"],
+    [-37, -17, 5, 13, 3.4, "screen"],
+    [37, 17, 5, 13, 3.4, "screen"],
+    [-36, 23, 9, 9, 5.8, "station"],
+    [36, -23, 9, 9, 5.8, "station"],
+    [-51, 2, 8, 5, 1.35],
+    [51, -2, 8, 5, 1.35],
+    [-15, 46, 14, 5, 2.6],
+    [15, -46, 14, 5, 2.6]
+  ],
+  "crossings": [],
+  "P1Spawn": [-17, 0, -8],
+  "EnemySpawn": [17, 0, 8],
+  "assets": {
+    "preview": "preview.webp",
+    "music": "music.mp3",
+    "sky": "sky.webp",
+    "skyCompact": "sky-compact.webp",
+    "reflection": "reflection.webp",
+    "architecture": "architecture.webp"
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "character_id": "yura",
+  "display_name": "Yura · 由良",
+  "cost": 2500,
+  "hp_max": 1720,
+  "boost_max": 247,
+  "move_speed_ground": 5.45,
+  "move_speed_air": 6.25,
+  "awaken_type": "assault",
+  "awaken_max": 100,
+  "awaken_duration_ticks": 600,
+  "npr_rim_color": [
+    0.8,
+    0.56,
+    1,
+    1
+  ],
+  "npr_shadow_tint": [
+    0.44,
+    0.36,
+    0.56,
+    1
+  ],
+  "mecha": {},
+  "moves": {
+    "main_shot": {
+      "move_id": "main_shot",
+      "animation_name": "main_shot",
+      "startup_ticks": 7,
+      "active_ticks": 3,
+      "recovery_ticks": 16,
+      "damage": 60,
+      "down_value": 35,
+      "visual_color": [
+        0.8,
+        0.56,
+        1,
+        1
+      ],
+      "projectile_visual_style": "lunar_claw",
+      "projectile_speed_mps": 34,
+      "projectile_radius_m": 0.35,
+      "projectile_range_m": 32,
+      "red_lock_range_m": 29,
+      "ammo_max": 5,
+      "ammo_recover_ticks": 90,
+      "cooldown_ticks": 13,
+      "cancel_routes": [
+        "sub_shot",
+        "special_shot"
+      ],
+      "note": "袖口甩出一把月牙刃；刻出硬直后接盾冲，或翻身重选高度。"
+    },
+    "charge_shot": {
+      "move_id": "charge_shot",
+      "animation_name": "charge_shot",
+      "startup_ticks": 13,
+      "active_ticks": 7,
+      "recovery_ticks": 21,
+      "damage": 64,
+      "down_value": 24,
+      "visual_color": [
+        0.8,
+        0.56,
+        1,
+        1
+      ],
+      "projectile_visual_style": "lunar_pair",
+      "burst_count": 2,
+      "burst_interval_ticks": 5,
+      "projectile_speed_mps": 46,
+      "projectile_range_m": 41,
+      "red_lock_range_m": 33,
+      "projectile_radius_m": 0.46,
+      "hitstun_ticks_override": 30,
+      "cancel_routes": [
+        "special_melee"
+      ],
+      "note": "两枚相扣的月牙刃先后飞出，每枚单独计算倒地值，可接特格。"
+    },
+    "sub_shot": {
+      "move_id": "sub_shot",
+      "animation_name": "sub_shot",
+      "startup_ticks": 9,
+      "active_ticks": 18,
+      "recovery_ticks": 25,
+      "damage": 77,
+      "down_value": 20,
+      "visual_color": [
+        0.8,
+        0.56,
+        1,
+        1
+      ],
+      "variant": "crescentGuard",
+      "shield_radius_m": 1.05,
+      "rush_distance_m": 12,
+      "rush_speed_mps": 40,
+      "travel": {
+        "start": 1.2,
+        "end": 0.18
+      },
+      "stop_on_contact": true,
+      "melee_hitbox_forward_m": 0.95,
+      "melee_hitbox_radius_m": 0.85,
+      "hitstun_ticks_override": 40,
+      "melee_followup": "hit",
+      "cancel_window_start": 9,
+      "cancel_window_end": 38,
+      "ammo_max": 1,
+      "ammo_recover_ticks": 155,
+      "cooldown_ticks": 28,
+      "note": "四瓣月刃合盾直冲。生效期挡正面子弹和照射；侧后方、格斗和爆风可打断。命中可接格斗。"
+    },
+    "special_shot": {
+      "move_id": "special_shot",
+      "animation_name": "special_shot",
+      "startup_ticks": 5,
+      "active_ticks": 23,
+      "recovery_ticks": 17,
+      "damage": 0,
+      "down_value": 0,
+      "visual_color": [
+        0.8,
+        0.56,
+        1,
+        1
+      ],
+      "variant": "moonVault",
+      "directional_dash": true,
+      "dash_direction_mode": "input",
+      "dash_distance_m": 7,
+      "travel": {
+        "start": 0.85,
+        "end": 0.18,
+        "height": 3.4,
+        "roll": true
+      },
+      "applies_lock_break": true,
+      "lock_break_duration_ticks": 0,
+      "ammo_max": 2,
+      "ammo_recover_ticks": 145,
+      "cooldown_ticks": 24,
+      "cancel_window_start": 13,
+      "cancel_window_end": 33,
+      "cancel_routes": [
+        "special_melee",
+        "main_shot"
+      ],
+      "note": "朝输入方向腾空画弧，高点可取消接特殊格斗，从上方掠过目标。"
+    },
+    "melee": {
+      "move_id": "melee",
+      "animation_name": "melee",
+      "startup_ticks": 8,
+      "active_ticks": 12,
+      "recovery_ticks": 16,
+      "damage": 56,
+      "down_value": 15,
+      "visual_color": [
+        0.8,
+        0.56,
+        1,
+        1
+      ],
+      "travel": {
+        "approach": true,
+        "limit": 8,
+        "exit": 2.4,
+        "arc": 0.38,
+        "start": 0.85,
+        "end": 0.12
+      },
+      "melee_hitbox_forward_m": 0.72,
+      "melee_hitbox_radius_m": 1.06,
+      "hitstun_ticks_override": 43,
+      "cancel_window_start": 19,
+      "cancel_window_end": 32,
+      "note": "俯身交爪，第一刀掠到对手身后。"
+    },
+    "melee_2": {
+      "move_id": "melee_2",
+      "animation_name": "melee_2",
+      "startup_ticks": 8,
+      "active_ticks": 13,
+      "recovery_ticks": 17,
+      "damage": 64,
+      "down_value": 20,
+      "visual_color": [
+        0.8,
+        0.56,
+        1,
+        1
+      ],
+      "travel": {
+        "approach": true,
+        "limit": 8,
+        "exit": 2.4,
+        "arc": -0.48,
+        "start": 0.85,
+        "end": 0.12
+      },
+      "melee_hitbox_forward_m": 0.72,
+      "melee_hitbox_radius_m": 1.06,
+      "hitstun_ticks_override": 43,
+      "cancel_window_start": 20,
+      "cancel_window_end": 33,
+      "note": "反肩换手，沿反向弧线掠回。"
+    },
+    "melee_3": {
+      "move_id": "melee_3",
+      "animation_name": "melee_3",
+      "startup_ticks": 10,
+      "active_ticks": 12,
+      "recovery_ticks": 23,
+      "damage": 92,
+      "down_value": 65,
+      "visual_color": [
+        0.8,
+        0.56,
+        1,
+        1
+      ],
+      "travel": {
+        "approach": true,
+        "limit": 8,
+        "exit": 2.4,
+        "arc": 0.33,
+        "start": 0.85,
+        "end": 0.12
+      },
+      "melee_hitbox_forward_m": 0.72,
+      "melee_hitbox_radius_m": 1.06,
+      "hitstun_ticks_override": 43,
+      "cancel_window_start": 21,
+      "cancel_window_end": 34,
+      "note": "双袖向下合剪，完整三连达到强制倒地。"
+    },
+    "special_melee": {
+      "move_id": "special_melee",
+      "animation_name": "special_melee",
+      "startup_ticks": 3,
+      "active_ticks": 41,
+      "recovery_ticks": 22,
+      "damage": 55,
+      "down_value": 15,
+      "visual_color": [
+        0.8,
+        0.56,
+        1,
+        1
+      ],
+      "travel": {
+        "approach": true,
+        "limit": 32,
+        "exit": 2.4,
+        "arc": 0,
+        "start": 0.85,
+        "end": 0.12
+      },
+      "melee_hitbox_forward_m": 0.72,
+      "melee_hitbox_radius_m": 1.06,
+      "hitstun_ticks_override": 43,
+      "cancel_window_start": 43,
+      "cancel_window_end": 56,
+      "variant": "moonPass",
+      "pacedStartup": 3,
+      "red_lock_range_m": 29,
+      "ammo_max": 1,
+      "ammo_recover_ticks": 180,
+      "cooldown_ticks": 40,
+      "note": "左右输入选择首折方向，第 3 帧向侧上方急闪。29 米红锁内左右折返逼近，贴身先让开射线再俯冲穿身，首刀命中才连刷两刀。末突可用 Step 躲开。"
+    }
+  }
+}

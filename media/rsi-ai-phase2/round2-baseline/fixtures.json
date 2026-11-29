@@ -1,0 +1,146 @@
+[
+  {
+    "stage": "tidal_lock",
+    "ids": [
+      "melody",
+      "chloe"
+    ],
+    "seed": 20261523
+  },
+  {
+    "stage": "tidal_lock",
+    "ids": [
+      "chloe",
+      "eleanor",
+      "rin",
+      "suzune"
+    ],
+    "seed": 20261994
+  },
+  {
+    "stage": "verdant_vault",
+    "ids": [
+      "dual_k",
+      "pyro_f"
+    ],
+    "seed": 20262465
+  },
+  {
+    "stage": "verdant_vault",
+    "ids": [
+      "yura",
+      "dual_k",
+      "mecha_s",
+      "caster_a"
+    ],
+    "seed": 20261941
+  },
+  {
+    "stage": "polar_dock",
+    "ids": [
+      "eleanor",
+      "chloe"
+    ],
+    "seed": 20262014
+  },
+  {
+    "stage": "polar_dock",
+    "ids": [
+      "knight_x",
+      "rin",
+      "eleanor",
+      "melody"
+    ],
+    "seed": 20262286
+  },
+  {
+    "stage": "dune_array",
+    "ids": [
+      "polearm_z",
+      "dual_k"
+    ],
+    "seed": 20261961
+  },
+  {
+    "stage": "dune_array",
+    "ids": [
+      "rin",
+      "knight_x",
+      "suzune",
+      "polearm_z"
+    ],
+    "seed": 20261636
+  },
+  {
+    "stage": "lunar_velodrome",
+    "ids": [
+      "suzune",
+      "yura"
+    ],
+    "seed": 20261908
+  },
+  {
+    "stage": "lunar_velodrome",
+    "ids": [
+      "melody",
+      "polearm_z",
+      "chloe",
+      "mecha_s"
+    ],
+    "seed": 20262578
+  },
+  {
+    "stage": "cloud_harvest",
+    "ids": [
+      "mecha_s",
+      "knight_x"
+    ],
+    "seed": 20262253
+  },
+  {
+    "stage": "cloud_harvest",
+    "ids": [
+      "caster_a",
+      "pyro_f",
+      "mecha_s",
+      "rin"
+    ],
+    "seed": 20262326
+  },
+  {
+    "stage": "prism_relay",
+    "ids": [
+      "pyro_f",
+      "eleanor"
+    ],
+    "seed": 20262797
+  },
+  {
+    "stage": "prism_relay",
+    "ids": [
+      "yura",
+      "dual_k",
+      "caster_a",
+      "suzune"
+    ],
+    "seed": 20262074
+  },
+  {
+    "stage": "solar_kiln",
+    "ids": [
+      "dual_k",
+      "chloe"
+    ],
+    "seed": 20262346
+  },
+  {
+    "stage": "solar_kiln",
+    "ids": [
+      "mecha_s",
+      "polearm_z",
+      "knight_x",
+      "eleanor"
+    ],
+    "seed": 20262220
+  }
+]

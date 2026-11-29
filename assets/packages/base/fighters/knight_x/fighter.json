@@ -1,0 +1,21 @@
+{
+  "id": "knight_x",
+  "combat": "moves.json",
+  "assets": {
+    "standard": "models/standard/knight_x.glb",
+    "high": "models/high/knight_x.glb",
+    "banner": "art/banner.webp",
+    "card": "art/card.webp",
+    "full": "art/full.webp",
+    "voice": "audio/voice.mp3",
+    "voiceIndex": "audio/voice.json"
+  },
+  "icons": {
+    "charge_shot": "art/icons/charge_shot.webp",
+    "main_shot": "art/icons/main_shot.webp",
+    "melee": "art/icons/melee.webp",
+    "special_melee": "art/icons/special_melee.webp",
+    "special_shot": "art/icons/special_shot.webp",
+    "sub_shot": "art/icons/sub_shot.webp"
+  }
+}

@@ -1,0 +1,1235 @@
+{
+  "chrome": "157.0.8103.79",
+  "timingUnits": "ms",
+  "drawCounts": "median per measured frame across all seats and passes",
+  "benchmarks": {},
+  "showcases": [
+    {
+      "form": "mecha_s_human",
+      "stage": "cloud_harvest",
+      "tiles": [
+        {
+          "label": "Stance",
+          "slot": null,
+          "move": null,
+          "tick": 10,
+          "actionFrame": null,
+          "weapons": [],
+          "pngSha256": "917cecc676122dc582d54d44950f6b2476d2ca28f1946e4ff21a8add2d0aaa27"
+        },
+        {
+          "label": "玫瑰鞭 · Strike",
+          "slot": "melee",
+          "move": "melee",
+          "tick": 25,
+          "actionFrame": 15,
+          "weapons": [],
+          "pngSha256": "259ef62f2d47bfc1e1ed2446a0d0a468474f32701294ff1d8e0f2df2447de4fe"
+        },
+        {
+          "label": "蔷薇核爆 · Rose Rocket",
+          "slot": "special_shot",
+          "move": "special_shot",
+          "tick": 125,
+          "actionFrame": 36,
+          "weapons": [
+            "bolt"
+          ],
+          "pngSha256": "baa71e1ce914d3fad56279a624ad8b2e7dc2151c32f707c58c6d236fb4c7ad1f"
+        },
+        {
+          "label": "玫瑰刺 · Rose Bud",
+          "slot": "main_shot",
+          "move": "main_shot",
+          "tick": 280,
+          "actionFrame": 8,
+          "weapons": [
+            "bolt",
+            "bolt"
+          ],
+          "pngSha256": "a30a8137f9a8cabf55f231f248cf03a34ecb73faf9c30d17a3527639773d6752"
+        },
+        {
+          "label": "回旋玫瑰 · Crystal Rose",
+          "slot": "charge_shot",
+          "move": "charge_shot",
+          "tick": 444,
+          "actionFrame": 37,
+          "weapons": [
+            "bolt"
+          ],
+          "pngSha256": "1081ed50f4feb52f902b1bd6abe4763d4915c544296e8c305b4daf69e7aab7ed"
+        },
+        {
+          "label": "蔷薇穿星 · Thorn Rapier",
+          "slot": "special_melee",
+          "move": "roseSnipe",
+          "tick": 643,
+          "actionFrame": 26,
+          "weapons": [
+            "bolt"
+          ],
+          "pngSha256": "942fb4f9d6b96a2a0b6f2c25c65e7312be4803d9529cf99b30c7544ee4edff74"
+        },
+        {
+          "label": "荆棘螺旋鞭舞",
+          "slot": "special_melee",
+          "move": "roseWhipVortex",
+          "tick": 797,
+          "actionFrame": 13,
+          "weapons": [],
+          "lens": "action",
+          "mode": "clashCloseup",
+          "beat": 0,
+          "frusta": [
+            {
+              "vertices": 107324,
+              "outside": 0,
+              "maxXY": 0.6600600274105679
+            },
+            {
+              "vertices": 107324,
+              "outside": 0,
+              "maxXY": 0.4163995313537226
+            }
+          ],
+          "pngSha256": "761edab3990719093d5a675a837d15340ca8ac27fc131560847602779d8192d6"
+        },
+        {
+          "label": "荆棘螺旋 · 220°",
+          "slot": "special_melee",
+          "move": "roseWhipVortex",
+          "tick": 812,
+          "actionFrame": 26,
+          "weapons": [],
+          "pngSha256": "6c4fe2bf27f82f30177182b019cb7c616466ad6e568928dbc342c4c26e9190c2"
+        },
+        {
+          "label": "蔷薇旋鞭",
+          "slot": "melee_2",
+          "move": "melee_2",
+          "tick": 884,
+          "actionFrame": 9,
+          "weapons": [],
+          "pngSha256": "554f900a6fadb46282a99f9eb19117c42e50ee417aa30b8ce5b97e755b5f5615"
+        },
+        {
+          "label": "蔷薇落鞭",
+          "slot": "melee_3",
+          "move": "melee_3",
+          "tick": 922,
+          "actionFrame": 17,
+          "weapons": [],
+          "lens": "action",
+          "mode": "clashCloseup",
+          "beat": 0,
+          "frusta": [
+            {
+              "vertices": 52029,
+              "outside": 0,
+              "maxXY": 0.5900572898125722
+            },
+            {
+              "vertices": 52029,
+              "outside": 0,
+              "maxXY": 0.47836835371256586
+            }
+          ],
+          "pngSha256": "a3070ccce7a3130fd02bfd4fc04cfc8c1d6c4a26b5cbf873a58b0ea8e6e93b10"
+        },
+        {
+          "label": "蔷薇三重奏 Ⅰ",
+          "slot": "special_shot",
+          "move": "special_shot",
+          "tick": 1064,
+          "actionFrame": 14,
+          "weapons": [],
+          "lens": "action",
+          "mode": "finisherCutin",
+          "beat": 1,
+          "frusta": [
+            {
+              "vertices": 107324,
+              "outside": 0,
+              "maxXY": 0.8781885689565231
+            }
+          ],
+          "pngSha256": "ea8fe7aaba5f774995b3c15ae742396db65fab930b706405e0202dab57c418ed"
+        },
+        {
+          "label": "蔷薇三重奏 Ⅱ",
+          "slot": "special_shot",
+          "move": "special_shot",
+          "tick": 1084,
+          "actionFrame": 34,
+          "weapons": [
+            "bolt",
+            "pending",
+            "pending"
+          ],
+          "lens": "action",
+          "mode": "finisherCutin",
+          "beat": 2,
+          "frusta": [
+            {
+              "vertices": 52029,
+              "outside": 0,
+              "maxXY": 0.9410809640919513
+            },
+            {
+              "vertices": 52029,
+              "outside": 0,
+              "maxXY": 0.8087221112446472
+            }
+          ],
+          "pngSha256": "b0f32ac9e98943979bb0cd8c887a473f992c92b745fda25d85bd23d5d282f90d"
+        },
+        {
+          "label": "装着机甲 · Equip",
+          "slot": "sub_shot",
+          "move": "roseForm",
+          "tick": 1249,
+          "actionFrame": 15,
+          "weapons": [],
+          "lens": "action",
+          "mode": "transformHero",
+          "beat": 0,
+          "frusta": [
+            {
+              "vertices": 51227,
+              "outside": 0,
+              "maxXY": 0.9161178092989583
+            }
+          ],
+          "pngSha256": "285163edcec1e0f2757c49f968962bc4e36b0fce24cecb6ec5d83c95ed461b31"
+        }
+      ],
+      "lilyResources": [
+        {
+          "geometries": 96,
+          "textures": 26,
+          "programs": 50
+        },
+        {
+          "geometries": 96,
+          "textures": 26,
+          "programs": 50
+        },
+        {
+          "geometries": 96,
+          "textures": 26,
+          "programs": 50
+        }
+      ],
+      "webglErrors": 0,
+      "webglErrorCodes": [],
+      "shaderErrors": 0,
+      "failedPrograms": 0,
+      "programs": 50,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "consoleErrors": 0,
+      "pageErrors": 0
+    },
+    {
+      "form": "mecha_s_mecha",
+      "stage": "cloud_harvest",
+      "tiles": [
+        {
+          "label": "Stance",
+          "slot": null,
+          "move": null,
+          "tick": 10,
+          "actionFrame": null,
+          "weapons": [],
+          "pngSha256": "303d9609d5548c09411ebea8b28042978e91fb4bd871ec15b65f64c6ded43b7d"
+        },
+        {
+          "label": "Strike",
+          "slot": "melee_3",
+          "move": "melee_3",
+          "tick": 32,
+          "actionFrame": 22,
+          "weapons": [],
+          "pngSha256": "3869f5c97c23f43768d18386846fa3be86b95363cf7db19594fdf7f4139e37e4"
+        },
+        {
+          "label": "交叉圣枪 · Twin Shoulder Cannon",
+          "slot": "special_shot",
+          "move": "special_shot",
+          "tick": 143,
+          "actionFrame": 33,
+          "weapons": [
+            "beam",
+            "beam"
+          ],
+          "pngSha256": "012306f5e60386fbf23955c930be1f0470f786873620ab4c2a69131188b4f0f2"
+        },
+        {
+          "label": "全翼齐射 · Micro-Missile Arc",
+          "slot": "charge_shot",
+          "move": "microMissileArc",
+          "tick": 371,
+          "actionFrame": 36,
+          "weapons": [
+            "bolt",
+            "bolt",
+            "bolt",
+            "bolt",
+            "bolt",
+            "bolt"
+          ],
+          "pngSha256": "c71d10484ac0b86dfe0ebb8c2c53aff9bd36b0f6126c65850248feb67277069b"
+        },
+        {
+          "label": "流星飞踢 · Meteor Kick",
+          "slot": "special_melee",
+          "move": "meteorKick",
+          "tick": 478,
+          "actionFrame": 56,
+          "weapons": [],
+          "lens": "action",
+          "mode": "clashCloseup",
+          "beat": 0,
+          "frusta": [
+            {
+              "vertices": 51227,
+              "outside": 0,
+              "maxXY": 0.655947557088728
+            },
+            {
+              "vertices": 107324,
+              "outside": 0,
+              "maxXY": 0.5644228085223556
+            }
+          ],
+          "pngSha256": "cc3939f6341f8c6de31cfb4a8ad87e568b536a295e833269bed415d23d1f04e5"
+        },
+        {
+          "label": "圣翼脉冲 · Four-bolt release",
+          "slot": "special_melee",
+          "move": "wingPulseBackflip",
+          "tick": 628,
+          "actionFrame": 19,
+          "weapons": [
+            "bolt",
+            "bolt",
+            "bolt",
+            "bolt"
+          ],
+          "pngSha256": "9f547fcf1eb77db96311940ecb29ae61a7891eeb5c09182b4686772aef87b3e0"
+        },
+        {
+          "label": "圣翼脉冲·全弹脱离",
+          "slot": "special_melee",
+          "move": "wingPulseBackflip",
+          "tick": 651,
+          "actionFrame": 42,
+          "weapons": [],
+          "lens": "action",
+          "mode": "clashCloseup",
+          "beat": 0,
+          "frusta": [
+            {
+              "vertices": 5179,
+              "outside": 0,
+              "maxXY": 0.761152837344946
+            },
+            {
+              "vertices": 25217,
+              "outside": 0,
+              "maxXY": 0.6138723561796999
+            }
+          ],
+          "pngSha256": "ed707bd00f1cd7675b98c7d7338b84658ad41edd069b94f4a591be2d4c2cd323"
+        },
+        {
+          "label": "光翼折返 · Wings of Light",
+          "slot": "special_melee",
+          "move": "wingWeave",
+          "tick": 695,
+          "actionFrame": 16,
+          "weapons": [],
+          "pngSha256": "292c9cb67120b53454e4f06b39ce4e3001466aba8c25143361da83d381386f87"
+        },
+        {
+          "label": "炽翼回旋踢",
+          "slot": "melee_2",
+          "move": "melee_2",
+          "tick": 819,
+          "actionFrame": 18,
+          "weapons": [],
+          "pngSha256": "79a036d6971602d9afedbb3ffba72df0d0f5de24a98a05a2f40af97c98170e86"
+        },
+        {
+          "label": "合臂震落",
+          "slot": "melee_3",
+          "move": "melee_3",
+          "tick": 858,
+          "actionFrame": 18,
+          "weapons": [],
+          "lens": "action",
+          "mode": "clashCloseup",
+          "beat": 0,
+          "frusta": [
+            {
+              "vertices": 51227,
+              "outside": 0,
+              "maxXY": 0.6568325356194542
+            },
+            {
+              "vertices": 107324,
+              "outside": 0,
+              "maxXY": 0.5141839630625594
+            }
+          ],
+          "pngSha256": "855e7bd1d2230d2f85f2359fb5e3a1f57128eb2560c7af04060d23ce059329f4"
+        },
+        {
+          "label": "铁天使全弹齐射 Ⅰ",
+          "slot": "special_shot",
+          "move": "special_shot",
+          "tick": 1003,
+          "actionFrame": 14,
+          "weapons": [],
+          "lens": "action",
+          "mode": "finisherCutin",
+          "beat": 1,
+          "frusta": [
+            {
+              "vertices": 51227,
+              "outside": 0,
+              "maxXY": 0.9475381336138877
+            }
+          ],
+          "pngSha256": "0a9afc879a70766e412f49cc93f1c35bd07af58d45a70b61f1481b4a4c5fd30d"
+        },
+        {
+          "label": "铁天使全弹齐射 Ⅱ",
+          "slot": "special_shot",
+          "move": "special_shot",
+          "tick": 1018,
+          "actionFrame": 29,
+          "weapons": [
+            "beam",
+            "beam"
+          ],
+          "lens": "action",
+          "mode": "finisherCutin",
+          "beat": 2,
+          "frusta": [
+            {
+              "vertices": 51227,
+              "outside": 0,
+              "maxXY": 0.9375258685010237
+            },
+            {
+              "vertices": 52029,
+              "outside": 0,
+              "maxXY": 0.9927691928862217
+            }
+          ],
+          "pngSha256": "adf68f92b047dccf625bc4b385ad236fd18c12710acd796bd80a6630a6b52af0"
+        },
+        {
+          "label": "铁天使全弹齐射 · Missile release",
+          "slot": "charge_shot",
+          "move": "charge_shot",
+          "tick": 1049,
+          "actionFrame": 20,
+          "weapons": [
+            "bolt",
+            "bolt",
+            "bolt",
+            "bolt",
+            "pending",
+            "pending",
+            "pending",
+            "pending",
+            "pending"
+          ],
+          "pngSha256": "8adfe5be29fff27e91c9f68f237b71dcf20a80164c8627426fd9bca532c6e8e5"
+        },
+        {
+          "label": "解除机甲 · Revert",
+          "slot": "sub_shot",
+          "move": "roseForm",
+          "tick": 1206,
+          "actionFrame": 15,
+          "weapons": [],
+          "lens": "action",
+          "mode": "transformHero",
+          "beat": 0,
+          "frusta": [
+            {
+              "vertices": 107324,
+              "outside": 0,
+              "maxXY": 0.8382034397191613
+            }
+          ],
+          "pngSha256": "9c92750d2c804341966b05d4dfd76edd69e16b50d90889956eff5a2654bc43ca"
+        }
+      ],
+      "lilyResources": [
+        {
+          "geometries": 93,
+          "textures": 25,
+          "programs": 50
+        },
+        {
+          "geometries": 93,
+          "textures": 25,
+          "programs": 50
+        },
+        {
+          "geometries": 93,
+          "textures": 25,
+          "programs": 50
+        }
+      ],
+      "webglErrors": 0,
+      "webglErrorCodes": [],
+      "shaderErrors": 0,
+      "failedPrograms": 0,
+      "programs": 50,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "consoleErrors": 0,
+      "pageErrors": 0
+    }
+  ],
+  "webgl1Showcases": [
+    {
+      "form": "mecha_s_human",
+      "stage": "cloud_harvest",
+      "tiles": [
+        {
+          "label": "Stance",
+          "slot": null,
+          "move": null,
+          "tick": 10,
+          "actionFrame": null,
+          "weapons": [],
+          "pngSha256": "885ebbfaf14b7e66435df99542037d69dafe9819a4d02b37f1af78ffb282581e"
+        },
+        {
+          "label": "玫瑰鞭 · Strike",
+          "slot": "melee",
+          "move": "melee",
+          "tick": 25,
+          "actionFrame": 15,
+          "weapons": [],
+          "pngSha256": "272bc1c102582ac90273f6f6857944162699999d8e99efd5bb55e40becf49674"
+        },
+        {
+          "label": "蔷薇核爆 · Rose Rocket",
+          "slot": "special_shot",
+          "move": "special_shot",
+          "tick": 125,
+          "actionFrame": 36,
+          "weapons": [
+            "bolt"
+          ],
+          "pngSha256": "c06223db851790f3df9b9b02287c1bf623b16fbd815f9fc9a0074bcb91e725f1"
+        },
+        {
+          "label": "玫瑰刺 · Rose Bud",
+          "slot": "main_shot",
+          "move": "main_shot",
+          "tick": 280,
+          "actionFrame": 8,
+          "weapons": [
+            "bolt",
+            "bolt"
+          ],
+          "pngSha256": "26aff73b4eaa5470f5ea7aa11659be965aaad7e1a9671312c4e05946d10d1dc8"
+        },
+        {
+          "label": "回旋玫瑰 · Crystal Rose",
+          "slot": "charge_shot",
+          "move": "charge_shot",
+          "tick": 444,
+          "actionFrame": 37,
+          "weapons": [
+            "bolt"
+          ],
+          "pngSha256": "b1338133cc293a7a4e5f2abf82ca86294b49331f3051d0c6a1da3a3d50bcaf77"
+        },
+        {
+          "label": "蔷薇穿星 · Thorn Rapier",
+          "slot": "special_melee",
+          "move": "roseSnipe",
+          "tick": 643,
+          "actionFrame": 26,
+          "weapons": [
+            "bolt"
+          ],
+          "pngSha256": "5ef7a860f718a041e4a54aa839003d1a6d834d18842a8b4114c013b13adf82bd"
+        },
+        {
+          "label": "荆棘螺旋鞭舞",
+          "slot": "special_melee",
+          "move": "roseWhipVortex",
+          "tick": 797,
+          "actionFrame": 13,
+          "weapons": [],
+          "lens": "action",
+          "mode": "clashCloseup",
+          "beat": 0,
+          "frusta": [
+            {
+              "vertices": 107324,
+              "outside": 0,
+              "maxXY": 0.6600600274105679
+            },
+            {
+              "vertices": 107324,
+              "outside": 0,
+              "maxXY": 0.4163995313537226
+            }
+          ],
+          "pngSha256": "81900e0978a4bf9e3356bfcb60215cfc6b380255a14553e7403b9a33b663a523"
+        },
+        {
+          "label": "荆棘螺旋 · 220°",
+          "slot": "special_melee",
+          "move": "roseWhipVortex",
+          "tick": 812,
+          "actionFrame": 26,
+          "weapons": [],
+          "pngSha256": "2b9f9560b3050cef6b0dc76d4b46a6ba223e88e74c62f80a54e7f17ccb7c64d4"
+        },
+        {
+          "label": "蔷薇旋鞭",
+          "slot": "melee_2",
+          "move": "melee_2",
+          "tick": 884,
+          "actionFrame": 9,
+          "weapons": [],
+          "pngSha256": "388716efeb9384cb0924d2066c78b612efbfc36246cfb30deccf1c485824d296"
+        },
+        {
+          "label": "蔷薇落鞭",
+          "slot": "melee_3",
+          "move": "melee_3",
+          "tick": 922,
+          "actionFrame": 17,
+          "weapons": [],
+          "lens": "action",
+          "mode": "clashCloseup",
+          "beat": 0,
+          "frusta": [
+            {
+              "vertices": 52029,
+              "outside": 0,
+              "maxXY": 0.5900572898125722
+            },
+            {
+              "vertices": 52029,
+              "outside": 0,
+              "maxXY": 0.47836835371256586
+            }
+          ],
+          "pngSha256": "4f7231b5d30019a4cb76cbfc851b5aa9c480fc80222e960201ec0cf6e11b4bab"
+        },
+        {
+          "label": "蔷薇三重奏 Ⅰ",
+          "slot": "special_shot",
+          "move": "special_shot",
+          "tick": 1064,
+          "actionFrame": 14,
+          "weapons": [],
+          "lens": "action",
+          "mode": "finisherCutin",
+          "beat": 1,
+          "frusta": [
+            {
+              "vertices": 107324,
+              "outside": 0,
+              "maxXY": 0.8781885689565231
+            }
+          ],
+          "pngSha256": "4cc82f6c7cd22acd2fa39a80c4246085cc196ba18b727c6fedb643df03ec834f"
+        },
+        {
+          "label": "蔷薇三重奏 Ⅱ",
+          "slot": "special_shot",
+          "move": "special_shot",
+          "tick": 1084,
+          "actionFrame": 34,
+          "weapons": [
+            "bolt",
+            "pending",
+            "pending"
+          ],
+          "lens": "action",
+          "mode": "finisherCutin",
+          "beat": 2,
+          "frusta": [
+            {
+              "vertices": 52029,
+              "outside": 0,
+              "maxXY": 0.9410809640919513
+            },
+            {
+              "vertices": 52029,
+              "outside": 0,
+              "maxXY": 0.8087221112446472
+            }
+          ],
+          "pngSha256": "3fee06d9eb869c4b2653f059c446a155bf7360de93e53f4a65fa1e48e1ca1768"
+        },
+        {
+          "label": "装着机甲 · Equip",
+          "slot": "sub_shot",
+          "move": "roseForm",
+          "tick": 1249,
+          "actionFrame": 15,
+          "weapons": [],
+          "lens": "action",
+          "mode": "transformHero",
+          "beat": 0,
+          "frusta": [
+            {
+              "vertices": 51227,
+              "outside": 0,
+              "maxXY": 0.9161178092989583
+            }
+          ],
+          "pngSha256": "37562b3773de3b16ee4e8964b4069267e591de73ce7d80a843f09e549955081e"
+        }
+      ],
+      "lilyResources": [
+        {
+          "geometries": 93,
+          "textures": 19,
+          "programs": 46
+        },
+        {
+          "geometries": 93,
+          "textures": 19,
+          "programs": 46
+        },
+        {
+          "geometries": 93,
+          "textures": 19,
+          "programs": 46
+        }
+      ],
+      "legacyAuraMotes": 6,
+      "webglErrors": 0,
+      "webglErrorCodes": [],
+      "shaderErrors": 0,
+      "failedPrograms": 0,
+      "programs": 46,
+      "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "consoleErrors": 0,
+      "pageErrors": 0
+    },
+    {
+      "form": "mecha_s_mecha",
+      "stage": "cloud_harvest",
+      "tiles": [
+        {
+          "label": "Stance",
+          "slot": null,
+          "move": null,
+          "tick": 10,
+          "actionFrame": null,
+          "weapons": [],
+          "pngSha256": "53a9bfc3e9d70bdd2a8e41387e6c82e09c50fb01655ebcfb17b37e6ca51aad8e"
+        },
+        {
+          "label": "Strike",
+          "slot": "melee_3",
+          "move": "melee_3",
+          "tick": 32,
+          "actionFrame": 22,
+          "weapons": [],
+          "pngSha256": "e2d97bf23cb5b5fde1acb423469fa7a3415c8b3891e71a03203af5dfa532f5d3"
+        },
+        {
+          "label": "交叉圣枪 · Twin Shoulder Cannon",
+          "slot": "special_shot",
+          "move": "special_shot",
+          "tick": 143,
+          "actionFrame": 33,
+          "weapons": [
+            "beam",
+            "beam"
+          ],
+          "pngSha256": "7c820c25e63598d04c3f24765f9e5aacad0e484cd65e048212049edfc92f5fc2"
+        },
+        {
+          "label": "全翼齐射 · Micro-Missile Arc",
+          "slot": "charge_shot",
+          "move": "microMissileArc",
+          "tick": 371,
+          "actionFrame": 36,
+          "weapons": [
+            "bolt",
+            "bolt",
+            "bolt",
+            "bolt",
+            "bolt",
+            "bolt"
+          ],
+          "pngSha256": "f371a088be8a5143c4f317375ceb24ddc16f431b13871a8e1c7c7433c2ca887c"
+        },
+        {
+          "label": "流星飞踢 · Meteor Kick",
+          "slot": "special_melee",
+          "move": "meteorKick",
+          "tick": 478,
+          "actionFrame": 56,
+          "weapons": [],
+          "lens": "action",
+          "mode": "clashCloseup",
+          "beat": 0,
+          "frusta": [
+            {
+              "vertices": 51227,
+              "outside": 0,
+              "maxXY": 0.655947557088728
+            },
+            {
+              "vertices": 107324,
+              "outside": 0,
+              "maxXY": 0.5644228085223556
+            }
+          ],
+          "pngSha256": "f891fa76b409d7616c2a4b83721fdb297bfd42a223838947437a68322aa84b5a"
+        },
+        {
+          "label": "圣翼脉冲 · Four-bolt release",
+          "slot": "special_melee",
+          "move": "wingPulseBackflip",
+          "tick": 628,
+          "actionFrame": 19,
+          "weapons": [
+            "bolt",
+            "bolt",
+            "bolt",
+            "bolt"
+          ],
+          "pngSha256": "2346a2e027676de937e3c4069e891a344bf095c61f033b7a3d5c7938a2a6ea2c"
+        },
+        {
+          "label": "圣翼脉冲·全弹脱离",
+          "slot": "special_melee",
+          "move": "wingPulseBackflip",
+          "tick": 651,
+          "actionFrame": 42,
+          "weapons": [],
+          "lens": "action",
+          "mode": "clashCloseup",
+          "beat": 0,
+          "frusta": [
+            {
+              "vertices": 5179,
+              "outside": 0,
+              "maxXY": 0.761152837344946
+            },
+            {
+              "vertices": 25217,
+              "outside": 0,
+              "maxXY": 0.6138723561796999
+            }
+          ],
+          "pngSha256": "044a32a424770dd77f688836e0bb51694f05d18dcc302f1d0f505d03fca28221"
+        },
+        {
+          "label": "光翼折返 · Wings of Light",
+          "slot": "special_melee",
+          "move": "wingWeave",
+          "tick": 695,
+          "actionFrame": 16,
+          "weapons": [],
+          "pngSha256": "0c5ffdcc1a588d46be54af1728cea724179ce8647875c2735dd97388b135635e"
+        },
+        {
+          "label": "炽翼回旋踢",
+          "slot": "melee_2",
+          "move": "melee_2",
+          "tick": 819,
+          "actionFrame": 18,
+          "weapons": [],
+          "pngSha256": "6401172008b1388531826cdde9e6f271b2200c05e7ad7b6de46f5c9a048bba82"
+        },
+        {
+          "label": "合臂震落",
+          "slot": "melee_3",
+          "move": "melee_3",
+          "tick": 858,
+          "actionFrame": 18,
+          "weapons": [],
+          "lens": "action",
+          "mode": "clashCloseup",
+          "beat": 0,
+          "frusta": [
+            {
+              "vertices": 51227,
+              "outside": 0,
+              "maxXY": 0.6568325356194542
+            },
+            {
+              "vertices": 107324,
+              "outside": 0,
+              "maxXY": 0.5141839630625594
+            }
+          ],
+          "pngSha256": "c4ddc9cbf52cb61c82749c0bb1646d22dd55a514fb87869036b1b76e908e83bb"
+        },
+        {
+          "label": "铁天使全弹齐射 Ⅰ",
+          "slot": "special_shot",
+          "move": "special_shot",
+          "tick": 1003,
+          "actionFrame": 14,
+          "weapons": [],
+          "lens": "action",
+          "mode": "finisherCutin",
+          "beat": 1,
+          "frusta": [
+            {
+              "vertices": 51227,
+              "outside": 0,
+              "maxXY": 0.9475381336138877
+            }
+          ],
+          "pngSha256": "df801b925b748ef43d3055a538710ca12cf26dd6acf415201f0f5242ebd1c7eb"
+        },
+        {
+          "label": "铁天使全弹齐射 Ⅱ",
+          "slot": "special_shot",
+          "move": "special_shot",
+          "tick": 1018,
+          "actionFrame": 29,
+          "weapons": [
+            "beam",
+            "beam"
+          ],
+          "lens": "action",
+          "mode": "finisherCutin",
+          "beat": 2,
+          "frusta": [
+            {
+              "vertices": 51227,
+              "outside": 0,
+              "maxXY": 0.9375258685010237
+            },
+            {
+              "vertices": 52029,
+              "outside": 0,
+              "maxXY": 0.9927691928862217
+            }
+          ],
+          "pngSha256": "ab1c881163b592712a562ed7cf6f6f74d7e693c05d2df6f71b4a7d11b958ae0d"
+        },
+        {
+          "label": "铁天使全弹齐射 · Missile release",
+          "slot": "charge_shot",
+          "move": "charge_shot",
+          "tick": 1049,
+          "actionFrame": 20,
+          "weapons": [
+            "bolt",
+            "bolt",
+            "bolt",
+            "bolt",
+            "pending",
+            "pending",
+            "pending",
+            "pending",
+            "pending"
+          ],
+          "pngSha256": "ec8b3ec181c1aeda707023a9ef5b4320249017077d6e558748a11a20c7dd78c7"
+        },
+        {
+          "label": "解除机甲 · Revert",
+          "slot": "sub_shot",
+          "move": "roseForm",
+          "tick": 1206,
+          "actionFrame": 15,
+          "weapons": [],
+          "lens": "action",
+          "mode": "transformHero",
+          "beat": 0,
+          "frusta": [
+            {
+              "vertices": 107324,
+              "outside": 0,
+              "maxXY": 0.8382034397191613
+            }
+          ],
+          "pngSha256": "ec64b674f62251c0e839c3d0e8e8ecfa830d0c0c391ea445392d553e147b0f4e"
+        }
+      ],
+      "lilyResources": [
+        {
+          "geometries": 91,
+          "textures": 19,
+          "programs": 47
+        },
+        {
+          "geometries": 91,
+          "textures": 19,
+          "programs": 47
+        },
+        {
+          "geometries": 91,
+          "textures": 19,
+          "programs": 47
+        }
+      ],
+      "legacyAuraMotes": 6,
+      "webglErrors": 0,
+      "webglErrorCodes": [],
+      "shaderErrors": 0,
+      "failedPrograms": 0,
+      "programs": 47,
+      "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "consoleErrors": 0,
+      "pageErrors": 0
+    }
+  ],
+  "webgl1": {
+    "form": "mecha_s_human",
+    "stage": "cloud_harvest",
+    "tiles": [
+      {
+        "label": "Stance",
+        "slot": null,
+        "move": null,
+        "tick": 10,
+        "actionFrame": null,
+        "weapons": [],
+        "pngSha256": "885ebbfaf14b7e66435df99542037d69dafe9819a4d02b37f1af78ffb282581e"
+      },
+      {
+        "label": "玫瑰鞭 · Strike",
+        "slot": "melee",
+        "move": "melee",
+        "tick": 25,
+        "actionFrame": 15,
+        "weapons": [],
+        "pngSha256": "272bc1c102582ac90273f6f6857944162699999d8e99efd5bb55e40becf49674"
+      },
+      {
+        "label": "蔷薇核爆 · Rose Rocket",
+        "slot": "special_shot",
+        "move": "special_shot",
+        "tick": 125,
+        "actionFrame": 36,
+        "weapons": [
+          "bolt"
+        ],
+        "pngSha256": "c06223db851790f3df9b9b02287c1bf623b16fbd815f9fc9a0074bcb91e725f1"
+      },
+      {
+        "label": "玫瑰刺 · Rose Bud",
+        "slot": "main_shot",
+        "move": "main_shot",
+        "tick": 280,
+        "actionFrame": 8,
+        "weapons": [
+          "bolt",
+          "bolt"
+        ],
+        "pngSha256": "26aff73b4eaa5470f5ea7aa11659be965aaad7e1a9671312c4e05946d10d1dc8"
+      },
+      {
+        "label": "回旋玫瑰 · Crystal Rose",
+        "slot": "charge_shot",
+        "move": "charge_shot",
+        "tick": 444,
+        "actionFrame": 37,
+        "weapons": [
+          "bolt"
+        ],
+        "pngSha256": "b1338133cc293a7a4e5f2abf82ca86294b49331f3051d0c6a1da3a3d50bcaf77"
+      },
+      {
+        "label": "蔷薇穿星 · Thorn Rapier",
+        "slot": "special_melee",
+        "move": "roseSnipe",
+        "tick": 643,
+        "actionFrame": 26,
+        "weapons": [
+          "bolt"
+        ],
+        "pngSha256": "5ef7a860f718a041e4a54aa839003d1a6d834d18842a8b4114c013b13adf82bd"
+      },
+      {
+        "label": "荆棘螺旋鞭舞",
+        "slot": "special_melee",
+        "move": "roseWhipVortex",
+        "tick": 797,
+        "actionFrame": 13,
+        "weapons": [],
+        "lens": "action",
+        "mode": "clashCloseup",
+        "beat": 0,
+        "frusta": [
+          {
+            "vertices": 107324,
+            "outside": 0,
+            "maxXY": 0.6600600274105679
+          },
+          {
+            "vertices": 107324,
+            "outside": 0,
+            "maxXY": 0.4163995313537226
+          }
+        ],
+        "pngSha256": "81900e0978a4bf9e3356bfcb60215cfc6b380255a14553e7403b9a33b663a523"
+      },
+      {
+        "label": "荆棘螺旋 · 220°",
+        "slot": "special_melee",
+        "move": "roseWhipVortex",
+        "tick": 812,
+        "actionFrame": 26,
+        "weapons": [],
+        "pngSha256": "2b9f9560b3050cef6b0dc76d4b46a6ba223e88e74c62f80a54e7f17ccb7c64d4"
+      },
+      {
+        "label": "蔷薇旋鞭",
+        "slot": "melee_2",
+        "move": "melee_2",
+        "tick": 884,
+        "actionFrame": 9,
+        "weapons": [],
+        "pngSha256": "388716efeb9384cb0924d2066c78b612efbfc36246cfb30deccf1c485824d296"
+      },
+      {
+        "label": "蔷薇落鞭",
+        "slot": "melee_3",
+        "move": "melee_3",
+        "tick": 922,
+        "actionFrame": 17,
+        "weapons": [],
+        "lens": "action",
+        "mode": "clashCloseup",
+        "beat": 0,
+        "frusta": [
+          {
+            "vertices": 52029,
+            "outside": 0,
+            "maxXY": 0.5900572898125722
+          },
+          {
+            "vertices": 52029,
+            "outside": 0,
+            "maxXY": 0.47836835371256586
+          }
+        ],
+        "pngSha256": "4f7231b5d30019a4cb76cbfc851b5aa9c480fc80222e960201ec0cf6e11b4bab"
+      },
+      {
+        "label": "蔷薇三重奏 Ⅰ",
+        "slot": "special_shot",
+        "move": "special_shot",
+        "tick": 1064,
+        "actionFrame": 14,
+        "weapons": [],
+        "lens": "action",
+        "mode": "finisherCutin",
+        "beat": 1,
+        "frusta": [
+          {
+            "vertices": 107324,
+            "outside": 0,
+            "maxXY": 0.8781885689565231
+          }
+        ],
+        "pngSha256": "4cc82f6c7cd22acd2fa39a80c4246085cc196ba18b727c6fedb643df03ec834f"
+      },
+      {
+        "label": "蔷薇三重奏 Ⅱ",
+        "slot": "special_shot",
+        "move": "special_shot",
+        "tick": 1084,
+        "actionFrame": 34,
+        "weapons": [
+          "bolt",
+          "pending",
+          "pending"
+        ],
+        "lens": "action",
+        "mode": "finisherCutin",
+        "beat": 2,
+        "frusta": [
+          {
+            "vertices": 52029,
+            "outside": 0,
+            "maxXY": 0.9410809640919513
+          },
+          {
+            "vertices": 52029,
+            "outside": 0,
+            "maxXY": 0.8087221112446472
+          }
+        ],
+        "pngSha256": "3fee06d9eb869c4b2653f059c446a155bf7360de93e53f4a65fa1e48e1ca1768"
+      },
+      {
+        "label": "装着机甲 · Equip",
+        "slot": "sub_shot",
+        "move": "roseForm",
+        "tick": 1249,
+        "actionFrame": 15,
+        "weapons": [],
+        "lens": "action",
+        "mode": "transformHero",
+        "beat": 0,
+        "frusta": [
+          {
+            "vertices": 51227,
+            "outside": 0,
+            "maxXY": 0.9161178092989583
+          }
+        ],
+        "pngSha256": "37562b3773de3b16ee4e8964b4069267e591de73ce7d80a843f09e549955081e"
+      }
+    ],
+    "lilyResources": [
+      {
+        "geometries": 93,
+        "textures": 19,
+        "programs": 46
+      },
+      {
+        "geometries": 93,
+        "textures": 19,
+        "programs": 46
+      },
+      {
+        "geometries": 93,
+        "textures": 19,
+        "programs": 46
+      }
+    ],
+    "legacyAuraMotes": 6,
+    "webglErrors": 0,
+    "webglErrorCodes": [],
+    "shaderErrors": 0,
+    "failedPrograms": 0,
+    "programs": 46,
+    "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "consoleErrors": 0,
+    "pageErrors": 0
+  },
+  "sheet": {
+    "path": "media/exvs2-k4-sheet.webp",
+    "width": 1560,
+    "height": 3626,
+    "tileSize": [
+      512,
+      320
+    ]
+  }
+}

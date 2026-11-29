@@ -1,0 +1,717 @@
+{
+  "chrome": "157.0.8103.79",
+  "timingUnits": "ms",
+  "drawCounts": "median per measured frame across all seats and passes",
+  "benchmarks": {},
+  "showcases": [
+    {
+      "form": "rin",
+      "stage": "cloud_harvest",
+      "tiles": [
+        {
+          "label": "Stance",
+          "slot": null,
+          "move": null,
+          "tick": 10,
+          "actionFrame": null,
+          "weapons": [],
+          "pngSha256": "083c2ec72ad6af059eaeec8d41e3b37ec211ef455368a10b376e52c6e65908ee"
+        },
+        {
+          "label": "Saya · silver vacuum crest",
+          "slot": "main_shot",
+          "move": "main_shot",
+          "tick": 30,
+          "actionFrame": 14,
+          "weapons": [
+            "bolt"
+          ],
+          "confirmed": false,
+          "draw": 1,
+          "projectile": "saya_wave",
+          "age": 5,
+          "pngSha256": "a3d4c1044eb91b991033a03edbc6a7c3f05e9bdc9b052a5f071015aa9ffaae21"
+        },
+        {
+          "label": "Thunder · six-metre draw",
+          "slot": "sub_shot",
+          "move": "sub_shot",
+          "tick": 177,
+          "actionFrame": 19,
+          "weapons": [
+            "bolt"
+          ],
+          "confirmed": false,
+          "draw": 1,
+          "projectile": "thunder_wave",
+          "age": 5,
+          "pngSha256": "aee406e1a3709ccb0c526bc0bba135d4082db984f7487d4b6e0a9448add94e25"
+        },
+        {
+          "label": "Slip Step · lateral exit",
+          "slot": "special_shot",
+          "move": "special_shot",
+          "tick": 344,
+          "actionFrame": 9,
+          "weapons": [],
+          "confirmed": false,
+          "draw": 0,
+          "pngSha256": "57c6137a90c194883f231f9e4d9129e3acf4c9d117f326ab1a054ab4fb3b7cec"
+        },
+        {
+          "label": "Flame Rush · ignition",
+          "slot": "charge_shot",
+          "move": "flameRush",
+          "tick": 450,
+          "actionFrame": 17,
+          "weapons": [],
+          "confirmed": false,
+          "draw": 1,
+          "pngSha256": "531382b6eaaa70fedd7a87e24257c2789e05f7d6863e01778b2b30dfd80212ef"
+        },
+        {
+          "label": "Flame Rush · contact",
+          "slot": "charge_shot",
+          "move": "flameRush",
+          "tick": 461,
+          "actionFrame": 24,
+          "weapons": [],
+          "mode": "clashCloseup",
+          "beat": 0,
+          "cameraOwner": 0,
+          "frustum": {
+            "vertices": 57150,
+            "outside": 0,
+            "maxXY": 0.6485993566857446
+          },
+          "confirmed": true,
+          "draw": 1,
+          "pngSha256": "4a74d9bf757250494c7bcf2185ac86da00bf6c8f6df8ff8a8e4b1164e3cf1ee3"
+        },
+        {
+          "label": "Vault Cut · apex",
+          "slot": "special_melee",
+          "move": "vaultCut",
+          "tick": 613,
+          "actionFrame": 23,
+          "weapons": [],
+          "confirmed": false,
+          "draw": 1,
+          "pngSha256": "107975552770de314582589873ab81369a86a1659ac8fdd4ba425fc3f9dff4d7"
+        },
+        {
+          "label": "Vault Cut · slam",
+          "slot": "special_melee",
+          "move": "vaultCut",
+          "tick": 630,
+          "actionFrame": 36,
+          "weapons": [],
+          "mode": "clashCloseup",
+          "beat": 0,
+          "cameraOwner": 0,
+          "frustum": {
+            "vertices": 57150,
+            "outside": 0,
+            "maxXY": 0.6387027886048823
+          },
+          "confirmed": true,
+          "draw": 1,
+          "pngSha256": "936763f59c8f83ce0ec0f7c16eb6af87846ccc822211109038aa02c32464314b"
+        },
+        {
+          "label": "Reverse Iai · retreating draw",
+          "slot": "special_melee",
+          "move": "reverseIai",
+          "tick": 804,
+          "actionFrame": 13,
+          "weapons": [],
+          "confirmed": true,
+          "draw": 1,
+          "pngSha256": "219e9a87c25c71442c06a2b3a899df876b9d0f16328a91463b304db367b708ae"
+        },
+        {
+          "label": "Third Cut · crossing",
+          "slot": "melee_3",
+          "move": "melee_3",
+          "tick": 971,
+          "actionFrame": 16,
+          "weapons": [],
+          "mode": "clashCloseup",
+          "beat": 0,
+          "cameraOwner": 0,
+          "frustum": {
+            "vertices": 57150,
+            "outside": 0,
+            "maxXY": 0.7518261536430082
+          },
+          "confirmed": true,
+          "draw": 1,
+          "pngSha256": "c42cb15a9d555ae58dcff34d03b0e194bfbb07d4faefd603255585dcad5e5132"
+        },
+        {
+          "label": "Chiburi · ember flick",
+          "slot": "melee_3",
+          "move": "melee_3",
+          "tick": 995,
+          "actionFrame": 34,
+          "weapons": [],
+          "confirmed": true,
+          "draw": 1,
+          "pngSha256": "e907bb62f8da0e267091b43eaf7f27ba2d2be81facebe8472b230e20c1fa18c8"
+        },
+        {
+          "label": "Noto · scabbard click",
+          "slot": "melee_3",
+          "move": "melee_3",
+          "tick": 1012,
+          "actionFrame": 51,
+          "weapons": [],
+          "confirmed": true,
+          "draw": 0,
+          "pngSha256": "1808c0e2c05b65c968ffc87561329795be3d5a12f0edb32a321443a39ddef7f1"
+        },
+        {
+          "label": "雷火一闪 Ⅰ · thunder draw",
+          "slot": "sub_shot",
+          "move": "sub_shot",
+          "tick": 1110,
+          "actionFrame": 12,
+          "weapons": [],
+          "mode": "finisherCutin",
+          "beat": 1,
+          "cameraOwner": 0,
+          "frustum": {
+            "vertices": 57150,
+            "outside": 0,
+            "maxXY": 0.888878437227997
+          },
+          "confirmed": false,
+          "draw": 1,
+          "pngSha256": "34b646ad5b2398d5a5a17e08efb68ba54cdd88ccce49ffac54028335351017e2"
+        },
+        {
+          "label": "雷火一闪 Ⅱ · flame charge",
+          "slot": "charge_shot",
+          "move": "flameRush",
+          "tick": 1142,
+          "actionFrame": 25,
+          "weapons": [],
+          "mode": "finisherCutin",
+          "beat": 2,
+          "cameraOwner": 0,
+          "frustum": {
+            "vertices": 57150,
+            "outside": 0,
+            "maxXY": 0.6074211039767968
+          },
+          "confirmed": true,
+          "draw": 1,
+          "pngSha256": "f87fc23cfaac3e39991926c06e58aabca901b250a94d180de8fdf665d336607d"
+        }
+      ],
+      "rinResources": [
+        {
+          "geometries": 58,
+          "textures": 16,
+          "programs": 41
+        },
+        {
+          "geometries": 58,
+          "textures": 16,
+          "programs": 41
+        },
+        {
+          "geometries": 58,
+          "textures": 16,
+          "programs": 41
+        }
+      ],
+      "webglErrors": 0,
+      "webglErrorCodes": [],
+      "shaderErrors": 0,
+      "failedPrograms": 0,
+      "programs": 41,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "consoleErrors": 0,
+      "pageErrors": 0
+    }
+  ],
+  "webgl1Showcases": [
+    {
+      "form": "rin",
+      "stage": "cloud_harvest",
+      "tiles": [
+        {
+          "label": "Stance",
+          "slot": null,
+          "move": null,
+          "tick": 10,
+          "actionFrame": null,
+          "weapons": [],
+          "pngSha256": "bcc290736540e630176863769ddb5b46ea2f0cb0432cb130cc3c99ceb363f745"
+        },
+        {
+          "label": "Saya · silver vacuum crest",
+          "slot": "main_shot",
+          "move": "main_shot",
+          "tick": 30,
+          "actionFrame": 14,
+          "weapons": [
+            "bolt"
+          ],
+          "confirmed": false,
+          "draw": 1,
+          "projectile": "saya_wave",
+          "age": 5,
+          "pngSha256": "d7a8af594ab1793ae30f0a13a7d7e26151200a13d42b44b44095d9051a671595"
+        },
+        {
+          "label": "Thunder · six-metre draw",
+          "slot": "sub_shot",
+          "move": "sub_shot",
+          "tick": 177,
+          "actionFrame": 19,
+          "weapons": [
+            "bolt"
+          ],
+          "confirmed": false,
+          "draw": 1,
+          "projectile": "thunder_wave",
+          "age": 5,
+          "pngSha256": "04b96b4f65dc147d341424e60e8df34ab6d8bed30a5f04612de9651fe8a67ee2"
+        },
+        {
+          "label": "Slip Step · lateral exit",
+          "slot": "special_shot",
+          "move": "special_shot",
+          "tick": 344,
+          "actionFrame": 9,
+          "weapons": [],
+          "confirmed": false,
+          "draw": 0,
+          "pngSha256": "9425baf22d853d4b9b00c0f3eb161544ffdc2b9a78de33ead8f62a85d7755696"
+        },
+        {
+          "label": "Flame Rush · ignition",
+          "slot": "charge_shot",
+          "move": "flameRush",
+          "tick": 450,
+          "actionFrame": 17,
+          "weapons": [],
+          "confirmed": false,
+          "draw": 1,
+          "pngSha256": "88e6aed41184cbdbbefa24ec9f20b9978d5cfddd8522a9afdc4f2159d495fd04"
+        },
+        {
+          "label": "Flame Rush · contact",
+          "slot": "charge_shot",
+          "move": "flameRush",
+          "tick": 461,
+          "actionFrame": 24,
+          "weapons": [],
+          "mode": "clashCloseup",
+          "beat": 0,
+          "cameraOwner": 0,
+          "frustum": {
+            "vertices": 57150,
+            "outside": 0,
+            "maxXY": 0.6485993566857446
+          },
+          "confirmed": true,
+          "draw": 1,
+          "pngSha256": "5cf55d3ce36f81f19bda555c40a4b4354300ab086164b167d0602334629c244e"
+        },
+        {
+          "label": "Vault Cut · apex",
+          "slot": "special_melee",
+          "move": "vaultCut",
+          "tick": 613,
+          "actionFrame": 23,
+          "weapons": [],
+          "confirmed": false,
+          "draw": 1,
+          "pngSha256": "08ed7603fdcdeb30921161c56b44bbb54cdcae4bb0d7eeb0f1060941e22ce779"
+        },
+        {
+          "label": "Vault Cut · slam",
+          "slot": "special_melee",
+          "move": "vaultCut",
+          "tick": 630,
+          "actionFrame": 36,
+          "weapons": [],
+          "mode": "clashCloseup",
+          "beat": 0,
+          "cameraOwner": 0,
+          "frustum": {
+            "vertices": 57150,
+            "outside": 0,
+            "maxXY": 0.6387027886048823
+          },
+          "confirmed": true,
+          "draw": 1,
+          "pngSha256": "41aac869215876b84098376877b362aadd7cc526e1a5be322798eaa289830ad3"
+        },
+        {
+          "label": "Reverse Iai · retreating draw",
+          "slot": "special_melee",
+          "move": "reverseIai",
+          "tick": 804,
+          "actionFrame": 13,
+          "weapons": [],
+          "confirmed": true,
+          "draw": 1,
+          "pngSha256": "8b0b2df78a3d8c983d51f238fc7ce02822abd6724f50c03990a2a1276c66e00b"
+        },
+        {
+          "label": "Third Cut · crossing",
+          "slot": "melee_3",
+          "move": "melee_3",
+          "tick": 971,
+          "actionFrame": 16,
+          "weapons": [],
+          "mode": "clashCloseup",
+          "beat": 0,
+          "cameraOwner": 0,
+          "frustum": {
+            "vertices": 57150,
+            "outside": 0,
+            "maxXY": 0.7518261536430082
+          },
+          "confirmed": true,
+          "draw": 1,
+          "pngSha256": "e71d22ba572b6acc6fd1daf3ee97b95b53702fc30c25c814b2abb2fc4130f9ec"
+        },
+        {
+          "label": "Chiburi · ember flick",
+          "slot": "melee_3",
+          "move": "melee_3",
+          "tick": 995,
+          "actionFrame": 34,
+          "weapons": [],
+          "confirmed": true,
+          "draw": 1,
+          "pngSha256": "34bd8b35f30e113559f5e3feb64318693f5ad18634142839e830489c1badfcde"
+        },
+        {
+          "label": "Noto · scabbard click",
+          "slot": "melee_3",
+          "move": "melee_3",
+          "tick": 1012,
+          "actionFrame": 51,
+          "weapons": [],
+          "confirmed": true,
+          "draw": 0,
+          "pngSha256": "97511ddd27a4fcb611beb5c41d2c159de9a90c0a0da697a482106d0fc6e9a9c6"
+        },
+        {
+          "label": "雷火一闪 Ⅰ · thunder draw",
+          "slot": "sub_shot",
+          "move": "sub_shot",
+          "tick": 1110,
+          "actionFrame": 12,
+          "weapons": [],
+          "mode": "finisherCutin",
+          "beat": 1,
+          "cameraOwner": 0,
+          "frustum": {
+            "vertices": 57150,
+            "outside": 0,
+            "maxXY": 0.888878437227997
+          },
+          "confirmed": false,
+          "draw": 1,
+          "pngSha256": "51ad513f0e0e4fd23810723cbdc00295136b27a608ce5257d35251a444fb4bb5"
+        },
+        {
+          "label": "雷火一闪 Ⅱ · flame charge",
+          "slot": "charge_shot",
+          "move": "flameRush",
+          "tick": 1142,
+          "actionFrame": 25,
+          "weapons": [],
+          "mode": "finisherCutin",
+          "beat": 2,
+          "cameraOwner": 0,
+          "frustum": {
+            "vertices": 57150,
+            "outside": 0,
+            "maxXY": 0.6074211039767968
+          },
+          "confirmed": true,
+          "draw": 1,
+          "pngSha256": "9f642bc0bf7aa1fc0faf2a99d517c7ed08679831ed75ecb99af3b1954bcd386b"
+        }
+      ],
+      "rinResources": [
+        {
+          "geometries": 56,
+          "textures": 12,
+          "programs": 38
+        },
+        {
+          "geometries": 56,
+          "textures": 12,
+          "programs": 38
+        },
+        {
+          "geometries": 56,
+          "textures": 12,
+          "programs": 38
+        }
+      ],
+      "legacyAuraMotes": 6,
+      "webglErrors": 0,
+      "webglErrorCodes": [],
+      "shaderErrors": 0,
+      "failedPrograms": 0,
+      "programs": 38,
+      "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "consoleErrors": 0,
+      "pageErrors": 0
+    }
+  ],
+  "webgl1": {
+    "form": "rin",
+    "stage": "cloud_harvest",
+    "tiles": [
+      {
+        "label": "Stance",
+        "slot": null,
+        "move": null,
+        "tick": 10,
+        "actionFrame": null,
+        "weapons": [],
+        "pngSha256": "bcc290736540e630176863769ddb5b46ea2f0cb0432cb130cc3c99ceb363f745"
+      },
+      {
+        "label": "Saya · silver vacuum crest",
+        "slot": "main_shot",
+        "move": "main_shot",
+        "tick": 30,
+        "actionFrame": 14,
+        "weapons": [
+          "bolt"
+        ],
+        "confirmed": false,
+        "draw": 1,
+        "projectile": "saya_wave",
+        "age": 5,
+        "pngSha256": "d7a8af594ab1793ae30f0a13a7d7e26151200a13d42b44b44095d9051a671595"
+      },
+      {
+        "label": "Thunder · six-metre draw",
+        "slot": "sub_shot",
+        "move": "sub_shot",
+        "tick": 177,
+        "actionFrame": 19,
+        "weapons": [
+          "bolt"
+        ],
+        "confirmed": false,
+        "draw": 1,
+        "projectile": "thunder_wave",
+        "age": 5,
+        "pngSha256": "04b96b4f65dc147d341424e60e8df34ab6d8bed30a5f04612de9651fe8a67ee2"
+      },
+      {
+        "label": "Slip Step · lateral exit",
+        "slot": "special_shot",
+        "move": "special_shot",
+        "tick": 344,
+        "actionFrame": 9,
+        "weapons": [],
+        "confirmed": false,
+        "draw": 0,
+        "pngSha256": "9425baf22d853d4b9b00c0f3eb161544ffdc2b9a78de33ead8f62a85d7755696"
+      },
+      {
+        "label": "Flame Rush · ignition",
+        "slot": "charge_shot",
+        "move": "flameRush",
+        "tick": 450,
+        "actionFrame": 17,
+        "weapons": [],
+        "confirmed": false,
+        "draw": 1,
+        "pngSha256": "88e6aed41184cbdbbefa24ec9f20b9978d5cfddd8522a9afdc4f2159d495fd04"
+      },
+      {
+        "label": "Flame Rush · contact",
+        "slot": "charge_shot",
+        "move": "flameRush",
+        "tick": 461,
+        "actionFrame": 24,
+        "weapons": [],
+        "mode": "clashCloseup",
+        "beat": 0,
+        "cameraOwner": 0,
+        "frustum": {
+          "vertices": 57150,
+          "outside": 0,
+          "maxXY": 0.6485993566857446
+        },
+        "confirmed": true,
+        "draw": 1,
+        "pngSha256": "5cf55d3ce36f81f19bda555c40a4b4354300ab086164b167d0602334629c244e"
+      },
+      {
+        "label": "Vault Cut · apex",
+        "slot": "special_melee",
+        "move": "vaultCut",
+        "tick": 613,
+        "actionFrame": 23,
+        "weapons": [],
+        "confirmed": false,
+        "draw": 1,
+        "pngSha256": "08ed7603fdcdeb30921161c56b44bbb54cdcae4bb0d7eeb0f1060941e22ce779"
+      },
+      {
+        "label": "Vault Cut · slam",
+        "slot": "special_melee",
+        "move": "vaultCut",
+        "tick": 630,
+        "actionFrame": 36,
+        "weapons": [],
+        "mode": "clashCloseup",
+        "beat": 0,
+        "cameraOwner": 0,
+        "frustum": {
+          "vertices": 57150,
+          "outside": 0,
+          "maxXY": 0.6387027886048823
+        },
+        "confirmed": true,
+        "draw": 1,
+        "pngSha256": "41aac869215876b84098376877b362aadd7cc526e1a5be322798eaa289830ad3"
+      },
+      {
+        "label": "Reverse Iai · retreating draw",
+        "slot": "special_melee",
+        "move": "reverseIai",
+        "tick": 804,
+        "actionFrame": 13,
+        "weapons": [],
+        "confirmed": true,
+        "draw": 1,
+        "pngSha256": "8b0b2df78a3d8c983d51f238fc7ce02822abd6724f50c03990a2a1276c66e00b"
+      },
+      {
+        "label": "Third Cut · crossing",
+        "slot": "melee_3",
+        "move": "melee_3",
+        "tick": 971,
+        "actionFrame": 16,
+        "weapons": [],
+        "mode": "clashCloseup",
+        "beat": 0,
+        "cameraOwner": 0,
+        "frustum": {
+          "vertices": 57150,
+          "outside": 0,
+          "maxXY": 0.7518261536430082
+        },
+        "confirmed": true,
+        "draw": 1,
+        "pngSha256": "e71d22ba572b6acc6fd1daf3ee97b95b53702fc30c25c814b2abb2fc4130f9ec"
+      },
+      {
+        "label": "Chiburi · ember flick",
+        "slot": "melee_3",
+        "move": "melee_3",
+        "tick": 995,
+        "actionFrame": 34,
+        "weapons": [],
+        "confirmed": true,
+        "draw": 1,
+        "pngSha256": "34bd8b35f30e113559f5e3feb64318693f5ad18634142839e830489c1badfcde"
+      },
+      {
+        "label": "Noto · scabbard click",
+        "slot": "melee_3",
+        "move": "melee_3",
+        "tick": 1012,
+        "actionFrame": 51,
+        "weapons": [],
+        "confirmed": true,
+        "draw": 0,
+        "pngSha256": "97511ddd27a4fcb611beb5c41d2c159de9a90c0a0da697a482106d0fc6e9a9c6"
+      },
+      {
+        "label": "雷火一闪 Ⅰ · thunder draw",
+        "slot": "sub_shot",
+        "move": "sub_shot",
+        "tick": 1110,
+        "actionFrame": 12,
+        "weapons": [],
+        "mode": "finisherCutin",
+        "beat": 1,
+        "cameraOwner": 0,
+        "frustum": {
+          "vertices": 57150,
+          "outside": 0,
+          "maxXY": 0.888878437227997
+        },
+        "confirmed": false,
+        "draw": 1,
+        "pngSha256": "51ad513f0e0e4fd23810723cbdc00295136b27a608ce5257d35251a444fb4bb5"
+      },
+      {
+        "label": "雷火一闪 Ⅱ · flame charge",
+        "slot": "charge_shot",
+        "move": "flameRush",
+        "tick": 1142,
+        "actionFrame": 25,
+        "weapons": [],
+        "mode": "finisherCutin",
+        "beat": 2,
+        "cameraOwner": 0,
+        "frustum": {
+          "vertices": 57150,
+          "outside": 0,
+          "maxXY": 0.6074211039767968
+        },
+        "confirmed": true,
+        "draw": 1,
+        "pngSha256": "9f642bc0bf7aa1fc0faf2a99d517c7ed08679831ed75ecb99af3b1954bcd386b"
+      }
+    ],
+    "rinResources": [
+      {
+        "geometries": 56,
+        "textures": 12,
+        "programs": 38
+      },
+      {
+        "geometries": 56,
+        "textures": 12,
+        "programs": 38
+      },
+      {
+        "geometries": 56,
+        "textures": 12,
+        "programs": 38
+      }
+    ],
+    "legacyAuraMotes": 6,
+    "webglErrors": 0,
+    "webglErrorCodes": [],
+    "shaderErrors": 0,
+    "failedPrograms": 0,
+    "programs": 38,
+    "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "consoleErrors": 0,
+    "pageErrors": 0
+  },
+  "sheet": {
+    "path": "media/character-rsi-w12-sheet.webp",
+    "width": 1560,
+    "height": 1816,
+    "tileSize": [
+      512,
+      320
+    ]
+  }
+}

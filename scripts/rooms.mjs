@@ -1,0 +1,300 @@
+import { randomInt } from "node:crypto";
+import {rawOfficialData, officialCatalog} from "./official-packages.mjs";
+import { WebSocketServer, WebSocket } from "ws";
+import { Match, prepare } from "../web/combat.js";
+import { SORTIE_READY_TICKS } from "../web/combat-pacing.js";
+import { ArenaTerrain } from "../web/arena-terrain.js";
+import { MatchRecords, requestPlayer, acceptsGameOrigin } from "./match-records.mjs";
+import { arrangeSeats, findGroup, matchScore, windowAt } from "./matchmaking.mjs";
+import { names } from "../web/input.js";
+import { frameFormat, packFrames, unpackInput } from "../web/room-wire.js";
+
+const frameMs = 1000 / 60;
+const data = prepare(rawOfficialData,{legacyRoster:false});
+const fighters = officialCatalog.packages.flatMap(pkg=>pkg.fighters), stages=officialCatalog.packages.flatMap(pkg=>pkg.stages);
+if (!fighters.length || new Set(fighters).size!==fighters.length || fighters.some(id=>!Object.hasOwn(data.roster,id)))
+  throw Error("Invalid official PvP roster");
+if (!stages.length || new Set(stages).size!==stages.length || stages.some(id=>!Object.hasOwn(rawOfficialData.stages,id)))
+  throw Error("Invalid official PvP stages");
+const actions = new Set(Object.keys(names).filter(name => name !== "view"));
+const axes = value => Number.isFinite(value) ? Math.max(-1, Math.min(1, value)) : 0;
+function cleanInput(raw) {
+  const held = {};
+  for (const name of actions) if (raw.held?.[name] === true) held[name] = true;
+  const press = Array.isArray(raw.press) ? raw.press.slice(0,16).filter(k => actions.has(k)) : [];
+  const taps = Array.isArray(raw.directionTaps) ? raw.directionTaps.slice(0,8) : [];
+  const directionTaps = taps.filter(t => typeof t?.id === "string" && /^(up|down|left|right|pad[0-7])$/.test(t.id))
+    .map(t => ({id:t.id, x:axes(t.x), z:axes(t.z)}));
+  const chord = (key, axis) => axis && press.includes(key) ? {x:axes(axis.x),z:axes(axis.z)} : undefined;
+  return {held, press, directionTaps, subAxis:chord("sub_shot",raw.subAxis),
+    specialMeleeAxis:chord("special_melee",raw.specialMeleeAxis),
+    releaseShot:raw.releaseShot === true, x:axes(raw.x), z:axes(raw.z)};
+}
+function sendText(peer, text) {
+  if (peer.ws.readyState !== WebSocket.OPEN) return;
+  if (peer.ws.bufferedAmount > 256 * 1024) { peer.ws.terminate(); return; }
+  peer.ws.send(text);
+}
+const send = (peer, packet) => sendText(peer, JSON.stringify(packet));
+function broadcast(room, packet) {
+  const text = JSON.stringify(packet);
+  for (const peer of room.seats) if (peer) sendText(peer, text);
+}
+function broadcastFrames(room, frames) {
+  const first = room.world.inputFrame - frames.length + 1;
+  let legacy, compact;
+  for (const peer of room.seats) {
+    const text = peer.compact ? (compact ??= JSON.stringify(packFrames(first, frames))) :
+      (legacy ??= JSON.stringify({type:"frames", first, frames}));
+    sendText(peer, text);
+  }
+}
+function sendSeat(peer) {
+  send(peer, {type:"seat", slot:peer.slot, ...(peer.compact && {frameFormat})});
+}
+function resultPacket(world, winner) {
+  const scorecard = world.scorecard(winner);
+  // Already-open clients read remaining HP and COST from these pairs.
+  return {type:"result", winner, scorecard, stats:scorecard.map(row => [row.hp, row.cost])};
+}
+function lobby(room) {
+  broadcast(room, {type:"lobby", code:room.code, stage:room.stage,
+    seats:room.seats.map(p => p && {fighter:p.fighter, ready:p.ready})});
+}
+function endRoom(rooms, room, reason) {
+  rooms.delete(room.code);
+  broadcast(room, {type:"ended", reason});
+  for (const p of room.seats) if (p) { p.room = null; p.ws.close(1000); }
+}
+function nextInput(peer, now, ready) {
+  if (now - peer.lastInput > 2000) peer.input = {};
+  const input = peer.input;
+  peer.input = {held:input.held, x:input.x, z:input.z};
+  // Consume taps during READY. Held controls can start on the first live tick.
+  return ready ? {} : input;
+}
+export function attachRooms(server, records = new MatchRecords()) {
+  const rooms = new Map();
+  const queues = new Map([[2,new Set()],[4,new Set()]]);
+  const activePlayers = new Map();
+  let sequence = 0, nextSearch = 0;
+  const epoch = performance.now();
+  const tickAt = now => Math.floor((now - epoch) / frameMs);
+
+  function newRoom(count, matched) {
+    let code;
+    do { code = String(randomInt(100000,1000000)); } while (rooms.has(code));
+    const stage = matched ? stages[randomInt(stages.length)] : stages[0];
+    const room = {code, seats:Array(count).fill(null), phase:"lobby", stage, matched};
+    rooms.set(code,room);
+    return room;
+  }
+  function loadRoom(room,now) {
+    room.phase = "loading"; room.deadline = now+120000;
+    for (const p of room.seats) { p.loaded = false; p.input = {}; }
+    broadcast(room,{type:"load",ids:room.seats.map(p=>p.fighter),stage:room.stage});
+  }
+  function queueStatus(ticket,now) {
+    send(ticket.peer,{type:"queued",count:ticket.count,waitMs:Math.max(0,now-ticket.since),
+      window:windowAt(now-ticket.since)/100,record:ticket.record,fighter:ticket.peer.fighter});
+  }
+  function releaseTicket(peer) {
+    if (!peer.ticket) return;
+    queues.get(peer.ticket.count).delete(peer.ticket);
+    activePlayers.delete(peer.player);
+    peer.ticket = null;
+  }
+  function matchQueues(now) {
+    for (const [count,queue] of queues) {
+      let group;
+      while ((group = findGroup([...queue],count,now))) {
+        const room = newRoom(count,true);
+        room.seats = arrangeSeats(group,randomInt(2)).map((ticket,slot) => {
+          queue.delete(ticket);
+          const peer = ticket.peer;
+          peer.room = room; peer.slot = slot;
+          sendSeat(peer);
+          return peer;
+        });
+        loadRoom(room,now);
+      }
+      for (const ticket of queue) queueStatus(ticket,now);
+    }
+  }
+  function cancelLoad(room,departed) {
+    rooms.delete(room.code);
+    const now = performance.now();
+    for (const peer of room.seats) {
+      peer.room = null;
+      if (peer.ws.readyState === WebSocket.OPEN && peer !== departed && (departed || peer.loaded)) {
+        queues.get(peer.ticket.count).add(peer.ticket);
+        queueStatus(peer.ticket,now);
+      } else {
+        releaseTicket(peer);
+        send(peer,{type:"ended",reason:"战场载入超时，请重新匹配。"});
+        peer.ws.close();
+      }
+    }
+  }
+  function finishMatch(room,winner,forfeit = null) {
+    rooms.delete(room.code);
+    let saved = true;
+    try { records.finish(room.seats.map(peer=>peer.player),winner); }
+    catch (err) { saved = false; console.error("Match record write failed",err.message); }
+    const result = resultPacket(room.world, winner);
+    for (const peer of room.seats) {
+      send(peer,{...result,forfeit,saved,
+        record:peer.ticket && (saved ? records.get(peer.player,room.seats.length) : peer.ticket.record)});
+      releaseTicket(peer);
+      peer.room = null;
+      peer.ws.close();
+    }
+  }
+  const sockets = new WebSocketServer({noServer:true, maxPayload:4096, perMessageDeflate:false});
+  server.on("upgrade", (req, socket, head) => {
+    if (req.url !== "/match" || !acceptsGameOrigin(req) || sockets.clients.size >= 256) { socket.destroy(); return; }
+    sockets.handleUpgrade(req, socket, head, ws => sockets.emit("connection", ws, req));
+  });
+  sockets.on("connection", (ws,req) => {
+    const peer = {ws, player:requestPlayer(req), ticket:null, room:null, alive:true, lastInput:0, input:{}, ready:false, loaded:false};
+    const timeout = setTimeout(() => { if (!peer.room) ws.close(1000); }, 15000);
+    let budget = 180, lastMessage = performance.now();
+    ws.on("error", () => ws.terminate());
+    ws.on("pong", () => { peer.alive = true; });
+    ws.on("message", bytes => {
+      const now = performance.now();
+      budget = Math.min(180, budget + (now-lastMessage)*.12) - 1;
+      lastMessage = now;
+      if (budget < 0) { ws.close(1008); return; }
+      let msg;
+      try { msg = JSON.parse(bytes); } catch { ws.close(1007); return; }
+      let room = peer.room;
+      if (peer.compact && room?.phase === "fight" && (msg === 0 || Array.isArray(msg))) {
+        msg = {type:"input", input:unpackInput(msg)};
+      }
+      if (!msg || typeof msg !== "object" || Array.isArray(msg)) return;
+      if (!room) {
+        if (peer.ticket) return;
+        if (msg.catalogRevision !== officialCatalog.revision) {
+          send(peer,{type:"ended",reason:"官方内容包版本已变更，请刷新游戏。"}); ws.close(1000); return;
+        }
+        peer.compact = msg.frameFormat === frameFormat;
+        if (msg.type==="queue" && !fighters.includes(msg.fighter)) {
+          send(peer,{type:"ended",reason:"该角色不在官方名单中。"}); ws.close(1000); return;
+        }
+        if (msg.type === "queue" && queues.has(msg.count)) {
+          if (!peer.player || activePlayers.has(peer.player)) {
+            send(peer,{type:"ended",reason:peer.player ? "你已经在另一个页面匹配或对战。" : "需要允许本站 Cookie 才能保存匹配战绩。"});
+            ws.close(); return;
+          }
+          clearTimeout(timeout);
+          const record = records.get(peer.player,msg.count);
+          peer.fighter = msg.fighter;
+          peer.ticket = {peer,count:msg.count,since:now,order:sequence++,record,score:matchScore(record)};
+          activePlayers.set(peer.player,peer);
+          queues.get(msg.count).add(peer.ticket);
+          queueStatus(peer.ticket,now);
+          return;
+        }
+        if (msg.type === "create" && [2,4].includes(msg.count)) room = newRoom(msg.count,false);
+        else if (msg.type === "join") room = rooms.get(msg.code);
+        if (!room || room.matched || room.phase !== "lobby" || !room.seats.includes(null)) {
+          send(peer,{type:"ended",reason:"房间不存在、已满或已开战。请核对房间号。"});
+          ws.close(1000); return;
+        }
+        clearTimeout(timeout);
+        peer.room = room;
+        peer.slot = room.seats.indexOf(null);
+        peer.fighter = fighters[peer.slot % fighters.length];
+        room.seats[peer.slot] = peer;
+        sendSeat(peer);
+        lobby(room); return;
+      }
+      if (room.phase === "lobby") {
+        if (msg.type === "pick") {
+          if (!fighters.includes(msg.fighter)) {send(peer,{type:"error",reason:"该角色不在官方名单中。"});return;}
+          peer.fighter = msg.fighter; peer.ready = false;
+        } else if (msg.type === "stage" && peer.slot === 0) {
+          if (!stages.includes(msg.stage)) {send(peer,{type:"error",reason:"该地图不在官方名单中。"});return;}
+          room.stage = msg.stage;
+          for (const p of room.seats) if (p) p.ready = false;
+        } else if (msg.type === "ready") peer.ready = msg.ready === true;
+        else return;
+        lobby(room);
+        if (room.seats.every(p => p?.ready)) loadRoom(room,now);
+      } else if (room.phase === "loading" && msg.type === "loaded") {
+        peer.loaded = true;
+        if (room.seats.every(p => p.loaded)) {
+          const stage = data.stages[room.stage], terrain = new ArenaTerrain().setStage(stage,room.stage);
+          room.world = new Match(data,room.seats.map(p => p.fighter),stage,terrain);
+          room.phase = "fight"; room.nextTick = tickAt(now) + 1;
+          broadcast(room,{type:"start"});
+        }
+      } else if (room.phase === "fight" && msg.type === "input" && msg.input && typeof msg.input === "object") {
+        const input = cleanInput(msg.input);
+        if (!input.press.includes("sub_shot")) input.subAxis = peer.input.subAxis;
+        if (!input.press.includes("special_melee")) input.specialMeleeAxis = peer.input.specialMeleeAxis;
+        // Several packets can arrive in one server frame. Keep every brief button edge once.
+        input.press = [...(peer.input.press || []), ...input.press].slice(-16);
+        input.directionTaps = [...(peer.input.directionTaps || []), ...input.directionTaps].slice(-8);
+        input.releaseShot ||= !!peer.input.releaseShot;
+        peer.input = input; peer.lastInput = now;
+      }
+    });
+    ws.on("close", () => {
+      clearTimeout(timeout);
+      const room = peer.room;
+      if (!room) { releaseTicket(peer); return; }
+      if (room.matched) {
+        if (room.phase === "fight") finishMatch(room,1-peer.slot%2,peer.slot);
+        else cancelLoad(room,peer);
+        return;
+      }
+      room.seats[peer.slot] = null;
+      if (peer.slot === 0 || room.phase !== "lobby") endRoom(rooms,room,`P${peer.slot+1} 已离开，房间已关闭。`);
+      else lobby(room);
+    });
+    ws.peer = peer;
+  });
+  // A 16 ms interval misses some 16.67 ms deadlines and then waits a full
+  // extra interval. Wake at the next absolute frame boundary instead.
+  let timer;
+  function tickRooms() {
+    const now = performance.now();
+    const due = tickAt(now);
+    if (now >= nextSearch) { matchQueues(now); nextSearch = now+1000; }
+    for (const room of rooms.values()) {
+      if (room.phase === "loading" && now > room.deadline) {
+        if (room.matched) cancelLoad(room,null);
+        else endRoom(rooms,room,"等待载入超时，请重新建房。");
+        continue;
+      }
+      if (room.phase !== "fight") continue;
+      const frames = [];
+      while (due >= room.nextTick && frames.length < 6 && room.world.result === null) {
+        const ready = room.world.frame < SORTIE_READY_TICKS;
+        const inputs = room.seats.map(p => nextInput(p,now,ready));
+        room.world.tick(inputs); frames.push(inputs);
+        room.nextTick++;
+      }
+      if (frames.length) broadcastFrames(room,frames);
+      if (room.world.result !== null) {
+        if (room.matched) { finishMatch(room,room.world.result); continue; }
+        broadcast(room,resultPacket(room.world, room.world.result));
+        room.world = null; room.phase = "lobby";
+        for (const p of room.seats) p.ready = false;
+        lobby(room);
+      }
+    }
+    const delay = epoch + (due + 1) * frameMs - performance.now();
+    timer = setTimeout(tickRooms, Math.max(1, Math.ceil(delay))).unref();
+  }
+  tickRooms();
+  const heartbeat = setInterval(() => {
+    for (const ws of sockets.clients) {
+      if (!ws.peer.alive) { ws.terminate(); continue; }
+      ws.peer.alive = false; ws.ping();
+    }
+  },15000).unref();
+  server.once("close", () => { clearTimeout(timer); clearInterval(heartbeat); sockets.close(); records.close(); });
+}

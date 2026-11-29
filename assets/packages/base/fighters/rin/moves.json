@@ -1,0 +1,273 @@
+{
+  "character_id": "rin",
+  "display_name": "Rin",
+  "cost": 2500,
+  "hp_max": 1810,
+  "boost_max": 238,
+  "move_speed_ground": 5.8,
+  "move_speed_air": 5.1,
+  "awaken_type": "assault",
+  "awaken_max": 100,
+  "awaken_duration_ticks": 600,
+  "npr_rim_color": [
+    0.71,
+    0.84,
+    1,
+    1
+  ],
+  "npr_shadow_tint": [
+    0.35,
+    0.39,
+    0.61,
+    1
+  ],
+  "mecha": {},
+  "moves": {
+    "main_shot": {
+      "move_id": "main_shot",
+      "animation_name": "main_shot",
+      "startup_ticks": 8,
+      "active_ticks": 4,
+      "recovery_ticks": 17,
+      "damage": 58,
+      "down_value": 14,
+      "visual_color": [
+        0.71,
+        0.84,
+        1,
+        1
+      ],
+      "projectile_visual_style": "saya_wave",
+      "projectile_speed_mps": 31,
+      "projectile_radius_m": 0.44,
+      "projectile_range_m": 20,
+      "red_lock_range_m": 19,
+      "homing_turn_rate_rad_per_sec": 0.38,
+      "ammo_max": 4,
+      "ammo_recover_ticks": 76,
+      "cooldown_ticks": 13,
+      "cancel_window_start": 10,
+      "cancel_window_end": 28,
+      "note": "横拔一刀，送出一道二十米剑气。出手后可接横雷或擦身步。"
+    },
+    "charge_shot": {
+      "move_id": "charge_shot",
+      "animation_name": "charge_shot",
+      "startup_ticks": 12,
+      "active_ticks": 23,
+      "recovery_ticks": 22,
+      "damage": 162,
+      "down_value": 100,
+      "visual_color": [
+        1,
+        0.22,
+        0.035,
+        1
+      ],
+      "variant": "flameRush",
+      "rush_distance_m": 18,
+      "rush_speed_mps": 50,
+      "travel": {
+        "start": 0.72,
+        "end": 0.18
+      },
+      "stop_on_contact": true,
+      "melee_hitbox_forward_m": 1.1,
+      "melee_hitbox_radius_m": 0.58,
+      "red_lock_range_m": 21,
+      "super_armor_start_tick": 6,
+      "super_armor_end_tick": 34,
+      "is_ashidome": true,
+      "note": "蓄满主射后松开，刀身燃起火焰，向前冲锋约十七米。起步前半段和收招有破绽；冲锋时可顶住普通攻击，刀身命中即停并击倒对手。"
+    },
+    "sub_shot": {
+      "move_id": "sub_shot",
+      "animation_name": "sub_shot",
+      "startup_ticks": 12,
+      "active_ticks": 4,
+      "recovery_ticks": 19,
+      "damage": 68,
+      "down_value": 24,
+      "visual_color": [
+        0.46,
+        0.57,
+        1,
+        1
+      ],
+      "projectile_visual_style": "thunder_wave",
+      "projectile_speed_mps": 36,
+      "projectile_span_m": 6,
+      "projectile_radius_m": 0.43,
+      "projectile_range_m": 30,
+      "red_lock_range_m": 30,
+      "homing_turn_rate_rad_per_sec": 0,
+      "applies_stun_ticks": 66,
+      "ammo_max": 1,
+      "ammo_recover_ticks": 180,
+      "cooldown_ticks": 24,
+      "cancel_window_start": 13,
+      "cancel_window_end": 35,
+      "note": "横斩放出六米宽的雷光剑气，命中麻痹 70 帧。出波后可接擦身步、特格，或松开满蓄主射接火刀冲锋。"
+    },
+    "special_shot": {
+      "move_id": "special_shot",
+      "animation_name": "special_shot",
+      "startup_ticks": 5,
+      "active_ticks": 10,
+      "recovery_ticks": 14,
+      "damage": 0,
+      "down_value": 0,
+      "visual_color": [
+        0.71,
+        0.84,
+        1,
+        1
+      ],
+      "directional_dash": true,
+      "dash_direction_mode": "input",
+      "dash_distance_m": 6.4,
+      "travel": {
+        "start": 1.48,
+        "end": 0.18
+      },
+      "applies_lock_break": true,
+      "lock_break_duration_ticks": 0,
+      "melee_followup": "recovery",
+      "ammo_max": 2,
+      "ammo_recover_ticks": 150,
+      "cooldown_ticks": 30,
+      "cancel_window_start": 15,
+      "cancel_window_end": 25,
+      "note": "朝摇杆方向滑步，无方向时向前。起步切断诱导，踏定后可接格斗、主射、副射、满蓄主射或特格。"
+    },
+    "melee": {
+      "move_id": "melee",
+      "animation_name": "melee",
+      "startup_ticks": 8,
+      "active_ticks": 13,
+      "recovery_ticks": 16,
+      "damage": 64,
+      "down_value": 15,
+      "visual_color": [
+        0.35,
+        0.74,
+        1,
+        1
+      ],
+      "travel": {
+        "limit": 8.6,
+        "exit": 2.9,
+        "arc": 0.68,
+        "start": 1.16,
+        "end": 0.08,
+        "exitYaw": -2.35,
+        "approach": true,
+        "swordPass": true
+      },
+      "melee_hitbox_forward_m": 0.76,
+      "melee_hitbox_radius_m": 0.67,
+      "hitstun_ticks_override": 32,
+      "cancel_window_start": 20,
+      "cancel_window_end": 36,
+      "note": "俯身拔刀，从侧面掠到对手背后。命中停顿时可提前输入下一刀。"
+    },
+    "melee_2": {
+      "move_id": "melee_2",
+      "animation_name": "melee_2",
+      "startup_ticks": 8,
+      "active_ticks": 12,
+      "recovery_ticks": 18,
+      "damage": 76,
+      "down_value": 20,
+      "visual_color": [
+        0.62,
+        0.44,
+        1,
+        1
+      ],
+      "travel": {
+        "limit": 7.6,
+        "exit": 2.8,
+        "arc": 0.82,
+        "start": 0.75,
+        "end": 0.07,
+        "exitYaw": 2.4,
+        "approach": true,
+        "swordPass": true
+      },
+      "melee_hitbox_forward_m": 0.76,
+      "melee_hitbox_radius_m": 0.67,
+      "hitstun_ticks_override": 32,
+      "cancel_window_start": 19,
+      "cancel_window_end": 37,
+      "note": "外脚蹬地折返，从低处反手上挑，穿回对手另一侧。"
+    },
+    "melee_3": {
+      "move_id": "melee_3",
+      "animation_name": "melee_3",
+      "startup_ticks": 12,
+      "active_ticks": 13,
+      "recovery_ticks": 24,
+      "damage": 108,
+      "down_value": 65,
+      "visual_color": [
+        1,
+        0.78,
+        0.4,
+        1
+      ],
+      "travel": {
+        "limit": 7.4,
+        "exit": 2.25,
+        "arc": -0.52,
+        "start": 1.38,
+        "end": 0.06,
+        "approach": true,
+        "swordPass": true
+      },
+      "melee_hitbox_forward_m": 0.76,
+      "melee_hitbox_radius_m": 0.67,
+      "hitstun_ticks_override": 32,
+      "cancel_window_start": 24,
+      "cancel_window_end": 48,
+      "note": "短暂蓄势后踏步横斩，在对手身后亮刃，再收刀入鞘。"
+    },
+    "special_melee": {
+      "move_id": "special_melee",
+      "animation_name": "special_melee",
+      "startup_ticks": 5,
+      "active_ticks": 32,
+      "recovery_ticks": 22,
+      "damage": 128,
+      "down_value": 27,
+      "visual_color": [
+        1,
+        0.82,
+        0.56,
+        1
+      ],
+      "variant": "vaultCut",
+      "melee_followup": "hit",
+      "travel": {
+        "approach": true,
+        "limit": 12,
+        "exit": -0.95,
+        "start": 0.18,
+        "end": 0.68,
+        "riseTicks": 17,
+        "height": 5.8
+      },
+      "red_lock_range_m": 16,
+      "melee_hitbox_forward_m": 0.95,
+      "melee_hitbox_radius_m": 0.98,
+      "hitstun_ticks_override": 32,
+      "hitstop_ticks_override": 7,
+      "ammo_max": 1,
+      "ammo_recover_ticks": 175,
+      "cooldown_ticks": 45,
+      "cancel_window_start": 22,
+      "cancel_window_end": 52,
+      "note": "蹬地举刀跃起近六米，向前最多十二米，越过顶点后向下劈落。起跳时定下路线，空中也可发动。命中可预输入格斗、擦身步或横雷，挥空有落地收招。"
+    }
+  }
+}

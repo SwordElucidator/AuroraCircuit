@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.DS_Store
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.audio-masters/
+.match-data/
+.rsi-backups/
+.local-archive/
+.env
+.env.*
+!.env.example
+/Aurora Circuit.html
+/Anime Fighters.html
+/Aurora Circuit.*.tmp

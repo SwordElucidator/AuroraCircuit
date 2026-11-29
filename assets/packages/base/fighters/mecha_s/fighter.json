@@ -1,0 +1,33 @@
+{
+  "id": "mecha_s",
+  "combat": "moves.json",
+  "assets": {
+    "standard": "models/standard/mecha_s_human.glb",
+    "high": "models/high/mecha_s_human.glb",
+    "banner": "art/banner.webp",
+    "card": "art/card.webp",
+    "full": "art/full.webp",
+    "voice": "audio/voice.mp3",
+    "voiceIndex": "audio/voice.json",
+    "altModel": "models/iron_angel.glb",
+    "altArt": "art/iron-angel.webp",
+    "altVoice": "audio/iron-angel.mp3",
+    "altVoiceIndex": "audio/iron-angel.json"
+  },
+  "icons": {
+    "charge_shot": "art/icons/charge_shot.webp",
+    "main_shot": "art/icons/main_shot.webp",
+    "melee": "art/icons/melee.webp",
+    "special_melee": "art/icons/special_melee.webp",
+    "special_shot": "art/icons/special_shot.webp",
+    "sub_shot": "art/icons/sub_shot.webp"
+  },
+  "altIcons": {
+    "charge_shot": "art/altIcons/charge_shot.webp",
+    "main_shot": "art/altIcons/main_shot.webp",
+    "melee": "art/altIcons/melee.webp",
+    "special_melee": "art/altIcons/special_melee.webp",
+    "special_shot": "art/altIcons/special_shot.webp",
+    "sub_shot": "art/altIcons/sub_shot.webp"
+  }
+}

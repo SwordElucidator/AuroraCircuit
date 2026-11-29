@@ -1,0 +1,11 @@
+* text=auto
+*.glb filter=lfs diff=lfs merge=lfs -text
+*.fbx filter=lfs diff=lfs merge=lfs -text
+*.npz filter=lfs diff=lfs merge=lfs -text
+media/fighter-packages/*.zip filter=lfs diff=lfs merge=lfs -text
+*.webp -text
+*.mp3 -text
+*.wav -text
+*.lod -text
+*.weave -text
+*.near -text

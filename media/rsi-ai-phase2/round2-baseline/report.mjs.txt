@@ -1,0 +1,116 @@
+import fs from "node:fs";
+import {prepare} from "../../web/combat.js";
+import {summarize} from "./summary.mjs";
+const root=new URL("./",import.meta.url);
+const read=name=>JSON.parse(fs.readFileSync(new URL(name+".json",root)));
+const old=read("baseline"),live=read("current"),mirror=read("mirror"),validation=read("validation"),holdout=read("holdout"),blind=read("blind"),cover=read("cover");
+const {stages}=prepare(JSON.parse(fs.readFileSync(new URL("../../assets/game-data.json",root))));
+const oldAll=summarize(old),newAll=summarize(live),both=[oldAll,newAll];
+const pct=(n,d)=>d?(100*n/d).toFixed(2)+"%":"—";
+const ratio=(n,d)=>n+"/"+d+" · "+pct(n,d);
+const lines=[],line=s=>lines.push(s);
+const table=(headers,rows)=>{line("");line("| "+headers.join(" | ")+" |");line("|"+headers.map(()=>"---").join("|")+"|");for(const r of rows)line("| "+r.join(" | ")+" |");line("");};
+line("# 极光回路 · Nightmare AI 第 2 阶段实测");
+line("");
+line("在同一个 1b 的 60 Hz Match、真实 ArenaTerrain、武装、队伍共用 Cost 和 180 秒时限下逐帧运行。自对局固定 8 图各一场单挑和双打，冻结版与新版共 32 场。镜像测试分四批种子，每批 48 场，共 192 场。两边使用相同的角色，新版交换出生边。种子绑定席位，换边后地图、人物和每席种子仍然相同。胜率只认 Match.result，超时照常判定，平局计入分母。");
+line("");
+line("## 本轮决策改动");
+line("");line("Nightmare 同时读取双方可见弹道、照射、远端发射器、范围场与近战起手。直面照射时按气量盾防或横移，落点已进入弹道时可以延迟一次着地。瞄准自己的侧翼火力不直接触发换锁。");
+line("");line("步枪追击记住目标，在真实 BD 起手与弹仓冷却允许时缓冲第二发。射击派生、落下取消和觉醒连接全部查询实际武器路线。校准脚本在五个距离上让各形态对静止与横移目标实际出招，双打援射按命中收益、弹药、当前射程和队友位置选招。");
+line("");line("前卫按敌方前卫、队友受压和终盘剩余 Cost 分配压力。后卫用敌人与队友构成的夹角选点，低血时绕开贴身追击，队友挨打时按到达时间选可释放的中断武器。掩体出口也检查另一侧正在飞行的弹道。");
+line("");line("对方贴近低血队友准备格斗时，援护席可在第一击前出快枪。两敌人皆在 Chloe 水平斩的正面半圆和高度范围内时，会主动尝试横扫。单挑在自身有效距离之外先拉近，与敌人有横向相对速度时保留侧向特射、反突进斩和蓄力扇射。");
+line("");
+line("## 镜像强度");
+for(const size of [2,4]){
+  const games=mirror.filter(g=>g.ids.length===size),wins=games.filter(g=>g.newTeam===g.winner).length;
+  line("");line("**"+(size===2?"1v1":"2v2")+"**　"+ratio(wins,games.length)+"。");
+  table(["地图","己方阵容","种子","新版在左","新版在右"],games.filter(g=>g.newTeam===0).map(g=>{
+    const sides=games.filter(x=>x.seed===g.seed);
+    return [stages[g.stage].name,g.ids.filter((_,i)=>i%2===0).join(" + "),g.seed,...sides.map(x=>(x.winner===x.newTeam?"胜":x.winner<0?"和":"负")+" · "+(x.frames/60).toFixed(1)+" s")];
+  }));
+}
+line("## 跨种子复测");
+line("");line("第二组全量重复相同阵容、地图和换边，只把每个种子增加 20261126。该组首次运行后用于定位终盘选敌与瞬移突进问题，后续原样回归。下面同时披露两批和合并值。");
+table(["模式","首批 24 场","第二批 24 场","合计 48 场"],[2,4].map(size=>[
+  size===2?"1v1":"2v2",...[mirror,validation,mirror.concat(validation)].map(all=>{
+    const g=all.filter(x=>x.ids.length===size);return ratio(g.filter(x=>x.newTeam===x.winner).length,g.length);
+  })
+]));
+line("第二批的每场胜负、出生边、种子、时间和本席技能伤害保存在 validation.json。");
+line("");line("第三批使用 SHA-256 派生种子，第一次运行后用于复盘双打的横扫与队形。最后冻结决策后，再用另一组预先确定的哈希种子做第四批独立对抗。第三、四批逐场分别见 holdout.json 与 blind.json。");
+table(["模式","第三批 24 场","冻结后独立的 24 场","全部 96 场"],[2,4].map(size=>[size===2?"1v1":"2v2",...[holdout,blind,[...mirror,...validation,...holdout,...blind]].map(all=>{
+  const games=all.filter(x=>x.ids.length===size);return ratio(games.filter(x=>x.newTeam===x.winner).length,games.length);
+})]));
+line("");
+line("## 16 场自对局的行为汇总");
+table(["指标","冻结版","新版"],[
+ ["人分钟",...both.map(s=>s.minutes)],
+ ["武装释放帧被挡",...both.map(s=>ratio(s.total.blocked,s.total.releases))],
+ ["命中时敌方正在着地硬直",...both.map(s=>ratio(s.total.landingHits,s.total.hits))],
+ ...Object.entries({jump:"惯性跳",jumpBD:"惯性跳后 BD",chainBD:"连续 BD",zunda:"主→BD→主",links:"主→副／特射",fall:"进入 freefall",step:"Step",stepBreak:"Step 切断近身武装诱导",shield:"实际盾挡",oh:"过热",switches:"实际换锁",awaken:"觉醒发动"}).map(([k,n])=>[n+" / 人分钟",...both.map(s=>s.rates[k]+"（"+s.total[k]+"）")]),
+ ["单席最高换锁 / 分钟",...both.map(s=>s.maxSwitch)],["24f 内回切（含自动）",...both.map(s=>s.total.quickReturn)],
+ ["任意连续 60 秒内最高换锁次数（含自动）",...[old,live].map(g=>Math.max(...g.flatMap(x=>x.rows.map(r=>r.maxSwitchesInMinute))))],
+ ["实际 Cut（其中格斗）",...both.map(s=>s.total.cuts+"（"+s.total.meleeCuts+"）")],
+ ["队友遭连续追击段数（其中格斗）",...both.map(s=>s.total.combosOnMate+"（"+s.total.meleesOnMate+"）")],
+ ["F 射→格／格→格实际释放",...both.map(s=>s.total.F)],["S 射→射实际释放",...both.map(s=>s.total.S)],["其中仅靠 F 扩展释放",...both.map(s=>s.total.exclusiveF)],["其中仅靠 S 扩展或绕过冷却释放",...both.map(s=>s.total.exclusiveS)],["E 受击脱出",...both.map(s=>s.total.E)],
+ ["觉醒技至少命中一次",...both.map(s=>ratio(s.total.ultimateHit,s.total.ultimate))],
+ ["前卫先落",...both.map(s=>ratio(s.first.front,s.first.front+s.first.rear))],["后卫先落",...both.map(s=>ratio(s.first.rear,s.first.front+s.first.rear))],
+ ["前卫承伤",...both.map(s=>ratio(s.damage.front,s.damage.front+s.damage.rear))],["后卫承伤",...both.map(s=>ratio(s.damage.rear,s.damage.front+s.damage.rear))],
+]);
+line("双打每支队伍按开局武装定位分前后卫。先落的分母是至少损失一条命的队伍。承伤使用实际扣血，不含护盾吸收和过量伤害。每 30f 以当前锁定敌人为顶点采一次水平夹角。");
+table(["双打射角分布","0–30°","30–60°","60–90°","90–120°","120–150°","150–180°"],[old,live].flatMap((games,i)=>["angles","sharedAngles"].map(k=>{
+  const sum=[0,0,0,0,0,0];for(const g of games)for(const r of g.rows)r[k].forEach((v,j)=>sum[j]+=v);
+  return [(i?"新版":"冻结版")+(k==="angles"?"全部站位":"双锁同一敌人"),...sum.map(v=>pct(v,sum.reduce((a,b)=>a+b,0))+"（"+v+"）")];
+})));
+line("## 镜像对抗中的援护与换锁");
+line("");line("新旧直接交手的四批镜像双打共 96 场，角色轮换出生边。下面记录队友被对方命中后仍处于受击状态，且对方仍在攻击或可接后段的片段。这个分母包含救援者倒地、隔墙或距离太远的情况。");
+table(["镜像双打席位","队友遭连续追击","成功 Cut","含格斗的追击段数","打断正在进行的格斗"],[false,true].map(modern=>{
+  const rows=mirror.concat(validation,holdout,blind).filter(g=>g.ids.length===4).flatMap(g=>g.rows.filter(r=>(r.seat%2===g.newTeam)===modern));
+  const count=k=>rows.reduce((n,r)=>n+r[k],0);
+  return [modern?"新版":"冻结版",...["combosOnMate","cuts","meleesOnMate","meleeCuts"].map(count)];
+}));
+const matchSeats=mirror.concat(validation,holdout,blind).flatMap(g=>g.rows.filter(r=>r.seat%2===g.newTeam));
+line("上述镜像对抗中，新版席位任意连续 60 秒最多换锁 "+Math.max(...matchSeats.map(r=>r.maxSwitchesInMinute))+" 次；24f 内主动回切 "+matchSeats.reduce((n,r)=>n+r.manualQuickReturn,0)+" 次、含自动回切 "+matchSeats.reduce((n,r)=>n+r.quickReturn,0)+" 次。");
+line("");line("## 逐图与模式");
+table(["地图（单挑与双打合并）","遮挡率 旧 → 新","抓着地 旧 → 新"],[...new Set(live.map(g=>g.stage))].map(id=>{
+  const pair=[old,live].map(g=>summarize(g.filter(x=>x.stage===id)));
+  return [stages[id].name,...["blocked","land"].map(k=>pair.map(s=>s[k]+"%").join(" → "))];
+}));
+table(["模式","版本","遮挡率","抓着地","换锁/人分","觉醒/人分"],[2,4].flatMap(n=>[old,live].map((g,i)=>{
+  const s=summarize(g.filter(x=>x.rows.length===n));
+  return [n===2?"1v1":"2v2",i?"新版":"冻结版",s.blocked+"%",s.land+"%",s.rates.switches,s.rates.awaken];
+})));
+line("## 逐场实测");
+line("");line("每格左为冻结版、右为新版。原始 JSON 附每席行为次数、释放武装、形态与各武装实际造成的伤害。");
+table(["地图 / 模式","耗时 s","被挡 / 释放","抓着地 / 命中","ズンダ","落下取消","盾挡","Cut","单席最高换锁/min","觉醒/人分"],live.map((g,i)=>{
+ const pair=[old[i],g].map(x=>summarize([x])),v=fn=>pair.map(fn).join(" → ");
+ return [stages[g.stage].name+" "+(g.ids.length===2?"1v1":"2v2"),[old[i],g].map(x=>(x.frames/60).toFixed(1)).join(" → "),v(s=>ratio(s.total.blocked,s.total.releases)),v(s=>ratio(s.total.landingHits,s.total.hits)),...["zunda","fall","shield","cuts"].map(k=>v(s=>s.total[k])),v(s=>s.maxSwitch),v(s=>s.rates.awaken)];
+}));
+line("## 角色、掩体和指标口径");
+const forms={};
+for(const g of live)for(const r of g.rows)for(const [form,n] of Object.entries(r.forms)){
+  const key=r.id+(r.id==="mecha_s"?"/"+form:"");forms[key]=(forms[key]||0)+n;
+}
+table(["实战形态","武装释放"],Object.entries(forms).sort());
+table(["地图","受阻入口","重获射线且开火","最慢开火帧","起点自然通视等排除"],[...new Set(cover.map(r=>r.id))].map(id=>{
+ const cases=cover.filter(r=>r.id===id),tested=cases.filter(r=>!r.skipped);
+ return [stages[id].name,tested.length,tested.filter(r=>r.attack).length,Math.max(...tested.map(r=>r.attack)),cases.length-tested.length];
+}));
+line("在攻击释放事件中对施招者和实际施招目标胸口做地形射线检测，格斗和防御动作也计入。在 Match.hit 接受命中前读取 land，照射多段逐次计数。ズンダ要求相邻两次武装释放都是主射，期间出现 BD，两枪相距至多 65f。惯性跳后 BD 限 48f，连续 BD 限 28f。Step 切诱导要求附近已有仍锁定本席的武装，Step 当帧使其追踪代数失效。成功盾挡使用 shieldBlock 事件。");
+line("");line("Cut 要求队友在刚遭同一敌人命中后仍有受击硬直或停顿，攻击者正在对该队友继续出招。援护命中须当场打断该动作并造成硬直或倒地。觉醒技按发动次数统计，同一次多段命中只算一次。F/S 统计实际释放的对应类型取消，也包含两种规则共有的路线。换锁含 KO 强制换锁；死亡等待计入对局时长，觉醒全场冻结期间对战计时停止。");
+line("");line("冻结版在这组种子上的 OH 已经为零。这个指标的可验证下界是持平。单图样本各模式仅一场，逐场数值与总体命中加权比例分列。镜像阵容用于本轮迭代，不能据此保证对其他阵容或人类的胜率。");
+const belowLanding=Object.keys(stages).filter(id=>summarize(live.filter(g=>g.stage===id)).land<20);
+line("");line("新版逐场遮挡率最高 "+Math.max(...live.map(g=>summarize([g]).blocked))+"%。按图合并后抓落地低于 20% 的地图："+(belowLanding.map(id=>stages[id].name).join("、")||"无")+"。后卫的先落与承伤可在行为汇总表对照前卫和冻结版。冻结后种子的胜率单列于跨种子复测表。");
+line("");line("## 复查");
+line("");line("在项目根目录运行。校准命令从 1b 真实对战规则重新生成 13 套武装效益表。完整匹配过程不读取另一方下一帧的输入。");
+line("");line("```sh\nnode media/rsi-ai-phase2/calibrate.mjs\nnode media/rsi-ai-phase2/benchmark.mjs baseline\nnode media/rsi-ai-phase2/benchmark.mjs current\nnode media/rsi-ai-phase2/benchmark.mjs mirror\nnode media/rsi-ai-phase2/benchmark.mjs validation\nnode media/rsi-ai-phase2/benchmark.mjs holdout\nnode media/rsi-ai-phase2/benchmark.mjs blind\nnode media/rsi-ai-phase2/cover.mjs\nnode media/rsi-ai-phase2/report.mjs\nnpm test\nnpm run offline\n```");
+line("");line("旧版的 ai.js 和 nightmare-tactics.js 均按改动前原始字节保存，frozen.mjs 导入时校验 SHA-256。fixtures.json、mirror-fixtures.json 固定地图、阵容与种子。");
+const verifyFile=new URL("./verification.json",root);
+if(fs.existsSync(verifyFile)){
+  const proof=JSON.parse(fs.readFileSync(verifyFile));
+  line("");line("## 回归、构建与正常菜单试玩");
+  line("");line(`全套 npm test 通过 ${proof.tests.pass}/${proof.tests.total} 项，失败 ${proof.tests.fail}、跳过 ${proof.tests.skip}。npm run offline 重建 dist 与单文件 Aurora Circuit.html，离线文件 ${(proof.offlineBytes/1048576).toFixed(1)} MiB。新版 16 场自对局再次运行的 JSON 与交付版本逐字节相同。`);
+  table(["发布入口","噩梦模式","地图","对战倒计时","浏览器异常"],proof.smoke.map(r=>[r.release,r.mode,r.stage,r.clock,r.errors.length]));
+  line("启动 npm start 后运行 node media/rsi-ai-phase2/smoke.cjs，可经正常菜单复验以上四个入口。若服务器端口不同，传入 dist/index.html 的完整本地 URL。");
+}
+fs.writeFileSync(new URL("./阶段2验收.md",root),lines.join("\n")+"\n");

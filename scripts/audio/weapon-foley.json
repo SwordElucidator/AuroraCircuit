@@ -1,0 +1,286 @@
+{
+  "caster_a": {
+    "fx_shot": [
+      0.65,
+      "A small quartz chime tapped with a hard mallet, followed immediately by chalky frozen grains rushing past."
+    ],
+    "fx_swing": [
+      0.55,
+      "Hollow hardwood staff whipping through air, loose crystal fittings ticking against the ferrule."
+    ],
+    "fx_hit": [
+      0.65,
+      "Dense lead crystal striking hard wood, a short clunk followed by tiny faceted fragments raining down."
+    ],
+    "fx_beam": [
+      1.6,
+      "A singing glass rod bowed hard, ice grains buzzing into a sustained bright resonant stream."
+    ]
+  },
+  "dual_k": {
+    "fx_shot": [
+      0.6,
+      "A thin metal blade slicing across a taut live wire, sharp tearing electric snap then a fast airy zip."
+    ],
+    "fx_swing": [
+      0.52,
+      "Two different weight steel sabres passing the microphone in quick succession, long low air then a shorter sharp swish."
+    ],
+    "fx_hit": [
+      0.56,
+      "Very close two-blade steel parry, asymmetric high clink then lower scrape of two edges separating."
+    ],
+    "fx_heavy": [
+      0.75,
+      "Two heavy blades drawn across each other, ringing scrape, ripping electric crack and quick rushing air."
+    ]
+  },
+  "polearm_z": {
+    "fx_shot": [
+      0.65,
+      "A heavy bronze spearhead rushing past, punchy shaft flex and warm hollow ringing metal."
+    ],
+    "fx_swing": [
+      0.66,
+      "A long pole swung close in a broad arc, low air displacement, wooden shaft creak and a loose bronze collar."
+    ],
+    "fx_hit": [
+      0.65,
+      "Bronze lance butt striking a heavy hide-covered drum, blunt wood knock under a low brass rattle."
+    ],
+    "fx_heavy": [
+      0.92,
+      "A long pole planted hard into stone, deep granular thump then coarse gravel bouncing and a brass ring."
+    ]
+  },
+  "mecha_s": {
+    "fx_shot": [
+      0.58,
+      "Click of a fancy mechanical rose launcher, spring release and soft papery petals fluttering past."
+    ],
+    "fx_swing": [
+      0.56,
+      "A leather coach whip unfurls in air and cracks at the very tip; brass links quietly chatter at the handle."
+    ],
+    "fx_hit": [
+      0.6,
+      "A braided leather whip slaps a padded coat, with a sharp slap and little chain links settling."
+    ]
+  },
+  "mecha_s_mecha": {
+    "fx_shot": [
+      0.55,
+      "One mounted rotary autocannon shot, immediate short dry explosive report with a tiny bolt carrier clack, no sequence."
+    ],
+    "fx_swing": [
+      0.63,
+      "A heavy industrial actuator lunging forward, compressed air hiss through a valve then a solid piston end stop."
+    ],
+    "fx_hit": [
+      0.7,
+      "Massive padded steel fist impacting a dented metal chassis, bassy drum thud, loose plate and rivets rattle."
+    ],
+    "fx_beam": [
+      1.6,
+      "Twin high-current arc welders switching on simultaneously, loud contactor thunk then steady sizzling motor hum."
+    ]
+  },
+  "knight_x": {
+    "fx_shot": [
+      0.6,
+      "An iron blade ringing on release, a gust of black feather wings and a low breathy energy pulse."
+    ],
+    "fx_swing": [
+      0.62,
+      "A broad single broadsword whipping through air, dark leather and chain mail shifting with the heavy stroke."
+    ],
+    "fx_hit": [
+      0.63,
+      "Thick forged sword striking a steel cuirass, hard low clang with a tight slightly pitched-down tail."
+    ],
+    "fx_heavy": [
+      0.85,
+      "A massive black metal blade jerked out with a gritty iron scrape, strong wingbeat and a thick low impact."
+    ]
+  },
+  "pyro_f": {
+    "fx_shot": [
+      0.55,
+      "A shard snapping off a sheet of thin ice and whistling past the microphone, tiny crackle underneath."
+    ],
+    "fx_swing": [
+      0.58,
+      "Scalloped ice skating blade skimming hard ice at speed, bright fine scraping crystals and air."
+    ],
+    "fx_hit": [
+      0.62,
+      "Footstep cracking a frozen puddle sharply, short splinter cascade on stone."
+    ],
+    "fx_heavy": [
+      0.81,
+      "Deep frozen lake fractures, an opening crack races outward, then smaller brittle ice flakes tumble."
+    ]
+  },
+  "chloe": {
+    "fx_shot": [
+      0.62,
+      "Electromagnetic coupling releasing a detachable limb, precise double latch click and a tiny pneumatic launch pop."
+    ],
+    "fx_swing": [
+      0.7,
+      "A massive steel slab swung by a robot arm, hydraulic strain, low wind displacement, metal stop at end."
+    ],
+    "fx_hit": [
+      0.65,
+      "A steel girder falling edge-on against a hard plate, industrial clonk, hollow gravity and bolt chatter."
+    ],
+    "fx_beam": [
+      1.6,
+      "Four electromechanical clamps close in sequence followed by a tight continuous welding-wire arc hiss."
+    ]
+  },
+  "eleanor": {
+    "fx_shot": [
+      0.6,
+      "A gilded clockwork orrery releasing a spring, precise brass tick opening into a fine shimmering bell thread."
+    ],
+    "fx_swing": [
+      0.52,
+      "A very light flexible fencing foil snapping through air, narrow hiss, barely audible bell guard rattle."
+    ],
+    "fx_hit": [
+      0.62,
+      "Two fencing foils clicking sharply at the bell guard, bright high ping and quick springy vibration."
+    ],
+    "fx_heavy": [
+      0.93,
+      "Clockwork planetary rings winding into alignment, a descending low resonant gong with tiny brass detents."
+    ]
+  },
+  "melody": {
+    "fx_shot": [
+      0.55,
+      "One miniature rail launcher popping a ceramic flechette, dry capacitor snap, thin supersonic whizz, tiny case tick."
+    ],
+    "fx_swing": [
+      0.55,
+      "Paired vibrating tuning blades swishing past the microphone with two distinct beating harmonics and a silky hiss."
+    ],
+    "fx_hit": [
+      0.61,
+      "Sharp ceramic dart striking ringing titanium, needle-like tick and a short bright electrical fizz."
+    ],
+    "fx_heavy": [
+      0.8,
+      "Two synchronized railguns discharging with sharp staggered capacitor cracks and a deep magnetic kick."
+    ],
+    "fx_beam": [
+      1.6,
+      "Five resonant electric coils energizing into a close, steady harmonic buzz under a narrow beam of air, no melody."
+    ]
+  },
+  "rin": {
+    "fx_shot": [
+      0.58,
+      "A steel blade leaves a lacquered wooden sheath with a tight scrape and a cutting gust of air."
+    ],
+    "fx_swing": [
+      0.59,
+      "Fast clean single katana passing close, subtle tsuba tick, sleeve flaps then the blade slices the air."
+    ],
+    "fx_hit": [
+      0.56,
+      "A katana striking wrapped bamboo, a taut fibrous snap, muted body thump and brief high edge ring."
+    ],
+    "fx_thunder": [
+      0.82,
+      "Horizontal sheet of static ripping across the stereo field, dry blade crack to branching sizzling sparks."
+    ],
+    "fx_flame": [
+      0.92,
+      "A small gas flame rapidly catching with a low rushing whoomph under a forceful steel blade pass."
+    ]
+  },
+  "suzune": {
+    "fx_hit": [
+      0.52,
+      "A hard celluloid guitar pick strikes taut steel strings above a hollow guitar body, string slap and woody knock."
+    ]
+  },
+  "yura": {
+    "fx_hit": [
+      0.54,
+      "Two little crescent blades hooking and clacking together against a hard surface, short cuff jingle then hush."
+    ]
+  },
+  "noel": {
+    "fx_shot": [
+      0.4,
+      "Compact beam rifle ignition with a descending electric chirp."
+    ],
+    "fx_swing": [
+      0.45,
+      "Spinning saber harmonics beating against a fast turbine."
+    ],
+    "fx_hit": [
+      0.44,
+      "Prism contact crack followed by two short metallic modes."
+    ],
+    "fx_heavy": [
+      0.8,
+      "Two staggered zoom barrel shutters and a coherent discharge."
+    ],
+    "fx_phase": [
+      0.75,
+      "A peeling film sweeps outward into a fading detuned echo."
+    ]
+  },
+  "sylvie": {
+    "fx_hit": [
+      0.38,
+      "Ivory armor and metal contact"
+    ],
+    "fx_shot": [
+      0.36,
+      "Split pulse emitter"
+    ],
+    "fx_shield": [
+      0.68,
+      "Hexagonal shield resonance"
+    ],
+    "fx_flame": [
+      0.54,
+      "Blade sweep with a burning wake"
+    ],
+    "fx_bird": [
+      0.71,
+      "Soaring and descending sea wind"
+    ],
+    "fx_phantom": [
+      1.12,
+      "Low ignition swelling into ringing harmonics"
+    ]
+  },
+  "meridian": {
+    "fx_shot": [
+      0.28,
+      "Short falling spatial pulse."
+    ],
+    "fx_swing": [
+      0.24,
+      "Rising displaced-air sweep."
+    ],
+    "fx_hit": [
+      0.46,
+      "Spatial impact with a low-frequency strike."
+    ],
+    "fx_heavy": [
+      0.79,
+      "Descending twin-orbit discharge."
+    ],
+    "fx_phase": [
+      0.91,
+      "Rising interval resonance."
+    ]
+  }
+}
