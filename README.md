@@ -58,6 +58,8 @@ npm start
 
 ## 角色与地图内容包
 
+在 Codex 中调用 `$exvsx-create`，或打开[创作 skill](skills/exvsx-create/SKILL.md)。它可以新建内容包，也能向已有包追加条目。[角色流程](skills/exvsx-create/references/fighter.md)覆盖立绘与模型、技能演示、COST 对标和声线试听；[地图流程](skills/exvsx-create/references/stage.md)覆盖地形试玩、Suno 配乐和现成音频导入。官方角色的模型与引擎工作另见[角色工程 skill](skills/exvsx-fighter/SKILL.md)。
+
 内置基础包 `base` 包含现有 15 名角色和 8 张地图。首页的「内容包」、本地选人页和选图页的「包管理」均支持导入社区 ZIP、导出原 ZIP、启停和卸载。官方包始终启用。选人页可上下滚动包标签，随机和 COST 随机都从当前标签中的角色抽取。导入内容保存在当前浏览器、当前站点的 IndexedDB 中；存储不可用时，包管理会提示本次打开期间有效。清除站点数据前可导出 ZIP。
 
 一个 ZIP 可以只带地图、只带角色，或同时带两种内容。根目录放 `package.json`，也可以在外面多套一层文件夹。以下是角色包的结构。
