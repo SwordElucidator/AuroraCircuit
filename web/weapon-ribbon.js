@@ -21,7 +21,7 @@ const hilt = new Vector3(),
   point = new Vector3(),
   local = new Vector3(), white = new Color(0xfff8e6);
 const sizes = {
-  ak_amiya:[.13,2.47],
+  ak_amiya:[1.10,2.275],
   sylvie:[.15,1.24],
   meridian:[.015,.29],
   noel:[.10,1.12],
@@ -41,7 +41,8 @@ const sizes = {
 function style(core,mid,ink,frequency,erosion) { return {core,mid,ink,frequency,erosion}; }
 const rose = style(0xfff3ed,0xf265a4,0x761f50,14,.30);
 export const ribbonStyles = {
-  ak_amiya:style(0xffc38c,0xff3218,0x811127,15,.39),
+  ak_amiya:{...style(0xffbc77,0xe54722,0x713340,11,.66),
+    engraving:"alpha*=.64*smoothstep(.20,.95,strip.y)*(1.-smoothstep(.16,.90,strip.x));"},
   caster_a:{...style(0xe9ffff,0x60ffef,0x182863,17,.27),engraving:frostRibbonEngraving},
   dual_k:style(0xf0fcff,0x71e8ff,0x38248c,26,.43),
   polearm_z:style(0xffe690,0xe74823,0x8d1231,16,.24),
@@ -168,6 +169,7 @@ export function traceEdge(cur, gear, a) {
   mesh.visible = false;
   if (
     !gear.group.visible ||
+    (m?.variant==="shadowSword" && frame<m.startup_ticks-1) ||
     (remote ? remote.phase !== "slash" :
       (!contactMove(m) && m?.variant!=="dragonVaultSlam") || frame < m.startup_ticks * 0.42 ||
       frame > m.startup_ticks + m.active_ticks + 3 || a.stun || a.down) ||
@@ -190,7 +192,7 @@ export function traceEdge(cur, gear, a) {
     const branch=cur.rig?.id==="dual_k" && m.meleeBranch;
     const flare=branch==="finish" ? .42 : branch==="front" ? .30 : 0;
     gear.group.localToWorld(hilt.set(0, trail.low-flare, 0));
-    gear.group.localToWorld(point.set(0, trail.high+flare, 0));
+    gear.group.localToWorld(point.set(m.variant==="shadowSword" ? .182 : 0, trail.high+flare, 0));
   }
   const previous = trail.samples[trail.head],
     dt = time - previous.time;

@@ -9,6 +9,7 @@ import { actionPhase, contactMove } from "./move-style.js";
 import { whipAngle } from "./lily.js";
 import { chiburiAmount, drawAmount, rinSayaGrip, rinSayaMouth } from "./rin.js";
 import { buildBladeFire } from "./rin-vfx.js";
+import { buildYingxiao, placeYingxiao } from "./yingxiao.js";
 import { radiantSteel } from "./oath-blade.js";
 import { bladeGeometry, shellGeometry, cel } from "./anime-modeling.js";
 import { armourWorkshop } from "./armour-surface.js";
@@ -391,9 +392,8 @@ export function buildGear(root, model, id) {
     }
   } else if (id === "ak_amiya") {
     const hand=add("Right");
-    sword(hand,2.18,.114,.15,0x32131c,0xff6c3e);
-    tools[0].fire=buildBladeFire(true);
-    hand.add(tools[0].fire);
+    hilt(hand,.083,0x815440);
+    tools[0].fire=buildYingxiao(hand);
   } else if (id === "rin") {
     const g = add("Right");
     tools[0].sheathed = model.getObjectByName("SheathedGrip") ?? fitRinScabbard(model.getObjectByName("RinSayaMount"));
@@ -537,13 +537,7 @@ export function placeGear(cur, a, prone = 0) {
     if (id==="dual_k" && index===0 && (cur.silverAway || m?.variant==="nightfallCut")) show=false;
     if(id==="ak_amiya") {
       show=m?.variant==="shadowSword";
-      gear.fire.visible=show;
-      if(show) {
-        const draw=m.swordBeat===1 ? Math.min(1,(a.frame+2)/12) : 1;
-        const last=m.swordBeat===10 ? 1.15 : 1;
-        gear.fire.scale.set(2.9*draw,2.18*draw*last,2.5*draw);
-        gear.fire.material.uniforms.tick.value=a.time;
-      }
+      placeYingxiao(gear.fire,a);
     }
     if(id==="noel") show=m?.move_id!=="main_shot";
     if(id==="melody") show=m?.variant==="phaseSaber";

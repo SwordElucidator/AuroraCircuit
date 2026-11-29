@@ -382,7 +382,7 @@ function placeAmiyaArts(cur,a,actor) {
   fx.artsCrystals.forEach((shard,i)=>{
     const charging=(m?.variant==="spiritBurst" || m?.variant==="artsCrossfire") && a.frame<m.startup_ticks+(i<4?0:12);
     const flare=m?.variant==="emotionFlare" && i<5 && a.frame<m.startup_ticks+i*m.burst_interval_ticks;
-    const ring=i<actor.arts.emotion;
+    const ring=i<actor.arts.emotion && m?.variant!=="shadowSword";
     shard.visible=charging || flare || ring;
     if (flare) {
       const angle=i*tau/5+a.frame*.11;
@@ -756,7 +756,7 @@ export function placeSkillFx(cur,a,state,world,actor=a) {
   // One anticipatory flash, followed by a narrow release core. Its envelope
   // ends on interrupt, while a fired projectile retains its own muzzle flash.
   const tail=m.variant==="meteorKick" ? m.active_ticks : major ? 7 : 4;
-  if (age >= tail || (age>=0 && m.variant==="bindArray")) return;
+  if (age >= tail || m.variant==="shadowSword" || (age>=0 && m.variant==="bindArray")) return;
   lightHand(cur,fx.glint,m,a);
   if (m.variant==="roseSnipe" && age>=-3 && age<6) {
     const bloom=fx.emitters[0];

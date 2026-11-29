@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {Match,prepare,yellowLock,redReticle} from "../web/combat.js";
 import {artsSupport} from "../web/amiya.js";
+import {buildYingxiao,placeYingxiao} from "../web/yingxiao.js";
 import {addOriginium,placeChimeraColumn} from "../web/originium-art.js";
 import {buildSkillFx,placeSkillFx} from "../web/skill-fx.js";
 import {Group,Matrix4,Vector3,Vector4} from "three";
@@ -230,6 +231,30 @@ test("the second palm requires the first to connect and the pair deals 145",()=>
   for(let i=0;i<40 && (!a.confirmedMelee() || a.stop);i++) w.tick();
   assert.ok(a.begin("melee_2"));step(w,36);
   assert.equal(b.def.hp_max-b.hp,145);assert.ok(b.down);
+});
+test("Yingxiao keeps its steel point, heats the spine on draw and sheds sparks only on a stroke",()=>{
+  const hand=new Group(),fire=buildYingxiao(hand),other=buildYingxiao(new Group());
+  const steel=hand.getObjectByName("YingxiaoSteel");
+  steel.geometry.computeBoundingBox();
+  assert.ok(Math.abs(steel.geometry.boundingBox.max.y-2.275)<1e-5);
+  const w=match(9),[a]=w.f;a.awake=400;a.begin("ultimate");
+  const u=fire.material.uniforms;
+  const strokes=new Set();
+  let held=0;
+  for(let i=0;i<210;i++){
+    const frozen=a.stop,clock=u.clock.value;
+    w.tick();
+    placeYingxiao(fire,a);
+    if(!fire.visible) continue;
+    if(a.frame<a.move.startup_ticks)assert.equal(u.stroke.value,0);
+    if(u.stroke.value>0)strokes.add(a.move.swordBeat);
+    if(frozen){assert.equal(u.clock.value,clock);held++;}
+  }
+  assert.deepEqual([...strokes],[1,2,3,4,5,6,7,8,9,10]);
+  assert.ok(held>0);
+  assert.equal(fire.visible,false);
+  assert.equal(u.heat.value,0);
+  assert.equal(other.material.uniforms.clock.value,0);
 });
 test("shadow sword confirms ten hits for 303 and armors only the entry",()=>{
   const w=match(9),[a,b]=w.f;a.awake=400;assert.ok(a.begin("ultimate"));

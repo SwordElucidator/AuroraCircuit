@@ -923,8 +923,10 @@ export class View extends ArenaTerrain {
       cur.palette.circuit.value.w=circuitPulse;
       cur.auraTime=a.time;
       cur.glowAwake=!!a.awake&&!a.cloak&&!a.dead;
-      const redGlow=a.move?.variant==="shadowSword" ? 1 : cleaverGlow(a);
+      const shadowSword=a.move?.variant==="shadowSword";
+      const redGlow=shadowSword ? 1 : cleaverGlow(a);
       placeAwakeningWake(cur,frame,seats.length,this.reducedMotion.matches,redGlow);
+      if(shadowSword) cur.awakeningWake.material.opacity*=.28;
       if(a.move?.variant==="meridianNull") cur.awakeningWake.visible=false;
       placeGuardField(base.guardField,cur,a,frame,seats.length,this.reducedMotion.matches);
       placePlumes(cur, a);
@@ -934,7 +936,7 @@ export class View extends ArenaTerrain {
         a,
         a.move ? motionFor(cur.rig.id, a.move) : null,
         contactMove(a.move) && cur.rig.id!=="suzune",
-        cur.gear.some(g=>g.ribbon?.mesh.visible) || cur.moons?.trails.some(t=>t.ribbon.mesh.visible),
+        shadowSword || cur.gear.some(g=>g.ribbon?.mesh.visible) || cur.moons?.trails.some(t=>t.ribbon.mesh.visible),
       );
       const fxChildren=cur.skillFx.root.children.length;
       placeSkillFx(cur,a,base,w,w.f[i]);
@@ -958,7 +960,7 @@ export class View extends ArenaTerrain {
       const glint = a.flash
         ? Math.max(0, 1 - (frame - base.impact.frame) / (armor ? 9 : 3.1))
         : 0;
-      fighterTint(cur.palette, a, base.impact, glint*(base.impact.tintStrength ?? 1),redGlow);
+      fighterTint(cur.palette, a, base.impact, glint*(base.impact.tintStrength ?? 1),shadowSword ? .34 : redGlow);
       if (beat) {
         cur.palette.stateTint.value.w *= .15;
         cur.palette.skillRim.value.w *= .28;
