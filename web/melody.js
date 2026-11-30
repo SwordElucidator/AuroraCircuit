@@ -49,7 +49,7 @@ export function melodyDefinition() {
         beam_blocked_by_terrain:true, is_ashidome:true,
         burst_alt_visual_color:lilac, red_lock_range_m:48, ammo_max:1, ammo_recover_ticks:420,
         cooldown_ticks:420, hitstop_ticks_override:1,
-        note:"心核与四片裙翼同时照射。红锁出光后的前 18 帧，五束光的交点会顺着目标缓缓移动，之后定向。Step 或 BD 可以切断追踪。"}),
+        note:"心核与四片裙翼同时照射。红锁出光后的前 18 帧，五束光的交点会顺着目标缓缓移动，之后定向。Step 可以切断追踪。"}),
       melee:saber("melee",[8,4,18],57,15), melee_2:saber("melee_2",[10,5,18],68,20),
       melee_3:saber("melee_3",[13,5,24],91,65),
       special_melee:move("special_melee",[5,21,14],47,14,{variant:"vectorRoll", directional_dash:true,

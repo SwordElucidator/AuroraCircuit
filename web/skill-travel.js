@@ -236,7 +236,7 @@ const branches = {
       startup_ticks:12, active_ticks:6, recovery_ticks:22, funnel_count:4, funnel_orbit_radius_m:1.6,
       funnel_lifetime_ticks:220, funnel_volley_count:5, funnel_volley_interval_ticks:44, funnel_shot_damage:22,
       red_lock_range_m:35, funnel_deploy_ticks:8, projectile_speed_mps:48, projectile_radius_m:.34,
-      note:"后＋副射，四枚冰晶环身 220 帧，分次截射 35 米内的锁定目标。掩体和黄锁时停射，Step 或 BD 可躲开本轮，下一轮重新瞄准。与八翼连射共用弹仓。"}] },
+      note:"后＋副射，四枚冰晶环身 220 帧，分次截射 35 米内的锁定目标。掩体和黄锁时停射，Step 可切断本轮诱导，下一轮重新瞄准。与八翼连射共用弹仓。"}] },
   mecha_s_human: { special_melee: {input:"side", name:"荆棘螺旋鞭舞", variant:"roseWhipVortex",
     startup_ticks:8, active_ticks:19, recovery_ticks:22, directional_dash:true, dash_direction_mode:"lateral",
     dash_distance_m:5.5, travel:{start:.50,end:.18,arc:-1.1}, whipSweepDeg:220, whipReach:2.65,

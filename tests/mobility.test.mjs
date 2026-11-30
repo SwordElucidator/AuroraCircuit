@@ -5,6 +5,7 @@ import { PerspectiveCamera } from "three";
 import { Match, prepare, v } from "../web/combat.js";
 import { Controls, defaults, keyLabel, preferences, save } from "../web/input.js";
 import { dispatch, advanceWeapons } from "../web/weapons.js";
+import { boostDashCost } from "../web/locomotion.js";
 import { arenas } from "../web/arena-layouts.js";
 
 const data = prepare(
@@ -205,7 +206,7 @@ test("keyboard directions use two edges of the same physical key in twelve ticks
   assert.equal(a.mobility, "step");
   assert.equal(a.trackEpoch, 1);
   assert.ok(a.vel.x < 0);
-  assert.equal(a.boost, a.def.boost_max - 22);
+  assert.equal(a.boost, a.def.boost_max - 41);
   advance(w, 20);
   assert.equal(a.mobility, "free");
   assert.equal(a.trackEpoch, 1);
@@ -243,7 +244,7 @@ test("two jump presses start BD, holding sustains it, the next press launches a 
   key("KeyN", false);
   key("KeyN", true);
   assert.equal(a.mobility, "bd");
-  assert.equal(a.trackEpoch, 1);
+  assert.equal(a.trackEpoch, 0);
   for (let i = 0; i < 16; i++) frame();
   const tank = a.boost,
     dx = a.vel.x;
@@ -252,7 +253,7 @@ test("two jump presses start BD, holding sustains it, the next press launches a 
   assert.equal(a.mobility, "coast");
   key("KeyN", true);
   assert.equal(a.mobility, "inertiaJump");
-  assert.equal(a.trackEpoch, 1);
+  assert.equal(a.trackEpoch, 0);
   assert.ok(a.vel.x > dx * 0.87);
   assert.ok(a.vel.y > 9);
   const origin = a.pos.clone();
@@ -306,11 +307,12 @@ test("holding J and any WASD direction while pressing comma once boosts along th
     for (const letter of keys) input.down("Key" + letter);
     for (let i = 0; i < 60; i++) frame();
     const start = a.pos.clone(), tank = a.boost;
-    key("Comma", true);
-    assert.equal(a.mobility, "bd", keys);
-    assert.equal(a.boost, tank - 25, keys);
     const direction = v(Number(keys.includes("D")) - Number(keys.includes("A")), 0,
       Number(keys.includes("S")) - Number(keys.includes("W"))).normalize();
+    const cost = boostDashCost(a,direction);
+    key("Comma", true);
+    assert.equal(a.mobility, "bd", keys);
+    assert.equal(a.boost, tank - cost, keys);
     assert.ok(a.impulse.clone().normalize().dot(direction) > .99, keys);
     key("Comma", false);
     for (let i = 0; i < 7; i++) frame();
@@ -333,12 +335,45 @@ test("a directional Step overlapping either Space tap cannot swallow a charged d
     key("Space", false);
     if (retap === "second") input.down("KeyW");
     key("Space", true);
-    if (retap === "second") assert.equal(a.mobility, "bd", retap);
-    else assert.equal(a.mobility, "step", retap);
+    assert.equal(a.mobility, "bd", retap);
+    assert.equal(a.trackEpoch, retap === "second" ? 0 : 1, retap);
     for (let i = 0; i < 7; i++) frame();
     assert.equal(a.mobility, "bd", retap);
     assert.ok(a.impulse.z < 0, retap);
     assert.equal(a.charge, 60, retap);
+  }
+});
+test("a keyboard Step can redirect into BD on the next tick, paying for both actions", () => {
+  const w = match(["melody","rin"]), [a] = w.f, {input,key,frame} = keyboard(w);
+  key("KeyA",true);
+  key("KeyA",false);
+  key("KeyA",true);
+  assert.equal(a.mobility,"step");
+  assert.ok(a.vel.x < 0);
+  assert.equal(a.boost,a.def.boost_max - 38);
+  input.up("KeyA");
+  input.down("KeyD");
+  key("Comma",true);
+  assert.equal(a.mobility,"bd");
+  assert.ok(a.impulse.x > 0);
+  assert.equal(a.trackEpoch,1);
+  assert.equal(a.boost,a.def.boost_max - 38 - 34);
+  for (let i=0;i<5;i++) frame();
+  assert.ok(a.vel.x > 0);
+});
+test("Step into BD spends exact remaining boost or continues the Step when one point short", () => {
+  for (const fuel of [71,72]) {
+    const w = match(["melody","rin"]), [a] = w.f;
+    a.ground = false;
+    a.pos.y = 6;
+    a.boost = fuel;
+    w.tick([{z:1,press:["step"]}]);
+    w.tick([{z:-1,press:["boost"]}]);
+    const dashed = fuel === 72;
+    assert.equal(a.mobility,dashed ? "bd" : "step");
+    assert.equal(a.boost,dashed ? 0 : 33);
+    assert.equal(a.hot,dashed);
+    assert.equal(a.trackEpoch,1);
   }
 });
 test("a held charge allows single comma or period boost and double Space or N boost", () => {
@@ -358,10 +393,10 @@ test("a held charge allows single comma or period boost and double Space or N bo
       assert.ok(a.vel.y > 0);
       key(boostKey, false);
     }
-    const fuel = a.boost;
+    const fuel = a.boost, cost = boostDashCost(a,a.axis);
     key(boostKey, true);
     assert.equal(a.mobility, "bd");
-    assert.equal(a.boost, fuel - 25);
+    assert.equal(a.boost, fuel - cost);
     assert.ok(a.impulse.x < 0);
     assert.equal(a.charge, 60);
     key(boostKey, false);
@@ -414,7 +449,7 @@ test("holding comma and changing to period sustains the same dash", () => {
   key("Period", true);
   key("Comma", false);
   assert.equal(a.mobility, "bd");
-  assert.equal(a.trackEpoch, 1);
+  assert.equal(a.trackEpoch, 0);
   assert.equal(a.held.boost, true);
   key("Period", false);
   assert.equal(a.mobility, "coast");
@@ -425,7 +460,7 @@ test("holding jump never counts as a second press; depleted BD ends in uncancell
   advance(w, 17, { held: { jump: true } });
   assert.equal(a.mobility, "free");
   assert.ok(a.pos.y > 2);
-  a.boost = 27;
+  a.boost = boostDashCost(a,v(1,0,0)) + 2;
   advance(w, 38, { held: { boost: true }, x: 1 });
   assert.ok(a.hot);
   for (let i = 0; i < 180 && !a.land; i++) w.tick();
@@ -439,7 +474,7 @@ test("holding jump never counts as a second press; depleted BD ends in uncancell
   assert.equal(a.hot, false);
   assert.equal(a.boost, a.def.boost_max);
 });
-test("a lateral Step or BD defeats a locked round in either slot; a new cast can lock after the break", () => {
+test("lateral movement can evade a locked round in either slot and only Step breaks its guidance", () => {
   for (const defender of [0, 1])
     for (const evade of ["", "step", "boost"]) {
       const w = match(["dual_k", "dual_k"]),
@@ -452,12 +487,12 @@ test("a lateral Step or BD defeats a locked round in either slot; a new cast can
       const inputs = [{}, {}];
       if (evade) inputs[defender] = { press: [evade], z: 1 };
       w.tick(inputs);
-      assert.equal(shot.locked, !evade);
+      assert.equal(shot.locked, evade!=="step");
       advance(w, 55);
       assert.equal(b.hp === b.def.hp_max, !!evade);
       if (evade) {
         assert.equal(b.mobility, "free");
-        assert.equal(shot.locked, false);
+        assert.equal(shot.locked, evade!=="step");
         dispatch(w, a, b, a.kit.main_shot);
         assert.ok(w.weapons.at(-1).locked);
       }
@@ -496,7 +531,7 @@ test("Step cuts startup, burst siblings, sustained beam tracking and flagged rou
   advanceWeapons(w2);
   assert.equal(bolt.locked, false);
 });
-test("deployed funnels retain the last target point through a dodge and cannot reacquire on later volleys", () => {
+test("deployed funnels freeze aim through Step and follow ordinary BD across volleys", () => {
   for (const evade of ["step", "boost"]) {
     const w = match(["caster_a", "dual_k"]), [a,b] = w.f;
     dispatch(w, a, b, a.kit.sub_shot);
@@ -507,16 +542,16 @@ test("deployed funnels retain the last target point through a dodge and cannot r
     assert.equal(opening.size,2);
     w.tick([{}, {press:[evade], z:1}]);
     for (const [shot,dir] of opening) {
-      assert.equal(shot.locked,false);
-      assert.ok(shot.dir.equals(dir));
+      assert.equal(shot.locked,evade==="boost");
+      if(evade==="step")assert.ok(shot.dir.equals(dir));
     }
     b.pos.z += 7;
     advance(w, a.kit.sub_shot.funnel_volley_interval_ticks-1);
-    assert.ok(last.equals(funnel.lastAim));
+    assert.equal(last.equals(funnel.lastAim),evade==="step");
     const bolts = w.weapons.filter(s => s.type === "bolt" && s.age===0);
     assert.equal(bolts.length,2);
-    assert.ok(bolts.every(s => !s.locked));
-    assert.ok(bolts.every(s => s.dir.dot(last.clone().sub(s.pos).normalize()) > .98));
+    assert.ok(bolts.every(s => s.locked===(evade==="boost")));
+    assert.ok(bolts.every(s => s.dir.dot(funnel.lastAim.clone().sub(s.pos).normalize()) > .98));
   }
 });
 test("jumping out of a low shot succeeds; bolts have a tighter pitch budget than yaw; a large height gap defeats lunges", () => {
@@ -598,7 +633,7 @@ test("Step can jump out of its brake window and a last-fuel inertia jump keeps u
   assert.ok(!a.ground && a.vel.y > 8 && a.vel.z > 1);
   const w = match(),
     b = w.f[0];
-  b.boost = 37;
+  b.boost = boostDashCost(b,v(0,0,1)) + 12;
   w.tick([{ press: ["boost"], z: 1 }, {}]);
   w.tick([{ press: ["jump"], held: { jump: true } }, {}]);
   assert.ok(b.hot && b.mobility === "inertiaJump");
@@ -883,13 +918,14 @@ test("Seraphina's Boost Dash accelerates to her wing speed from ground and air a
   for (const airborne of [false,true]) {
     const w=match(["knight_x","dual_k"]), [a]=w.f;
     if (airborne) { a.ground=false; a.pos.y=6; }
+    const cost=boostDashCost(a,v(1,0,0));
     const speed=(airborne? a.def.move_speed_air : a.def.move_speed_ground)*4.55;
     w.tick([{x:1,held:{boost:true},press:["boost"]},{}]);
     assert.ok(Math.abs(a.vel.x-.49*speed)<.001);
-    assert.equal(a.boost,a.def.boost_max-25);
+    assert.equal(a.boost,a.def.boost_max-cost);
     advance(w,8,{x:1,held:{boost:true}});
     assert.ok(a.vel.x>.99*speed);
-    assert.equal(a.trackEpoch,1);
+    assert.equal(a.trackEpoch,0);
   }
 });
 test("wall sliding faces the tangent and a neutral re-boost keeps a mobile shooter's existing line", () => {
@@ -995,5 +1031,88 @@ test("short forward weapon dashes bank past a nearby lock without flipping its b
       total+=turn; peak=Math.max(peak,turn);
     }
     assert.ok(total>=175 && peak<31,id+" bearing "+[total,peak]);
+  }
+});
+
+test("BD duration, landing lag and the first legal Step keep each fighter's handling", () => {
+  for (const [id, cruise, shortDashes, firstStep, light, empty] of [
+    ["polearm_z",212,6,13,24,45], ["melody",251,7,12,22,43], ["noel",252,6,11,21,42],
+    ["mecha_s",316,9,12,22,43],
+  ]) {
+    const arena = {radius:400, P1Spawn:[0,0,0], EnemySpawn:[200,0,0]};
+    const scene = () => new Match(data,[id,"rin"],arena);
+    const w = scene(), [a] = w.f;
+    for (let frame=1;frame<=cruise;frame++) {
+      w.tick([{x:1,held:{boost:true}}]);
+      assert.equal(a.hot,frame===cruise,id);
+    }
+    const taps = scene();
+    let paid=0;
+    for (let frame=0;frame<100;frame++) {
+      taps.tick([{z:1,press:frame%6===0 ? ["boost"] : []}]);
+      if (taps.f[0].land) break;
+      if (taps.events.some(e=>e.type==="dash")) paid++;
+    }
+    assert.equal(paid,shortDashes,id);
+    for (const ratio of [0,1]) {
+      const land = scene(), [actor] = land.f;
+      actor.ground=false; actor.pos.y=.01; actor.vel.y=-1;
+      actor.boost=ratio*actor.def.boost_max; actor.hot=ratio===0;
+      land.tick();
+      assert.equal(actor.land,ratio ? light : empty,id);
+    }
+    for (const jump of [false,true]) {
+      const dash = scene(), [actor] = dash.f;
+      dash.tick([{x:1,press:["boost"]}]);
+      for (let frame=2;frame<=firstStep;frame++) {
+        dash.tick([frame===2 && jump ? {press:["jump"]} : {z:1,press:["step"]}]);
+        assert.equal(actor.trackEpoch,frame===firstStep ? 1 : 0,id);
+      }
+      assert.equal(actor.mobility,"step",id);
+    }
+  }
+});
+
+test("backward BD spends more boost and an aligned stick extends an inertia jump", () => {
+  const arena = {radius:400, P1Spawn:[0,0,0], EnemySpawn:[200,0,0]};
+  for (const id of ["melody","knight_x","polearm_z"]) {
+    function dash(direction) {
+      const w = new Match(data,[id,"rin"],arena), [a] = w.f;
+      w.tick([{x:direction,held:{boost:true}}]);
+      const cost=a.def.boost_max-a.boost;
+      advance(w,25,{x:direction,held:{boost:true}});
+      return {cost,speed:Math.abs(a.vel.x)};
+    }
+    const front=dash(1), back=dash(-1);
+    assert.ok(back.cost>front.cost && Math.abs(back.speed/front.speed-.86)<.001,id);
+    function distance(stick) {
+      const w=new Match(data,[id,"rin"],arena), [a]=w.f;
+      w.tick([{z:1,press:["boost"]}]);
+      advance(w,11,{z:1});
+      const origin=a.pos.z;
+      w.tick([{z:stick,press:["jump"]}]);
+      for (let frame=0;frame<100 && !a.ground;frame++) w.tick([{z:stick}]);
+      assert.ok(a.ground,id);
+      return a.pos.z-origin;
+    }
+    const [neutral, slight, half, full]=[0,.1,.5,1].map(distance);
+    assert.ok(neutral<slight && slight<half && half<full,id);
+    assert.ok(full>neutral*1.15,id);
+  }
+});
+
+test("Step pays a premium over a lateral BD and cuts guidance only when the cost is available", () => {
+  for(const id of ["dual_k","rin","melody","mecha_s"]){
+    const dash=match([id,"caster_a"]);
+    dash.tick([{z:1,press:["boost"]}]);
+    const cost=dash.f[0].def.boost_max-dash.f[0].boost+4;
+    for(const fuel of [cost-1,cost,cost+1]){
+      const w=match([id,"caster_a"]),[a]=w.f;
+      a.pos.y=5;a.ground=false;
+      a.boost=fuel;
+      w.tick([{z:1,press:["step"]}]);
+      assert.equal(a.trackEpoch,fuel>=cost ? 1 : 0,id);
+      assert.equal(a.boost,fuel>=cost ? fuel-cost : fuel,id);
+    }
   }
 });

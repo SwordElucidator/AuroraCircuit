@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏角色宣传片"
+  short_description: "拍摄原模特写与电影感 B-roll，剪辑实战、配乐并验收 4K 角色参战宣传片"
+  default_prompt: "使用 $game-character-pv，为指定角色制作一支以实战和原模特写为主的参战宣传片。"

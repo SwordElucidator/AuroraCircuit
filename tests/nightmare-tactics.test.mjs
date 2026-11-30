@@ -69,7 +69,8 @@ test("Nightmare holds the airborne gun on a rising target, releases into descent
   };
   assert.ok(!read(6,4,90,18).input.releaseShot);
   assert.ok(read(-6,4,90,18).input.releaseShot);
-  assert.ok(!read(-6,4,90,20).input.releaseShot);
+  assert.ok(read(-6,4,90,20).input.releaseShot);
+  assert.ok(!read(-6,4,90,32).input.releaseShot);
   assert.ok(read(6,80,90).events.includes("dash"));
   assert.ok(!read(6,80,32).events.includes("dash"));
 });

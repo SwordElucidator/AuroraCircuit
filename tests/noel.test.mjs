@@ -96,9 +96,9 @@ test("twin VSBR bolts leave separate barrels, slide with the input, penetrate a 
     if(mode==="slide")assert.ok(launchZ>.25);
   }
 });
-test("Noel's paired cannon catches a 54 m landing before the defender can step",()=>{
+test("Noel's paired cannon catches a 54 m overheat landing before the defender can step",()=>{
   const w=scene(54),[a,b]=w.f;
-  b.pos.y=.3;b.vel.y=-3;b.ground=false;b.boost=85;
+  b.pos.y=.3;b.vel.y=-3;b.ground=false;b.boost=0;b.hot=true;
   let landed=false, lockedBolts=0;
   for(let frame=0;frame<75 && !b.down;frame++){
     const evade=landed && !b.land ? {z:1,press:["step"]} : {};

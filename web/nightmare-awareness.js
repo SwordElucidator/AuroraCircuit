@@ -2,6 +2,7 @@
 import {visibleFrom} from "./weapons.js";
 import {canAimAt} from "./combat.js";
 import {contactMove} from "./move-style.js";
+import {landingRecovery} from "./locomotion.js";
 
 export const chest=a=>a.pos.clone().setY(a.pos.y+1);
 export const exposed=a=>a.hp>0 && !a.dead && !a.down && !a.wake && !a.spawnGuard && !a.cloak && !a.escapeGuard;
@@ -36,7 +37,7 @@ export function landingWindow(w,a,b,gap) {
   const ticks=60*(b.vel.y+Math.sqrt(b.vel.y*b.vel.y+2*gravity*height))/gravity;
   const gun=a.kit.main_shot;
   const eta=gun.startup_ticks+(gun.is_beam?0:60*gap/(gun.projectile_speed_mps||50));
-  const recovery=Math.max(8,Math.floor((1-b.boost/b.def.boost_max)*60));
+  const recovery=landingRecovery(b);
   return ticks<eta+5 && ticks+Math.max(recovery+5,24)>=eta;
 }
 

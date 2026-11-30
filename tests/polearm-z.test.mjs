@@ -66,7 +66,7 @@ test("either side selects the 38 m fixed dragon sweep, clips each bearing and co
   }
 });
 
-test("the sweeping lane catches the same lateral Step and boost dash that evade the straight cannon",()=>{
+test("the sweeping lane catches a lateral Step and both cannons can track a lateral BD",()=>{
   for(const evade of ["step","boost"]) for(const sweep of [false,true]) {
     const w=duel(16), hits=[];
     for(let i=0;i<60;i++) {
@@ -75,7 +75,7 @@ test("the sweeping lane catches the same lateral Step and boost dash that evade 
       w.tick([attack,defend]);
       hits.push(...w.events.filter(e=>e.type==="hit" && e.delivery==="beam"));
     }
-    assert.equal(hits.length>0,sweep,evade);
+    assert.equal(hits.length>0,sweep || evade==="boost",evade);
   }
 });
 

@@ -29,7 +29,9 @@ test("all 16 forms meet primary and neutral melee timing floors and preparation 
     const total=main.startup_ticks+main.active_ticks+main.recovery_ticks;
     if (main.paceClass==="shortBeam") assert.equal(total,56);
     else assert.ok(total>=45 && total<=49);
-    assert.ok(melee.startup_ticks >= 17 && melee.startup_ticks <= 18 && melee_2.startup_ticks >= 12 && melee_3.startup_ticks >= 13);
+    const neutralOpener = {rin:14,dual_k:15,yura:15,knight_x:15,polearm_z:16};
+    assert.equal(melee.startup_ticks,armored ? 18 : neutralOpener[def.character_id] ?? 17,def.character_id);
+    assert.ok(melee_2.startup_ticks >= 12 && melee_3.startup_ticks >= 13);
   }
 });
 
@@ -64,13 +66,14 @@ test("tapped dash directions survive startup and a held new direction can steer 
 });
 
 test("aimed rail rounds punish a landing at 36 metres while a light landing allows Step",()=>{
-  for (const [id,key,windup,punishable] of [["melody","sub_shot",16,36],["noel","charge_shot",18,40]]) {
-    for (const landingFrames of [8,punishable]) {
+  for (const [id,key,windup] of [["melody","sub_shot",16],["noel","charge_shot",18]]) {
+    for (const overheat of [false,true]) {
       const w=new Match(data,[id,"melody"],{radius:96,P1Spawn:[0,0,0],EnemySpawn:[36,0,0]});
       const [a,b]=w.f, charge={held:{main_shot:true}};
       if(key==="charge_shot") for(let i=0;i<CHARGE_TICKS;i++) w.tick([charge]);
-      b.ground=false;b.pos.y=.01;b.vel.y=-1;b.boost=b.def.boost_max*(1-(landingFrames+.01)/60);
+      b.ground=false;b.pos.y=.01;b.vel.y=-1;b.boost=overheat ? 0 : b.def.boost_max;b.hot=overheat;
       w.tick([key==="charge_shot" ? charge : {}]);
+      const landingFrames=overheat ? 43 : 22;
       assert.equal(b.land,landingFrames);
       let fired,hit,stepped;
       for(let t=1;t<=75;t++) {
@@ -81,7 +84,7 @@ test("aimed rail rounds punish a landing at 36 metres while a light landing allo
         if(w.events.some(e=>e.type==="step" && e.a===b)) stepped??=t;
       }
       assert.equal(fired,windup);
-      if(landingFrames===8) {assert.ok(stepped);assert.equal(hit,undefined);}
+      if(!overheat) {assert.ok(stepped);assert.equal(hit,undefined);}
       else {assert.ok(hit<=landingFrames);assert.ok(!stepped || stepped>hit);}
     }
   }
@@ -119,6 +122,21 @@ test("the neutral saber shows its tell at four metres, gives a step to either si
     assert.deepEqual(hits,expectedHits);
     assert.deepEqual(steps,side ? [12] : []);
   }
+});
+
+test("Rin's opener closes earlier while its cutting side and the defender's Step still matter", () => {
+  function firstHit(gap,action,side=0) {
+    const w=new Match(data,["rin","melody"],{radius:90,P1Spawn:[0,0,0],EnemySpawn:[gap,0,0]});
+    for(let f=1;f<=60;f++){
+      const defense=action && f>=9 && f<21 ? {z:side,press:f===9 ? [action] : []} : {};
+      w.tick([f===1 ? {press:["melee"]} : {},defense]);
+      if (w.events.some(e=>e.type==="hit")) return f;
+    }
+  }
+  assert.deepEqual([3,5,7,10].map(gap=>firstHit(gap)),[15,17,20,undefined]);
+  assert.ok(firstHit(5,"boost",-1));
+  assert.equal(firstHit(5,"boost",1),undefined);
+  for(const side of [-1,1]) assert.equal(firstHit(5,"step",side),undefined);
 });
 
 test("a defender trying Step each tick regains control after contact, shot and bind recovery in either seat", () => {

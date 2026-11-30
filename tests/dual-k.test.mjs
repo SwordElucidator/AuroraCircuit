@@ -82,7 +82,7 @@ test("the detached blade circles on three distinct bearings; a broken lock keeps
     const w=duel(25),[a,b]=w.f;
     w.tick([{press:["special_shot"]}]); until(w,()=>w.weapons.some(s=>s.swordOwner));
     const sword=w.weapons.find(s=>s.swordOwner);
-    w.tick([{press:["boost"],x:1},{press:["boost"],held:{boost:true},x:1}]);
+    w.tick([{press:["boost"],x:1},{press:["step"],x:1}]);
     assert.equal(sword.locked,false);
     const centre=sword.flight.centre.clone(), angles=[], hits=[];let traces=0, returned=false;
     for(let tick=0;tick<220;tick++) {

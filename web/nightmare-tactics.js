@@ -5,7 +5,7 @@ import { visibleFrom } from "./weapons.js";
 import { CHARGE_TICKS, canAimAt } from "./combat.js";
 import {contactMove} from "./move-style.js";
 import {chest, exposed, alliedLethalVolley, firingLane, finisherLane, incoming, evasiveDirection, landingWindow, crossPosition, flankExposure} from "./nightmare-awareness.js";
-import { mayAttack, plantsFeet } from "./locomotion.js";
+import { boostDashCost, mayAttack, plantsFeet, stepCost } from "./locomotion.js";
 
 const ranges = {
   rin: 5, dual_k: 6, yura: 8, knight_x: 10, sylvie: 11, polearm_z: 12, mecha_s: 14,
@@ -54,10 +54,12 @@ export class NightmareTactics {
   }
   input(cpu,w,a,weaponInput) {
     const c=this.decide(cpu,w,a,weaponInput);
-    if(a.boost<=27){
+    const dashCost=boostDashCost(a,c.x || c.z ? c : a.face);
+    const stepFuel=stepCost(a);
+    if(a.boost<=Math.max(dashCost,stepFuel)){
       const allowed=key=>{
-        if(key==="boost")return a.boost>25;
-        if(key==="step")return a.boost>22;
+        if(key==="boost")return a.boost>dashCost;
+        if(key==="step")return a.boost>stepFuel;
         if(key==="jump")return a.boost>(["bd","coast"].includes(a.mobility)?12:10);
         return true;
       };
@@ -216,11 +218,12 @@ export class NightmareTactics {
         this.defendAt=f+12;
         return steer(dodge,["shield"]);
       }
-      if((flank || threat.eta<=(threat.live?17:8) || !threat.guard) && !a.hot && a.boost>=(a.move && !contactMove(a.move)?29:26) &&
-          !a.mobility.startsWith("step") && (a.mobility!=="bd" || a.motionFrame>=6)){
+      const evadeByDash=a.move && !contactMove(a.move);
+      if((flank || threat.eta<=(threat.live?17:8) || !threat.guard) && !a.hot && a.boost>(evadeByDash?boostDashCost(a,dodge):stepCost(a)) &&
+          !a.mobility.startsWith("step") && (evadeByDash || a.time>=a.bdStepReadyAt)){
         // In a duel allow the step brake to settle. A second enemy can force an earlier response.
         this.defendAt=f+(mate?18:22);this.zundaUntil=-1;
-        return steer(dodge,[a.move && !contactMove(a.move)?"boost":"step"]);
+        return steer(dodge,[evadeByDash?"boost":"step"]);
       }
     }
     const horizon=a.move && !a.moveSpent ? Math.max(1,a.move.startup_ticks-a.frame) : a.kit.main_shot.startup_ticks;
@@ -229,7 +232,7 @@ export class NightmareTactics {
           !caught && !a.move && !a.hot && !firingLane(w,a,b,1)){
         this.shelterUntil=Math.max(this.shelterUntil,f+15);
       }
-      if(a.move && !a.moveSpent && a.boost>29 && !a.hot) return steer(axis,["boost"]);
+      if(a.move && !a.moveSpent && a.boost>boostDashCost(a,axis) && !a.hot) return steer(axis,["boost"]);
       if (f>=this.nextShelter && !a.move && enemies.some(enemy=>enemy.move && enemy.castOpponent===a &&
           enemy.frame<enemy.move.startup_ticks+enemy.move.active_ticks)) {
         this.shelterUntil=f+(rear ? 20 : 10);this.nextShelter=f+110;
@@ -434,7 +437,10 @@ export class NightmareTactics {
       if(!settled && gap>9 && weaponInput.held.melee && !canLink("melee"))
         return steer(travel);
       if(settled && a.boost>=65 && !a.hot && !cpu.charging && (window || !b.ground || gap>9)){
-        this.zundaUntil=f+32;this.zundaTarget=b.slot;this.nextDash=f+25;return steer(travel,["boost"]);
+        this.zundaUntil=f+32;this.zundaTarget=b.slot;this.nextDash=f+25;
+        // A lateral cancel keeps a solo rifle volley inside its firing arc.
+        const dash = !threat && !rear && gap>9 ? side.clone().multiplyScalar(this.side).addScaledVector(axis,.35) : travel;
+        return steer(dash,["boost"]);
       }
     }
     const blink=a.kit.special_melee;
@@ -514,7 +520,7 @@ export class NightmareTactics {
         !landing && (rear || gap>desired+3 || b.ground) && this.arc) return steer(travel,["jump"]);
     const ready=!a.move || (a.moveSpent && a.frame>=a.move.startup_ticks+a.move.active_ticks &&
         !a.confirmedMelee() && (!b.stun || !a.weaponCancelRoutes()?.length));
-    if (ready && f>=this.nextDash && !a.hot && a.boost>=reserve+25 && (!a.chargeHeld || this.stock) && exposed(b) &&
+    if (ready && f>=this.nextDash && !a.hot && a.boost>=reserve+boostDashCost(a,travel) && (!a.chargeHeld || this.stock) && exposed(b) &&
         (Math.abs(gap-desired)>2 || a.mobility==="inertiaJump" || a.moveSpent) &&
         (a.mobility!=="bd" || a.motionFrame>=8)) {
       this.side=cpu.random()<.32 ? -this.side : this.side;

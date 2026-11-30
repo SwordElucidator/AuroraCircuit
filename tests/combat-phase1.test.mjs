@@ -141,7 +141,7 @@ test("three BRs need two paid dashes including a rear pivot and hit one target t
     if(w.events.some(e=>e.a===a && e.type==="moveRelease"))releases.push(t);
     if(w.events.some(e=>e.a===b && e.type==="hit"))hits.push(t);
   }
-  assert.deepEqual(releases,[14,42,79]);assert.deepEqual(dashes,[18,48]);assert.equal(hits.length,3);
+  assert.deepEqual(releases,[14,42,79]);assert.deepEqual(dashes,[18,46]);assert.equal(hits.length,3);
 });
 test("rainbow step cancels a melee whiff but the new shot still pays its startup",()=>{
   const {a,b,w,tick}=match("melody");a.pos.y=b.pos.y=7;a.ground=b.ground=false;b.pos.x=45;

@@ -7,6 +7,9 @@ export const SORTIE_READY_TICKS = 36;
 const seen = new WeakSet();
 const utility = new Set(["courtWard","crescentGuard","pressure","veil","roseForm"]);
 const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
+// Frames gained on a neutral opener. Forward and side entries gain at most
+// two; a retreating counter or a confirmed combo stage keeps its own timing.
+const meleeOpenerLead = {rin:3, dual_k:2, yura:2, knight_x:2, polearm_z:2, sylvie:1};
 
 function category(m) {
   if (m.ultimateName) return "ultimate";
@@ -97,7 +100,7 @@ function paceWeapons(m,type) {
   }
 }
 
-function retime(m,ultimateOpener,timing) {
+function retime(m,ultimateOpener,timing,openerLead) {
   const s=m.startup_ticks, a=m.active_ticks, r=m.recovery_ticks;
   const type=m.paceClass=category(m);
   if (m.authoredTiming) return;
@@ -122,7 +125,7 @@ function retime(m,ultimateOpener,timing) {
     case "shortBeam":
       m.startup_ticks=21; m.active_ticks=a; m.recovery_ticks=11; m.cooldown_ticks=15; break;
     case "melee":
-      m.startup_ticks=m.move_id==="melee" ? clamp(s+4,17,18) : clamp(s+3,12,17);
+      m.startup_ticks=m.move_id==="melee" ? clamp(s+4,17,18)-openerLead : clamp(s+3,12,17);
       m.recovery_ticks=clamp(r+3,20,34); break;
     case "finisher":
       m.startup_ticks=clamp(s+5,13,24); m.recovery_ticks=Math.max(26,r+4); break;
@@ -151,7 +154,10 @@ function retime(m,ultimateOpener,timing) {
   if (!m.ultimateName && m.pacedStartup) m.startup_ticks=m.pacedStartup;
   // Give a fresh approach a readable wind-up. Confirmed follow-ups keep their
   // own choreography and do not pay for the opening tell a second time.
-  if (!m.ultimateName && m.chainStep===1) m.startup_ticks=Math.max(m.meleeBranch==="back" ? 12 : 16,m.startup_ticks);
+  if (!m.ultimateName && m.chainStep===1) {
+    const retreat=m.meleeBranch==="back";
+    m.startup_ticks=Math.max(retreat ? 12 : 16,m.startup_ticks) - (retreat ? 0 : Math.min(2,openerLead));
+  }
   paceWeapons(m,type);
   paceTravel(m);
   const override=!m.ultimateName && !m.meleeBranch && timing?.[m.variant || m.move_id];
@@ -198,10 +204,11 @@ function retime(m,ultimateOpener,timing) {
   }
 }
 
-export function applyCombatPacing(kit,ultimate,timing) {
+export function applyCombatPacing(kit,ultimate,timing,rig) {
+  const openerLead=meleeOpenerLead[rig] ?? 0;
   function visit(m,ultimateOpener=false) {
     if(!m || seen.has(m)) return;
-    seen.add(m);retime(m,ultimateOpener,timing);
+    seen.add(m);retime(m,ultimateOpener,timing,openerLead);
     for(const next of [m.branch,...(m.extraBranches??[]),...Object.values(m.branches??{}),
       m.followup,m.nextMelee,m.onHitRush,m.nextStage]) visit(next);
     if(m.nextMelee) supportLinks(m,[m.nextMelee]);

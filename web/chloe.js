@@ -65,7 +65,7 @@ export function chloeDefinition() {
       special_shot:move("special_shot",[22,8,25],28,7,{variant:"satellites",red_lock_range_m:38,
         bind_range_m:140,ammo_max:1,ammo_recover_ticks:330,cooldown_ticks:330,projectile_speed_mps:35,
         projectile_radius_m:.21,projectile_range_m:38,homing_turn_rate_rad_per_sec:.95,
-        note:"六部件按目标横移提前量出击。剑臂横斩，左臂从上方点射，右小腿三连发，左小腿间隔双发，弹道可小幅修正。Step 或 BD 可切断诱导。两侧大腿错峰放出 140 米拘束线，一轮最多麻痹 76 帧。剑臂在外时无法使用本体剑技。"}),
+        note:"六部件按目标横移提前量出击。剑臂横斩，左臂从上方点射，右小腿三连发，左小腿间隔双发，弹道可小幅修正。Step 可切断诱导。两侧大腿错峰放出 140 米拘束线，一轮最多麻痹 76 帧。剑臂在外时无法使用本体剑技。"}),
       melee:cut("melee",[13,5,21],64,16,{}),
       melee_2:cut("melee_2",[11,5,22],73,20,{}),
       melee_3:cut("melee_3",[16,6,29],105,64,{visual_color:pearl}),

@@ -9,10 +9,35 @@ const STEP_TAP_WINDOW = 12,
   STEP_BRAKE = 9,
   BD_MIN = 12,
   COAST = 10;
-const costs = { step: 22, bd: 25, jump: 10, inertiaJump: 12 };
+const costs = { jump: 10, inertiaJump: 12 };
+const dashCostByTier = { 2000: 37, 2500: 34, 3000: 33 };
 const BD_ATTACK_DELAY = 6;
 const STEP_ATTACK_BRAKE = 1;
 export const stepToAttackTicks = STEP_TRAVEL + STEP_ATTACK_BRAKE;
+
+// A fighter's unmodified air speed sets its handling, including during awakening.
+function airHandling(a) {
+  return Math.max(-2, Math.min(2, Math.round((a.def.move_speed_air - 5.5) * 1.5)));
+}
+export function landingRecovery(a) {
+  const spent = 1 - a.boost / a.def.boost_max;
+  return (a.hot ? 43 : 22 + Math.round(spent * 9)) - airHandling(a);
+}
+function retreatFraction(a, direction) {
+  const dx = a.pos.x - a.opponent.pos.x, dz = a.pos.z - a.opponent.pos.z;
+  const {x = 0, z = 0} = direction;
+  const length = Math.hypot(dx, dz) * Math.hypot(x, z);
+  return length ? Math.max(0, (dx * x + dz * z) / length) : 0;
+}
+export function boostDashCost(a, direction) {
+  return Math.min(a.def.boost_max, Math.round(baseDashCost(a) * (1 + .14 * retreatFraction(a, direction))));
+}
+function baseDashCost(a) {
+  return dashCostByTier[a.def.cost] ?? 34;
+}
+export function stepCost(a) {
+  return Math.min(a.def.boost_max, baseDashCost(a) + 4);
+}
 // Distance between two contacts of the same foot. Take shorter steps when
 // slowing down, and lengthen the stride when an awakening increases speed.
 export function jogStride(baseSpeed, speed, id) {
@@ -28,6 +53,7 @@ export function movingState(a, mode = "free") {
 export function resetMovement(a) {
   movingState(a);
   a.bdAttackReadyAt = 0;
+  a.bdStepReadyAt = 0;
   a.impulse.set(0, 0, 0);
   a.steerRate = a.thrust = a.bank = 0;
   a.lastJump = -Infinity;
@@ -131,9 +157,11 @@ export function startMovement(w, a) {
       ? steer.set(a.vel.x, 0, a.vel.z)
       : a.face;
   // An explicit boost wins over a direction retap, including during Step startup.
-  if (!a.hot && a.queue.has("boost") && a.boost >= costs.bd &&
+  const dashCost = a.queue.has("boost") ? boostDashCost(a, dir) : 0;
+  if (!a.hot && dashCost && a.boost >= dashCost &&
       (mode !== "shield" || w.frame - a.shieldHitFrame >= SHIELD_BLOCK)) {
-    if ((mode === "step" || mode === "bd") && a.motionFrame < 6) return;
+    // Step can be cancelled on the next tick. Repeating BD needs its own startup.
+    if (mode === "bd" && a.motionFrame < 6) return;
     if (a.move?.move_id === "main_shot" && a.moveSpent && a.frame-a.move.startup_ticks < 3) return;
     a.queue.delete("boost");
     a.queue.delete("jump");
@@ -150,12 +178,14 @@ export function startMovement(w, a) {
       .normalize()
       .multiplyScalar(moveSpeed(a) * (ice ? 4.35 : a.def.character_id === "knight_x" ? 4.55 : 3.25));
     a.steerRate = 0;
-    a.vel.y = ice ? 0 : a.ground ? 3.2 : Math.max(-2, Math.min(a.vel.y, 5));
+    // A ground dash skims above the floor long enough for a mobile BR cancel.
+    a.vel.y = ice ? 0 : a.ground ? 9 : Math.max(0, Math.min(a.vel.y, 5));
     a.ground = ice;
-    a.trackEpoch++;
+    if (ice) a.trackEpoch++;
     movingState(a, "bd");
     a.bdAttackReadyAt = a.time + 1 + BD_ATTACK_DELAY;
-    spend(w, a, costs.bd);
+    a.bdStepReadyAt = a.time + 11 - Math.sign(airHandling(a));
+    spend(w, a, dashCost);
     w.emit("dash", a, {frostSprint:ice});
     return;
   }
@@ -175,9 +205,9 @@ export function startMovement(w, a) {
     a.queue.has("step") &&
     (!a.move || contactMove(a.move)) &&
     mode !== "step" &&
-    (mode !== "bd" || a.motionFrame >= 5) &&
+    a.time >= a.bdStepReadyAt &&
     (mode !== "stepBrake" || a.motionFrame >= 4) &&
-    a.boost >= costs.step
+    a.boost >= stepCost(a)
   ) {
     a.queue.delete("step");
     a.queue.delete("jump");
@@ -190,7 +220,7 @@ export function startMovement(w, a) {
     a.move = null;
     a.trackEpoch++;
     movingState(a, "step");
-    spend(w, a, costs.step);
+    spend(w, a, stepCost(a));
     w.emit("step", a);
     return;
   }
@@ -199,7 +229,7 @@ export function startMovement(w, a) {
   if ((mode === "bd" || mode === "coast") && a.boost >= costs.inertiaJump) {
     a.queue.delete("jump");
     a.impulse.set(a.vel.x, 0, a.vel.z);
-    a.vel.y = 10.8;
+    a.vel.y = 10.8 + airHandling(a) * .25;
     a.ground = false;
     movingState(a, "inertiaJump");
     spend(w, a, costs.inertiaJump);
@@ -281,11 +311,12 @@ export function advanceMovement(w, a, held) {
       const cruise = a.impulse.length();
       a.impulse.set(Math.sin(yaw) * cruise, 0, Math.cos(yaw) * cruise);
       const response = a.def.character_id === "knight_x" ? .49 : .32;
-      a.vel.x += (a.impulse.x - a.vel.x) * response;
-      a.vel.z += (a.impulse.z - a.vel.z) * response;
+      const pace = 1 - .14 * retreatFraction(a, a.impulse);
+      a.vel.x += (a.impulse.x * pace - a.vel.x) * response;
+      a.vel.z += (a.impulse.z * pace - a.vel.z) * response;
       a.vel.y *= 0.82;
       if (a.motionFrame >= BD_MIN) {
-        if (!a.hot && (held.jump || held.boost)) spend(w, a, 2);
+        if (!a.hot && (held.jump || held.boost)) spend(w, a, a.motionFrame % 8 === 0 ? 0 : 1);
         else movingState(a, "coast");
       }
       return true;
@@ -304,8 +335,9 @@ export function advanceMovement(w, a, held) {
     case "inertiaJump":
       a.impulse.multiplyScalar(0.986);
       if (!a.hot && a.axis.lengthSq()) {
-        steer.copy(a.axis).multiplyScalar(speed);
-        a.impulse.lerp(steer, 0.021);
+        // Steer the inherited dash momentum; an aligned stick extends the arc.
+        steer.copy(a.axis).normalize().multiplyScalar(Math.max(speed, a.impulse.length()) + .6 * speed);
+        a.impulse.lerp(steer, .04 * a.axis.length());
       }
       a.vel.x = a.impulse.x;
       a.vel.z = a.impulse.z;
@@ -321,16 +353,14 @@ export function advanceMovement(w, a, held) {
   const pace = hard ? 0 : m ? (recovery ? 0.22 : 0.58) : 1;
   // Ground traction brakes an action. In air unpowered movement decays and can
   // be redirected gradually, so landing and turning have a readable weight.
-  const drive = a.ground || a.axis.lengthSq();
   if (hard) {
     a.vel.x = a.vel.z = 0;
-  } else if (drive) {
-    const acceleration = a.ground ? 0.83 : 0.3;
-    a.vel.x = approach(a.vel.x, a.axis.x * speed * pace, acceleration);
-    a.vel.z = approach(a.vel.z, a.axis.z * speed * pace, acceleration);
   } else {
-    a.vel.x *= 0.974;
-    a.vel.z *= 0.974;
+    const stick = a.axis.length();
+    const drag = a.ground ? 1 : 1 - .026 * (1 - stick);
+    const acceleration = a.ground ? .83 : .3 * stick;
+    a.vel.x = approach(a.vel.x * drag, a.axis.x * speed * pace, acceleration);
+    a.vel.z = approach(a.vel.z * drag, a.axis.z * speed * pace, acceleration);
   }
   if (held.jump && !m && !a.ground) {
     if (a.vel.y < 7.6) a.vel.y = Math.min(7.6, a.vel.y + 0.98);

@@ -332,7 +332,7 @@ test("K gun pods lead a strafing target and launch rounds with limited inherited
   assert.equal(round.locked,false);
   assert.ok(round.dir.distanceTo(committed)<1e-8);
 });
-test("K retains only its last horizontal momentum when Step or BD cuts tracking",()=>{
+test("K coasts after Step and tracks a target reversing through ordinary BD",()=>{
   for(const evade of ["step","boost"]) {
     const w=arena(),[,b]=w.f;
     w.tick([{press:["special_shot"]},{z:1}]);
@@ -340,14 +340,15 @@ test("K retains only its last horizontal momentum when Step or BD cuts tracking"
     const pod=w.weapons.find(s=>s.index===2), seen=pod.lastAim.clone();
     w.tick([{}, {press:[evade],z:-1}]);
     for(let i=0;i<21;i++) w.tick([{}, {z:-1}]);
-    assert.equal(pod.locked,false);
-    assert.ok(pod.lastAim.z>seen.z+.15 && pod.lastAim.z<seen.z+1.6, "bounded coast "+evade);
+    assert.equal(pod.locked,evade==="boost");
+    if(evade==="boost") assert.ok(pod.lastAim.z<seen.z);
+    else assert.ok(pod.lastAim.z>seen.z+.15 && pod.lastAim.z<seen.z+1.6, "bounded coast "+evade);
     assert.ok(b.pos.z<seen.z, "target reversed independently");
     let count=0;
     for(let i=0;i<95;i++) {
       w.tick();
       for(const shot of w.weapons.filter(s=>s.type==="bolt" && s.age===0)) {
-        assert.equal(shot.locked,false);count++;
+        assert.equal(shot.locked,evade==="boost");count++;
       }
     }
     assert.ok(count>0);

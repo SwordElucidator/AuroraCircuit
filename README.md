@@ -2,6 +2,12 @@
 
 基于 Three.js 的第三人称锁定动作游戏，支持单人对战、本地分屏和线上 1v1／2v2。默认内容包括 16 名角色与 9 张战场，界面支持中文、英语、日语和韩语。
 
+## 11 月 30 日对战更新
+
+全角色的地面 Step 可以在下一帧接 Boost Dash（BD）换向。Step 会切断一次追踪，比同角色的短距离横向 BD 多消耗 4 点推进槽。六名近战角色的起手加快了 1–3 帧。以凛为例，双方相距 5 米时，首击从第 22 帧提前到第 17 帧。[进入游戏](https://acgame.mbti.studio/) · [机动与攻防实机演示（4K60，92 秒）](https://assets-acgame.mbti.studio/releases/c386d0d9ac17855e/assets/media/mobility-and-combat-4k60.mp4)
+
+阿米娅参战宣传片更新了拔剑特写，使用原始高精度模型重新渲染眉眼和嘴角的变化。[观看宣传片（4K，40 秒）](https://assets-acgame.mbti.studio/releases/c386d0d9ac17855e/assets/media/amiya-entry-4k.mp4) · [720p 预览](https://assets-acgame.mbti.studio/releases/c386d0d9ac17855e/assets/media/amiya-entry-preview.mp4)
+
 ## 许可证与素材
 
 《极光回路》公开源代码。项目有权授权的原创代码、文档和素材采用 **CC BY-NC 4.0（署名—非商业性使用）**。欢迎为非商业用途运行游戏、修改代码、制作内容包和分享修改版。出售游戏或内容包、经营付费服务器等商业用途须另行获得权利人许可。[许可证全文](LICENSE) · [中文说明](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans)

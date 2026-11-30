@@ -153,7 +153,7 @@
       "ammo_recover_ticks": 420,
       "cooldown_ticks": 420,
       "hitstop_ticks_override": 1,
-      "note": "心核与四片裙翼同时照射。红锁出光后的前 18 帧，五束光的交点会顺着目标缓缓移动，之后定向。Step 或 BD 可以切断追踪。"
+      "note": "心核与四片裙翼同时照射。红锁出光后的前 18 帧，五束光的交点会顺着目标缓缓移动，之后定向。Step 可以切断追踪。"
     },
     "melee": {
       "move_id": "melee",

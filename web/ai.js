@@ -1,7 +1,7 @@
 import { CHARGE_TICKS, canAimAt, lockBroken } from "./combat.js";
 import { NightmareTactics } from "./nightmare-tactics.js";
 import { wardRiposteReady } from "./court-magic.js";
-import { mayAttack } from "./locomotion.js";
+import { boostDashCost, mayAttack, stepCost } from "./locomotion.js";
 export const levels = ["Easy", "Normal", "Hard", "Expert", "Nightmare"];
 const delay = [21, 15, 9, 6, 4],
   error = [0.3, 0.18, 0.08, 0.03, 0],
@@ -54,7 +54,7 @@ export class Cpu {
       return drift;
     }
     if (w.frame < this.nextDash + a.slot * 2 || a.boost < 62 || input.held.jump ||
-        (a.charge >= CHARGE_TICKS && !held.main_shot)) return input;
+        (a.charge >= CHARGE_TICKS && (!held.main_shot || input.press?.length))) return input;
     // Finish the payload and confirmed combo before cancelling recovery with BD.
     if (m) {
       if (!a.moveSpent || a.frame < m.startup_ticks + m.active_ticks) return input;
@@ -277,9 +277,11 @@ export class Cpu {
     }
     const canShield = this.level >= 2 && !a.move && !a.wake && !a.spawnGuard &&
       !a.cloak && ["free","coast","inertiaJump"].includes(a.mobility);
+    const canStep = !a.hot && a.boost >= stepCost(a);
+    const canRoll = a.kit.special_melee.variant==="vectorRoll" && a.available("special_melee");
     if (
       w.frame >= this.evadeAt &&
-      (canShield || (a.boost >= 22 && !a.hot)) &&
+      (canShield || canStep || canRoll) &&
       !a.land &&
       !a.stun &&
       !a.down
@@ -299,17 +301,19 @@ export class Cpu {
       if (threat) {
         this.evadeAt = w.frame + 90 - this.level * 10;
         if (this.random() >= error[this.level]) {
-          if (canShield && a.boost < 35 && threat.dir.dot(dir) < -.65) {
+          if (canShield && !canStep && threat.dir.dot(dir) < -.65) {
             c.x=c.z=0;
             c.press=["shield"];
             c.held.up=true;
             return c;
           }
-          const side = juke >= 0 ? 1 : -1;
-          c.x = side * threat.dir.z;
-          c.z = -side * threat.dir.x;
-          c.press = [a.kit.special_melee.variant==="vectorRoll" && a.available("special_melee") ? "special_melee" : "step"];
-          return c;
+          if (canStep || canRoll) {
+            const side = juke >= 0 ? 1 : -1;
+            c.x = side * threat.dir.z;
+            c.z = -side * threat.dir.x;
+            c.press = [canRoll ? "special_melee" : "step"];
+            return c;
+          }
         }
       }
     }
@@ -578,7 +582,7 @@ export class Cpu {
       if (fanRetreat) scores.special_melee=1.53;
       if (yukino && dist<6 && b.move && !b.stun && a.available("sub_shot")) scores.sub_shot=1.48;
       const ranked = Object.keys(scores)
-        .filter((k) => k === "boost" ? this.level === 0 && a.boost >= 25 : a.available(k))
+        .filter((k) => k === "boost" ? this.level === 0 && a.boost >= boostDashCost(a,c) : a.available(k))
         .sort((x, y) => scores[y] - scores[x]);
       this.action = ranked[0] || "";
       if (ranked.length > 1 && this.random() < error[this.level])

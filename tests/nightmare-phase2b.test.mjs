@@ -26,12 +26,13 @@ test("solo pressure can rise out of BD on a safe pass without spending a reserve
 });
 
 test("a healthy duelist steps across a timed rifle round and can act again after the step brake",()=>{
-  const w=duel(["melody","melody"],22),[a,b]=w.f,ai=pilot();
+  const w=duel(["melody","melody"],20),[a,b]=w.f,ai=pilot();
   b.begin("main_shot");
   let stepped=false,follow=false;
   for(let t=0;t<100;t++){
-    // Start observation when the rifle has actually released its round.
-    const c=w.weapons.length || stepped?ai.sample(w,a):{};
+    // Give the pilot a fresh decision as the live rifle round enters Step range.
+    const incoming=w.weapons.some(s=>s.type==="bolt" && s.b===a && s.pos.distanceTo(a.pos)<9);
+    const c=incoming || stepped?ai.sample(w,a):{};
     w.tick([c]);
     for(const e of w.events){
       if(e.a!==a)continue;
@@ -42,6 +43,7 @@ test("a healthy duelist steps across a timed rifle round and can act again after
     if(follow)break;
   }
   assert.ok(stepped && follow);
+  assert.equal(a.hp,a.def.hp_max);
 });
 
 test("a chased support exits diagonally on middle boost even while its partner has another lock",()=>{

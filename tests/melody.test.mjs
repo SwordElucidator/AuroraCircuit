@@ -77,6 +77,9 @@ test("the reticle follows the current cast's valid lock and the selected enemy a
   b.broken=0;
   w.tick([{releaseShot:true}]);
   w.tick([{}, {x:1,press:["boost"]}]);
+  assert.ok(redReticle(a,b));
+  while(b.time<b.bdStepReadyAt) w.tick();
+  w.tick([{}, {z:1,press:["step"]}]);
   assert.equal(redReticle(a,b),false);
   w.tick([{press:["lock"]}]);
   assert.equal(a.opponent,other);
@@ -168,7 +171,7 @@ test("the five rays ease toward one point, limit pitch and yaw, then hold their 
     last=point;
   }
 });
-test("full spectrum catches a strafing target leaving cover, but a lateral Step or BD breaks the whole volley",()=>{
+test("full spectrum catches a strafing target leaving cover, tracking survives ordinary BD and Step cuts the whole volley",()=>{
   // The wall ends just short of the defender. Walking out clears it after
   // the defender is already wider than the original beam's hit radius.
   const corner={clip(pos,dir,length){
@@ -183,9 +186,10 @@ test("full spectrum catches a strafing target leaving cover, but a lateral Step 
     for(let t=1;t<a.move.active_ticks;t++){
       const before=beams.map(s=>s.dir.clone());
       w.tick([{}, {z:1,press:t===5 && evade ? [evade] : []}]);
-      if(evade && t>=5) assert.ok(beams.every((s,i)=>!s.locked && s.dir.equals(before[i])));
+      if(evade==="boost" && t===5) assert.ok(beams.every(s=>s.locked));
+      if(evade==="step" && t>=5) assert.ok(beams.every((s,i)=>!s.locked && s.dir.equals(before[i])));
     }
-    if(evade) assert.equal(b.hp,b.def.hp_max);
+    if(evade==="step") assert.equal(b.hp,b.def.hp_max);
     else {
       assert.ok(b.pos.z>.8);
       assert.ok(b.hp<b.def.hp_max);

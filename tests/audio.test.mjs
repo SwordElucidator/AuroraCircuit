@@ -1,3 +1,4 @@
+import {boostDashCost, landingRecovery} from "../web/locomotion.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -539,15 +540,16 @@ test("input, movement, reload, and landing cues fire only on their physical edge
   tick({press:["lock"]});
   assert.equal(a.opponent,w.f[3]); assert.equal(seen.filter(e=>e.type==="lockSwitch").length,1);
   const prev = a.move || a.kit.main_shot;
-  a.move=prev; a.boost=25; tick({press:["boost"]});
+  a.move=prev; a.boost=boostDashCost(a,a.face); tick({press:["boost"]});
   assert.equal(seen.find(e=>e.type==="cancelSnap").cancelledMove,prev);
   assert.equal(seen.filter(e=>e.type==="overheat").length,1);
+  const overheatFrames=landingRecovery(a);
   a.pos.y=0; a.vel.y=-2; a.ground=false;
   for(let i=0;i<200;i++) tick();
   const heavy = seen.find(e=>e.type==="land" && e.heavy);
-  assert.equal(heavy.frames,60);
+  assert.equal(heavy.frames,overheatFrames);
   assert.ok(seen.some(e=>e.type==="landHeavy" && e.frame===heavy.frame));
-  assert.ok(seen.some(e=>e.type==="boostRecover" && e.frame===heavy.frame+60));
+  assert.ok(seen.some(e=>e.type==="boostRecover" && e.frame===heavy.frame+overheatFrames));
   const r=a.ammo.main_shot;
   r.n=0; r.cd=0; r.reload=0;
   for(let i=0;i<19;i++) tick({press:["main_shot"]});

@@ -202,7 +202,7 @@ test("green-lock orbiters fire through the marked position without following a s
   assert.equal(b.hp,b.def.hp_max);
 });
 
-test("wing pairs lead a running red lock at 42 metres, but cover, Step and BD defeat the salvo", () => {
+test("wing pairs track running and BD at 42 metres while cover and Step defeat the salvo", () => {
   for (const scenario of ["run","cover","step","boost"]) {
     const w=duel(0,42), [a,b]=w.f;
     if (scenario==="cover") w.terrain.clip=(p,dir,n)=>dir.x>0 && p.x<10 ? Math.min(n,(10-p.x)/dir.x) : n;
@@ -217,8 +217,8 @@ test("wing pairs lead a running red lock at 42 metres, but cover, Step and BD de
     }
     assert.ok(sawLead,scenario);
     assert.equal(shots,16);
-    assert.equal(b.def.hp_max-b.hp,scenario==="run" ? 194 : 0,scenario);
-    assert.equal(knockedDown,scenario==="run");
+    assert.equal(b.def.hp_max-b.hp,scenario==="run" || scenario==="boost" ? 194 : 0,scenario);
+    assert.equal(knockedDown,scenario==="run" || scenario==="boost");
     assert.ok(!w.weapons.length);
     assert.equal(a.ammo.sub_shot.n,0);
   }
@@ -369,7 +369,7 @@ test("the back sub can cancel on the first recovery frame, with an independently
   }
 });
 
-test("a guard at normal red-lock distance skips the dodged volley and aims its next volley afresh", () => {
+test("a guard skips the volley cut by Step, tracks ordinary BD and aims each new volley afresh", () => {
   for(const evade of ["step","boost"]) {
     const w=duel(0,27),[a,b]=w.f;
     w.tick([{x:-1,press:["sub_shot"]}]);
@@ -379,10 +379,12 @@ test("a guard at normal red-lock distance skips the dodged volley and aims its n
     assert.equal(a.ammo.sub_shot.n,0);
     const firstNewVolley=ring.funnel_deploy_ticks+ring.funnel_volley_interval_ticks;
     const bit=w.weapons.find(s=>s.type==="funnel");
+    let firedEarly=false;
     while(bit.age<=firstNewVolley) {
-      assert.ok(!w.events.some(e=>e.type==="fire"),evade+" cut the first volley");
+      firedEarly ||= w.events.some(e=>e.type==="fire");
       w.tick();
     }
+    assert.equal(firedEarly,evade==="boost");
     const bolt=w.weapons.find(s=>s.type==="bolt" && !s.age);
     assert.ok(bolt?.locked && bolt.targetEpoch===b.trackEpoch);
     assert.ok(bolt.dir.dot(b.pos.clone().add(v(0,1,0)).sub(bolt.pos).normalize())>.99999);

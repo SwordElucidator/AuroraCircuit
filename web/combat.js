@@ -5,6 +5,7 @@ import {
   collectMovement,
   startMovement,
   advanceMovement,
+  landingRecovery,
   resetMovement,
   movingState,
   mayAttack,
@@ -141,9 +142,9 @@ export function prepare(data, {legacyRoster = true} = {}) {
         def[kit === def.mecha ? "mechaUltimate" : "ultimate"] = ultimate;
         if (rig==="sylvie") {
           const sail=sailWeapons(data.defaults,kit);
-          applyCombatPacing({...kit,...sail},ultimate,sylvieTiming);
+          applyCombatPacing({...kit,...sail},ultimate,sylvieTiming,rig);
           def.phantomKit=fullSailKit(kit,sail);
-        } else applyCombatPacing(kit,ultimate);
+        } else applyCombatPacing(kit,ultimate,undefined,rig);
       }
     }
     preparedDefinitions.add(def);
@@ -229,6 +230,7 @@ export class Fighter {
       mobility: "free",
       motionFrame: 0,
       bdAttackReadyAt: 0,
+      bdStepReadyAt: 0,
       trackEpoch: 0,
       castEpoch: 0,
       castRed: false,
@@ -1110,13 +1112,20 @@ export class Match {
       }
     }
     const priorVelocity = v(a.vel.x, 0, a.vel.z);
-    const slamLink = (a.move?.variant === "dragonVaultSlam" || a.move?.variant === "crimsonDive") && a.bufferedBranch && a.confirmedMelee();
-    const canAct = !wasHurt && !a.wake && (!a.land || slamLink) && !a.hot && mayAttack(a);
+    const canAct = !wasHurt && !a.wake && !a.hot && mayAttack(a);
     const spent = advanceMovement(this, a, held);
-    if (canAct) {
+    if (canAct && (!a.land || a.bufferedBranch)) {
       const cancelWindow = a.move && a.frame >= a.move.cancel_window_start && a.frame < a.move.cancel_window_end;
       const cancelRoutes=a.weaponCancelRoutes();
-      if (a.queue.has("charge_shot") && canChargeCancel(a.move) &&
+      const buffered = a.bufferedBranch?.move;
+      const burstMelee = buffered && a.awake && cancelRoutes?.includes("melee") &&
+        burstLink(a.def.awaken_type,a.move,buffered,a.confirmedMelee());
+      const confirmedLink = buffered && a.confirmedMelee() &&
+        (cancelWindow || burstMelee || a.authoredWeaponRoutes()?.includes(buffered.move_id));
+      if (a.land) {
+        // Touchdown during a confirmed chain preserves only the authored follow-up.
+        if (confirmedLink) a.begin(buffered.move_id, buffered, a.bufferedBranch.axis, true);
+      } else if (a.queue.has("charge_shot") && canChargeCancel(a.move) &&
           a.begin("charge_shot", undefined, a.queuedAxes.get("charge_shot"), true)) {
         a.queue.delete("charge_shot");
       } else if ((!a.move || cancelWindow) && a.queue.delete("ultimate") && a.begin("ultimate")) {
@@ -1131,12 +1140,8 @@ export class Match {
         a.begin(a.move.move_id);
       } else if (cancelWindow || cancelRoutes?.length) {
         const slot = a.move.move_id;
-        const buffered = a.bufferedBranch?.move;
-        const burstMelee = buffered && a.awake && cancelRoutes?.includes("melee") &&
-          burstLink(a.def.awaken_type,a.move,buffered,a.confirmedMelee());
-        if (buffered && a.confirmedMelee() && (cancelWindow || burstMelee || a.authoredWeaponRoutes()?.includes(buffered.move_id))) {
-          const {move,axis} = a.bufferedBranch;
-          a.begin(move.move_id, move, axis, true);
+        if (confirmedLink) {
+          a.begin(buffered.move_id, buffered, a.bufferedBranch.axis, true);
         } else if (cancelWindow && held.melee && a.move.nextMelee && a.confirmedMelee()) {
           const next=a.move.nextMelee;
           a.begin(next.move_id,next);
@@ -1463,9 +1468,7 @@ export class Match {
         a.frame<m.startup_ticks+m.active_ticks && !a.hot;
       if ((!was && !skillLanding) || (a.hot && !a.land && !["step","shield","shieldRecovery"].includes(a.mobility))) {
         if (a.mobility !== "step" && a.mobility !== "stepBrake") movingState(a);
-        a.land = a.hot
-          ? 60
-          : Math.max(8, Math.floor((1 - a.boost / a.def.boost_max) * 60));
+        a.land = landingRecovery(a);
         a.landingLength = a.land;
         a.landingSpeed = impactSpeed;
         const heavy = a.land >= 30 || a.hot;

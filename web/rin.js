@@ -81,7 +81,7 @@ export function rinDefinition() {
         ammo_max:2,ammo_recover_ticks:150,cooldown_ticks:30,cancel_window_start:15,cancel_window_end:25,
         note:"朝摇杆方向滑步，无方向时向前。起步切断诱导，踏定后可接格斗、主射、副射、满蓄主射或特格。"}),
       melee:cut("melee",[8,13,16],64,15,
-        {limit:8.6,exit:2.9,arc:.68,start:1.16,end:.08,exitYaw:-2.35},
+        {limit:8.6,exit:2.9,arc:.68,start:2,end:.08,exitYaw:-2.35},
         [.35,.74,1,1],"俯身拔刀，从侧面掠到对手背后。命中停顿时可提前输入下一刀。"),
       melee_2:cut("melee_2",[8,12,18],76,20,
         {limit:7.6,exit:2.8,arc:.82,start:.75,end:.07,exitYaw:2.4},
