@@ -1,8 +1,8 @@
 import {Box3, Matrix4} from "three";
 
-// Keep the full authored footprint and register roof trim, sign plates and
-// painted ribs in its outer millimetre. Their relative layering survives
-// batching. Fit each transformed instance, including rotated face markings.
+// Keep the outside of the assembled model on the collision envelope. Reserve
+// relief inside it for signs, trim and roof courses so the depth buffer can
+// distinguish them from the backing wall across the arena.
 export function fitSolidSkin(parts,x,z,w,d,bottom,h) {
   const envelope = new Box3();
   for (const part of parts) envelope.union(part.bounds);
@@ -10,7 +10,7 @@ export function fitSolidSkin(parts,x,z,w,d,bottom,h) {
   for (const [axis,lo,hi] of [["x",x-w/2,x+w/2],["y",bottom,bottom+h],["z",z-d/2,z+d/2]]) {
     const min = envelope.min[axis], max = envelope.max[axis];
     if (min >= lo && max <= hi) continue;
-    const skin = .001;
+    const skin = Math.min(.08, (hi-lo)*.15);
     const fit = n => {
       if (min < lo && n < lo+skin) return lo + skin*(n-min)/(lo+skin-min);
       if (max > hi && n > hi-skin) return hi - skin*(max-n)/(max-hi+skin);

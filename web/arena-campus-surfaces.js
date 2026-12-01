@@ -340,7 +340,7 @@ export function campusCover(k,id,entry,index) {
   if(station) {
     k.put("facade","#ffffff",x,(h+plinth-lip)*.5,z,w,h-plinth-lip,d);
     for(const a of [-1,1]) for(const b of [-1,1])
-      k.box(t.wall,x+a*(w*.5-.12),h*.50,z+b*(d*.5-.12),.29,h*.98,.29);
+      k.box(t.wall,x+a*(w*.5-.12),(h-lip)*.5,z+b*(d*.5-.12),.36,h-lip,.36);
   } else {
     k.put("fieldWall",kind==="screen"?"#dedfd5":"#ffffff",x,(h+plinth-lip)*.5,z,w,h-plinth-lip,d);
     for(const side of [-1,1]) {
@@ -354,7 +354,7 @@ export function campusCover(k,id,entry,index) {
         for(let i=-2;i<=2;i++) k.box(t.base,x+w*i*.175,h*.51,front,w*.09,h*.51,.075,0,0,-.18);
       } else {
         k.box(t.accent,x,h*.55,front,w*.93,.14,.06);
-        for(const f of [-.32,.32]) k.box(t.wall,x+w*f,h*.49,front,.15,h*.8,.09);
+        for(const f of [-.32,.32]) k.box(t.wall,x+w*f,h*.48,front,.15,h*.72,.09);
       }
     }
   }
@@ -374,7 +374,7 @@ export function campusCover(k,id,entry,index) {
     }
   } else {
     for(const side of [-1,1])
-      k.box(t.trim,x+side*w*.43,h+.015,z,.09,.03,d*.84);
+      k.box(t.trim,x+side*w*.43,h+.026,z,.09,.052,d*.84);
   }
   if(kind==="screen" && (id==="verdant_vault" || id==="tidal_lock")) {
     const side=x<0?1:-1,wide=w>d,span=Math.min(6.4,wide?w*.76:d*.76),height=Math.min(h*.68,span*.44);

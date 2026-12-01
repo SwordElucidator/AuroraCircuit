@@ -137,7 +137,8 @@ export function finishCover(k,id,[x,z,w,d,h,kind],index){
   // The cap and ribs are surface appliqués on the existing collision footprint.
   for(const side of [-1,1]){
     const front=z+side*(d*.5+.014);
-    k.box(base,x,h*.90,front,w*.99,.16,.06);
+    const capWidth=w-Math.min(.66,w*.22);
+    k.box(base,x,h*.90,front,capWidth,.16,.06);
     for(const off of [-.35,.35]){
       k.box(detail,x+off*w,h*.43,front+side*.019,.19,h*.77,.07);
       k.put('lamp',accent,x+off*w,h*.75,front+side*.061,id==='polar_dock'?.62:.34,.105,.035);
@@ -152,7 +153,7 @@ export function finishCover(k,id,[x,z,w,d,h,kind],index){
     }
   }
   if(k.mark && ['polar_dock','cloud_harvest','lunar_velodrome'].includes(id)){
-    for(const side of [-1,1])k.mark(index,x+w*.21,h*.56,z+side*(d*.5+.102),
+    for(const side of [-1,1])k.mark(index,x+w*.21,h*.56,z+side*(d*.5+.135),
       Math.min(w*.30,2.6),Math.min(.60,h*.27),1,0,side<0?Math.PI:0);
   }
   // High-contrast lids make districts legible in a wide or aerial camera.

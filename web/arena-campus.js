@@ -27,7 +27,7 @@ export function courtBridge(k,s,id) {
         k.box(pier?"#9c8165":t.base,x+(wide?i:0),top+.009,z+(wide?0:i),
           wide?.046:w*.99,.018,wide?d*.99:.046);
       if(!pier) for (const side of [-1,1])
-        k.box(t.trim,x+side*(w/2-.12),top+.01,z,.18,.02,d);
+        k.box(t.trim,x+side*(w/2-.12),top+.018,z,.18,.036,d);
       for(const a of [-1,1]) {
         k.box(t.accent,x+(wide?0:a*w/2),clearance+thickness*.40,z+(wide?a*d/2:0),
           wide?w:.04,.10,wide?.04:d);

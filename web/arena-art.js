@@ -80,14 +80,15 @@ export function buildPlayfieldCover(kit,id,stage) {
       if (breakable.has(index)) {
         // A stepped amber joint on both broad faces, sharing the wall's batch.
         const broadX=w>=d, span=Math.max(w,d), thickness=Math.min(.14,h*.05);
+        const paintDepth=.001;
         for (const side of [-1,1]) {
-          const X=x+(broadX ? 0 : side*(w/2+.3)), Z=z+(broadX ? side*(d/2+.3) : 0);
+          const X=x+(broadX ? 0 : side*(w/2+.20)), Z=z+(broadX ? side*(d/2+.20) : 0);
           for (const half of [-1,1]) {
             const offset=half*span*.17;
             kit.box(0xffad41,X+(broadX?offset:0),h*(.5+half*.10),Z+(broadX?0:offset),
-              broadX?span*.34:.04,thickness,broadX?.04:span*.34);
+              broadX?span*.34:paintDepth,thickness,broadX?paintDepth:span*.34);
           }
-          kit.box(0xffad41,X,h*.5,Z,broadX?thickness:.04,h*.2+thickness,broadX?.04:thickness);
+          kit.box(0xffad41,X,h*.5,Z,broadX?thickness:paintDepth,h*.2-thickness,broadX?paintDepth:thickness);
         }
       }
     },breakable.has(index) ? index : undefined);

@@ -18,7 +18,7 @@ export function renderedSolids(id,stage) {
     geometry.computeBoundingBox();
     obj.position.set(x,y,z);obj.scale.set(w,h,d);obj.rotation.set(rx,ry,rz);obj.updateMatrix();
     const matrix=obj.matrix.clone(), local=geometry.boundingBox;
-    parts.push({matrix,local,bounds:local.clone().applyMatrix4(matrix)});
+    parts.push({shape,matrix,local,bounds:local.clone().applyMatrix4(matrix)});
   }
   const kit={put,box:(...args)=>put("box",...args),mark:(_cell,...args)=>put("coverMark",0,...args),
     spar(color,x,y,z,X,Y,Z,width) {
@@ -32,6 +32,21 @@ export function renderedSolids(id,stage) {
       const box=new Box3();
       const faces=parts.map(p=>p.local.clone().applyMatrix4(p.matrix));
       for(const face of faces) box.union(face);
+      // A full-width roof with raised battens needs visible relief after fitting.
+      const cap=parts.findIndex(p=>p.bounds.min.y>y && Math.abs(p.bounds.max.y-y-h)<1e-6 &&
+        p.bounds.max.x-p.bounds.min.x>=w && p.bounds.max.z-p.bounds.min.z>=d);
+      if(cap>=0 && parts.some(p=>p.bounds.max.y>y+h+.02))
+        assert.ok(box.max.y-faces[cap].max.y>.01,id+" roof relief");
+      // Signs are planes facing either way on either wall axis. Check their
+      // rendered depth against the wall that would otherwise draw over them.
+      const wallIndex=parts.findIndex(p=>["fieldWall","facade","panel"].includes(p.shape));
+      if(wallIndex>=0) for(const [i,part] of parts.entries()) {
+        if(part.shape!=="coverMark" && part.shape!=="instrument") continue;
+        const sign=faces[i], wall=faces[wallIndex];
+        const axis=sign.max.x-sign.min.x < sign.max.z-sign.min.z ? "x" : "z";
+        const gap=Math.max(sign.min[axis]-wall.max[axis],wall.min[axis]-sign.max[axis]);
+        assert.ok(gap>.008,id+" "+part.shape+" wall clearance "+gap);
+      }
       // An oversized eave can have the correct overall AABB and leave an
       // invisible wall below. Probe the actual wall courses at three heights.
       for (const axis of ["x","z"]) for(const sign of [-1,1]) for(const level of [.12,.55,.94]) {
@@ -39,7 +54,9 @@ export function renderedSolids(id,stage) {
         at[axis]+=sign*(size/2+1); heading[axis]=-sign;
         const ray=new Ray(at,heading), point=v(0,0,0);
         const distance=Math.min(...faces.map(b=>ray.intersectBox(b,point)?point.distanceTo(at):Infinity));
-        assert.ok(Math.abs(distance-1)<.00101,id+" "+axis+" "+distance);
+        // The complete shell still meets the collision box exactly. Between
+        // decorations the wall can sit behind it by the depth of the relief.
+        assert.ok(distance>=1-1e-6 && distance<=1.058,id+" "+axis+" "+distance);
       }
       parts=null;
       boxes.push(box);

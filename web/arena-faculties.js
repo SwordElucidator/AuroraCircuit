@@ -36,7 +36,9 @@ function solarPlant(k,r,t) {
       const yaw=Math.atan2(-x,-z),tilt=-.58+(i%3)*.09;
       k.drum(t.base,x,1.9,z,.27,4.8,.27);
       const rot=new T.Euler().setFromQuaternion(new T.Quaternion().setFromEuler(new T.Euler(tilt,yaw,0,"YXZ")));
-      k.put("box","#877559",x,4.515,z,6.05,3.88,.16,rot.x,rot.y,rot.z);
+      // Seat the back plate behind the tilted glass along its own normal.
+      const back=new T.Vector3(0,0,-.16).applyEuler(rot);
+      k.put("box","#877559",x+back.x,4.55+back.y,z+back.z,6.05,3.88,.16,rot.x,rot.y,rot.z);
       k.put("mirror","#ffffff",x,4.55,z,5.9,3.75,.19,rot.x,rot.y,rot.z);
     }
   }

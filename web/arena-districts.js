@@ -103,9 +103,9 @@ export function serviceSkin(wind) {
 export function districtCover(k, id, entry, index) {
   const {put,box}=k, [x,z,w,d,h,kind]=entry, wind=id==="cloud_harvest";
   if (!wind && index<2) {
-    const Z=z+Math.sign(-z)*(d/2+.12);
-    k.box("#334a58",x,h-.25,Z,1.55,.34,.34);
-    k.put("lamp","#ffd285",x,h-.3,Z+Math.sign(-z)*.14,1.32,.18,.18);
+    const side=Math.sign(-z), Z=z+side*(d/2+.03);
+    k.box("#334a58",x,h-.25,Z,1.55,.34,.13);
+    k.put("lamp","#ffd285",x,h-.3,Z+side*.086,1.32,.18,.055);
   }
   if (kind === "garden") {
     // The planted windbreak sits on a solid plinth. Only soft groundcover rises above it.
@@ -136,8 +136,8 @@ export function districtCover(k, id, entry, index) {
   put("box",wind?"#c4cfc1":"#83959e",x,h-cap/2,z,w+.024,cap,d+.024);
   for(const side of [-1,1]){
     for(const end of [-1,1]) {
-      box(frame,x+side*(w/2-.11),h*.49,z+end*(d/2-.1),.25,h*.97,.24);
-      box(trim,x+side*(w/2-.11),h*.81,z+end*(d/2-.1),.29,.14,.28);
+      box(frame,x+side*(w/2-.11),(h-cap)*.5,z+end*(d/2-.1),.29,h-cap,.30);
+      box(trim,x+side*(w/2-.11),h*.81,z+end*(d/2-.1),.35,.14,.36);
     }
     if(station){
       box(frame,x,h*.68,z+side*d/2,w*.75,.15,.20);
@@ -146,7 +146,7 @@ export function districtCover(k, id, entry, index) {
   }
   // Roof seams are inset in plan and thin enough to step across.
   for(const side of [-1,1])
-    box(frame,x+side*w*.415,h+.023,z,.12,.046,d*.83);
+    box(frame,x+side*w*.415,h+.032,z,.12,.064,d*.83);
 }
 
 export function localFrame(k, x, z, yaw) {
