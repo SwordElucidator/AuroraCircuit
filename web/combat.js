@@ -79,6 +79,14 @@ export function canAimAt(a, b, m, origin = a.pos) {
        a.castEpoch === b.trackEpoch && origin === a.pos))
   );
 }
+// The input bearing exists for any live lock, in or out of range: green lock
+// fires along it without homing. Yellow lock means the target has no hitbox,
+// not that the lock was lost, so it keeps the bearing too; only damage (see
+// Match.hit) and post-release guidance are withheld. Keeping this separate from
+// canAimAt stops an invulnerable opponent from leaving the fighter facing away.
+export function canBearingAt(a, b) {
+  return !!b && a.lock && !b.dead && !lockBroken(b);
+}
 export function redReticle(a, b) {
   const m = a.move;
   const firingAtTarget = m && a.castOpponent === b && (m.move_id.endsWith("_shot") || m.faceLockOnCast);
@@ -554,13 +562,10 @@ export class Fighter {
     this.castRed = this.hadAim = canAimAt(this, opponent, move);
     this.aimPoint.copy(opponent?.pos ?? this.pos);
     this.castBearing.set(0, 0, 0);
-    if (
-      this.lock &&
-      opponent &&
-      !opponent.dead &&
-      !this.castYellow &&
-      !lockBroken(opponent)
-    ) {
+    // The face and the launch line follow the lock even while the target is
+    // yellow-locked: an invulnerable opponent has no hitbox, but the fighter
+    // still aims at it. Only guidance is withheld (castRed stays false).
+    if (canBearingAt(this, opponent)) {
       this.castBearing.copy(this.aimPoint).sub(this.pos).setY(0).normalize();
     }
     // A mobile direct shot outside the firing arc becomes a planted turn shot.
@@ -1287,13 +1292,13 @@ export class Match {
         canAim &&
         a.lock &&
         !b.dead &&
-        !lockBroken(b) &&
-        !yellowLock(b) &&
-        !a.castYellow
+        !lockBroken(b)
       ) {
         if (a.hadAim)
           yawLeft = turnToward(a.face, a.aimPoint.clone().sub(a.pos), 0.48);
-        // Green lock supplies a single bearing at input. It cannot steer a shot.
+        // Green lock and yellow lock both supply a single bearing at input.
+        // The body still turns onto the lock; only damage and homing are
+        // withheld while the target is invulnerable. It cannot steer a shot.
         else if (!a.hadAim) yawLeft = turnToward(a.face, a.castBearing, 0.48);
       }
       // A rearward snap shot can need a few frames to bring the muzzle around.

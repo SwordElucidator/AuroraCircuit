@@ -981,6 +981,36 @@ test("yellow lock blocks fresh guidance, lunges and damage on every protected fr
   }
 });
 
+test("yellow lock keeps the turn and launch bearing on the lock, not on the body heading", () => {
+  // Regression: an invulnerable (yellow-locked) target used to zero the input
+  // bearing, so a fighter facing away fired every skill along its own heading.
+  for (const kind of ["down", "wake", "spawn"]) {
+    const w = match(), [a, b] = w.f;
+    a.pos.set(0, 0, 0); b.pos.set(0, 0, 9);
+    a.ground = b.ground = true;
+    a.face.set(0, 0, -1); a.launchDir.copy(a.face);
+    if (kind === "down") b.down = 600;
+    if (kind === "wake") b.wake = 600;
+    if (kind === "spawn") b.spawnGuard = 600;
+    const hp = b.hp;
+    a.begin("sub_shot");
+    // Rounds dissipate on the invulnerable body, so sample the first one live.
+    let shot = null;
+    for (let i = 0; i < 60 && !shot; i++) {
+      w.tick([{}, {}]);
+      shot = w.weapons.find(s => s.type === "bolt") || null;
+    }
+    const toward = b.pos.clone().sub(a.pos).setY(0).normalize();
+    assert.ok(a.face.dot(toward) > 0.99, kind + " turns onto the lock");
+    assert.ok(shot, kind + " fires");
+    assert.equal(shot.locked, false, kind + " homing still withheld");
+    // Side ports aim from their own offset, so test the line to the marked lock.
+    const mark = b.pos.clone().add(v(0, 1, 0));
+    assert.ok(shot.dir.dot(mark.clone().sub(shot.pos).normalize()) > 0.999, kind + " launches at the lock");
+    assert.equal(b.hp, hp, kind + " stays invulnerable");
+  }
+});
+
 test("pressure and offensive charges leave time to confirm into melee on either side", () => {
   for (const [id, pressure, distance, stunTicks] of [
     ["polearm_z", true, 4.3, 64],
