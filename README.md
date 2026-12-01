@@ -2,6 +2,10 @@
 
 基于 Three.js 的第三人称锁定动作游戏，支持单人对战、本地分屏和线上 1v1／2v2。默认内容包括 16 名角色与 9 张战场，界面支持中文、英语、日语和韩语。
 
+## 12 月 1 日对战更新
+
+九张战场都留出了更宽的交战路线，80 座建筑中有 62 座可以击毁。照射光束从枪口向前延伸，大肥鱼出招前有了更清楚的预警。起身后的黄锁保护延长到 72 帧，设置里可以启用 EXVS 经典组合键。[进入游戏](https://acgame.mbti.studio/) · [2026.12.01 更新公告](CHANGELOG.md) · [玩家建议机制更新实机演示（4K60，82 秒）](https://assets-acgame.mbti.studio/releases/57d87ed40808489c/assets/media/bilibili-mechanics-4k60.mp4)
+
 ## 11 月 30 日对战更新
 
 全角色的地面 Step 可以在下一帧接 Boost Dash（BD）换向。Step 会切断一次追踪，比同角色的短距离横向 BD 多消耗 4 点推进槽。六名近战角色的起手加快了 1–3 帧。以凛为例，双方相距 5 米时，首击从第 22 帧提前到第 17 帧。[进入游戏](https://acgame.mbti.studio/) · [机动与攻防实机演示（4K60，92 秒）](https://assets-acgame.mbti.studio/releases/c386d0d9ac17855e/assets/media/mobility-and-combat-4k60.mp4)
