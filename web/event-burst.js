@@ -248,11 +248,25 @@ export const eventBurstStyles={
     layer("diamonds",.96,.94,{spin:.48,rise:.12,color:0x783642}),
     layer("cinders",.76,.82,{spin:-.21,color:0xf08668}),
   ]},
+  coverBreak:{duration:.48,start:.25,layers:[
+    layer("diamonds",1.18,.98,{spin:.62,height:.83,rise:-.30,color:0xd5b590}),
+    layer("diamonds",.79,.95,{spin:-.56,roll:.67,rise:-.38,color:0x60576a}),
+    layer("mist",1.44,.63,{height:.39,rise:.10,color:0xdcccb6}),
+  ]},
   wallImpact:{duration:.26,layers:[layer("cinders",.84,.75,{color:0xffcf89}),layer("collar",.76,.34,{tilt:1.45,color:0xcbbd9f})]},
   land:{duration:.28,layers:[layer("ring",1,.52),layer("rays",.78,.47,{height:.18})]},
+  overheat:{duration:.20,start:.50,layers:[
+    layer("cinders",.64,.90,{color:0xffa657,height:.58}),
+    layer("mist",.48,.40,{color:0x998579,rise:.25}),
+  ]},
   inertiaJump:{duration:.30,layers:[layer("collar",.76,.65,{tilt:.38}),layer("rays",.78,.63,{rise:.25})]},
 };
 const pale=new Color(0xfffaea), direction=new Vector3(), forward=new Vector3(0,0,1);
+const heavyTouchdown={duration:.40,start:.47,layers:[
+  layer("ring",1.85,.78,{color:0xffdbac}),
+  layer("mist",1.55,.55,{color:0xd9c3a6,height:.34}),
+  layer("cinders",1.10,.66,{color:0xe2c692,height:.35}),
+]};
 const bladeWake={duration:.21,layers:[
   layer("crescent",1.09,.84,{tilt:.30,roll:.63,spin:.71,color:0x70edff}),
   layer("crescent",.95,.74,{tilt:-.17,roll:-.64,spin:-.67,color:0xb18aff}),
@@ -356,7 +370,9 @@ export function buildEventBurst(e, style=eventBurstStyles[e.type]) {
     if (e.type==="wave" && e.move?.places_trap) style=trapBloom;
   }
   if(e.type==="awaken" && style!==eventBurstStyles.awaken)style={...style,layers:[...style.layers,halo[3]]};
-  if(e.type==="land" && (e.heavy || e.a?.down))style={duration:.34,layers:[layer("ring",1.25,.67),layer("mist",1,.42),layer("cinders",.78,.68)]};
+  if(e.type==="overheat" && e.a?.cloak) return null;
+  if(e.type==="land" && e.a?.down)style={duration:.34,layers:[layer("ring",1.25,.67),layer("mist",1,.42),layer("cinders",.78,.68)]};
+  else if(e.type==="land" && e.heavy)style=heavyTouchdown;
   if(e.type==="hit" && e.kind==="armor")style=armorClang;
   if (!style) return null;
   const mesh=new Group(), tint=e.type==="counter" ? new Color(0xffb93c)
@@ -364,7 +380,7 @@ export function buildEventBurst(e, style=eventBurstStyles[e.type]) {
   if(e.type==="awaken" && fighterPalettes[e.a?.def?.character_id])tint.set(fighterPalettes[e.a.def.character_id].accent);
   const ground=["wave","land","inertiaJump","awaken","ultimate","respawn"].includes(e.type);
   mesh.position.copy(e.type==="warp" && e.end ? e.end : e.pos);
-  mesh.position.y+=ground || style===departure || e.type==="frostDecoyBreak" ? .06 : 1;
+  if(e.type!=="coverBreak") mesh.position.y+=ground || style===departure || e.type==="frostDecoyBreak" ? .06 : 1;
   const facing=e.type==="warp" && e.end ? direction.subVectors(e.end,e.pos) : e.direction ?? e.a?.face;
   if (facing && (e.type==="warp" || e.type==="active") && facing.lengthSq()>1e-8)
     mesh.quaternion.setFromUnitVectors(forward,direction.copy(facing).normalize());

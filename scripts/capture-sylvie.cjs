@@ -1,4 +1,5 @@
 // Reproducible fixed-tick photographs through the lobby, combat renderer and results screen.
+const openGameHome = require("./ui/open-game-home.cjs");
 const fs=require("node:fs");
 const path=require("node:path");
 const {chromium}=require("playwright");
@@ -59,7 +60,7 @@ window.take={
     light:a.phantomTicks,branch:a.move?.meleeBranch,hp:world.f[1].hp,gl:view.renderer.getContext().getError()}}
 };`});
     });
-    await page.goto(url);
+    await openGameHome(page, url);
     const button=re=>page.getByRole("button",{name:re}).first();
     const snap=async(name,game=true)=>{
       if(game)frames[name]=await page.evaluate(()=>take.status());

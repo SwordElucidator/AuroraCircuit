@@ -17,7 +17,7 @@ export function noelDefinition() {
     move_speed_ground:5.55,move_speed_air:6.45,awaken_type:"assault",awaken_max:100,awaken_duration_ticks:600,
     npr_rim_color:[.46,.93,1,1],npr_shadow_tint:[.31,.33,.53,1],mecha:{},moves:{
       main_shot:move("main_shot",[7,3,15],68,35,{projectile_visual_style:"noel_rifle",projectile_speed_mps:34,
-        projectile_range_m:58,projectile_radius_m:.29,homing_turn_rate_rad_per_sec:.65,red_lock_range_m:36,
+        projectile_range_m:58,projectile_radius_m:.29,homing_turn_rate_rad_per_sec:1.27,red_lock_range_m:36,
         ammo_max:6,ammo_recover_ticks:90,cooldown_ticks:14,cancel_window_start:9,cancel_window_end:24,
         cancel_routes:["sub_shot","special_shot","special_melee"],note:"以短点射逼出横移，可接并翼贯穿炮、回旋剑盾或猫猫合击。"}),
       charge_shot:move("charge_shot",[16,4,25],132,100,{variant:"zoomLauncher",projectile_visual_style:"vsbr_heavy",

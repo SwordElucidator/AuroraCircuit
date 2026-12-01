@@ -5,6 +5,7 @@ import { burstDelay, contactMove } from "./move-style.js";
 export const SORTIE_READY_TICKS = 36;
 
 const seen = new WeakSet();
+const sniperLead = {roseSnipe:12, guardSnipe:8, vsbrPair:8, zoomLauncher:9, twinRail:8};
 const utility = new Set(["courtWard","crescentGuard","pressure","veil","roseForm"]);
 const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
 // Frames gained on a neutral opener. Forward and side entries gain at most
@@ -38,7 +39,7 @@ const techniqueFrames={
   wingCrossBlitz:[10,28], powerSlideStrum:[9,28], starLungeRiposte:[10,28],
   crimsonDive:[12,34], crimsonStep:[5,20], runicSwordSalvo:[8,35],
   orbitBlades:[16,26], twinKunai:[17,32], dragonSweep:[27,44],
-  horizon:[20,41], horizonVertical:[18,39], crystalLances:[16,37], frostOrbit:[7,27],
+  horizon:[24,41], horizonVertical:[22,39], crystalLances:[16,37], frostOrbit:[7,27],
   roseWhipVortex:[9,25], astralSweep:[10,34], mepe:[10,24],
 };
 
@@ -170,6 +171,12 @@ function retime(m,ultimateOpener,timing,openerLead) {
   }
   if (ultimateOpener && m.ultimateName && !m.guardWindup && m.variant!=="resonanceDome")
     m.startup_ticks=Math.max(18,m.startup_ticks);
+  if(m.is_beam && Math.abs(m.beam_sweep_deg)>90) {
+    // The wide fan must still be crossing centre when the front reaches midrange.
+    const extra=Math.max(0,30-m.active_ticks);
+    m.active_ticks+=extra;
+    m.recovery_ticks-=Math.min(extra,m.recovery_ticks-1);
+  }
   const startup=m.startup_ticks, active=m.active_ticks, recovery=m.recovery_ticks;
   const total=startup+active+recovery;
   function frame(t) {
@@ -209,6 +216,18 @@ export function applyCombatPacing(kit,ultimate,timing,rig) {
   function visit(m,ultimateOpener=false) {
     if(!m || seen.has(m)) return;
     seen.add(m);retime(m,ultimateOpener,timing,openerLead);
+    if(Object.hasOwn(sniperLead,m.variant)) {
+      m.sniperSight=true;
+      m.startup_ticks=Math.max(16,m.startup_ticks);
+      m.aim_commit_tick=m.startup_ticks-sniperLead[m.variant];
+      m.homing_turn_rate_rad_per_sec=m.homing_pitch_rate_rad_per_sec=0;
+    }
+    if(m.is_beam) {
+      m.beam_extend_mps ??= m.variant==="fullSpectrum" ? 144 : m.beam_radius_m>=2 ? 120 : 138;
+      if(m.beam_tracks_target && m.variant!=="fullSpectrum") m.beam_track_ticks ??= 4;
+      if(m.beam_tracks_target || m.beam_converge) m.aim_commit_tick ??= Math.max(0,m.startup_ticks-4);
+    }
+    if(m.variant==="bindArray" || m.variant==="satellites") m.beam_extend_mps ??= 168;
     for(const next of [m.branch,...(m.extraBranches??[]),...Object.values(m.branches??{}),
       m.followup,m.nextMelee,m.onHitRush,m.nextStage]) visit(next);
     if(m.nextMelee) supportLinks(m,[m.nextMelee]);
@@ -227,7 +246,7 @@ export function applyCombatPacing(kit,ultimate,timing,rig) {
   for(const m of Object.values(kit)) visit(m);
   visit(ultimate,true);
   const main=kit.main_shot;
-  // Amiya’s instant support buff and ordinary shot each use their own route
+  // Amiya’s support buff and ordinary shot each use their own route
   // commitment. The longer one must not close the other input window.
   if (main?.cancel_window_end && main.variant!=="artsNeedle") {
     const followups=[kit.sub_shot,kit.special_shot].filter(m=>m && main.cancel_routes?.includes(m.move_id));

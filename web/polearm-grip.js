@@ -1,6 +1,6 @@
 import { MathUtils, Quaternion, Vector3 } from "three";
 import { gripArm } from "./arm-grip.js";
-import { actionPhase } from "./move-style.js";
+import { beamSweepProgress, actionPhase } from "./move-style.js";
 import { scoreFor, sequenceAt } from "./skill-choreography.js";
 
 const main = new Vector3(),
@@ -42,7 +42,7 @@ function shaftAt(out, move, frame, pitch, air) {
     stroke ? stroke.exit : smooth(age/Math.max(5,Math.min(13,move.active_ticks)));
   const guard=!!move.counter_stun_ticks;
   const contactYaw=sweeping ? MathUtils.degToRad(move.beam_sweep_from_deg +
-    move.beam_sweep_deg*MathUtils.clamp(age/(move.active_ticks-1),0,1)) : guard ? 1.29 : 0;
+    move.beam_sweep_deg*beamSweepProgress(age,move.active_ticks)) : guard ? 1.29 : 0;
   const contactPitch=pressure ? 1.55 : guard ? .25 : pitch;
   let yaw=MathUtils.lerp(MathUtils.lerp(path[0]*(1+.22*air),contactYaw,t),path[2],after) + (stroke?.spinYaw || 0);
   let elevation=MathUtils.lerp(MathUtils.lerp(path[1]+air*.17,contactPitch,t),

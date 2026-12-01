@@ -41,7 +41,7 @@
       "projectile_speed_mps": 34,
       "projectile_range_m": 58,
       "projectile_radius_m": 0.29,
-      "homing_turn_rate_rad_per_sec": 0.65,
+      "homing_turn_rate_rad_per_sec": 1.27,
       "red_lock_range_m": 36,
       "ammo_max": 6,
       "ammo_recover_ticks": 90,

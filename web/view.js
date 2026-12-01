@@ -1,3 +1,4 @@
+import {showCoverHealth} from "./cover-art.js";
 import {armorModel} from "./fighter-packages.js";
 import {spatialBurst,sampleSpatialBurst} from "./meridian-fx.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
@@ -52,9 +53,11 @@ import {
   triggerImpact,
 } from "./hit-impact.js";
 import { portraitAnchor, placeHeroLens } from "./hero-portrait.js";
-import { heroBeat, actionSubject, aimLock, clipCameraEye, createActionCamera, ensureTargetVisible, limitBattlePitch, needsSteadyChase, sampleActionCamera, resetActionCamera, applyActionCamera, targetInFrame } from "./action-camera.js";
+import { heroBeat, actionSubject, aimLock, clipCameraEye, placeChaseEye, slideChaseEye, createActionCamera, ensureTargetVisible, limitBattlePitch, needsSteadyChase, sampleActionCamera, resetActionCamera, applyActionCamera, targetInFrame } from "./action-camera.js";
 import { buildArena } from "./arena-art.js";
-import { loadDistrictReflection, reflectDistrict, sizeDistrictShadow } from "./arena-lighting.js";
+import {collectSamplers, filterSamplers, loadDistrictReflection, reflectDistrict, sizeDistrictShadow} from "./arena-lighting.js";
+import {DuelFrameBudget,backingRatio} from "./frame-budget.js";
+import {combatWarmup,compileCombatScene} from "./combat-warmup.js";
 import { buildShadow, placeShadow } from "./fighter-shadow.js";
 import { combatLights } from "./combat-lights.js";
 import { applyHeightFog } from "./height-fog.js";
@@ -89,16 +92,12 @@ function glow(geometry, tint, opacity = 0.85) {
     }),
   );
 }
-function texture(url) {
-  const t = texLoader.load(url);
-  t.colorSpace = T.SRGBColorSpace;
-  return t;
-}
 const blinkStreak = new T.OctahedronGeometry(1);
 blinkStreak.userData.reusable = true;
 const tracerTube = new T.CylinderGeometry(1, .68, 1, 12);
 tracerTube.userData.reusable = true;
 const tracerAxis = new T.Vector3(0,1,0);
+const clearChaseGoal = v(), chaseTravel = v();
 const chaseLine = v(), chaseRight = v(), chaseGoal = v(), chaseAim = v(), chaseFocus = v(), lockChest = v(), chaseRay = v();
 function behindCover(focus, fighter, clip) {
   chaseRay.copy(fighter.pos);
@@ -219,6 +218,7 @@ export class View extends ArenaTerrain {
     this.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     this.renderer.outputColorSpace = T.SRGBColorSpace;
     this.sprites = new Map();
+    this.spriteLoads=new Map();
     this.cache = new Map();
     this.warmEffects = new Map();
     this.activeAssetUrls = new Set();
@@ -234,6 +234,9 @@ export class View extends ArenaTerrain {
   }
   setQuality(quality) {
     this.quality = quality;
+    this.frameBudget=new DuelFrameBudget();
+    this.lastSplitShadow=null;
+    filterSamplers(this.samplers,quality);
     this.w = 0;
     this.budgetSeats = 0;
     sizeDistrictShadow(this);
@@ -241,6 +244,11 @@ export class View extends ArenaTerrain {
   reset(active = new Set()) {
     this.generation++;
     this.activeAssetUrls = active;
+    this.frameBudget=new DuelFrameBudget();
+    filterSamplers(this.samplers,1);
+    this.samplers=null;
+    if(this.warmTemplates) disposeTransient(this.warmTemplates);
+    this.warmTemplates=null;
     this.retainEffect ??= item => {
       // r160 registers one disposal listener after first use. Materials with
       // additional owner callbacks must release their resources immediately.
@@ -278,9 +286,16 @@ export class View extends ArenaTerrain {
     this.models = [];
     this.motion = [];
     this.solids = [];
+    this.breakableCover.clear();
+    this.coverSlots=new Map();
     this.fx = [];
     this.tracers = []; this.tracerBatch=null;
+    this.freeTracers=[];
     this.visual = new Map();
+    this.visibleWeapons=new Set();
+    this.poseActors=[];
+    this.portraits=new Map();
+    this.beats=new Map();
     this.cameras = [];
     this.cameraMatch = null;
     this.environment = new T.Group();
@@ -296,6 +311,7 @@ export class View extends ArenaTerrain {
     this.warmEffects?.clear();
     for (const texture of this.sprites.values()) texture.dispose();
     this.sprites.clear();
+    this.spriteLoads.clear();
     for (const pending of this.cache.values()) pending.then(disposeAsset).catch(() => {});
     this.cache.clear();
     this.renderer.dispose();
@@ -463,6 +479,12 @@ export class View extends ArenaTerrain {
       detail,
     };
   }
+  setStage(stage,id) {
+    for (const slots of this.coverSlots.values()) showCoverHealth(slots,1);
+    this.lastSplitShadow=null;
+    if (this.sun) this.sun.shadow.needsUpdate=true;
+    return super.setStage(stage,id);
+  }
   async load(data, ids, id, progress, prepareAudio) {
     const active = rosterAssets(ids, this.quality);
     this.reset(active);
@@ -523,19 +545,30 @@ export class View extends ArenaTerrain {
     this.releaseBlastPass=installBlastPass(this);
     this.releaseGlow=installEmissiveGlow(this);
     cacheCoastShadow(this);
-    if (typeof this.renderer.compileAsync === "function") {
-      this.camera.position.set(0, 4, -10);
-      this.camera.lookAt(0, 1, 0);
-      this.camera.updateMatrixWorld();
-      await this.renderer.compileAsync(this.scene, this.camera);
-      if (gen !== this.generation) return false;
-    }
+    this.samplers=collectSamplers(this.scene);
+    filterSamplers(this.samplers,this.quality);
+    const samples=combatWarmup(this,ids.map(cid=>data.roster[cid]));
+    this.scene.add(samples);
+    await Promise.all(this.spriteLoads.values());
+    if (!current()) return false;
+    for(const map of this.sprites.values()) if(map.image) this.renderer.initTexture(map);
+    this.camera.position.set(0, 4, -10);
+    this.camera.lookAt(0, 1, 0);
+    this.camera.updateMatrixWorld();
+    if (!await compileCombatScene(this.renderer,this.scene,this.camera,current)) return false;
+    samples.removeFromParent();
+    this.warmTemplates=samples;
     progress?.publish(2/3);
     return true;
   }
   sprite(name, tint) {
     if (!this.sprites.has(name)) {
-      const map = texture("assets/vfx/" + name + ".webp");
+      let map;
+      const ready=new Promise(resolve=>{
+        map=texLoader.load("assets/vfx/"+name+".webp",()=>resolve(),undefined,()=>resolve());
+      });
+      this.spriteLoads.set(name,ready);
+      map.colorSpace=T.SRGBColorSpace;
       map.userData.sharedFx = true;
       this.sprites.set(name, map);
     }
@@ -551,6 +584,18 @@ export class View extends ArenaTerrain {
   }
   events(events) {
     for (const e of events) {
+      if(e.type==="coverHit" || e.type==="coverBreak") {
+        if(!this.setCoverHp(e.coverIndex,e.hp)) continue;
+        showCoverHealth(this.coverSlots.get(e.coverIndex),e.hp/e.maxHp);
+        if(!e.hp) {
+          this.lastSplitShadow=null;
+          if(this.sun) this.sun.shadow.needsUpdate=true;
+          const burst=buildEventBurst({...e,radius:Math.min(4,e.size.length()*.38)});
+          this.scene.add(burst.mesh);
+          this.fx.push(burst);
+        }
+        continue;
+      }
       if(e.a?.def?.character_id==="noel" && ((e.move?.ultimateName && e.type==="moveRelease") ||
          (e.a.mepeTicks && ["dash","step","moveRelease"].includes(e.type) && e.move?.variant!=="mepe"))) {
         const cur=this.models[e.a.slot];
@@ -602,15 +647,19 @@ export class View extends ArenaTerrain {
       const phantom=moonWake(e,this.models?.[(e.attacker ?? e.a)?.slot]?.moons);
       if (phantom) { this.scene.add(phantom.mesh); this.fx.push(phantom); }
       if (e.type === "moonTurn") continue;
+
       if (e.type === "tracer") {
-        const path = e.end.clone().sub(e.pos), length = path.length();
+        const end=e.end;
+        const path = (this.tracerPath ??= v()).subVectors(end,e.pos), length = path.length();
         if (length < .01) continue;
-        const matrix = new T.Object3D();
-        matrix.position.copy(e.pos).lerp(e.end,.5);
+        const matrix = this.tracerPose ??= new T.Object3D();
+        matrix.position.copy(e.pos).lerp(end,.5);
         matrix.quaternion.setFromUnitVectors(tracerAxis,path.divideScalar(length));
-        const width=e.move?.variant==="spiritThrust" ? .12 : e.move?.variant==="mirrorReturn" ? .23 : e.move?.variant==="twinRail" ? .145 : .095;
+        const width=e.radius ?? (e.move?.variant==="spiritThrust" ? .12 : e.move?.variant==="mirrorReturn" ? .23 : e.move?.variant==="twinRail" ? .145 : .095);
         matrix.scale.set(width,length,width);matrix.updateMatrix();
-        this.tracers.push({matrix:matrix.matrix,color:new T.Color(e.tint ?? 0xff5797),life:.22});
+        const tracer=this.freeTracers.pop() ?? {matrix:new T.Matrix4(),color:new T.Color()};
+        tracer.matrix.copy(matrix.matrix); tracer.color.set(e.tint ?? 0xff5797); tracer.life=.22;
+        this.tracers.push(tracer);
         continue;
       }
       if (e.move?.projectile_visual_style === "thunder_wave" &&
@@ -642,7 +691,7 @@ export class View extends ArenaTerrain {
       if(e.type==="shieldBlock" && model?.guardField) {
         model.guardField.hit=e.frame;
         const sparks=buildEventBurst({...e,type:"deflect",direction:e.a.face,radius:1});
-        sparks.mesh.position.copy(e.a.pos).addScaledVector(e.a.face,.91);sparks.mesh.position.y+=1.14;this.scene.add(sparks.mesh);this.fx.push(sparks);
+        sparks.mesh.position.copy(e.pos);this.scene.add(sparks.mesh);this.fx.push(sparks);
         continue;
       }
       if(e.type==="wardImpact" || e.type==="shieldBlock") {
@@ -749,6 +798,7 @@ export class View extends ArenaTerrain {
     }
   }
   updateEffects(frame,dt,alpha) {
+    if (!this.fx.length) return;
     this.fx = this.fx.filter((f) => {
       if (f.spatial) {
         if(sampleSpatialBurst(f,frame+alpha)) return true;
@@ -775,6 +825,7 @@ export class View extends ArenaTerrain {
         const delta=f.finish ? f.finish.elapsed-f.sampledAt : dt;
         if(f.finish)f.sampledAt=f.finish.elapsed;
         if (tickEventBurst(f,delta)) return true;
+
       } else if (f.releasedAt !== undefined) {
         const u=f.mesh.material.uniforms;
         u.offTime.value=frame-f.releasedAt+alpha;
@@ -804,38 +855,51 @@ export class View extends ArenaTerrain {
   listenerFor(slot) {
     return this.cameras[slot]?.listener || this.cameraFor(slot);
   }
-  draw(w, dt, seats = [0], alpha = 1, watching = [], finish = null) {
+  draw(w, dt, seats = [0], alpha = 1, watching = [], finish = null, frameInterval = dt) {
     if (!Array.isArray(seats)) seats = seats ? w.f.map(a => a.slot) : [0];
     if (this.cameraMatch !== w) {
+      // A replay or rematch can reuse this view without reloading the scenery.
+      const state=w.terrain?.breakableCover;
+      if (w.terrain?.layout===this.layout && state?.size &&
+          [...state].some(([index,c])=>c.hp!==this.breakableCover.get(index)?.hp)) {
+        this.setStage(this.layout,this.theme);
+        for (const [index,c] of state)
+          if (this.setCoverHp(index,c.hp)) showCoverHealth(this.coverSlots.get(index),c.hp/c.maxHp);
+      }
       this.cameraMatch = w;
+      this.frameBudget=new DuelFrameBudget();
+      this.lastSplitShadow=null;
       for (const state of this.cameras) if (state) state.subject = -1;
     }
     const W = this.canvas.clientWidth,
       H = this.canvas.clientHeight;
     const density = window.devicePixelRatio || 1;
+    const duel=seats.length===1 && w.f.length===2;
+    if (duel && !finish && this.quality>=1) this.frameBudget.sample(frameInterval);
+    const scale=duel ? this.frameBudget.scale : 1;
     const budgetSeats = seats.length >= 4 ? 4 : 1;
-    if (W !== this.w || H !== this.h || density !== this.density || budgetSeats !== this.budgetSeats) {
+    if (W !== this.w || H !== this.h || density !== this.density || budgetSeats !== this.budgetSeats || scale!==this.renderScale) {
       this.w = W;
       this.h = H;
       this.density = density;
       this.budgetSeats = budgetSeats;
       // Calibrate backing density and total pixel budget so Retina displays stay
       // crisp with hardware MSAA without paying 4+ megapixel fillrate overhead.
-      const high = this.quality > 1;
-      const grid4 = seats.length >= 4;
-      const ratio = Math.min(high ? 1.5 : 1.25, density);
-      const pixels = high ? (grid4 ? 1920 * 1080 : 2_350_000) : 1_500_000;
-      this.renderer.setPixelRatio(Math.min(ratio, Math.sqrt(pixels / Math.max(1, W * H))));
+      this.renderScale=scale;
+      this.renderer.setPixelRatio(backingRatio(this.quality,density,W,H,seats.length>=4,scale));
       this.renderer.setSize(W, H, false);
     }
     const poseFrame = w.frame + (finish?.ticks ?? 0);
     const frame = poseFrame + alpha;
     this.scene.userData.presentationTime=frame/60;
     const circuitPulse=this.reducedMotion.matches?1:1+.045*Math.sin(frame*.048);
-    const actors = finish?.actors ?? w.f.map((a, i) => this.motion[i]?.sample(
-      a, alpha, w.events.some((e) => e.type === "warp" && e.a === a),
-    ) ?? a);
-    const portraits = new Map(), beats = new Map();
+    const actors=finish?.actors ?? this.poseActors;
+    if (!finish?.actors) {
+      actors.length=w.f.length;
+      for(const a of w.f) actors[a.slot]=this.motion[a.slot]?.sample(a,alpha,w.events.some(e=>e.type==="warp" && e.a===a)) ?? a;
+    }
+    const portraits=this.portraits, beats=this.beats;
+    portraits.clear(); beats.clear();
     if (!finish && this.actionCameraEnabled && !this.reducedMotion.matches) {
       for (const seat of seats) {
         const actor = actors[watching[seat] ?? seat];
@@ -864,6 +928,7 @@ export class View extends ArenaTerrain {
       if(icePilot) cur.body.scale.y=1;
       const beat = finish?.victory && i === seats[0] ? {kind:"victory",light:1,age:finish.ticks}
         : beats.get(i);
+      cur.paralyzedUntil=base.paralyzedUntil;
       const prone = poseFighter(cur, a, beams, beat);
       const submerged=icePilot ? frostSprintDepth(a) : 0;
       if(icePilot) {
@@ -956,7 +1021,7 @@ export class View extends ArenaTerrain {
       if (cur.glowAwake && rim.w<.65)rim.set(cur.auraDye.r,cur.auraDye.g,cur.auraDye.b,.94);
       const armor=base.impact.kind==="armor" && hitAge>=0 && hitAge<10;
       if(armor)rim.set(1.9,.92,.035,1-hitAge/14);
-      else if (a.flash && hitAge<3 && hitAge>=0)rim.set(2.1,1.64,.86,1);
+      else if (a.flash && hitAge<3 && hitAge>=0)rim.set(2.25,2.08,1.92,1);
       const glint = a.flash
         ? Math.max(0, 1 - (frame - base.impact.frame) / (armor ? 9 : 3.1))
         : 0;
@@ -987,10 +1052,11 @@ export class View extends ArenaTerrain {
         this.fx.push(burst, {mesh:fire, life:.19, duration:.19, fixedScale:true});
       }
     }
-    const visible = new Set();
+    const visible=this.visibleWeapons;
+    visible.clear();
     const weapons = w.weapons;
     for (const s of weapons) {
-      if (s.type === "pending" || s.type === "starScore" || s.type === "mirrorReturn") continue;
+      if (s.type === "pending" || s.type === "starScore") continue;
       const bolt = finish?.bolts?.get(s);
       if (bolt?.expired) continue;
       visible.add(s);
@@ -1034,7 +1100,12 @@ export class View extends ArenaTerrain {
         this.tracerBatch=new T.InstancedMesh(geometry,material,capacity);this.tracerBatch.frustumCulled=false;this.scene.add(this.tracerBatch);
       }
       const batch=this.tracerBatch,fade=batch.geometry.attributes.fade;
-      this.tracers=this.tracers.filter(s=>(s.life-=dt)>0);batch.count=this.tracers.length;batch.visible=batch.count>0;
+      let active=0;
+      for(const tracer of this.tracers) {
+        if((tracer.life-=dt)>0) this.tracers[active++]=tracer;
+        else this.freeTracers.push(tracer);
+      }
+      this.tracers.length=active;batch.count=active;batch.visible=active>0;
       this.tracers.forEach((s,i)=>{batch.setMatrixAt(i,s.matrix);batch.setColorAt(i,s.color);fade.setX(i,s.life/.22);});
       batch.instanceMatrix.needsUpdate=true;if(batch.instanceColor)batch.instanceColor.needsUpdate=true;fade.needsUpdate=true;
     }
@@ -1060,12 +1131,19 @@ export class View extends ArenaTerrain {
       this.reducedShadow=reducedShadow;
       sizeDistrictShadow(this);
     }
+    const cadence=reducedShadow ? 3 : duel && (this.quality<1 || this.frameBudget.level>0) ? 2 : 1;
     const old=this.lastSplitShadow;
-    const updateShadow=!reducedShadow || !old || !this.sun.shadow.map || w.frame<old.frame || w.frame-old.frame>=3 ||
-      actors.some((a,i)=>!old.poses[i] || a.pos.distanceToSquared(old.poses[i])>.0225 || a.form!==old.forms[i] || a.dead!==old.dead[i]);
-    if(reducedShadow && updateShadow){
-      this.lastSplitShadow={frame:w.frame,poses:actors.map(a=>a.pos.clone()),forms:actors.map(a=>a.form),dead:actors.map(a=>a.dead)};
-    }else if(!reducedShadow)this.lastSplitShadow=null;
+    const shadowClock=reducedShadow ? w.frame : this.poseSerial;
+    const updateShadow=cadence===1 || !old || !this.sun.shadow.map || this.sun.shadow.needsUpdate ||
+      w.frame<old.frame || shadowClock-old.sample>=cadence || actors.some((a,i)=>!old.poses[i] ||
+        a.pos.distanceToSquared(old.poses[i])>(reducedShadow ? .0225 : 4) || a.form!==old.forms[i] || a.dead!==old.dead[i]);
+    if (cadence>1 && updateShadow) {
+      const state=this.lastSplitShadow ??= {poses:[],forms:[],dead:[]};
+      state.frame=w.frame; state.sample=shadowClock;
+      actors.forEach((a,i)=>{
+        (state.poses[i] ??= v()).copy(a.pos); state.forms[i]=a.form; state.dead[i]=a.dead;
+      });
+    } else if (cadence===1) this.lastSplitShadow=null;
     this.inPoseRender = split;
     const targets = seats.map((seat, index) => {
       const col = index % cols, row = Math.floor(index / cols);
@@ -1173,7 +1251,12 @@ export class View extends ArenaTerrain {
     if (this.sortieAt!==undefined && frame-this.sortieAt<82 && !this.reducedMotion.matches) {
       const intro=1-T.MathUtils.smoothstep(frame-this.sortieAt,0,82);goal.addScaledVector(q,-1.7*intro);goal.y+=.74*intro;
     }
-    clipCameraEye(goal, focus, clip);
+    const lastAnchor = state.chaseAnchor ??= focus.clone();
+    chaseTravel.subVectors(focus,lastAnchor).setY(0);
+    chaseTravel.multiplyScalar(snap || dt<=0 ? 0 : .18/dt).clampLength(0,3);
+    lastAnchor.copy(focus);
+    placeChaseEye(goal, focus, snap ? null : camera.position, locked ? target : null, clip,chaseTravel);
+    clearChaseGoal.copy(goal);
     const k = snap ? 1 : 1 - Math.exp(-dt * 10);
     if (locked && !snap) {
       // Orbit from the previous tracking point. An optical correction at the
@@ -1191,7 +1274,7 @@ export class View extends ArenaTerrain {
     } else {
       camera.position.lerp(goal, k);
     }
-    clipCameraEye(camera.position, focus, clip);
+    slideChaseEye(camera.position,focus,clearChaseGoal,clip);
     if (locked) {
       look.copy(target);
       aimLock(camera,chest,look,focus,clip,redLock);

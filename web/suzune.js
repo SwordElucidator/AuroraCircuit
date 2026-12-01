@@ -44,7 +44,7 @@ export function suzuneDefinition() {
         homing_turn_rate_rad_per_sec:0,dispirited_ticks:144,is_ashidome:true,visual_color:mint,
         note:"蓄满后扫出三枚扇形音符。命中的对手泄气 2.4 秒，造成的伤害降低 25%。"}),
       sub_shot:song("sub_shot",[9,5,24],70,18,{variant:"pickDuet",projectile_visual_style:"cafe_note",
-        projectile_speed_mps:46,projectile_radius_m:.46,projectile_range_m:23,red_lock_range_m:38,
+        projectile_speed_mps:42,homing_turn_rate_rad_per_sec:0,projectile_radius_m:.46,projectile_range_m:23,red_lock_range_m:38,
         deploy_range_m:32,flank_offset_m:6,deploy_ticks:16,answer_delay_ticks:10,
         distracted_ticks:108,visual_color:mint,ammo_max:2,ammo_recover_ticks:300,cooldown_ticks:105,
         note:"放出两枚猫耳拨片，绕到目标两侧，相隔十帧交叉拨弦。侧弹命中使敌人走神，可接电网封住落点。"}),

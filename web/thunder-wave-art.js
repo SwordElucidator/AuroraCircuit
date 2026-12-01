@@ -249,8 +249,8 @@ export function thunderBurst(e) {
   const mesh=new T.Mesh(burstGrains,material({offTime:clock(),lifetime:{value:launch?13:20},
     force:{value:impact?1.52:launch?.85:1.14},salt:{value:(e.frame%61)*.063}},burstVertex,grainFragment));
   mesh.frustumCulled=false;
-  mesh.position.copy(e.pos);
-  if(impact)mesh.position.y+=1;
+  mesh.position.copy(e.contactPoint ?? e.pos);
+  if(impact && !e.contactPoint) mesh.position.y+=1;
   const dir=e.direction || e.a.face;
   mesh.rotation.y=Math.atan2(dir.x,dir.z);
   return {mesh,releasedAt:e.frame};

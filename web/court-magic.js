@@ -2,7 +2,8 @@ import { DoubleSide, Group, Mesh, PlaneGeometry, ShaderMaterial, Vector3 } from 
 import {aegisFaces,bypassAegis} from "./sylvie.js";
 import { yellowLock } from "./combat.js";
 import { keepInsideArena } from "./arena-collision.js";
-import { waveOffset } from "./bolt-shape.js";
+
+import {projectileClearance,wardEntry} from "./projectile-contact.js";
 import { shieldFaces, shieldImpact } from "./shield.js";
 
 const up=new Vector3(0,1,0);
@@ -20,7 +21,7 @@ export function wardRiposteReady(a) {
   return a.move?.variant==="courtWard" && a.moveSpent && age>=0 && age<14;
 }
 function wardFlash(w,a,point,source) {
-  if (a.mobility === "shield") { shieldImpact(w,a); return; }
+  if (a.mobility === "shield") { shieldImpact(w,a,point); return; }
   const firstMirror=a.move.variant==="courtWard" && a.wardPulseAt===-Infinity;
   if (a.move.variant==="courtWard") {
     a.wardLocalAt=a.time;
@@ -29,8 +30,11 @@ function wardFlash(w,a,point,source) {
       const pos=wardCenter(a), dir=eye(source).sub(pos);
       if (dir.lengthSq()<.0001) dir.copy(a.face);
       const m={...a.move, variant:"mirrorReturn", damage:105, down_value:35,
+        startup_ticks:16,aim_commit_tick:1,homing_turn_rate_rad_per_sec:0,homing_pitch_rate_rad_per_sec:0,
         projectile_range_m:60, hitstun_ticks_override:18};
-      w.weapons.push({type:"mirrorReturn",a,b:source,m,pos,dir:dir.normalize(),radius:.40,age:0});
+      dir.normalize();
+      const radius=.40,length=projectileClearance(w.terrain,pos,dir,m.projectile_range_m,radius);
+      w.weapons.push({type:"mirrorReturn",a,b:source,m,pos,dir,radius,length,age:0});
     }
   }
   if(w.frame-(a.wardFlashAt??-100)<5) return;
@@ -45,7 +49,7 @@ function wardFlash(w,a,point,source) {
     const offset=point ? point.clone().sub(wardCenter(a)) : new Vector3();
     a.wardRipple=[(offset.x*a.face.z-offset.z*a.face.x)/wardRadius,offset.y/wardRadius];
   }
-  w.emit("wardImpact",a,{pos:wardCenter(a),move:a.move,color:a.move.visual_color,firstMirror});
+  w.emit("wardImpact",a,{pos:point?.clone() ?? wardCenter(a),move:a.move,color:a.move.visual_color,firstMirror});
 }
 export function wardIntersection(a,from,dir,limit,radius=0) {
   if(!wardOpen(a) || (a.move?.variant==="phantomBash" && !aegisFaces(a,dir))) return null;
@@ -72,34 +76,36 @@ export function wardBeamDistance(w,s,length,radius) {
   impactWard(w,shield,s.pos.clone().addScaledVector(s.dir,shield.distance),s.a);
   return shield.distance;
 }
-function firstWard(w,s,start,length,radius) {
+const wardTouch=new Vector3();
+function firstWard(w,s,start,length,radius,solid=false) {
   let nearest=null;
   for(const defender of w.enemies(s.a)) {
     if (defender.mepeTicks && defender.hp && !defender.dead && !s.m?.piercesGuard && !s.m?.blast_ticks && s.m?.shockwave_at!=="impact") {
       const escort=defender.rushClones?.find(c=>c.role==="spin" && c.move && c.frame>=c.move.startup_ticks);
       if (escort && shieldFaces(escort,s.dir)) {
-        const lane=s.waveOrigin ? start.clone().add(waveOffset(s,start,wardCenter(escort))) : start;
-        const distance=discIntersection(escort,lane,s.dir,length,radius+escort.move.shield_radius_m);
-        if (distance!==null && (!nearest || distance<nearest.distance)) nearest={defender,distance,escort};
+        const r=escort.move.shield_radius_m;
+        const distance=solid ? wardEntry(start,s.dir,s,wardCenter(escort),escort.face,r,length,wardTouch) : discIntersection(escort,start,s.dir,length,radius+r);
+        if(distance!==null && distance<=length && (!nearest || distance<nearest.distance)) nearest={defender,distance,escort,point:solid && wardTouch.clone()};
       }
     }
     if (defender.move?.variant==="phantomBash" && bypassAegis(s.m)) continue;
     if ((s.m?.piercesGuard && !defender.awake) || (defender.move?.variant==="saberSpin" && (s.m?.blast_ticks || s.m?.shockwave_at==="impact"))) continue;
-    const lane = s.waveOrigin && wardOpen(defender)
-      ? start.clone().add(waveOffset(s,start,wardCenter(defender))) : start;
-    const distance=wardIntersection(defender,lane,s.dir,length,radius);
-    if(distance!==null && (!nearest || distance<nearest.distance))
-      nearest={defender,distance};
+    if(!wardOpen(defender) || (defender.move?.variant==="phantomBash" && !aegisFaces(defender,s.dir)) ||
+       ((defender.mobility==="shield" || defender.move?.variant==="saberSpin") && !shieldFaces(defender,s.dir))) continue;
+    const r=defender.mobility==="shield" ? 1.1 : defender.move.shield_radius_m ?? wardRadius;
+    const distance=solid ? wardEntry(start,s.dir,s,wardCenter(defender),defender.face,r,length,wardTouch) : discIntersection(defender,start,s.dir,length,radius+r);
+    if(distance!==null && distance<=length && (!nearest || distance<nearest.distance))
+      nearest={defender,distance,point:solid && wardTouch.clone()};
   }
   return nearest;
 }
 export function wardBolt(w,s,start,length) {
-  const ward=firstWard(w,s,start,length,s.radius);
+  const ward=firstWard(w,s,start,length,s.radius,true);
   if(!ward) return false;
   const {defender,distance}=ward;
   s.pos.copy(start).addScaledVector(s.dir,distance);
   if (ward.escort || defender.mobility === "shield" || defender.move.variant==="phantomBash" || defender.move.variant==="crescentGuard" || defender.move.variant==="saberSpin") {
-    impactWard(w,ward,s.pos);
+    impactWard(w,ward,ward.point);
     s.absorbed=true;
     return true;
   }
@@ -109,7 +115,7 @@ export function wardBolt(w,s,start,length) {
   s.b=s.a; s.a=defender;
   s.targetEpoch=s.b.trackEpoch; s.locked=false; s.hit=false; s.returning=false;
   if(s.m.boomerang_return_ticks) s.m={...s.m,boomerang_return_ticks:0};
-  wardFlash(w,defender,s.pos);
+  wardFlash(w,defender,ward.point);
   return true;
 }
 export function wardBlocksHit(w,a,b,delivery,incoming,move) {

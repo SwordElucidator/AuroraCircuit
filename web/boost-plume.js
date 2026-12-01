@@ -58,8 +58,8 @@ export function placePlumes(cur, a) {
     m.move_id==="charge_shot" || m.variant==="roseForm");
   const exhaust=burn ? Math.min(1,(a.frame+1)/m.startup_ticks)*
     Math.max(0,1-Math.max(0,a.frame-m.startup_ticks-m.active_ticks)/8) : 0;
-  const power = Math.max(a.thrust,exhaust*(m?.variant==="meteorKick" ? 1 : .65),mecha && a.awake ? .27 : 0);
-  const boost = !a.cloak && (a.mobility === "bd" || a.mobility === "coast") ? power : 0;
+  const power = Math.max(a.hot ? 0 : a.thrust,exhaust*(m?.variant==="meteorKick" ? 1 : .65),mecha && a.awake ? .27 : 0);
+  const boost = !a.hot && !a.cloak && (a.mobility === "bd" || a.mobility === "coast") ? power : 0;
   cur.root.getWorldQuaternion(local).invert();
   trail
     .set(-a.vel.x, -Math.max(3, a.vel.y + 2.6), -a.vel.z)

@@ -833,5 +833,18 @@ export function sequenceAt(score, m, frame, phase, airborne, rig, travelSide = 1
     stroke.ribBank -= side*.09*load;
     stroke.depth += .034*load;
   }
+  // Hold the readable silhouette up to release, then hand it back to the swing.
+  if (rig==="chloe" && !m.ultimateName && (m.variant==="horizon" || m.variant==="horizonVertical")) {
+    const set = smooth(frame/4)*(1-smooth(age/5));
+    if (m.variant==="horizonVertical") {
+      stroke.pitch -= .28*set;
+      stroke.ribPitch += .21*set;
+    } else {
+      const side=m.reverseSweep ? -1 : 1;
+      stroke.hipYaw += side*.37*set;
+      stroke.chestYaw += side*.46*set;
+      stroke.bank -= side*.12*set;
+    }
+  }
   return stroke;
 }

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { Match, prepare, v, lockRange, CHARGE_TICKS } from "../web/combat.js";
+import { Match, prepare, v, lockRange, CHARGE_TICKS, WAKE_GUARD_FRAMES } from "../web/combat.js";
 import { dispatch, advanceWeapons } from "../web/weapons.js";
 import { Cpu } from "../web/ai.js";
 import { ArenaTerrain } from "../web/arena-terrain.js";
@@ -103,7 +103,7 @@ test("timeout compares cost then HP then draw; mirror matches track player slots
     assert.equal(w.result, result);
   }
 });
-test("damage correction, knockdown, getup and twelve protected wake frames", () => {
+test("damage correction, knockdown, getup and seventy-two protected wake frames", () => {
   const w = match(),
     [a, b] = w.f;
   const m = {
@@ -122,10 +122,9 @@ test("damage correction, knockdown, getup and twelve protected wake frames", () 
   assert.equal(w.events.at(-1).comboHits,3);
   assert.equal(w.hit(a, b, m), false);
   run(w, b.stop + 102);
-  assert.equal(b.wake, 12);
+  assert.equal(b.wake, WAKE_GUARD_FRAMES);
   assert.equal(w.hit(a, b, m), false);
-  assert.equal(b.begin("main_shot"), false);
-  run(w, 11);
+  run(w, WAKE_GUARD_FRAMES-1);
   assert.equal(b.wake, 1);
   assert.equal(w.hit(a, b, m), false);
   run(w, 1);
@@ -941,11 +940,12 @@ test("a fresh charge can start on the floor, survive wake protection, and pay on
     assert.equal(a.charge, CHARGE_TICKS);
     run(w, 1); // Releasing on the floor discards the shot without buffering it.
     assert.equal(a.queue.size, 0);
-    while (a.down || a.wake) { run(w, 1, hold); assert.equal(a.move, null); }
-    assert.ok(a.charge > 20);
+    while (a.down) { run(w, 1, hold); assert.equal(a.move, null); }
+    assert.ok(a.charge > 0 && a.wake === WAKE_GUARD_FRAMES);
     run(w, CHARGE_TICKS - a.charge, hold);
     run(w, 1);
     assert.equal(a.move.move_id, "charge_shot");
+    assert.equal(a.wake,0);
     assert.equal(a.ammo.charge_shot.cd, 0);
     assert.equal(a.kit.charge_shot.ammo_max, 0);
     do { run(w, 1, hold); } while (a.move || a.charge < CHARGE_TICKS);
@@ -961,14 +961,14 @@ test("yellow lock blocks fresh guidance, lunges and damage on every protected fr
     b.pos.copy(a.pos).add(v(3, 0, 0));
     b.down = 1;
     w.tick();
-    assert.equal(b.wake, 12);
+    assert.equal(b.wake, WAKE_GUARD_FRAMES);
     a.begin("special_melee");
     a.frame = a.move.startup_ticks - 1;
     w.tick();
-    assert.equal(b.wake, 11);
+    assert.equal(b.wake, WAKE_GUARD_FRAMES-1);
     assert.ok(!w.events.some((e) => e.type === "warp"));
     a.move = null;
-    for (let i = 11; i > 0; i--) {
+    for (let i = b.wake; i > 0; i--) {
       dispatch(w, a, b, a.kit.main_shot);
       assert.equal(w.weapons.at(-1).locked, false);
       w.weapons = [];

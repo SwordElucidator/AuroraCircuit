@@ -4,6 +4,8 @@ import { geometryLedger } from "./render-ledger.js";
 // framebuffer flags, programs and first-use costs. AB/BA compares equal ticks.
 import { View } from "../web/view.js";
 import { Match, prepare } from "../web/combat.js";
+import {loadOfficialPackages,mountPackages} from "../web/fighter-packages.js";
+import {stagesIn} from "../web/stage-packages.js";
 import { advanceReplay, renderScenarios, stageReplay } from "./render-scenarios.js";
 
 const nextFrame = () => new Promise(requestAnimationFrame);
@@ -98,7 +100,15 @@ export async function benchmarkRendering(options={}) {
   const {stage="polar_dock",ids=["yura","suzune"],seats=[0,1],quality=1,stress=false}=
     {...renderScenarios[scenario],...options};
   if (!Number.isInteger(samples)||samples<1) throw Error("Expected a positive sample count");
-  const data=prepare(await fetch("/assets/game-data.json").then(r=>r.json()));
+  const read=path=>fetch(path).then(r=>r.json());
+  const raw=await read("/assets/game-data.json");
+  let data;
+  if (renderScenarios[scenario]?.cpuDuel) {
+    const packages=await loadOfficialPackages(read);
+    mountPackages(packages);
+    data=prepare({defaults:raw.defaults,stages:stagesIn(packages),
+      roster:Object.fromEntries(packages.flatMap(p=>p.entries.map(e=>[e.id,e.definition])))},{legacyRoster:false});
+  } else data=prepare(raw);
   const classes=await Promise.all([...(baseline?[baseline]:[]),candidate].map(async url=>url?(await import(url)).View:View));
   const runs=[], audits=[];
   try {
@@ -184,6 +194,7 @@ export async function benchmarkRendering(options={}) {
       const capture=frame>=warmup && [0,Math.floor(samples/2),Math.floor(samples/2)+1,samples-1].includes(frame-warmup);
       for (const run of ((frame+Number(!!options.reverseInit))%2?[...runs].reverse():runs)) {
         const stamp=await nextFrame();
+        const interval=run.previousStamp===undefined ? 1/60 : (stamp-run.previousStamp)/1000;
         if(frame>=warmup && run.previousStamp!==undefined)(run.frameTimes??=[]).push(stamp-run.previousStamp);
         run.previousStamp=stamp;
         const {gl,timer,view,renderer,world}=run;
@@ -194,20 +205,23 @@ export async function benchmarkRendering(options={}) {
         const q=run.measuringPass && !options.passTimer?gl.createQuery():null;
         if(q){run.queries.push(q);gl.beginQuery(timer.TIME_ELAPSED_EXT,q);}
         const t=performance.now();
-        const firstUse=options.trackFirstUse && ({0:"opening volley",2:"Iron Angel transform",6:"rose blast"})[frame];
+        let firstUse=options.trackFirstUse && !run.cpuPilot && ({0:"opening volley",2:"Iron Angel transform",6:"rose blast"})[frame];
         if(frame===warmup && run.storageCapture)run.storage=run.storageCapture(view.scene);
         if(frame===warmup && run.pose)run.pose.updates=run.pose.uploads=0;
-        const prior=firstUse && renderer.info.programs.length;
+        const prior=renderer.info.programs.length, priorShader=run.shaderCpuMs;
         try {
-          advanceReplay(run,frame,stress);
+          const probe=advanceReplay(run,frame,stress);
+          if (options.trackFirstUse && probe) firstUse=probe;
           const poseStart=performance.now();
           if(firstUse==="Iron Angel transform" && world.f[0].def.character_id==="mecha_s")world.f[0].transform(true);
-          view.draw(world,1/60,seats);
+          if(run.cpuPilot) view.draw(world,1/60,seats,1,undefined,null,interval);
+          else view.draw(world,1/60,seats);
           if(run.measuringPass && options.cpuBreakdown){run.simulation.push(poseStart-t);run.submission.push(performance.now()-poseStart);}
           if(firstUse){
             for(const program of renderer.info.programs)gl.getProgramParameter(program.program,gl.LINK_STATUS);
             gl.finish();
-            run.firstUses.push({action:firstUse,elapsedMs:performance.now()-t,newPrograms:renderer.info.programs.length-prior,form:!!world.f[0].form});
+            run.firstUses.push({action:firstUse,elapsedMs:performance.now()-t,newPrograms:renderer.info.programs.length-prior,
+              shaderDriverMs:run.shaderCpuMs-priorShader,form:!!world.f[0].form});
           }
         }
         finally {if(q)gl.endQuery(timer.TIME_ELAPSED_EXT);}

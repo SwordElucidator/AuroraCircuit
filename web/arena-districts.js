@@ -1,3 +1,4 @@
+import { crossingPosts } from "./arena-structures.js";
 import { setWaterSky, waterSkyShader } from "./water-reflection.js";
 import * as T from "three";
 
@@ -101,10 +102,15 @@ export function serviceSkin(wind) {
 
 export function districtCover(k, id, entry, index) {
   const {put,box}=k, [x,z,w,d,h,kind]=entry, wind=id==="cloud_harvest";
+  if (!wind && index<2) {
+    const Z=z+Math.sign(-z)*(d/2+.12);
+    k.box("#334a58",x,h-.25,Z,1.55,.34,.34);
+    k.put("lamp","#ffd285",x,h-.3,Z+Math.sign(-z)*.14,1.32,.18,.18);
+  }
   if (kind === "garden") {
     // The planted windbreak sits on a solid plinth. Only soft groundcover rises above it.
-    put("casing","#a59e89",x,h*.45,z,w,h*.9,d);
-    put("casing","#93a66e",x,h*.93,z,w*.995,h*.14,d*.995);
+    put("box","#a59e89",x,h*.45,z,w,h*.9,d);
+    put("box","#93a66e",x,h*.93,z,w,h*.14,d);
     for (let i=0;i<38;i++) {
       const X=x+Math.sin(i*51.63+1)*w*.41, Z=z+Math.sin(i*17.27)*d*.40;
       const scale=.16+.16*(.5+.5*Math.cos(i*3.8));
@@ -118,7 +124,7 @@ export function districtCover(k, id, entry, index) {
     : ["#b66647","#658595","#578987","#ad845b"][Math.floor(index/2)%4];
   const frame=wind?"#506a6b":"#34475a", trim=wind?"#df9e4e":"#dbac69";
   const sole=Math.min(h*.19,.32),cap=Math.min(.14,h*.15);
-  put("casing",frame,x,sole/2,z,w,sole,d);
+  put("box",frame,x,sole/2,z,w,sole,d);
   put(terrace ? "box" : "panel",tint,x,(sole+h-cap)/2,z,w,h-cap-sole,d);
   if(terrace) {
     for(const edge of [-1,1]) {
@@ -127,7 +133,7 @@ export function districtCover(k, id, entry, index) {
         box(frame,x+i*w*.185,h*.41,z+edge*d*.5,.24,h*.64,.12);
     }
   }
-  put("casing",wind?"#c4cfc1":"#83959e",x,h-cap/2,z,w+.024,cap,d+.024);
+  put("box",wind?"#c4cfc1":"#83959e",x,h-cap/2,z,w+.024,cap,d+.024);
   for(const side of [-1,1]){
     for(const end of [-1,1]) {
       box(frame,x+side*(w/2-.11),h*.49,z+end*(d/2-.1),.25,h*.97,.24);
@@ -301,7 +307,7 @@ function shipHull() {
   const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.setAttribute("color",new T.Float32BufferAttribute(cs,3));g.computeVertexNormals();return g;
 }
 
-function polarHarbor(view,k,r,cover) {
+function polarHarbor(view,k,r,stage) {
   k.geos.hull=shipHull();
   // A working quay on one shore, a moored freighter on the other.
   const ship=localFrame(k,r+30,7,Math.PI*.54);
@@ -349,10 +355,11 @@ function polarHarbor(view,k,r,cover) {
       f.piece("lamp",i%3===0?"#c2deea":"#efbd81",i*2.75,5.45,6.14,1.79,1.42,.12);
     }
   }
-  for(const [x,z,,d,h] of cover.slice(0,2)){
+  const breakable=new Map(stage.breakableCover);
+  for(const [index,row] of stage.cover.slice(0,2).entries()){
+    if (breakable.has(index)) continue;
+    const [x,z,,d,h]=row;
     const Z=z+Math.sign(-z)*(d/2+.12);
-    k.box("#334a58",x,h-.25,Z,1.55,.34,.34);
-    k.put("lamp","#ffd285",x,h-.3,Z+Math.sign(-z)*.14,1.32,.18,.18);
     const lamp=new T.PointLight(0xffc380,52,12,2);
     lamp.position.set(x,h-.48,Z+Math.sign(-z)*.95);view.environment.add(lamp);
   }
@@ -360,44 +367,46 @@ function polarHarbor(view,k,r,cover) {
 
 export function buildDistrict(view,k,id,s) {
   const wind=id==="cloud_harvest";
-  k.bridge(()=>{for(const layout of s.crossings)crossing(k,layout,wind);});
+  k.bridge(()=>{for(const layout of s.crossings)districtCrossing(k,layout,wind);});
   if(wind) windFarm(view,k,s.radius);
   else {
-    polarHarbor(view,k,s.radius,s.cover);
+    polarHarbor(view,k,s.radius,s);
     harborWater(view,s.radius);
   }
 }
 
-function crossing(k,layout,wind) {
+export function districtCrossing(k,layout,wind) {
   const [x,z,w,d,clearance,thick]=layout;
   const ink=wind?"#435f68":"#3c5062",accent=wind?"#daae63":"#cf8c51";
   const top=clearance+thick;
-  k.box(ink,x,clearance+thick*.35,z,w,thick*.70,d);
-  k.put("casing",wind?"#becfce":"#a7adb0",x,top-thick*.15,z,w,thick*.30,d);
-  for(const a of [-1,1]) for(const b of [-1,1]){
-    const X=x+a*(w*.5-.48),Z=z+b*(d*.5-.48);
-    const width=wind?.58:.72;
-    k.box(ink,X,clearance*.5,Z,width,clearance,width);
-    k.box(accent,X,.63,Z,width+.02,.41,width+.02);
-    k.box("#b8b9ac",X,clearance-.27,Z,width+.04,.48,width+.04);
+  for(const [X,Z,width] of crossingPosts(wind?"cloud_harvest":"polar_dock",layout)){
+    k.solid(X,Z,width,width,0,clearance,()=>{
+      k.box(ink,X,clearance*.5,Z,width,clearance,width);
+      k.box(accent,X,.63,Z,width+.02,.41,width+.02);
+      k.box("#b8b9ac",X,clearance-.27,Z,width+.04,.48,width+.04);
+    });
   }
-  if(wind) {
-    for(const side of [-1,1])
-      k.box(accent,x,clearance+.38,z+side*(d*.5+.015),w*.98,.13,.07);
-    for(let j=-2;j<=2;j++){
-      const X=x+j*w*.182;
-      k.put("solar","#ffffff",X,top+.025,z,w*.168,.05,d*.79);
+  k.solid(...layout,()=>{
+    k.box(ink,x,clearance+thick*.35,z,w,thick*.70,d);
+    k.put("box",wind?"#becfce":"#a7adb0",x,top-thick*.15,z,w,thick*.30,d);
+    if(wind) {
       for(const side of [-1,1])
-        k.put("lamp","#e1f0ce",X,clearance-.01,z+side*d*.39,.85,.04,.13);
+        k.box(accent,x,clearance+.38,z+side*(d*.5+.015),w*.98,.13,.07);
+      for(let j=-2;j<=2;j++){
+        const X=x+j*w*.182;
+        k.put("solar","#ffffff",X,top+.025,z,w*.168,.05,d*.79);
+        for(const side of [-1,1])
+          k.put("lamp","#e1f0ce",X,clearance-.01,z+side*d*.39,.85,.04,.13);
+      }
+    } else {
+      for(const side of [-1,1]){
+        k.box(accent,x+side*(w*.5+.02),clearance+.42,z,.12,.68,d);
+        for(let j=-3;j<=3;j++)
+          k.box(ink,x+side*(w*.5+.09),clearance+.41,z+j*d*.135,.09,.52,.31);
+      }
+      for(let j=-3;j<=3;j++)k.box("#677d85",x,top+.015,z+j*d*.14,w*.91,.03,.12);
     }
-  } else {
-    for(const side of [-1,1]){
-      k.box(accent,x+side*(w*.5+.02),clearance+.42,z,.12,.68,d);
-      for(let j=-3;j<=3;j++)
-        k.box(ink,x+side*(w*.5+.09),clearance+.41,z+j*d*.135,.09,.52,.31);
-    }
-    for(let j=-3;j<=3;j++)k.box("#677d85",x,top+.015,z+j*d*.14,w*.91,.03,.12);
-  }
+  });
 }
 
 export function collectorSkin() {

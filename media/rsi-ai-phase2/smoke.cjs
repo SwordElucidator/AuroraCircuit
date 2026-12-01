@@ -1,4 +1,5 @@
 // With npm start running, exercise both release formats via the normal menus.
+const openGameHome = require("../../scripts/ui/open-game-home.cjs");
 const {chromium}=require("playwright");
 const {pathToFileURL}=require("node:url");
 const path=require("node:path");
@@ -10,7 +11,7 @@ const path=require("node:path");
       const page=await browser.newPage({viewport:{width:960,height:540}}),errors=[];
       try{
         page.on("pageerror",e=>errors.push(e.message));
-        await page.goto(url,{timeout:120000});
+        await openGameHome(page, url,{timeout:120000});
         const chosen=team?["单人 2v2","Melody","Poppet","Rin","Vela"]:["单人 1v1","Melody","Rin"];
         for(const label of ["单人对战",...chosen,"噩梦","白帆海洋实习场"]){
           await page.locator("#page button.row").filter({has:page.locator("strong",{hasText:new RegExp("^"+label+"$")})}).first().click({timeout:30000});

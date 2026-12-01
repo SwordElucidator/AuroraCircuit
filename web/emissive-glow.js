@@ -1,3 +1,4 @@
+import {registerCoverSlot} from "./cover-art.js";
 // The native multisampled colour buffer stays bound for the main view. Only emitters
 // and cheap opaque depth proxies visit the single-sample, byte-sized bloom pyramid.
 import * as T from "three";
@@ -146,15 +147,17 @@ export function installEmissiveGlow(view) {
   view.environment.traverse(batch=>{
     if(!batch.isInstancedMesh)return;
     for(let i=0;i<batch.count;i++){
+      const coverIndex=batch.userData.coverIndices?.get(i);
       batch.getMatrixAt(i,matrix);matrix.decompose(tmp.position,tmp.quaternion,tmp.scale);
       if(batch.userData.shape==="lamp" || (view.districtId==="prism_relay" && batch.userData.shape==="facet")){
         batch.getColorAt(i,tint);
-        lamps.push({at:tmp.position.clone(),radius:Math.min(1.4,Math.max(.22,tmp.scale.length()*.20)),tint:tint.clone()});
-      }else if(["box","facade","casing","panel"].includes(batch.userData.shape) && Math.min(tmp.scale.x,tmp.scale.y,tmp.scale.z)>1.1)occluders.push(matrix.clone());
+        lamps.push({coverIndex,at:tmp.position.clone(),radius:Math.min(1.4,Math.max(.22,tmp.scale.length()*.20)),tint:tint.clone()});
+      }else if(coverIndex===undefined && ["box","facade","casing","panel"].includes(batch.userData.shape) && Math.min(tmp.scale.x,tmp.scale.y,tmp.scale.z)>1.1)occluders.push(matrix.clone());
     }
   });
   const blockers=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshBasicMaterial({colorWrite:false}),occluders.length);
   occluders.forEach((m,i)=>blockers.setMatrixAt(i,m));blockers.frustumCulled=false;blockers.renderOrder=-1;emit.add(blockers);
+  view.solids.forEach((box,i)=>registerCoverSlot(view,box.coverIndex,blockers,i));
   const silhouettes=new T.InstancedMesh(new T.SphereGeometry(1,10,8),blockers.material,view.models.length*2);
   silhouettes.frustumCulled=false;silhouettes.renderOrder=-1;emit.add(silhouettes);
   const capacity=lamps.length+256;
@@ -184,6 +187,7 @@ export function installEmissiveGlow(view) {
   for(const l of lamps){
     const fieldLight=view.districtId==="lunar_velodrome" && l.at.y>15;
     dot(l.at,fieldLight?1.55:l.radius*2.2,l.tint,fieldLight?1.55:.80);
+    registerCoverSlot(view,l.coverIndex,dots,count-1);
   }
   if(!dots.instanceColor)dots.setColorAt(0,tint);
   nativeDots.instanceColor=dots.instanceColor;

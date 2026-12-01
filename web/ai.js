@@ -24,7 +24,7 @@ export class Cpu {
   sample(w, a = w.f[1]) {
     const input = this.chooseAction(w, a);
     if (this.tactics) return this.tactics.input(this,w,a,input);
-    if (this.level === 0 || a.dead || a.stun || a.stop || a.down || a.wake || a.spawnGuard ||
+    if (this.level === 0 || a.dead || a.stun || a.stop || a.down || a.spawnGuard ||
         a.land || a.hot || a.mobility.startsWith("shield") || a.mobility.startsWith("step") ||
         input.press?.some(key => ["awaken", "step", "shield"].includes(key))) return input;
     const b = a.opponent, m = a.move;
@@ -75,7 +75,7 @@ export class Cpu {
   }
   chooseAction(w, a) {
     const behaviorId=a.def.behaviorId ?? a.def.character_id;
-    if ((a.stun || a.down) && a.hp > 0 && !a.dead && !a.awake && !a.wake && !a.spawnGuard &&
+    if ((a.stun || a.down) && a.hp > 0 && !a.dead && !a.awake && !a.spawnGuard &&
         a.aw >= a.def.awaken_max && w.frame >= this.next && 1 - a.hp / a.def.hp_max >= threshold[this.level]) {
       this.action = "";
       this.next = w.frame + delay[this.level];
@@ -275,7 +275,7 @@ export class Cpu {
         if (a.boost >= 35) c.held.jump = true;
       }
     }
-    const canShield = this.level >= 2 && !a.move && !a.wake && !a.spawnGuard &&
+    const canShield = this.level >= 2 && !a.move && !a.spawnGuard &&
       !a.cloak && ["free","coast","inertiaJump"].includes(a.mobility);
     const canStep = !a.hot && a.boost >= stepCost(a);
     const canRoll = a.kit.special_melee.variant==="vectorRoll" && a.available("special_melee");
@@ -489,7 +489,7 @@ export class Cpu {
     if (this.charging) {
       if (arcTarget) { c.x=dir.z*.55; c.z=-dir.x*.55; }
       if (a.charge >= CHARGE_TICKS && !a.stun && !a.down && !a.dead && !a.stop &&
-          !a.wake && !a.spawnGuard && !a.land && !a.hot && !a.move && mayAttack(a)) {
+          !a.spawnGuard && !a.land && !a.hot && !a.move && mayAttack(a)) {
         this.charging = false;
         c.held.main_shot = false;
         if (arcTarget) { c.x=-dir.x; c.z=-dir.z; }

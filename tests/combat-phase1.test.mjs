@@ -251,7 +251,8 @@ test("blast interleaves loaded shooting slots but an empty magazine cannot spend
       if(!first){first=i;assert.equal(release.move.move_id,from);}
       else{second=i;assert.equal(release.move.move_id,to);break;}
     }
-    assert.ok(second-first>=18 && second-first<=22);
+    if(to==="sub_shot") assert.equal(second-first,26); // Full 16F sniper tell after the link.
+    else assert.ok(second-first>=18 && second-first<=22);
     assert.equal(a.ammo[to].n,a.kit[to].ammo_max-(from===to?2:1));
   }
   const {a,w,tick}=match("melody");

@@ -13,7 +13,8 @@ const ids = ["caster_a","dual_k","mecha_s","polearm_z"];
 const match = () => new Match(data,ids,data.stages.tidal_lock);
 
 test("solo 2v2 CPUs follow each fighter's own lock, including after a target change", () => {
-  const w = new Match(data, Array(4).fill("dual_k"), data.stages.tidal_lock);
+  // Isolate lock direction from navigation around mid-field screens.
+  const w = new Match(data, Array(4).fill("dual_k"), data.stages.tidal_lock, {});
   const positions = [[-12,0,-6],[12,0,-6],[-12,0,6],[12,0,6]];
   for (const a of w.f) a.pos.fromArray(positions[a.slot]);
   for (const a of w.f.slice(1)) {

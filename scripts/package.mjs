@@ -28,10 +28,9 @@ if (process.env.MATCH_SERVER_ORIGIN) {
     throw new Error("MATCH_SERVER_ORIGIN must be an HTTPS origin, e.g. https://room.acgame.net");
   html = html.replace("</head>", () => '<meta name="match-server-origin" content="' + url.origin + '">\n</head>');
 }
-await cp(
-  new URL("../web/ui.css", import.meta.url),
-  new URL("web/ui.css", dist),
-);
+for (const file of ["web/ui.css", "CHANGELOG.md", "web/announcements.js"]) {
+  await cp(new URL("../" + file, import.meta.url), new URL(file, dist));
+}
 // dist is generated. Clear stale map files when upgrading an existing release.
 await rm(new URL("assets/", dist), { recursive: true, force: true });
 const legacyMapAudio = new Set(Object.values(vocalTracks).map(({track}) =>

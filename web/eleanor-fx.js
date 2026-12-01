@@ -7,7 +7,8 @@ const tau=Math.PI*2;
 // The opaque latitude and meridian rings orbit the opal. A separate inclined
 // gimbal carries the luminous rim so its axis can precess during flight.
 export function astralPearl(model) {
-  model.part(new IcosahedronGeometry(.54,1),opal,crystalGlow);
+  const core=model.part(new IcosahedronGeometry(.54,1),opal,crystalGlow);
+  model.contactVertexCount=core.attributes.position.count;
   model.hoop(.68,.061,0,brass,.90);
   model.hoop(.78,.035,0,gold,-.94).rotateZ(.58);
   for (const side of [-1,1]) {

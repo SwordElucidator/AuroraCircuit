@@ -260,7 +260,7 @@ test("either seat can burst on the hit that fills its meter, escape a combo and 
   }
 });
 
-test("a held early press cannot escape on fill, and a finisher, KO or wake guard cannot burst out", () => {
+test("a held early press cannot escape on fill, and a finisher, KO or spawn guard cannot burst out", () => {
   const w=scene("melody"), [a,b]=w.f;
   a.stun=30; a.aw=99.7;
   w.tick([button]);
@@ -270,7 +270,7 @@ test("a held early press cannot escape on fill, and a finisher, KO or wake guard
   assert.equal(w.burstCutIn,null);
   w.tick(); w.tick([button]);
   assert.ok(w.events.some(e=>e.type==="awaken" && e.escape));
-  for(const state of [{awake:90,stun:10},{hp:0},{dead:30,hp:0},{wake:10},{spawnGuard:10}]) {
+  for(const state of [{awake:90,stun:10},{hp:0},{dead:30,hp:0},{spawnGuard:10}]) {
     const match=scene("melody"); Object.assign(match.f[0],{aw:100},state);
     match.tick([{press:["awaken"]}]);
     assert.equal(match.burstCutIn,null);

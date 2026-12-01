@@ -12,7 +12,7 @@ export function pulseCore(model) {
 }
 
 export function pulseNeedle(model) {
-  model.gem(.20,2.78,0xc2fffa,6,crystalGlow);
+  model.gem(.30,2.78,0xc2fffa,6,crystalGlow);
   for (let i=0;i<4;i++) {
     model.vane([[-1.19,.40,.014,.018],[-.81,.32,.10,.055],
       [-.23,.16,.074,.043],[.70,.075,.011,.012]],i*tau/4,aqua,holoTech);
@@ -80,10 +80,11 @@ export function placeSpectrumSights(cur,a,world,beams) {
   const age=m ? a.frame-m.startup_ticks : 0;
   const target=a.castOpponent;
   sights.visible=!!(world && m && !a.stun && !a.down && !a.dead &&
-    (m.variant==="fullSpectrum" || m.ultimateName) && age<3 &&
+    (m.variant==="fullSpectrum" ? age<0 : m.ultimateName && !m.sniperSight && age<3) &&
     (beams[0]?.focus || (target && a.castEpoch===target.trackEpoch && !a.castYellow && canAimAt(a,target,m))));
   if (!sights.visible) return;
-  const focus=beams[0]?.focus?.point ?? aim.copy(target.pos).setY(target.pos.y+1);
+  const point=m.variant==="fullSpectrum" && a.hadAim ? a.aimPoint : target.pos;
+  const focus=beams[0]?.focus?.point ?? aim.copy(point).setY(point.y+1);
   const positions=sights.geometry.attributes.position;
   const reticle=sights.children[0];
   for (let i=0;i<spectrumPorts.length;i++) {
@@ -103,7 +104,7 @@ export function placeSpectrumSights(cur,a,world,beams) {
     }
   }
   positions.needsUpdate=true;
-  sights.material.opacity=(.41+.45*Math.min(1,a.frame/m.startup_ticks))*(1-Math.max(0,age)/3);
+  sights.material.opacity=(.70+.24*Math.min(1,a.frame/m.startup_ticks))*(1-Math.max(0,age)/3);
   reticle.scale.setScalar(.52+.53*(1-Math.min(1,a.frame/m.startup_ticks)));
   reticle.material.opacity=sights.material.opacity;
 }

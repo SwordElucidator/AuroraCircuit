@@ -5,8 +5,19 @@ import {
   Matrix4, Mesh, MeshBasicMaterial, MeshPhongMaterial, Vector3
 } from "three";
 
+import {chimeraCell,chimeraPitch} from "./chimera-column.js";
+
+const cell={};
 const stone=new MeshPhongMaterial({vertexColors:true,specular:0x756b81,shininess:32});
 stone.userData.reusable=true;
+// Pale quartz faces keep their own light in the Chernobog shadows. The
+// charcoal facets still take their reflections and colour from the stage.
+const quartz=stone.clone();
+quartz.userData.reusable=true;
+quartz.onBeforeCompile=shader=>{
+  shader.fragmentShader=shader.fragmentShader.replace("#include <emissivemap_fragment>",
+    "#include <emissivemap_fragment>\n totalEmissiveRadiance += vColor.rgb * smoothstep(.18,.72,max(vColor.r,vColor.b));");
+};
 const filamentMaterial=new MeshBasicMaterial({color:0xd56560,toneMapped:false});
 filamentMaterial.userData.reusable=true;
 const pigment=new Color(), matrix=new Matrix4(), scale=new Vector3();
@@ -51,8 +62,8 @@ function needleGeometry(length,width,ember=false) {
       width*(r*x+skew),width*(r*y+.11*skew),
       length*(z+(row<3 ? .085*y+.025*x : 0))
     ]));
-  return cutStone(rings,(row,face)=>row===2 && face<3 ? (ember ? 0xffac86 : 0xb8a8bd)
-    : ember && face===1 ? 0x91434f : charcoal[face]);
+  return cutStone(rings,(row,face)=>row===2 && face<3 ? (ember ? 0xffac86 : 0xe5ffff)
+    : !ember && row===4 && face%2===0 ? (face===2 ? 0xdac8e6 : 0x9c95b1) : ember && face===1 ? 0x91434f : charcoal[face]);
 }
 
 function blockGeometry(fan) {
@@ -78,15 +89,16 @@ function geometry(kind) {
   return cache.get(kind);
 }
 
+export const chimeraSolidGeometry=geometry;
 export const chimeraSeed = () => new Mesh(geometry("block"),stone);
 export function addOriginium(group,kind,shot) {
   if(kind!=="originiumSpear"){
-    group.add(new Mesh(geometry(kind),stone));
+    group.add(new Mesh(geometry(kind),quartz));
     return;
   }
-  const reach=shot.m.projectile_range_m/shot.radius;
+  const reach=shot.m.projectile_range_m/(shot.modelScale ?? shot.radius);
   const fan=shot.m.variant==="chimeraFan";
-  const pitch=Math.max(fan ? 1.05 : 1.38,reach/255);
+  const pitch=chimeraPitch(reach,fan);
   const capacity=Math.ceil(reach/pitch)+1;
   const column=new InstancedMesh(geometry(fan ? "fanBlock" : "block"),stone,capacity);
   column.userData.fan=fan;
@@ -118,13 +130,10 @@ export function placeChimeraColumn(column, distance) {
   }
   column.count=Math.min(column.instanceMatrix.count,Math.ceil(distance/pitch));
   for(let i=0;i<column.count;i++){
-    const depth=Math.min(pitch,distance-i*pitch);
-    // Keep the three lanes separate at the palm; the flared bevels mark
-    // their leading edges without a translucent cone obscuring the target.
-    const width=fan ? (.26+.13*Math.sin(i*1.4))*(.55+.45*Math.min(1,i/3)) : i===0 ? 1.28 : 1.42;
-    matrix.makeRotationZ(fan ? .4+.46*Math.sin(i*.77) : .13*Math.sin(i*.78)+.52);
-    matrix.scale(scale.set(width,width,fan ? depth*.68 : depth));
-    matrix.setPosition(0,0,-distance+i*pitch+depth*.5);
+    const {width,angle,depth,z}=chimeraCell(cell,i,distance,pitch,fan);
+    matrix.makeRotationZ(angle);
+    matrix.scale(scale.set(width,width,depth));
+    matrix.setPosition(0,0,z);
     column.setMatrixAt(i,matrix);
   }
   column.instanceMatrix.needsUpdate=true;

@@ -365,7 +365,7 @@ export function campusCover(k,id,entry,index) {
     k.put("lamp","#e39e75",x+side*(w*.5+.014),h*.62,z+d*.33,.035,.095,.43);
   }
   const garden=id==="verdant_vault" && !station && kind!=="screen";
-  k.put(garden?"casing":"roof",garden?"#8da38b":"#ffffff",x,h-lip*.5,z,w+.02,lip,d+.02);
+  k.put(garden?"box":"roof",garden?"#8da38b":"#ffffff",x,h-lip*.5,z,w+.02,lip,d+.02);
   // All hard tops terminate at the collision height. A few leaf tips break the planter silhouette.
   if(id==="verdant_vault" && !station && kind!=="screen") {
     for(let i=0;i<26;i++) {

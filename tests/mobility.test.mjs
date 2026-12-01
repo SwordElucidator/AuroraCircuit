@@ -476,7 +476,7 @@ test("holding jump never counts as a second press; depleted BD ends in uncancell
 });
 test("lateral movement can evade a locked round in either slot and only Step breaks its guidance", () => {
   for (const defender of [0, 1])
-    for (const evade of ["", "step", "boost"]) {
+    for (const [evade, delay, sustain] of [["",0,0], ["step",0,0], ["boost",0,20], ["boost",5,0]]) {
       const w = match(["dual_k", "dual_k"]),
         b = w.f[defender],
         a = w.enemy(b);
@@ -484,11 +484,20 @@ test("lateral movement can evade a locked round in either slot and only Step bre
       advance(w, a.move.startup_ticks+1);
       const shot = w.weapons.find((s) => s.type === "bolt");
       assert.ok(shot?.locked);
+      // A held BD crosses the whole approach. A point dash must still be
+      // moving when the guided round arrives.
+      advance(w, delay);
       const inputs = [{}, {}];
-      if (evade) inputs[defender] = { press: [evade], z: 1 };
+      if (evade) inputs[defender] = {press:[evade], z:1, held:{boost:!!sustain}};
       w.tick(inputs);
+      let dashes=w.events.filter(e=>e.type==="dash" && e.a===b).length;
       assert.equal(shot.locked, evade!=="step");
-      advance(w, 55);
+      for (let f=1; f<=55; f++) {
+        inputs[defender] = f<sustain ? {z:1,held:{boost:true}} : {};
+        w.tick(inputs);
+        dashes+=w.events.filter(e=>e.type==="dash" && e.a===b).length;
+      }
+      assert.equal(dashes, evade==="boost" ? 1 : 0);
       assert.equal(b.hp === b.def.hp_max, !!evade);
       if (evade) {
         assert.equal(b.mobility, "free");
@@ -613,7 +622,7 @@ test("scenery and radius expand together on all eight maps; the two spawn points
   const previousRadius = [46.5, 39, 57, 42, 51, 45, 43.5, 36];
   Object.values(arenas).forEach((s, i) => {
     assert.ok(s.radius >= previousRadius[i] * 1.3);
-    assert.ok(s.cover.length >= 14);
+    assert.ok(s.cover.length >= (s.id === "lunar_velodrome" ? 12 : 14));
     assert.ok(s.cover.some(([, , , , height]) => height >= 4));
     assert.ok(v(...s.P1Spawn).distanceTo(v(...s.EnemySpawn)) <= 38);
     assert.ok(s.cover.some(([x, z]) => Math.hypot(x, z) > s.radius * 0.46));

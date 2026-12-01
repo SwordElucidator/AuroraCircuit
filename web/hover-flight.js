@@ -1,7 +1,7 @@
 // Surface following applies to the carrier. Its fired shots still intersect
 // the first cover surface normally. Asking for support from the previous
 // altitude also keeps the passage under an elevated deck open.
-export function hoverStep(terrain,pos,next,clearance) {
+export function hoverStep(terrain,pos,next,clearance,contact) {
   const delta=next.clone().sub(pos);
   const speed=delta.length();
   if(speed<.00001) return false;
@@ -14,7 +14,7 @@ export function hoverStep(terrain,pos,next,clearance) {
   if(length<.00001) return false;
   delta.divideScalar(length);
   const margin=.06;
-  const clear=terrain.clip?.(pos,delta,length+margin) ?? length+margin;
+  const clear=terrain.clip?.(pos,delta,length+margin,contact) ?? length+margin;
   pos.addScaledVector(delta,Math.max(0,Math.min(length,clear-margin)));
   return clear<length+margin-.001;
 }

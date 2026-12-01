@@ -1,5 +1,6 @@
 // Unmodified release routes exercise asset decoding, the battle and the pause menu.
 // The development route also scrubs an awakening clock and a completed scorecard.
+const openGameHome = require("./ui/open-game-home.cjs");
 const {chromium}=require("playwright");
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
@@ -47,7 +48,7 @@ const whale="DeepSeek · 大肥鱼";
       try{
         const click=async name=>page.getByRole("button",{name}).first().click({timeout:90000});
         const snap=async label=>page.screenshot({path:path.join(output,id+"-"+label+".jpg"),type:"jpeg",quality:94});
-        await page.goto(url,{timeout:180000});
+        await openGameHome(page, url,{timeout:180000});
         await click(/单人对战/);await click(team?/单人 2v2/:/单人 1v1/);
         const pilot=page.getByRole("button",{name:new RegExp(name)}).first();await pilot.focus();
         if(id==="chloe" || id==="eleanor"){

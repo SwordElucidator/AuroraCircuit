@@ -403,6 +403,8 @@ test("flank beams still converge at the marked enemy and retreat bits still deli
   for(const ray of w.weapons) assert.ok(mark.clone().sub(ray.pos).normalize().dot(ray.dir)>.99999);
   w.terrain.clip=(_p,_d,n)=>Math.min(n,2);
   advanceWeapons(w);
+  assert.ok(w.weapons.every(s=>s.length===0));
+  advanceWeapons(w);
   assert.ok(w.weapons.every(s=>s.length===2) && b.hp===b.def.hp_max);
   const retreat=a.kit.special_melee;
   assert.deepEqual(retreat.cancel_routes,["main_shot","charge_shot"]);
@@ -559,7 +561,7 @@ test("release leaves a world-space nova and four prism ports on a single mark as
   const shots=w.weapons.filter(s=>s.type==="bolt");
   assert.equal(shots.length,4);
   assert.equal(new Set(shots.map(s=>s.pos.toArray().join("/"))).size,4);
-  assert.ok(shots.every(s=>s.locked && s.speed===82 && s.dir.dot(b.pos.clone().add(v(0,1,0)).sub(s.pos).normalize())>.99999));
+  assert.ok(shots.every(s=>s.locked && s.speed===48 && s.dir.dot(b.pos.clone().add(v(0,1,0)).sub(s.pos).normalize())>.99999));
   for (const [i,p] of ports.entries()) {
     placeWeapon(art[i],p); assert.equal(art[i].userData.sight.visible,false);
     disposeTransient(art[i]);

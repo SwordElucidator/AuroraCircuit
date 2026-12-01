@@ -1,6 +1,7 @@
 // Capture the live DOM, simulation, and final canvas in the same RAF budget.
 // The test supplies the resource meter and decisive hit, then uses the ordinary
 // activation, finisher, KO and results entry points. No game clock acceleration.
+const openGameHome = require("./ui/open-game-home.cjs");
 const {chromium}=require("playwright");
 const fs=require("node:fs");
 const path=require("node:path");
@@ -54,7 +55,7 @@ window.profileTake=async function(victoryOnly){
     name:victoryOnly?"live-victory":"sortie-burst-ultimate-ko-results"};
 };`});
     });
-    await p.goto(url);
+    await openGameHome(p, url);
     const click=re=>p.getByRole("button",{name:re}).first().click();
     for(const re of [/单人对战/,/单人 1v1/,new RegExp(process.env.RSI_FIGHTER || "Eleanor"),/Rin/,/普通/,/极夜船坞/])await click(re);
     await p.waitForSelector("body[data-screen=fight]",{timeout:120000});

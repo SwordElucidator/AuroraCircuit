@@ -975,3 +975,25 @@ test("chase and steady lens keep red-locked targets visible through close crossu
     }
   }
 });
+
+test("the chase shoulder clears a rear building corner continuously while the locked opponent stays visible",()=>{
+  for (const speed of [.04,.30]) {
+    const {a,b,view,draw}=viewport(["melody","rin"]);
+    view.solids.push(new Box3(v(-6,-1,-6.55),v(0,7,-.55)));
+    let previous;
+    for(let frame=0;frame<=180;frame++) {
+      a.pos.set(3-Math.min(frame*speed,(180-frame)*speed,3.6),0,0);
+      b.pos.set(a.pos.x,0,25);
+      const {lens,reticle}=draw(0,frame===0);
+      const eye=lens.position;
+      assert.ok(eye.distanceTo(chest(a))>4);
+      if(previous) assert.ok(eye.distanceTo(previous)<.55);
+      for(const q of [chest(a),chest(b)]) {
+        const ray=eye.clone().sub(q), distance=ray.length();
+        close(view.clip(q,ray.normalize(),distance),distance);
+      }
+      inLockWindow(reticle);
+      previous=eye.clone();
+    }
+  }
+});

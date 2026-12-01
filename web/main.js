@@ -1,3 +1,6 @@
+import {ANNOUNCEMENTS, LATEST_ANNOUNCEMENT, hasUnreadAnnouncement, shouldAutoOpenAnnouncement, markAnnouncementSeen} from "./announcements.js";
+import {createGameAnalytics} from "./game-analytics.js";
+import {chordKeys,chordLabels} from "./combo-chords.js";
 import { t, fighterNames, fighterName, languages, setLanguage, preferredLanguage, currentLanguage } from "./i18n.js";
 import { initUiSkin } from "./ui-skin.js";
 import {fighterPalettes} from "./fighter-colors.js";
@@ -39,6 +42,12 @@ import { makeBurstCutIn } from "./burst-cutin.js";
 import { createFinishShot } from "./finish-shot.js";
 const $ = (id) => document.getElementById(id);
 const cfg = preferences();
+const invite = new URL(location.href).searchParams.get("room");
+const inviteRoom = /^[0-9]{6}$/.test(invite) && location.protocol !== "file:";
+let announcementStorage;
+try { announcementStorage = window.localStorage; } catch { /* Storage can be disabled for this origin. */ }
+let checkedAnnouncements = false, acknowledgedAnnouncement = false;
+const usage = createGameAnalytics();
 setLanguage(preferredLanguage(cfg.language, [navigator.language, ...(navigator.languages ?? [])]));
 function localizeShell() {
   document.documentElement.lang = currentLanguage() === "zh" ? "zh-CN" : currentLanguage();
@@ -101,6 +110,7 @@ if (window.FontFace) {
 const input = new Controls(cfg),
   audio = new AudioBus(cfg);
 let net = null, seats = [0], watching = [], lastNetworkFrame = 0;
+usage.onDisable(() => net?.send({type:"analyticsOff"}));
 let matchChoice = roster[0];
 let weaponPanels = [];
 let healthPanels = [];
@@ -333,7 +343,7 @@ function title(kind, head, sub = "", back = null) {
   menu.style.removeProperty("--pilot");
   delete menu.dataset.preview;
   delete menu.dataset.illustrated;
-  $("settingsShortcut").hidden = (["loading", "settings", "end","lobby","connecting"].includes(kind) || !!net);
+  $("noticeShortcut").hidden = $("settingsShortcut").hidden = (["loading", "settings", "end","lobby","connecting"].includes(kind) || !!net);
   $("breadcrumb").textContent = sub || t("主菜单");
   $("location").textContent = t("极光回路");
   $("footHint").innerHTML =
@@ -381,6 +391,7 @@ function list(rows, grid = false, initial = 0) {
   return box;
 }
 function home() {
+  usage.end();
   token++;
   net?.close(); net = null;
   world = null;
@@ -390,15 +401,28 @@ function home() {
   audio.setMusic("menu", {fadeMs:220});
   title("home", "", t("极光回路"));
   $("caption").replaceChildren();
+  const news = btn(t("更新公告"), () => openAnnouncements(news), "v" + LATEST_ANNOUNCEMENT.version + " · " + t("查看变更历史"));
+  news.id = "homeAnnouncements";
+  news.setAttribute("aria-haspopup", "dialog");
+  const badge = document.createElement("b");
+  badge.className = "notice-badge";
+  badge.textContent = t("新版本");
+  news.querySelector("strong").append(badge);
   list([
     btn(t("单人对战"), soloModes, t("1v1 / 2v2 电脑对战")),
     btn(t("本地对战"), localModes, t("双人 / 四人分屏")),
     btn(t("线上对战"), onlineModes, t("1v1 / 2v2 胜率匹配")),
     btn(t("内容包"),() => packageMenu(),t("角色与地图")),
     btn(t("BGM 库"), musicLibrary),
+    news,
     btn(t("游戏设置"), () => settings("home"), t("SETTINGS")),
     btn(t("退出游戏"), standby, t("QUIT")),
   ]);
+  refreshNoticeBadge();
+  if (!checkedAnnouncements) {
+    checkedAnnouncements = true;
+    if (shouldAutoOpenAnnouncement({storage:announcementStorage, inviteRoom})) openAnnouncements(document.activeElement);
+  }
 }
 function bgmOptions() {
   return {battleBgm:cfg.battleBgm, onBattleBgmChange(track) { cfg.battleBgm = track; save(cfg); }};
@@ -591,7 +615,7 @@ async function connectRoom(request) {
           if (finishShot.done) results(msg);
         } else results(msg);
       }
-    }, disconnected);
+    }, disconnected,usage.identity);
   } catch { disconnected(t("无法连接房间服务器，请从联机版网址进入。")); }
 }
 function standby() {
@@ -750,6 +774,18 @@ function pick(slot, previewId = ids[slot]) {
   };
   page.append(guide);
 }
+function chordLegend(player,device) {
+  const labels=chordKeys.map(k=>{
+    const key=cfg.binds[player][k], pad=padLabel(cfg.padBinds[player][k]);
+    if (device==="keyboard") return keyLabel(key);
+    if (device==="gamepad" || !key) return pad;
+    return keyLabel(key)+" · "+pad;
+  });
+  return t("A 主射（{0}） · B 格斗（{1}） · C 跳跃（{2}）",...labels);
+}
+function chordMoves() {
+  return Object.entries(chordLabels).map(([key,chord])=>chord+" "+t(names[key])).join("　");
+}
 function moveGuide(id, back, alternate = false, player = 0) {
   const d = data.roster[id],
     set = alternate ? { ...d.moves, ...d.mecha } : d.moves;
@@ -758,7 +794,7 @@ function moveGuide(id, back, alternate = false, player = 0) {
     const action = k === "charge_shot" ? "main_shot" : k.startsWith("melee_") ? "melee" : k;
     const code = cfg.binds[player][action];
     const pad = padLabel(cfg.padBinds[player][action]);
-    return (k === "charge_shot" ? t("长按 ") : "") + (code ? keyLabel(code) + " · " : "") + pad;
+    return (k === "charge_shot" ? t("长按 ") : "") + (code ? keyLabel(code) + " · " : "") + pad + (cfg.comboChords && chordLabels[action] ? " · "+chordLabels[action] : "");
   }
   const actions =
     alternate || d.has_mecha_form
@@ -776,6 +812,11 @@ function moveGuide(id, back, alternate = false, player = 0) {
     actions,
     back,
   );
+  if (cfg.comboChords) {
+    const legend=document.createElement("p");
+    legend.textContent=chordLegend(player);
+    $("modal").querySelector(".menu-list").before(legend);
+  }
   const box = document.createElement("div");
   box.className = "movesheet";
   const listsBranches = ["ak_amiya","caster_a","polearm_z","knight_x","pyro_f","mecha_s","chloe","melody"].includes(id);
@@ -939,6 +980,12 @@ function maps() {
     true,
     Math.max(0,visible.indexOf(stage)),
   );
+  if(cfg.comboChords) {
+    const hint=document.createElement("p");
+    hint.className="details";
+    hint.textContent=chordLegend(0)+"　"+chordMoves();
+    $("page").append(hint);
+  }
   addPackageFilters(grid,mapPackages,stageFilter,id=>{stageFilter=id;maps();},()=>packageMenu(maps),"stages");
 }
 function dialog(head, body, buttons, back = null) {
@@ -955,6 +1002,97 @@ function dialog(head, body, buttons, back = null) {
     node.querySelector(".menu-list").append(btn(label, fn));
   node.querySelector("button")?.focus();
 }
+function refreshNoticeBadge() {
+  const unread = !acknowledgedAnnouncement && hasUnreadAnnouncement(announcementStorage);
+  for (const badge of document.querySelectorAll(".notice-badge,.notice-dot")) badge.hidden = !unread;
+  $("noticeShortcut").ariaLabel = unread ? t("更新公告") + " · " + t("新版本") : t("更新公告");
+}
+
+function openAnnouncements(opener) {
+  const modal = $("modal");
+  if (!modal.hidden || net || ["fight", "pause", "finish", "loading", "end", "settings", "lobby", "connecting"].includes(screen)) return;
+
+  function close() {
+    markAnnouncementSeen(announcementStorage);
+    acknowledgedAnnouncement = true;
+    refreshNoticeBadge();
+    modal.hidden = true;
+    modalBack = null;
+    modal.replaceChildren();
+    opener?.focus({preventScroll:true});
+  }
+  dialog(t("更新公告"), "", [], close);
+  const shell = modal.querySelector(".dialog");
+  shell.classList.add("announcements");
+  shell.querySelector("p").remove();
+  const actions = shell.querySelector(".menu-list");
+  actions.className = "notice-actions";
+  const done = document.createElement("button");
+  done.className = "notice-done";
+  done.textContent = t("我知道了");
+  done.onclick = close;
+  actions.append(done);
+
+  const layout = document.createElement("div");
+  layout.className = "notice-layout";
+  actions.before(layout);
+  const history = document.createElement("div");
+  history.className = "notice-history";
+  history.setAttribute("role", "group");
+  history.setAttribute("aria-label", t("版本历史"));
+  const label = document.createElement("h3");
+  label.textContent = t("版本历史");
+  history.append(label);
+  const content = document.createElement("article");
+  content.className = "notice-content";
+  content.lang = "zh-CN";
+  content.tabIndex = 0;
+  content.setAttribute("aria-labelledby", "notice-version-title");
+  layout.append(history, content);
+  function line(parent, tag, text) {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    parent.append(el);
+    return el;
+  }
+  function select(release, button) {
+    for (const b of history.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b === button));
+    content.replaceChildren();
+    const date = line(content, "time", "v" + release.version);
+    date.dateTime = release.date;
+    line(content, "h3", release.title).id = "notice-version-title";
+    line(content, "p", release.summary).className = "notice-summary";
+    if (currentLanguage() !== "zh") {
+      line(content, "small", t("更新日志正文为中文。")).lang = currentLanguage();
+    }
+    for (const {category, items} of release.sections) {
+      const section = document.createElement("section");
+      content.append(section);
+      line(section, "h4", category);
+      const list = document.createElement("dl");
+      section.append(list);
+      for (const [heading, detail] of items) {
+        line(list, "dt", heading);
+        line(list, "dd", detail);
+      }
+    }
+    content.scrollTop = 0;
+  }
+  for (const release of ANNOUNCEMENTS) {
+    const button = line(history, "button", release.version);
+    button.setAttribute("aria-pressed", "false");
+    button.onclick = () => select(release, button);
+    if (release === LATEST_ANNOUNCEMENT) {
+      line(button, "span", t("最新"));
+      select(release, button);
+      button.focus({preventScroll:true});
+    }
+  }
+}
+$("noticeShortcut").onclick = () => openAnnouncements($("noticeShortcut"));
+$("modal").addEventListener("click", event => {
+  if (event.target === $("modal") && $("modal").querySelector(".announcements")) escape();
+});
 function fillLanguageSelect(select) {
   for (const [code, label] of Object.entries(languages)) {
     const option = new Option(label, code);
@@ -1018,9 +1156,14 @@ function settings(from) {
   }
   panel.insertAdjacentHTML(
     "beforeend",
-    `<div class="setting"><label for="res">${t("Web 画质")}</label><select id="res"><option value="1">${t("默认画质")}</option><option value="1.3">${t("高画质")}</option></select></div><div class="setting"><span>${t("显示模式")}</span><button class="minor" id="full">${t("切换全屏")}</button></div><h3>${t("按键绑定")}</h3><div class="setting"><label for="bindDevice">${t("输入设备")}</label><select id="bindDevice"><option value="keyboard">${t("键盘")}</option><option value="gamepad">${t("手柄")}</option></select></div><div class="setting"><label for="bindPlayer">${t("玩家")}</label><select id="bindPlayer"><option value="0">P1</option><option value="1">P2</option></select></div><div class="bindings"></div>`,
+    `<div class="setting"><label for="res">${t("Web 画质")}</label><select id="res"><option value="0.75">${t("流畅画质")}</option><option value="1">${t("默认画质")}</option><option value="1.3">${t("高画质")}</option></select></div><div class="setting"><span>${t("显示模式")}</span><button class="minor" id="full">${t("切换全屏")}</button></div><h3>${t("按键绑定")}</h3><label class="setting"><span>${t("EXVS 经典组合键")}</span><input type="checkbox" id="combo-chords"></label><div class="setting"><label for="bindDevice">${t("输入设备")}</label><select id="bindDevice"><option value="keyboard">${t("键盘")}</option><option value="gamepad">${t("手柄")}</option></select></div><div class="setting"><label for="bindPlayer">${t("玩家")}</label><select id="bindPlayer"><option value="0">P1</option><option value="1">P2</option></select></div><div class="bindings"></div>`,
   );
   const res = $("res").parentElement;
+  res.insertAdjacentHTML("beforebegin", `<label class="setting"><span>${t("参与匿名游戏统计")}<small style="display:block">${t("记录访问、模式、游玩时长和胜负，可随时关闭。")}</small></span><input id="game-analytics" type="checkbox"></label>`);
+  const analyticsToggle = $("game-analytics");
+  analyticsToggle.checked = usage.enabled();
+  analyticsToggle.disabled = !usage.available();
+  analyticsToggle.onchange = () => usage.configure(analyticsToggle.checked);
   res.insertAdjacentHTML("beforebegin", `<label class="setting"><span>${t("近战特写镜头")}</span><input id="actionCamera" type="checkbox"></label>`);
   $("actionCamera").checked = cfg.actionCamera;
   $("actionCamera").onchange = () => {
@@ -1049,7 +1192,12 @@ function settings(from) {
   for(const i of [2,3]) $("bindPlayer").add(new Option("P"+(i+1),i));
   $("bindPlayer").value = bindingSlot;
   $("bindDevice").value = bindingDevice;
+  const toggle=$("combo-chords"), legend=document.createElement("p");
+  toggle.checked=cfg.comboChords;
+  legend.className="details";
   const grid = panel.querySelector(".bindings");
+  grid.before(legend);
+  toggle.onchange=()=>{ cfg.comboChords=toggle.checked; save(cfg); renderBindings(); };
   const reset = btn(t("恢复默认键位"), () => {
     if (bindingDevice === "gamepad") cfg.padBinds[bindingSlot] = padBindings();
     else cfg.binds = defaults.map(m => ({...m}));
@@ -1069,6 +1217,8 @@ function settings(from) {
     capture = null;
     const gamepad = bindingDevice === "gamepad";
     const binds = (gamepad ? cfg.padBinds : cfg.binds)[bindingSlot];
+    legend.hidden=!cfg.comboChords;
+    legend.textContent=chordLegend(bindingSlot,bindingDevice)+"　"+t("组合键首尾相差最多 2 帧。长按 A 蓄力时可另按 B+C，松开 A 发射。");
     grid.replaceChildren();
     reset.querySelector("strong").textContent = gamepad ? t("恢复 P{0} 默认手柄键位", bindingSlot + 1) : t("恢复默认键位");
     for (const [key, value] of Object.entries(binds)) {
@@ -1076,7 +1226,7 @@ function settings(from) {
       const row = document.createElement("div");
       row.className = "setting";
       row.innerHTML = '<span></span><button type="button" class="binding"></button>';
-      row.firstChild.textContent = label;
+      row.firstChild.textContent = label+(cfg.comboChords && chordLabels[key] ? " · "+chordLabels[key] : "");
       const button = row.lastChild;
       const valueLabel = gamepad ? padLabel(value) : keyLabel(value);
       button.textContent = valueLabel;
@@ -1137,8 +1287,10 @@ function paused() {
     dialog(t("联机对战"), net.matchCount ? t("比赛仍在进行。中途退出或断线会判本队负。") : t("打开菜单时比赛继续进行。"), [
       [t("继续对战"), closeOnlineMenu], [net.matchCount ? t("退出对局（本队判负）") : t("离开房间"), home],
     ], closeOnlineMenu);
+    if(cfg.comboChords) $("modal").querySelector("p").append("　"+chordMoves());
     return;
   }
+  usage.pause();
   screen = "pause";
   document.body.dataset.screen = screen;
   for (const a of world.f) {
@@ -1154,7 +1306,7 @@ function paused() {
   $("battle").hidden = false;
   dialog(
     t("战斗暂停"),
-    t("双方的战斗帧、复活倒计时与弹药恢复均已暂停。"),
+    t("双方的战斗帧、复活倒计时与弹药恢复均已暂停。")+(cfg.comboChords ? "　"+chordMoves() : ""),
     [
       [t("继续对战"), resume],
       [t("招式表"), () => moveGuide(ids[0], paused, !!world.f[0].form)],
@@ -1184,11 +1336,12 @@ function battleLabels() {
   $("sortie-banner").querySelector("b").textContent=fighterName(pilotId);
 }
 function resume() {
+  usage.resume();
   battleLabels();
   drawnCutIn = null;
   screen = "fight";
   document.body.dataset.screen = screen;
-  $("settingsShortcut").hidden = !!net;
+  $("noticeShortcut").hidden = $("settingsShortcut").hidden = !!net;
   $("modal").hidden = true;
   $("battle").hidden = false;
   $("menu").hidden = true;
@@ -1265,6 +1418,7 @@ function drawVictory(dt) {
 
 const paintBriefing = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 async function launch() {
+  usage.end();
   prepareRoster(ids);
   const seq = ++token;
   audio.setBattleContext(stage, []);
@@ -1352,6 +1506,9 @@ async function launch() {
       net.send({type:"loaded"});
       return;
     }
+    usage.start({mode:solo?"solo":"local",
+      fighters:ids.map(id=>Object.hasOwn(officialData.roster,id)?id:"custom"),
+      stage:Object.hasOwn(officialData.stages,stage)?stage:"custom",difficulty:solo?cfg.difficulty:null});
     resume();
     render(0);
     playSortie();
@@ -1762,11 +1919,7 @@ function render(dt) {
       combo.lastRead=read;combo.firstChild.textContent=t("{0} HIT · {1} DMG", read.hits, read.damage);
       combo.lastChild.textContent=t("补正 {0}%", read.rate);combo.dataset.scaled=read.rate<=60?"high":read.rate<100?"mid":"low";
     }
-    const retColor = yellowLock(b)
-      ? "#ffe195"
-      : redReticle(a, b)
-        ? "#ff7487"
-        : "#99ebb5";
+    const retColor = phase === "immune" ? "#ffe195" : phase === "engaged" ? "#ff7487" : "#99ebb5";
     if (seatDom.lastRetColor !== retColor) {
       seatDom.lastRetColor = retColor;
       ret.style.color = retColor;
@@ -1808,7 +1961,7 @@ function playSortie() {
 }
 function sampleSeat(seat) {
   const localCount = net || solo ? 1 : ids.length;
-  const sample = input.get(net ? 0 : seat, localCount, view.cameraFor(seat));
+  const sample = input.get(net ? 0 : seat, localCount, view.cameraFor(seat),net ? Math.floor(performance.now()*.06) : undefined);
   if (world.frame < SORTIE_READY_TICKS) return {};
   if (sample.switchView) switchPerspective(seat);
   return sample;
@@ -1840,6 +1993,7 @@ function stepWorld(inputs) {
   if (world.result !== null) startFinish();
 }
 function startFinish() {
+  if (!net) usage.end(world.result);
   finishShot = createFinishShot(world, watching[seats[0]] ?? seats[0], view.reducedMotion.matches);
   if (!finishShot) return;
   screen = document.body.dataset.screen = "finish";
@@ -1873,12 +2027,17 @@ function drawFinish(dt) {
 function buttons() {
   return [
     ...($("modal").hidden ? $("page") : $("modal")).querySelectorAll(
-      "button:not(:disabled, [hidden]),select:enabled,input:enabled",
+      "button:not(:disabled, [hidden]),select:enabled,input:enabled,.notice-content",
     ),
   ];
 }
 function nav(dir, vertical = false) {
   const all=buttons(), active=document.activeElement, index=all.indexOf(active);
+  if (vertical && active?.classList.contains("notice-content")) {
+    const previous = active.scrollTop;
+    active.scrollTop += dir * Math.max(48, Math.floor(active.clientHeight * 0.65));
+    if (active.scrollTop !== previous) return;
+  }
   const grid=active?.closest(".grid-menu");
   if (vertical && grid?.classList.contains("fighter-grid")) {
     // COST picks start on a fresh row even when the last portrait row is incomplete.
@@ -2001,9 +2160,9 @@ for (const [i, group] of [
     b.onpointerdown = (e) => {
       e.preventDefault();
       b.setPointerCapture(e.pointerId);
-      input.down(cfg.binds[0][k]);
+      input.touchDown(k);
     };
-    b.onlostpointercapture = () => input.up(cfg.binds[0][k]);
+    b.onlostpointercapture = () => input.touchUp(k);
     touch.children[i].append(b);
   }
 let padLast = {};
@@ -2080,6 +2239,5 @@ homeLanguage.onchange = () => {
 };
 refreshLocalPackages(exPackages);
 home();
-const invite = new URL(location.href).searchParams.get("room");
-if (/^[0-9]{6}$/.test(invite) && location.protocol !== "file:") connectRoom({type:"join",code:invite});
+if (inviteRoom) connectRoom({type:"join",code:invite});
 requestAnimationFrame(loop);

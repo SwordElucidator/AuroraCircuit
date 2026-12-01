@@ -1,3 +1,4 @@
+import {chargedCleaver} from "./chloe-fx.js";
 import {sacredBladeBearing} from "./sylvie.js";
 import {buildBuster} from "./sylvie-gear.js";
 // Hand attachments use fighter-space metres so all human skins share the grip scale.
@@ -656,7 +657,9 @@ export function placeGear(cur, a, prone = 0) {
     } else if(id==="sylvie" && m?.meleeBranch==="finish") {
       tip.lerp(sacredBladeBearing(m,a.frame,edgeTarget),actionPhase(m,a.frame).weight).normalize();
     } else if(m?.variant==="horizon" || m?.variant==="horizonVertical") {
-      tip.lerp(cleaverBearing(m,a.frame,edgeTarget),actionPhase(m,a.frame).weight).normalize();
+      const raising=a.frame<m.startup_ticks && !m.ultimateName;
+      const grip=actionPhase(m,a.frame).weight;
+      tip.lerp(cleaverBearing(m,a.frame,edgeTarget),raising ? Math.max(grip,.91*T.MathUtils.smoothstep(a.frame,0,1.5)) : grip).normalize();
     }
     if (id === "ak_amiya" && m?.variant === "shadowSword" && m.swordBeat === 1 && a.frame < m.startup_ticks) {
       // Present the burning edge outside the face, then carry it into the lunge.
@@ -664,6 +667,22 @@ export function placeGear(cur, a, prone = 0) {
       tip.lerp(edgeTarget.set(-.86,.34,-.29).normalize(), draw).normalize();
     }
     group.quaternion.setFromUnitVectors(up, tip);
+    if (id==="chloe" && !index) {
+      const drawing=!a.stun && !a.down && !a.dead && !a.cloak && !(a.partsAway&1) &&
+        (m?.variant==="horizon" || m?.variant==="horizonVertical") && !m.ultimateName && a.frame<m.startup_ticks;
+      if (drawing) {
+        if (!gear.windupBlade) {
+          gear.windupBlade=chargedCleaver();
+          cur.scene?.adoptGeometry?.(gear.windupBlade);
+          group.add(gear.windupBlade);
+        }
+        // The warning and steel share the grip, axis and interpolation, including reverse sweep.
+        const charge=a.frame/m.startup_ticks;
+        gear.windupBlade.visible=a.frame>0;
+        gear.windupBlade.material.opacity=.92*Math.min(1,a.frame);
+        gear.windupBlade.scale.set(.64+.21*charge,2.90+1.45*charge,1);
+      } else if (gear.windupBlade) gear.windupBlade.visible=false;
+    }
     if (m?.radiantBlade && a.frame<m.startup_ticks) {
       if (!gear.oathLight) {
         gear.oathLight=radiantSteel();

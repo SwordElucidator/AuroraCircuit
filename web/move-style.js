@@ -87,8 +87,12 @@ export function actionPhase(m, frame) {
   // Settle into the wind-up early enough for the opponent to see it, then
   // carry the swing all the way to the simulation's actual release frame.
   const anticipation = start * 0.40;
-  const prepare = m.move_id==="main_shot" || m.is_beam || m.chainStep===1 || m.move_id==="melee"
-    ? start * 0.28 : anticipation;
+  const committed = m.is_beam || m.sniperSight || m.chimeraCast ||
+    m.swordGrip || m.projectile_visual_style==="rose_rocket" || m.move_id==="melee";
+  // A braced polearm needs the longer two-hand turn to keep its barrel continuous.
+  const plantFrames=m.variant==="dragonSweep" ? 8 : m.move_id==="melee" && !m.meleeBranch ? 4 : 5;
+  const prepare = committed && !m.ultimateName ? Math.min(plantFrames,start*.28) :
+    m.move_id==="main_shot" || m.is_beam || m.chainStep===1 || m.move_id==="melee" ? start*.28 : anticipation;
   const weight =
     frame < prepare
       ? ease(frame / prepare)
@@ -103,4 +107,11 @@ export function actionPhase(m, frame) {
       0.88 + 0.12 * Math.cos((2 * Math.PI * ((frame - start) % gap)) / gap);
   }
   return { weight, strike };
+}
+
+// Move rapidly across the outer lanes and linger over the aim line while
+// the front travels out. The barrel and collision sample the same bearing.
+export function beamSweepProgress(age,ticks,converge=false) {
+  const t=Math.min(1,Math.max(0,age/Math.max(1,ticks-1)));
+  return converge ? 1-(1-t)**2 : .5+.5*(2*t-1)**5;
 }

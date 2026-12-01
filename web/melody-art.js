@@ -68,7 +68,7 @@ export function placeSpectrumWings(cur,a,beams,world) {
   const ultimate=!!m?.ultimateName;
   const end=m ? m.startup_ticks+m.active_ticks : 0;
   const continued=ultimate && a.canceledMove?.nextStage===m;
-  const opened=m ? (continued ? 1 : smooth(a.frame,0,m.startup_ticks))*
+  const opened=m ? (continued ? 1 : full ? .52*smooth(a.frame,0,6)+.48*smooth(a.frame,0,m.startup_ticks) : smooth(a.frame,0,m.startup_ticks))*
     (ultimate && m.nextStage ? 1 : 1-smooth(a.frame,end,end+12)) : 0;
   const charging=!a.stun && !a.down && !a.dead ? a.charge/60 : 0;
   const branch=m?.meleeBranch;

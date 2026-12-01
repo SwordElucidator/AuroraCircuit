@@ -1241,11 +1241,13 @@ async function withBrowser(run) {
   let driver;
   try {
     const url = "http://127.0.0.1:" + server.address().port + "/";
-    driver = await playwright().chromium.launchServer({
-      executablePath: chrome,
+    const chromium = playwright().chromium;
+    const useSystemChrome = !process.env.PLAYWRIGHT_BROWSERS_PATH && fs.existsSync(chrome);
+    driver = await chromium.launchServer({
+      executablePath: useSystemChrome ? chrome : chromium.executablePath(),
       headless: true,
       args: [
-        "--use-angle=metal",
+        ...(process.platform === "darwin" ? ["--use-angle=metal"] : []),
         "--enable-webgl",
         "--enable-webgl-developer-extensions",
         "--disable-background-timer-throttling",
@@ -1264,6 +1266,7 @@ async function withBrowser(run) {
     }
   }
 }
+module.exports.withBrowser=withBrowser;
 module.exports.checkSeraphinaMirrors=()=>withBrowser(async(browser,url)=>{
   const runs=[];
   for (const legacy of [false,true]) runs.push(await inspect(browser,url,{legacy,mirrorOnly:"knight_x"}));

@@ -1,3 +1,4 @@
+import {projectileKind} from "./bolt-shape.js";
 import * as T from "three";
 import {addOriginium} from "./originium-art.js";
 import { shellGeometry } from "./anime-modeling.js";
@@ -328,23 +329,6 @@ function sayaWave(model) {
   }
   model.part(shellGeometry(rows).rotateZ(Math.PI/2), pearl);
 }
-const styles={
-  butterfly_pulse:"butterflyBuster", phantom_wave:"phantomWave",
-  noel_rifle:"pulseNeedle", vsbr_lance:"vsbr", vsbr_heavy:"zoomBeam",
-  originium_shard:"originium",originium_volley:"originiumVolley",originium_lance:"originiumLance",originium_spear:"originiumSpear",
-  cafe_note:"cafeNote",
-  crystal_lance:"crystalLance",
-  lunar_claw:"moonClaw", lunar_pair:"moonPair",
-  saya_wave:"sayaWave",
-  pulse_needle:"pulseNeedle", chord_prism:"chordPrism", rail_flechette:"railFlechette",
-  astral_pearl:"astral", crown_star:"crownStar", ice_orb_glow:"prism", ice_orb_glow_big:"crown", twin_blade_lightning:"storm",
-  twin_blade_flash_streak:"flash", twin_blade_katana:"katana", dragon_lance_bolt:"dragon",
-  dragon_lance_bolt_big:"dragonPillar", dragon_snipe:"dragonSnipe", rose_needle:"roseNeedle", rose_petal_orb:"rose",
-  rose_petal_orb_big:"roseBloom", rose_rocket:"roseRocket", vulcan_round:"vulcan",
-  rose_missile:"missile", holy_sword_bolt:"votive", holy_judgment_bolt:"judgment",
-  frost_shard_bolt:"frost", frost_kunai:"frostKunai", frost_shard_bolt_big:"frostChain",
-};
-
 // Each palette sets particle colour, lifetime, spread, halo radius, emission
 // offset on +Z, and grain shape. The solid body and its energy lip use independent finishes.
 const {ice, sparks, petals, stars, lightning: arcs, feathers, crescent, notes, flame} = particleFamilies;
@@ -421,15 +405,44 @@ const bladeEdges = {
   storm:[stormFins,.72,1.45], flash:[flashEdge,.70,1.8],
   katana:[vortex,.58,1.25], moon:[moonEdge,.67,.78], nightMoon:[moonEdge,.69,.88],
 };
-function baked(build, kind) {
+function baked(build) {
   if (!models.has(build)) {
     const model = new ProjectileModel();
     build(model);
     const geometry = model.build();
-    if (kind === "katana") geometry.rotateY(Math.PI/2);
+    if(model.contactVertexCount) geometry.userData.contactVertexCount=model.contactVertexCount;
+
     models.set(build,geometry);
   }
   return models.get(build);
+}
+// These tapered meshes have a deliberately sheared or curved tip. Register
+// their actual foremost vertex to the bore with one rigid rotation, keeping
+// the authored size and curvature. Symmetric flat noses keep their own axis.
+const cantedTips=new Set(["originium","originiumVolley","originiumLance","crystalLance","prism","crown",
+  "katana","roseNeedle","frost","frostChain"]);
+const boreRotations=new Map(),flightAxis=new T.Vector3(0,0,1);
+function alignTip(kind,group){
+  if(!cantedTips.has(kind)) return;
+  let rotation=boreRotations.get(kind);
+  if(!rotation){
+    const tip=new T.Vector3(),p=new T.Vector3();
+    group.updateMatrixWorld(true);
+    for(const part of group.userData.solidParts) part.traverse(mesh=>{
+      const vertices=mesh.geometry?.attributes.position;
+      if(!vertices) return;
+      for(let i=0;i<vertices.count;i++){
+        p.fromBufferAttribute(vertices,i).applyMatrix4(mesh.matrixWorld);
+        if(p.z>0 && p.lengthSq()>tip.lengthSq()) tip.copy(p);
+      }
+    });
+    rotation=new T.Quaternion().setFromUnitVectors(tip.normalize(),flightAxis);
+    boreRotations.set(kind,rotation);
+  }
+  for(const part of group.children){
+    part.position.applyQuaternion(rotation);
+    part.quaternion.premultiply(rotation);
+  }
 }
 function energyEdge(tint) { return energyEdgeMaterial(tint); }
 export function projectileModel(group,s,tint) {
@@ -438,10 +451,7 @@ export function projectileModel(group,s,tint) {
     group.add(iceCrystal("funnel"));
     return;
   }
-  let kind=styles[m.projectile_visual_style] ?? "pulse";
-  if(m.arc_visual && kind!=="phantomWave") kind=m.spiritSword ? "nightMoon" : "moon";
-  else if(m.variant==="overheadPulse") kind="overhead";
-  else if(m.variant==="satellitePulse") kind="satellite";
+  const kind=projectileKind(m);
   const minor=kind==="cafeNote" && m.variant==="minorChord";
   const [build,palette]=art[kind] ?? art.pulse;
   if (kind==="sayaWave") group.add(group.userData.sayaInk=sayaInk());
@@ -449,16 +459,19 @@ export function projectileModel(group,s,tint) {
   else if(build) {
     const layer=bladeEdges[kind];
     const surface=(layer || solid.has(kind)) ? bodyMaterial(tint,kind==="votive" || kind==="judgment") : energyEdge(tint);
-    group.add(new T.Mesh(baked(minor ? minorNotes : build,kind),surface));
+    group.add(new T.Mesh(baked(minor ? minorNotes : build),surface));
     if (m.variant==="twinRail") group.children[0].scale.set(1.9,1.9,1.65);
     if (kind==="frostChain") group.add(iceCrystal(kind));
     if (layer) {
       const [edgeBuild,opacity,speed]=layer;
-      group.add(new T.Mesh(baked(minor ? minorRim : edgeBuild,kind),energyEdgeMaterial(tint,{opacity,speed})));
+      group.add(new T.Mesh(baked(minor ? minorRim : edgeBuild),energyEdgeMaterial(tint,{opacity,speed})));
     }
   } else if(palette[5]===ice) {
     group.add(iceCrystal(kind));
   }
+  group.userData.solidParts=group.children.filter((part,i)=>part!==group.userData.sayaInk && !(kind==="katana" && i===1));
+  if(kind==="astral") group.userData.solidParts=[group.children[0]];
+  alignTip(kind,group);
   group.userData.particles=shotParticles(s,tint,palette);
   group.add(group.userData.particles);
   if (kind==="cafeNote") group.add(staffWake(group.userData.particles));

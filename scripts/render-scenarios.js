@@ -3,9 +3,13 @@
 import { headFrame } from "../web/head-region.js";
 import { Matrix4, PerspectiveCamera, Vector3 } from "three";
 import { dispatch } from "../web/weapons.js";
+import {Cpu} from "../web/ai.js";
+import {damageCover} from "../web/cover-damage.js";
 
 const cast = ["mecha_s","rin","melody","caster_a"];
 export const renderScenarios = {
+  cpuCarrier:{stage:"tidal_lock",ids:["melody","chloe"],seats:[0],cpuDuel:true},
+  cpuDock:{stage:"polar_dock",ids:["rin","ak_amiya"],seats:[0],cpuDuel:true},
   windBlades:{stage:"cloud_harvest",ids:["yura","rin"],seats:[0]},
   windRotor:{stage:"cloud_harvest",ids:["yura","rin"],seats:[0]},
   sandLight:{stage:"dune_array",ids:["yura","rin"],seats:[0]},
@@ -66,6 +70,17 @@ for(const id of Object.keys(districtLandmarks))for(const shot of ["overview","wi
 
 export function stageReplay(run, scenario) {
   const {world,view} = run;
+  if (renderScenarios[scenario]?.cpuDuel) {
+    let seed=1601;
+    run.cpuPilot=new Cpu(1,()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296));
+    const box=world.terrain.breakableCover.values().next().value.box;
+    const center=box.getCenter(new Vector3());
+    world.f.forEach((a,i)=>{
+      a.pos.set(box.max.x+4,0,center.z+(i?7:-8));
+      a.face.set(0,0,i?-1:1);
+    });
+    return;
+  }
   const fixed = new PerspectiveCamera(44,1,.12,650);
   const aim = new Vector3();
   const study=lightStudies[scenario],headAxes=study && headFrame(study[0]);
@@ -204,6 +219,33 @@ const up = new Vector3(0,1,0);
 export function advanceReplay(run, frame, stress) {
   const {world,view} = run;
   view.captureMotion(world);
+  if (run.cpuPilot) {
+    const [p,c]=world.f;
+    world.tick([{x:.35*Math.sin(frame*.03),releaseShot:frame%44===23},run.cpuPilot.sample(world,c)]);
+    // Exercise each first use at a known tick with the real roster payloads,
+    // victim and destructible collider. The opponent keeps its normal AI.
+    let action;
+    if (frame===2 && p.def.character_id==="melody") {
+      dispatch(world,p,c,p.kit.special_shot);
+      action="beam";
+    }
+    if (frame===6) {
+      if (c.arts) dispatch(world,c,p,c.kit.special_shot);
+      else dispatch(world,p,c,p.kit.charge_shot);
+      action="volley";
+    }
+    if (frame===10) {
+      world.hit(c,p,c.kit.main_shot,"shot",c.face);
+      action="hit";
+    }
+    if (frame===14) {
+      const cover=world.terrain.breakableCover.values().next().value;
+      damageCover(world,p,cover.box,cover.maxHp);
+      action="coverBreak";
+    }
+    view.events(world.events);
+    return action;
+  }
   world.tick(world.f.map((a,i) => {
     if(stress && a.def.character_id==="sylvie" && frame%120===12)return {press:["special_melee"]};
     if(stress && a.def.character_id==="sylvie" && frame%54===34)return {press:["special_shot"]};

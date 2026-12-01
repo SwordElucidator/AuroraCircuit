@@ -1,9 +1,10 @@
+import {privacySignal,validAnalyticsId} from "./game-analytics.mjs";
+import {chordActions} from "../web/combo-chords.js";
 import { randomInt } from "node:crypto";
 import {rawOfficialData, officialCatalog} from "./official-packages.mjs";
 import { WebSocketServer, WebSocket } from "ws";
 import { Match, prepare } from "../web/combat.js";
 import { SORTIE_READY_TICKS } from "../web/combat-pacing.js";
-import { ArenaTerrain } from "../web/arena-terrain.js";
 import { MatchRecords, requestPlayer, acceptsGameOrigin } from "./match-records.mjs";
 import { arrangeSeats, findGroup, matchScore, windowAt } from "./matchmaking.mjs";
 import { names } from "../web/input.js";
@@ -26,7 +27,10 @@ function cleanInput(raw) {
   const directionTaps = taps.filter(t => typeof t?.id === "string" && /^(up|down|left|right|pad[0-7])$/.test(t.id))
     .map(t => ({id:t.id, x:axes(t.x), z:axes(t.z)}));
   const chord = (key, axis) => axis && press.includes(key) ? {x:axes(axis.x),z:axes(axis.z)} : undefined;
-  return {held, press, directionTaps, subAxis:chord("sub_shot",raw.subAxis),
+  const gesture=Number.isInteger(raw.chord) && raw.chord>=1 && raw.chord<=7 && press.includes(chordActions[raw.chord]) ? raw.chord : 0;
+  return {held,press,directionTaps,...(gesture && {chord:gesture,
+    chordFrom:[1,2,3,4,5,6].includes(raw.chordFrom) && raw.chordFrom!==gesture && (raw.chordFrom&gesture)===raw.chordFrom ? raw.chordFrom : undefined,
+    chordWait:[0,1].includes(raw.chordWait) ? raw.chordWait : undefined}),subAxis:chord("sub_shot",raw.subAxis),
     specialMeleeAxis:chord("special_melee",raw.specialMeleeAxis),
     releaseShot:raw.releaseShot === true, x:axes(raw.x), z:axes(raw.z)};
 }
@@ -73,7 +77,7 @@ function nextInput(peer, now, ready) {
   // Consume taps during READY. Held controls can start on the first live tick.
   return ready ? {} : input;
 }
-export function attachRooms(server, records = new MatchRecords()) {
+export function attachRooms(server, records = new MatchRecords(), analytics) {
   const rooms = new Map();
   const queues = new Map([[2,new Set()],[4,new Set()]]);
   const activePlayers = new Map();
@@ -98,8 +102,9 @@ export function attachRooms(server, records = new MatchRecords()) {
     send(ticket.peer,{type:"queued",count:ticket.count,waitMs:Math.max(0,now-ticket.since),
       window:windowAt(now-ticket.since)/100,record:ticket.record,fighter:ticket.peer.fighter});
   }
-  function releaseTicket(peer) {
+  function releaseTicket(peer,reason="cancelled") {
     if (!peer.ticket) return;
+    analytics?.ticket(peer.ticket.measure,reason,performance.now()-peer.ticket.since);
     queues.get(peer.ticket.count).delete(peer.ticket);
     activePlayers.delete(peer.player);
     peer.ticket = null;
@@ -112,6 +117,8 @@ export function attachRooms(server, records = new MatchRecords()) {
         room.seats = arrangeSeats(group,randomInt(2)).map((ticket,slot) => {
           queue.delete(ticket);
           const peer = ticket.peer;
+          ticket.found=now-ticket.since;
+          analytics?.ticket(ticket.measure,"found",ticket.found);
           peer.room = room; peer.slot = slot;
           sendSeat(peer);
           return peer;
@@ -127,10 +134,11 @@ export function attachRooms(server, records = new MatchRecords()) {
     for (const peer of room.seats) {
       peer.room = null;
       if (peer.ws.readyState === WebSocket.OPEN && peer !== departed && (departed || peer.loaded)) {
+        analytics?.ticket(peer.ticket.measure,"waiting",now-peer.ticket.since);
         queues.get(peer.ticket.count).add(peer.ticket);
         queueStatus(peer.ticket,now);
       } else {
-        releaseTicket(peer);
+        releaseTicket(peer,"load_failed");
         send(peer,{type:"ended",reason:"战场载入超时，请重新匹配。"});
         peer.ws.close();
       }
@@ -138,6 +146,7 @@ export function attachRooms(server, records = new MatchRecords()) {
   }
   function finishMatch(room,winner,forfeit = null) {
     rooms.delete(room.code);
+    analytics?.onlineEnd(room.measure,forfeit===null?"complete":"forfeit",(performance.now()-room.started)/1000,winner);
     let saved = true;
     try { records.finish(room.seats.map(peer=>peer.player),winner); }
     catch (err) { saved = false; console.error("Match record write failed",err.message); }
@@ -173,12 +182,19 @@ export function attachRooms(server, records = new MatchRecords()) {
         msg = {type:"input", input:unpackInput(msg)};
       }
       if (!msg || typeof msg !== "object" || Array.isArray(msg)) return;
+      if (msg.type==="analyticsOff") {
+        analytics?.withdraw(peer.ticket?.measure,room?.measure,peer.slot);
+        peer.analyticsVisitor=null;
+        peer.analyticsBlocked=true;
+        return;
+      }
       if (!room) {
         if (peer.ticket) return;
         if (msg.catalogRevision !== officialCatalog.revision) {
           send(peer,{type:"ended",reason:"官方内容包版本已变更，请刷新游戏。"}); ws.close(1000); return;
         }
         peer.compact = msg.frameFormat === frameFormat;
+        peer.analyticsVisitor=!peer.analyticsBlocked && !privacySignal(req) && validAnalyticsId(msg.analyticsVisitor) ? msg.analyticsVisitor : null;
         if (msg.type==="queue" && !fighters.includes(msg.fighter)) {
           send(peer,{type:"ended",reason:"该角色不在官方名单中。"}); ws.close(1000); return;
         }
@@ -191,6 +207,7 @@ export function attachRooms(server, records = new MatchRecords()) {
           const record = records.get(peer.player,msg.count);
           peer.fighter = msg.fighter;
           peer.ticket = {peer,count:msg.count,since:now,order:sequence++,record,score:matchScore(record)};
+          peer.ticket.measure=analytics?.enterQueue(peer.analyticsVisitor,msg.count,msg.fighter);
           activePlayers.set(peer.player,peer);
           queues.get(msg.count).add(peer.ticket);
           queueStatus(peer.ticket,now);
@@ -225,8 +242,11 @@ export function attachRooms(server, records = new MatchRecords()) {
       } else if (room.phase === "loading" && msg.type === "loaded") {
         peer.loaded = true;
         if (room.seats.every(p => p.loaded)) {
-          const stage = data.stages[room.stage], terrain = new ArenaTerrain().setStage(stage,room.stage);
-          room.world = new Match(data,room.seats.map(p => p.fighter),stage,terrain);
+          const stage = data.stages[room.stage];
+          room.world = new Match(data,room.seats.map(p => p.fighter),stage);
+          room.started=now;
+          room.measure=analytics?.onlineStart(room);
+          for (const p of room.seats) if (p.ticket) analytics?.ticket(p.ticket.measure,"started",p.ticket.found,room.measure);
           room.phase = "fight"; room.nextTick = tickAt(now) + 1;
           broadcast(room,{type:"start"});
         }
@@ -235,7 +255,19 @@ export function attachRooms(server, records = new MatchRecords()) {
         if (!input.press.includes("sub_shot")) input.subAxis = peer.input.subAxis;
         if (!input.press.includes("special_melee")) input.specialMeleeAxis = peer.input.specialMeleeAxis;
         // Several packets can arrive in one server frame. Keep every brief button edge once.
-        input.press = [...(peer.input.press || []), ...input.press].slice(-16);
+        let previous=peer.input.press || [];
+        if (input.chordFrom && peer.input.chord===input.chordFrom) {
+          const index=previous.lastIndexOf(chordActions[input.chordFrom]);
+          if (index>=0) previous=previous.toSpliced(index,1);
+          input.chordFrom=peer.input.chordFrom;
+        } else if (!input.chord && peer.input.chord) {
+          input.chord=peer.input.chord;
+          input.chordFrom=peer.input.chordFrom;
+          input.chordWait=peer.input.chordWait;
+        }
+        input.press = [...previous, ...input.press].slice(-16);
+        if (!input.press.includes("sub_shot")) delete input.subAxis;
+        if (!input.press.includes("special_melee")) delete input.specialMeleeAxis;
         input.directionTaps = [...(peer.input.directionTaps || []), ...input.directionTaps].slice(-8);
         input.releaseShot ||= !!peer.input.releaseShot;
         peer.input = input; peer.lastInput = now;
@@ -250,6 +282,7 @@ export function attachRooms(server, records = new MatchRecords()) {
         else cancelLoad(room,peer);
         return;
       }
+      if (room.phase==="fight") analytics?.onlineEnd(room.measure,"left",(performance.now()-room.started)/1000);
       room.seats[peer.slot] = null;
       if (peer.slot === 0 || room.phase !== "lobby") endRoom(rooms,room,`P${peer.slot+1} 已离开，房间已关闭。`);
       else lobby(room);
@@ -280,6 +313,7 @@ export function attachRooms(server, records = new MatchRecords()) {
       if (frames.length) broadcastFrames(room,frames);
       if (room.world.result !== null) {
         if (room.matched) { finishMatch(room,room.world.result); continue; }
+        analytics?.onlineEnd(room.measure,"complete",(now-room.started)/1000,room.world.result);
         broadcast(room,resultPacket(room.world, room.world.result));
         room.world = null; room.phase = "lobby";
         for (const p of room.seats) p.ready = false;

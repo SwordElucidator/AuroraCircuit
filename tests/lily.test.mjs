@@ -164,7 +164,8 @@ test("Expert Lily commits to snipe into armor, a mid-range back release, and the
     if(opener==="special_shot") b.stun=9;
     let linked=false,released=false;
     for(let i=0;i<165;i++) {
-      const retreat=opener==="special_shot" ? {z:1,press:i===10 ? ["boost"] : []} : {};
+      // Keep retreating through the beam so the CPU has a standing target for the kick.
+      const retreat=opener==="special_shot" ? {z:1,held:{boost:i>=10 && i<28}} : {};
       w.tick([cpu.sample(w,a),retreat]);
       if((a.canceledMove?.variant ?? a.canceledMove?.move_id)===opener &&
         a.move?.variant===(armored ? "meteorKick" : "roseForm")) {

@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node scripts/serve.mjs",
     "start:online": "node scripts/serve.mjs --release",
+    "audit:bilibili": "node scripts/audit-bilibili-feedback.mjs",
     "test": "node --test --test-concurrency=3 tests/*.test.mjs",
     "build": "node scripts/package.mjs",
     "offline": "npm run build && node scripts/offline.mjs"

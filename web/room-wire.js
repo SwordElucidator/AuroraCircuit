@@ -17,6 +17,11 @@ export function packInput(input) {
       !input.subAxis && !input.specialMeleeAxis) return held || x || z ? [held, x, z] : 0;
   const edges = {};
   if (input.press?.length) edges.press = input.press;
+  if(input.chord) {
+    edges.chord=input.chord;
+    if(input.chordFrom) edges.chordFrom=input.chordFrom;
+    if(input.chordWait!==undefined) edges.chordWait=input.chordWait;
+  }
   if (input.directionTaps?.length) edges.directionTaps = input.directionTaps;
   if (input.releaseShot) edges.releaseShot = true;
   if (input.subAxis) edges.subAxis = input.subAxis;
@@ -33,6 +38,7 @@ export function unpackInput(packet) {
   for (let i = 0; i < actions.length; i++) if (bits & (1 << i)) held[actions[i]] = true;
   return {held, x:Number.isFinite(x) ? x / scale : 0, z:Number.isFinite(z) ? z / scale : 0,
     press:edges?.press, directionTaps:edges?.directionTaps, releaseShot:edges?.releaseShot,
+    ...(edges?.chord && {chord:edges.chord,chordFrom:edges.chordFrom,chordWait:edges.chordWait}),
     subAxis:edges?.subAxis, specialMeleeAxis:edges?.specialMeleeAxis};
 }
 

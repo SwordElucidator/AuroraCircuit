@@ -1,4 +1,5 @@
 // Measure the real HUD and simulation together, in addition to the renderer's GPU-timer gate.
+const openGameHome = require("./open-game-home.cjs");
 const {chromium} = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const fs = require('node:fs');
 const [url,output] = process.argv.slice(2);
@@ -16,7 +17,7 @@ const [url,output] = process.argv.slice(2);
       ['2v2',[/单人对战/,/单人 2v2/,/Melody/,/Volta/,/Rin/,/Lily/,/普通/,/极夜船坞/]],
       ['4P',[/本地对战/,/本地四人/,/Melody/,/Volta/,/Rin/,/Lily/,/白帆海洋实习场/]],
     ]){
-      await p.goto(url);
+      await openGameHome(p, url);
       for(const re of choices)await p.getByRole('button',{name:re}).first().click();
       await p.locator('body[data-screen=fight]').waitFor({timeout:120000});
       await p.locator('#sortie-banner').waitFor({state:'hidden'});

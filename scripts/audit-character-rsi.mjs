@@ -115,9 +115,9 @@ const literals = (src) => uniq([...src.matchAll(/"([A-Za-z_][\w]*)"/g)].map((m) 
 const hasLiteral = (src, key) => key && literals(src).includes(key);
 
 async function inventory() {
-  const { art, styles, energyEdge, projectileModel } = await registry("projectile-models.js", [
+  const {styles}=await import("../web/bolt-shape.js");
+  const { art, energyEdge, projectileModel } = await registry("projectile-models.js", [
     "art",
-    "styles",
     "energyEdge",
   ]);
 

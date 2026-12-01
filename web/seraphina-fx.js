@@ -202,7 +202,7 @@ export function runicSword(s) {
 export function placeRunicSword(group,s) {
   group.position.copy(s.pos);
   group.quaternion.setFromUnitVectors(bladeAxis,s.dir);
-  const ring=group.children[1];
+  const ring=s.type==="hoverSword" && group.children[1];
   if (ring) {
     // Cant the tips out of the summoning circle before the straight launch.
     group.rotateX(-.82); group.rotateY((s.index-1)*.48);

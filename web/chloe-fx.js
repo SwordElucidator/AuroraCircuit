@@ -42,6 +42,24 @@ function cleaverLayer(shape,layer,clock,vertical) {
   return new T.Mesh(shape,material);
 }
 
+// Two bright bevels leave the middle open so the steel and hands stay visible.
+export function chargedCleaver() {
+  const shape=new T.Shape();
+  shape.moveTo(0,0); shape.lineTo(-.48,.20); shape.lineTo(-.38,.79);
+  shape.lineTo(0,1); shape.lineTo(.48,.65); shape.lineTo(.42,.14); shape.closePath();
+  const inner=new T.Path();
+  inner.moveTo(0,.09); inner.lineTo(.27,.20); inner.lineTo(.32,.64);
+  inner.lineTo(0,.90); inner.lineTo(-.23,.74); inner.lineTo(-.30,.25); inner.closePath();
+  shape.holes.push(inner);
+  const geometry=new T.ShapeGeometry(shape), vertices=geometry.attributes.position, colors=[];
+  const bright=new T.Color(0xc7ffff), dark=new T.Color(0x199ed4);
+  for(let i=0;i<vertices.count;i++) colors.push(...(vertices.getX(i)<0 ? dark : bright).toArray());
+  geometry.setAttribute("color",new T.Float32BufferAttribute(colors,3));
+  return new T.Mesh(geometry,new T.MeshBasicMaterial({
+    vertexColors:true,side:T.DoubleSide,transparent:true,opacity:.92,depthWrite:false,toneMapped:false,
+  }));
+}
+
 export function horizonBlade(vertical) {
   const group=new T.Group(), clock=group.userData.tick={value:0};
   group.add(cleaverLayer(edge,0,clock,vertical),cleaverLayer(wash,2,clock,vertical),cleaverLayer(bevel,1,clock,vertical));

@@ -125,7 +125,7 @@ test("a held shield catches a real frontal beam and bolt but not crossfire, rear
 });
 
 test("guard cannot interrupt a weapon or hitstun, can be used in airborne overheat, and BD leaves a whiffed guard",()=>{
-  for(const state of ["attack","stun","land","wake","down","spawnGuard"]) {
+  for(const state of ["attack","stun","land","down","spawnGuard"]) {
     const w=fight(), [a]=w.f;
     if (state==="attack") a.begin("special_shot"); else a[state]=20;
     w.tick([gesture]);

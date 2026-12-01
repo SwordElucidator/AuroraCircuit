@@ -972,7 +972,7 @@ test("airborne knockdown lands only at the platform, settles there, and lifts th
   );
   while (a.down) w.tick();
   sample();
-  assert.equal(a.wake, 12);
+  assert.equal(a.wake, 72);
   assert.equal(shadow.scale.x, shadow.scale.y);
   assert.ok(v(0, 1, 0).applyQuaternion(gear.group.quaternion).y > 0.1);
 });
@@ -1656,7 +1656,8 @@ test("Rin's thunder spray outlives its crest and bursts at the muzzle, victim or
     a.begin("sub_shot");
     for(let i=0;i<55;i++) {
       w.tick();
-      if(w.events.some(e=>e.type==="hit" && e.a===b))contact=b.pos.clone().add(v(0,1,0));
+      const hit=w.events.find(e=>e.type==="hit" && e.a===b);
+      if(hit) contact=hit.contactPoint;
       View.prototype.events.call(view,w.events);
       const shot=w.weapons.find(s=>s.type==="bolt");
       if(shot) {

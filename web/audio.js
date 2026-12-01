@@ -413,10 +413,10 @@ export class AudioBus {
     for (const a of actors) {
       const local = this.hudSlots.has(a.slot), alive = a.hp > 0 && !a.dead;
       if (a.charge < 12) this.cancelledCharge.delete(a);
-      const charge = alive && local && !this.cancelledCharge.has(a) && !a.stun && !a.down && !a.wake && !a.spawnGuard &&
+      const charge = alive && local && !this.cancelledCharge.has(a) && !a.stun && !a.down && !a.spawnGuard &&
         !a.suppressed?.has("main_shot") && a.charge >= 12 && a.charge < CHARGE_TICKS;
       const aura = alive && local && a.awake > 0;
-      this.updateSustain(a, "boost_loop", alive && a.mobility === "bd", .32,
+      this.updateSustain(a, "boost_loop", alive && !a.hot && a.mobility === "bd", .32,
         .93 + Math.min(.18, Math.hypot(a.vel?.x ?? 0,a.vel?.z ?? 0)*.006) + .025*Math.abs(a.bank || 0));
       this.updateSustain(a, "charge_loop", charge, .30, .92 + .33*Math.max(0,a.charge-12)/(CHARGE_TICKS-12));
       this.updateSustain(a, "awaken_aura_loop", aura, .16, 1);
@@ -812,9 +812,13 @@ export class AudioBus {
       else if (contactMove(m)) play(a.def.character_id==="mecha_s"&&!a.form?"whip":"swish",pan,.65,variation);
       return;
     }
+    if (e.type === "land") {
+      play("land",pan,e.heavy ? .68 : .34,variation * (e.heavy ? .82 : 1));
+      return;
+    }
     const cues = {dash:"boost",step:"step",inertiaJump:"jump",warp:"warp",awaken:"awaken",
-      ultimate:"pressure",form:"form",ko:"ko",respawn:"respawn",land:"land"};
+      ultimate:"pressure",form:"form",ko:"ko",respawn:"respawn"};
     const cue = cues[e.type];
-    if (cue) play(cue,pan,e.type === "land" ? .34 : .8,e.type === "form" && !a.form ? .79 : variation);
+    if (cue) play(cue,pan,.8,e.type === "form" && !a.form ? .79 : variation);
   }
 }

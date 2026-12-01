@@ -1,8 +1,10 @@
+import {damageCover} from "./cover-damage.js";
 import { Vector3, Line3, Ray } from "three";
 import { chloeSwordLength, cleaverAngle, jetNames, relayPair, wholeLeg } from "./chloe.js";
 export { horizonYaw } from "./chloe.js";
 import { yellowLock, lockBroken } from "./combat.js";
-import { wardBeamDistance } from "./court-magic.js";
+import {BIND_RADIUS, beamStep, beamReach, heatCover, onBeam, detachedBeam, slideBeamTail} from "./beam-flight.js";
+import {bodyEntry, impactSurface, projectileClearance} from "./projectile-contact.js";
 import { hoverStep } from "./hover-flight.js";
 const up = new Vector3(0,1,0);
 const chest = a => a.pos.clone().add(up);
@@ -71,6 +73,8 @@ function flyTo(w,s,station,speed) {
   if(delta.lengthSq()>.0001) s.dir.copy(delta.normalize());
   return s.pos.distanceToSquared(station)<.08**2;
 }
+const relayExtents=[[.1584433,.0525710,.5951929],[.1567300,.0749061,.5990129],
+  [.1529156,.035,.9515900],[.1539829,.035,.9515841]];
 export function launchParts(w,a,b,m,getAim) {
   const relay=m.variant==="relay", split=m.variant==="satellites";
   const mask=relay ? relayPair(a) : (1<<jetNames.length)-1;
@@ -84,19 +88,23 @@ export function launchParts(w,a,b,m,getAim) {
   const bearing=aim.clone().setY(0);
   if(bearing.lengthSq()<.0001) bearing.copy(a.face);
   bearing.normalize();
-  const volley={bound:new Set()};
+  const volley={bound:new Set(),coverTicks:new Map()};
   a.partsAway |= mask;
   for(let i=0;i<(split ? jetNames.length : 4);i++) {
     if(!(mask & (1<<i))) continue;
     const pos=clippedPoint(w,origin,socket(a,i));
     const dir=relay ? getAim(a,b,m,pos).dir : bearing.clone();
-    const s={type:"limb", a,b,m,pos,dir,locked,lastAim:lastAim.clone(),volley,
+    const s={type:"limb", a,b,m,pos,dir,locked,lastAim:lastAim.clone(),volley,coverTicks:volley.coverTicks,
       mask:!split && i>=2 ? wholeLeg(i) : 1<<i, bearing:bearing.clone(),
       targetEpoch:b.trackEpoch, index:i, age:0, fired:0,
       phase:relay ? "strike" : split ? "orbit" : "sight"};
     if(split) s.drift=locked ? b.vel.clone().setY(0).clampLength(0,10) : new Vector3();
     const flank=new Vector3(bearing.z,0,-bearing.x).multiplyScalar(i%2 ? 1 : -1);
-    if(relay) s.heading=dir.clone();
+    if(relay) {
+      // Bind-space extents of the detached hand or joined shin/thigh (metres).
+      const [radius,tip,tail]=relayExtents[i];
+      Object.assign(s,{heading:dir.clone(),radius,front:tip-radius,back:tail-radius,speed:33.6,turnRate:.90});
+    }
     if(!relay && !split) {
       s.offset=flank.multiplyScalar(i<2 ? 1.32 : .84)
         .addScaledVector(bearing,i<2 ? .33 : .68).setY(i<2 ? 1.53 : .63);
@@ -111,7 +119,12 @@ export function launchParts(w,a,b,m,getAim) {
       if(i===1) s.offset=flank.multiplyScalar(.9).addScaledVector(bearing,.65).setY(4.8);
       else if(i<4) s.offset=flank.multiplyScalar(4.8).addScaledVector(bearing,1.8).setY(.76);
       else {
-        s.offset=flank.multiplyScalar(3.45).addScaledVector(bearing,-1.85);
+        // Keep the thigh emitters on the approach side. At midrange their
+        // apertures stay in sight and the bind crosses a readable gap.
+        const standOff=Math.min(14,Math.max(1.85,origin.distanceTo(lastAim)*.40));
+        s.offset=flank.multiplyScalar(3.45).addScaledVector(bearing,-standOff);
+        // Spend the saved approach time telegraphing the shot at station.
+        s.bindSightTicks=Math.ceil((standOff-1.85)/.88);
         s.bindMove={...m,variant:"bindRay",damage:18,down_value:4,applies_stun_ticks:a.kit.charge_shot.applies_stun_ticks,visual_color:bindTint};
       }
     }
@@ -175,22 +188,37 @@ function pointAt(s,target) {
   s.dir.copy(delta.lengthSq()>.0001 ? delta.normalize() : s.bearing);
 }
 function bindRay(w,s,duration) {
-  if(s.phase!=="bind") {
+  const ignition=s.phase!=="bind";
+  if(ignition) {
     s.phase="bind";
     s.releaseAt=s.age+duration;
     // All four CS emitters ignite together with a single discharge sound.
     if(s.m.variant!=="bindArray" || s.index===0)
       w.emit("active",s.a,{pos:s.pos.clone(),move:s.bindMove,color:s.bindMove.visual_color});
   }
-  if(s.age>=s.releaseAt) { s.beamLength=0; s.phase="return"; return; }
-  const ground=s.dir.y<-.00001 ? Math.max(0,(s.pos.y-(w.terrain.floorBase??0))/-s.dir.y) : Infinity;
-  s.beamLength=clearDistance(w,s.pos,s.dir,Math.min(ground,s.m.bind_range_m));
-  const shield=wardBeamDistance(w,s,s.beamLength,.16);
-  if(shield!==null) s.beamLength=shield;
-  const end=s.pos.clone().addScaledVector(s.dir,s.beamLength);
-  for (const enemy of w.enemies(s.a)) {
-    if (s.volley.bound.has(enemy) || (shield!==null && chest(enemy).sub(s.pos).dot(s.dir)>=shield)) continue;
-    if (touches(w,s.pos,end,enemy,.56) && w.hit(s.a,enemy,s.bindMove,"beam",s.dir)) s.volley.bound.add(enemy);
+  if(s.age>=s.releaseAt) {
+    const tail=detachedBeam(s,s.bindMove,s.beamLength,s.m.bind_range_m,BIND_RADIUS);
+    if(tail && slideBeamTail(w,tail)) {
+      bindTargets(w,tail,tail.m,tail.length);
+      w.weapons.push(tail);
+    }
+    s.beamLength=0;
+    s.phase="return";
+    return;
+  }
+  const limit=Math.min(s.m.bind_range_m,ignition ? 0 : s.beamLength+beamStep(s.m));
+  const reach=beamReach(w,s,s.dir,limit,BIND_RADIUS);
+  s.beamLength=reach.length;
+  s.frontBlocked=reach.length<limit || reach.shield!==null;
+  bindTargets(w,s,s.bindMove,s.beamLength);
+  heatCover(w,s,reach.box);
+}
+function bindTargets(w,s,move,length) {
+  for(const enemy of w.enemies(s.a)) {
+    if(enemy.dead || yellowLock(enemy) || s.volley.bound.has(enemy)) continue;
+    const target=chest(enemy);
+    if(!onBeam(s.pos,s.dir,length,target,BIND_RADIUS+.48) || !unobstructed(w,s.pos,target)) continue;
+    if(w.hit(s.a,enemy,move,"beam",s.dir)) s.volley.bound.add(enemy);
   }
 }
 function advanceArray(w,s) {
@@ -216,7 +244,7 @@ function advanceEmitter(w,s,fireBolt) {
     if(!reached && s.age<64) return;
     s.phase="sight";
     s.stationAt=s.age;
-    s.fireAt=s.stationAt+score[0];
+    s.fireAt=s.stationAt+score[0]+(s.bindSightTicks ?? 0);
   } else if(s.phase==="sight" && index===1 && s.locked) {
     // Keep altitude above a climbing target without resetting the firing clock.
     flyTo(w,s,firingStation(w,s),1.05);
@@ -297,10 +325,10 @@ export function advancePart(w,s,fireBolt) {
   if (s.targetEpoch!==b.trackEpoch || yellowLock(b) || lockBroken(b) || b.dead || !a.lock) {
     s.locked=false;
   }
-  if(s.locked) {
+  if(s.locked && !(s.bindMove && s.phase==="sight" && s.age>s.fireAt-4)) {
     s.lastAim.copy(b.pos).add(up);
     if(s.drift) s.drift.lerp(b.vel.clone().setY(0).clampLength(0,10),.3);
-  } else if(s.drift) {
+  } else if(!s.locked && s.drift) {
     // Only the last observed lateral velocity survives a guidance break.
     s.lastAim.addScaledVector(s.drift,1/60);
     s.drift.multiplyScalar(.875);
@@ -320,18 +348,38 @@ export function advancePart(w,s,fireBolt) {
   if(s.swordDir) { advanceSword(w,s); return true; }
   if(m.variant==="bindArray") { advanceArray(w,s); return true; }
   if(s.phase==="strike") {
-    const start=pos.clone(), step=.56, heading=s.heading;
+    const start=pos.clone(), step=s.speed/60, heading=s.heading;
     if (s.locked) {
       const goal=s.lastAim.clone().sub(pos).normalize();
       const angle=heading.angleTo(goal);
-      if (angle>.0001) heading.lerp(goal,Math.min(1,.013/angle)).normalize();
+      if (angle>.0001) heading.lerp(goal,Math.min(1,s.turnRate/(60*angle))).normalize();
     }
-    const blocked=hoverStep(w.terrain,pos,start.clone().addScaledVector(heading,step),.78);
+    const obstruction={};
+    const blocked=hoverStep(w.terrain,pos,start.clone().addScaledVector(heading,step),.78,obstruction);
+    // Limit the climb at launch until the heel and the trailing thigh clear
+    // the floor; the forward-facing heel remains the flight origin.
+    const rise=Math.min(.99,Math.max(0,(start.y-(w.terrain.floorBase??0)-s.radius)/s.back));
+    if(rise<.99) pos.y=Math.min(pos.y,start.y+Math.hypot(pos.x-start.x,pos.z-start.z)*rise/Math.sqrt(1-rise*rise));
     const travel=pos.clone().sub(start);
     if(travel.lengthSq()>.0001) dir.copy(travel.normalize());
-    const contact=w.enemies(a).find(enemy=>touches(w,start,pos,enemy,.77));
-    if(contact) w.hit(a,contact,m,"shot",dir);
-    if(contact || blocked || s.age>=66) s.phase="return";
+    const distance=start.distanceTo(pos);
+    const wall={};
+    const clear=projectileClearance(w.terrain,start,dir,distance,s,wall);
+    let contact, surface, nearest=Infinity;
+    for(const enemy of w.enemies(a)) {
+      if(enemy.dead || yellowLock(enemy)) continue;
+      const entry=bodyEntry(start,dir,enemy,s);
+      if(entry>clear || (entry===clear && clear<distance) || entry>=nearest) continue;
+      const head=start.clone().addScaledVector(dir,entry);
+      const touch=impactSurface(w.terrain,head,dir,s,enemy);
+      if(!unobstructed(w,head,touch)) continue;
+      contact=enemy; surface=touch; nearest=entry;
+    }
+    pos.copy(start).addScaledVector(dir,Math.min(clear,nearest));
+    if(contact && w.hit(a,contact,m,"shot",dir,1,surface))
+      w.emit("projectileImpact",a,{pos:surface,radius:s.radius,color:m.visual_color});
+    if(!contact) damageCover(w,a,wall.box ?? (blocked && obstruction.box),m.damage);
+    if(contact || blocked || wall.box || clear<distance || s.age>=66) s.phase="return";
     return true;
   }
 
@@ -355,9 +403,10 @@ export function launchHorizon(w,a,b,m,aim) {
 function bladeDirection(s,angle,out) {
   return out.copy(s.base).multiplyScalar(Math.cos(angle)).addScaledVector(s.side,Math.sin(angle));
 }
-function bladeLength(w,s,dir) {
+function bladeLength(w,s,dir,contact) {
   const floor=dir.y<0 ? (s.pos.y-(w.terrain.floorBase??0))/-dir.y : Infinity;
-  return clearDistance(w,s.pos,dir,Math.max(0,Math.min(s.m.sword_length_m,floor)));
+  const limit=Math.max(0,Math.min(s.m.sword_length_m,floor));
+  return w.terrain.clip?.(s.pos,dir,limit,contact) ?? limit;
 }
 function bladeTouches(w,s,dir,b) {
   const axis=new Line3(b.pos.clone().addScaledVector(up,.38),b.pos.clone().addScaledVector(up,1.47));
@@ -404,6 +453,23 @@ export function advanceHorizon(w,s) {
       s.victims.add(b);
       a.struckAt.set(b.slot,a.frame);
     }
+  }
+  // Test the portion between successive poses too. Resolve all contacts before
+  // breaking anything so a single swing sample cannot cut through two layers.
+  const struck=[];
+  for (const cover of w.terrain.breakableCover?.values() ?? []) {
+    if (!cover.hp || s.victims.has(cover.box)) continue;
+    const relative=cover.box.getCenter(new Vector3()).sub(s.pos);
+    const theta=Math.atan2(relative.dot(s.side),relative.dot(s.base));
+    for (const angle of [yaw,Math.max(prev,Math.min(yaw,theta)),prev]) {
+      const hit={};
+      bladeLength(w,s,bladeDirection(s,angle,new Vector3()),hit);
+      if (hit.box===cover.box) { struck.push(cover.box); break; }
+    }
+  }
+  for (const box of struck) {
+    s.victims.add(box);
+    damageCover(w,a,box,m.damage*1.5);
   }
   return true;
 }

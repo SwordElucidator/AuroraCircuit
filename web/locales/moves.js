@@ -1,6 +1,4 @@
 export const moves = {
-  "点按发射一枚黑晶术针，基础伤害 100，命中即击倒。每枪独立起手、收招，六发打空后整匣装填。": ["Tap to fire one black Arts shard for 100 base damage and an immediate knockdown. Each shot has its own windup and recovery. The six-round magazine reloads when empty.","メイン1入力につき黒晶を1発発射。基礎ダメージ100、命中で即ダウン。毎回構えと硬直が発生し、6発を撃ち切ると全弾リロード。","입력 한 번에 기본 피해 100인 흑수정 한 발을 쏘며 명중하면 즉시 다운시킨다. 매 발 준비 동작과 후딜이 있으며 여섯 발을 다 쓰면 재장전한다."],
-  "开启后九秒可再次使用。四秒内锁定距离不限。主射零前摇、弹速 240 米/秒，每发定足硬直 26 帧，弹药照常消耗。": ["Nine seconds between activations. Red-lock range is unlimited for four seconds. Main shots fire immediately at 240 m/s and root Amiya for 26 recovery frames. Each uses one round.", "再使用まで9秒。4秒間、赤ロック距離が無制限。メイン射撃が発生0F・弾速240m/sになり、射撃後は26F足が止まる。弾数を消費する。", "재사용 대기시간은 9초. 4초간 적색 록온 거리가 무제한이 된다. 주 사격은 선딜 없이 240m/s로 발사되며 한 발마다 26프레임 동안 제자리에 고정된다."],
   "消耗三格情绪。起手至发射黄锁无敌，第十帧固定方向，黑色方晶沿射线逐节延伸，击倒首个目标。受击倒也获得一格情绪。": ["Spend three Emotion. Invulnerable through release. On frame 10 the bearing locks. Black cubes extend along the line and knock down the first target. Being knocked down restores one Emotion.","感情を3消費。発射まで無敵。10Fで方向を固定し、黒い立方体が順に伸びて最初の敵をダウンさせる。被ダウンで感情を1獲得。","감정 세 칸을 소모하며 발사까지 무적이다. 10프레임에 방향을 고정하고 검은 정육면체를 연달아 뻗어 첫 대상을 다운시킨다. 자신이 다운되면 감정 한 칸을 회복한다."],
   "精神爆发·交叉射线": ["Spirit Burst · Crossfire", "精神暴発・交差射撃", "정신 폭발 · 교차 사격"],
   "奇美拉·裂扇": ["Chimera · Shatter Fan", "キメラ・扇裂", "키메라 · 파쇄 부채꼴"],

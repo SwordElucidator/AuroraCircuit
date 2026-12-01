@@ -197,6 +197,22 @@ test("mixed room formats replay the same axes and button edges for both players"
   }
   guest.send(0);
   await host.take("frames",m=>m.first>oldPacket.first && m.frames.some(f=>f[1].x===0 && !f[1].held?.main_shot));
+
+  // A high-refresh client can send all three stages between two host ticks.
+  guest.send(packInput({held:{main_shot:true},press:["main_shot"],chord:1}));
+  guest.send(packInput({press:["sub_shot"],chord:3,chordFrom:1,chordWait:1,subAxis:{x:0,z:-1}}));
+  guest.send(packInput({press:["awaken"],chord:7,chordFrom:3,chordWait:0}));
+  guest.send(0);
+  const hasBurst=m=>m.frames.some(f=>f[1].chord===7);
+  const bursts=await Promise.all([host.take("frames",hasBurst),guest.take("frames",hasBurst)]);
+  for(const p of bursts) {
+    const edge=p.frames.find(f=>f[1].chord===7)[1];
+    assert.deepEqual(edge.press,["awaken"]);
+    assert.equal(edge.chordWait,0);assert.equal(edge.chordFrom,undefined);
+    assert.equal(edge.subAxis,undefined);assert.ok(!edge.releaseShot);
+  }
+  const next=await guest.take("frames",m=>m.first>bursts[1].first);
+  assert.ok(next.frames.every(f=>!f[1].chord && !f[1].press?.length));
 });
 
 test("compact controls suppress sub-grid axis noise and send release edges immediately", () => {

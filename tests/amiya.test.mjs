@@ -68,12 +68,12 @@ test("ordinary and awakened main shots require a full cast per trigger and reloa
       w.tick([[0,13,20,40,80].includes(n)?{releaseShot:true}:{},{}]);
       for(const e of w.events){
         if(e.type==="fire") shots.push([n,e.move.startup_ticks]);
-        if(e.type==="hit") hits.push(!!b.down);
+        if(e.type==="hit") hits.push({down:!!b.down,dv:b.dv,stun:b.stun});
       }
     }
     assert.deepEqual(shots,[[13,14],[53,14],[93,14]]);
-    assert.deepEqual(hits,[true]);
-    if(!awakened) assert.equal(b.def.hp_max-b.hp,100);
+    assert.deepEqual(hits,[{down:false,dv:50,stun:26},{down:true,dv:0,stun:0}]);
+    if(!awakened) assert.equal(b.def.hp_max-b.hp,173);
     step(w,140);assert.equal(a.ammo.main_shot.n,3);
     for(let i=0;i<3;i++){w.tick([{releaseShot:true},{}]);step(w,36);}
     assert.equal(a.ammo.main_shot.n,0);
@@ -108,16 +108,26 @@ test("the small main shard and growing Chimera column follow the simulated proje
     assert.ok(Math.abs(tail)<1e-5);
   }
 });
-test("support starts immediately, tracks past normal range and locks the caster after each shot",()=>{
+test("chant fixes its sight on F3, fires on F6 beyond normal range and roots the caster",()=>{
   const w=match(90),[a,b]=w.f;
   assert.equal(redReticle(a,b),false);w.tick([{press:["sub_shot"]},{}]);assert.ok(redReticle(a,b));
-  step(w,15);w.tick([{releaseShot:true},{}]);const shot=w.weapons.find(s=>s.type==="bolt");
-  assert.equal(shot.m.startup_ticks,0);assert.equal(shot.speed,240);assert.equal(a.ammo.main_shot.n,5);
+  step(w,15);w.tick([{releaseShot:true},{}]);
+  for(let f=1;f<6;f++){
+    assert.equal(w.weapons.some(s=>s.type==="bolt"),false,"F"+f);
+    assert.equal(a.ammo.main_shot.n,6);w.tick();
+  }
+  const shot=w.weapons.find(s=>s.type==="bolt");
+  assert.equal(shot.m.aim_commit_tick,3);assert.equal(shot.m.startup_ticks,6);assert.equal(shot.speed,145);assert.equal(shot.m.down_value,100);assert.equal(a.ammo.main_shot.n,5);
   assert.equal(a.move.supportShot,true);const cast=a.move;
   for(let i=0;i<23;i++){
     w.tick([{press:["boost","step","special_shot"],x:1},{}]);assert.equal(a.move,cast);
   }
-  step(w,5);assert.equal(b.def.hp_max-b.hp,100);assert.ok(b.down);b.wake=3;assert.equal(redReticle(a,b),false);
+  step(w,18);assert.equal(b.def.hp_max-b.hp,100);assert.ok(b.down);assert.equal(redReticle(a,b),false);
+  while(b.down) w.tick();
+  assert.equal(b.wake,72);
+  for(let f=1;f<=72;f++) {assert.equal(redReticle(a,b),false);w.tick();}
+  assert.equal(b.wake,0);
+  assert.equal(redReticle(a,b),a.time<a.arts.chantUntil);
   step(w,250);assert.equal(redReticle(a,b),false);
   assert.equal(a.kit.main_shot.startup_ticks,14);
 });

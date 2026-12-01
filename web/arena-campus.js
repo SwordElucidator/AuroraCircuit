@@ -1,3 +1,4 @@
+import { crossingPosts, courtyardTrees } from "./arena-structures.js";
 import { weatherFinish } from "./arena-weather.js";
 import { setWaterSky, waterSkyShader } from "./water-reflection.js";
 // Architecture beyond the playable boundary, and the two walk-through field structures.
@@ -7,36 +8,32 @@ import { campusThemes } from "./arena-campus-surfaces.js";
 import { buildFacultyGrounds } from "./arena-faculties.js";
 
 const TAU=Math.PI*2;
-function courtBridge(k,s,id) {
+export function courtBridge(k,s,id) {
   const t=campusThemes[id],pier=id==="tidal_lock";
-  for(const [x,z,w,d,clearance,thickness] of s.crossings) {
-    const block = k.box;
-    const top=clearance+thickness,wood="#bc9975",wide=w>d;
-    block(pier?wood:t.wall,x,clearance+thickness/2,z,w,thickness,d);
-    for(const a of [-1,1]) for(const b of [-1,1]) {
-      const X=x+a*(w/2-.39),Z=z+b*(d/2-.39),post=pier?.39:.53;
-      block(t.trim,X,clearance/2,Z,post,clearance,post);
-      k.box(t.accent,X,.57,Z,post+.014,.19,post+.014);
-      k.box(t.light,X,clearance-.22,Z,post+.02,.12,post+.02);
+  for(const layout of s.crossings) {
+    const [x,z,w,d,clearance,thickness]=layout;
+    const top=clearance+thickness, wood="#bc9975", wide=w>d;
+    for(const [X,Z,post] of crossingPosts(id,layout)) {
+      k.solid(X,Z,post,post,0,clearance,()=>{
+        k.box(t.trim,X,clearance/2,Z,post,clearance,post);
+        k.box(t.accent,X,.57,Z,post+.014,.19,post+.014);
+        k.box(t.light,X,clearance-.22,Z,post+.02,.12,post+.02);
+      });
     }
-    const length=wide?w:d;
-    for(let i=-length/2+.32;i<length/2;i+=pier?.52:1.7)
-      k.box(pier?"#9c8165":t.base,x+(wide?i:0),top+.009,z+(wide?0:i),
-        wide?.046:w*.99,.018,wide?d*.99:.046);
-    if(!pier) {
-      for(const side of [-1,1]) {
-        const X=x+side*(w/2-.09);
-        block("#729ca0",X,top+.39,z,.16,.78,d);
-        k.box(t.trim,X,top+.80,z,.23,.085,d);
-        for(const zOffset of [-.44,-.15,.15,.44])
-          k.box(t.wall,X,top+.39,z+d*zOffset,.20,.78,.08);
+    k.solid(...layout,()=>{
+      k.box(pier?wood:t.wall,x,clearance+thickness/2,z,w,thickness,d);
+      const length=wide?w:d;
+      for(let i=-length/2+.32;i<length/2;i+=pier?.52:1.7)
+        k.box(pier?"#9c8165":t.base,x+(wide?i:0),top+.009,z+(wide?0:i),
+          wide?.046:w*.99,.018,wide?d*.99:.046);
+      if(!pier) for (const side of [-1,1])
+        k.box(t.trim,x+side*(w/2-.12),top+.01,z,.18,.02,d);
+      for(const a of [-1,1]) {
+        k.box(t.accent,x+(wide?0:a*w/2),clearance+thickness*.40,z+(wide?a*d/2:0),
+          wide?w:.04,.10,wide?.04:d);
+        k.put("lamp",t.light,x+(wide?a*w*.32:0),clearance-.024,z+(wide?0:a*d*.32),.68,.045,.22);
       }
-    }
-    for(const a of [-1,1]) {
-      k.box(t.accent,x+(wide?0:a*w/2),clearance+thickness*.40,z+(wide?a*d/2:0),
-        wide?w:.04,.10,wide?.04:d);
-      k.put("lamp",t.light,x+(wide?a*w*.32:0),clearance-.024,z+(wide?0:a*d*.32),.68,.045,.22);
-    }
+    });
   }
 }
 function hall(k,x,z,yaw,width,height,depth,t,floors) {
@@ -103,10 +100,12 @@ function blossomCrown() {
   g.setAttribute("petalCoord",new T.BufferAttribute(uv,2));
   return g;
 }
-function cherry(k,x,z,h,phase,base=0) {
+function cherry(k,x,z,h,phase,base=0,trunkWidth=0) {
   const bark="#745b59";
   k.put("fallenPetals","#ffffff",x,base+.025,z,h*1.55,h*1.55,1,-Math.PI/2,0,phase);
-  k.drum(bark,x,base+h*.31,z,.27,h*.62,.25);
+  if(trunkWidth) k.solid(x,z,trunkWidth,trunkWidth,base,h*.62,()=>
+    k.box(bark,x,base+h*.31,z,trunkWidth,h*.62,trunkWidth));
+  else k.drum(bark,x,base+h*.31,z,.27,h*.62,.25);
   for(let i=0;i<6;i++) {
     const a=phase+i*2.4, distance=h*(i===0?.08:.24+.06*Math.sin(a*1.73));
     const X=x+Math.cos(a)*distance,Z=z+Math.sin(a)*distance;
@@ -116,6 +115,10 @@ function cherry(k,x,z,h,phase,base=0) {
     k.put("blossom",i%2?"#df9eaf":"#edb4be",X,y,Z,size*1.3,size*.88,size,0,a);
     k.put("blossom",i%2?"#edb3bb":"#f3c8c8",X-.34,y+size*.44,Z-.21,size*1.09,size*.64,size*.94,0,-a);
   }
+}
+export function buildCourtyardTrees(k) {
+  for(const {x,z,height,phase,base,trunkWidth} of courtyardTrees)
+    cherry(k,x,z,height,phase,base,trunkWidth);
 }
 function clockTower(k,r,t) {
   const x=r+17,z=-12,yaw=Math.atan2(-x,-z),f=localFrame(k,x,z,yaw);
@@ -183,10 +186,7 @@ function academy(view,k,r,t) {
     const a=i*TAU/22+.10,rr=r+4+(i%3)*1.75;
     cherry(k,rr*Math.cos(a),rr*Math.sin(a),5.8+1.2*Math.sin(i*2.2),i*.9);
   }
-  for(const side of [-1,1]) {
-    const x=side*13.3,z=-side*26,h=6.4,base=2.2;
-    cherry(k,x,z,h,side*.8,base);
-  }
+  buildCourtyardTrees(k);
 
 }
 function shoreline(view,k,r) {

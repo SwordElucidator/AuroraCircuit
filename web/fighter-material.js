@@ -590,12 +590,12 @@ const clear = new Vector4(0, 0, 0, 0),
   awakened = new Vector4(1, .61, .16, .26),
   frost = new Vector4(.29, .77, 1, .39),
   protectedTint = new Vector4(.55,.92,1,.12),
-  contact = new Vector4(1, .74, .63, .89),
+  contact = new Vector4(.90, .86, .91, .92),
   armour = new Vector4(1, .88, .18, .86);
 export function fighterTint(palette, actor, impact, flash, redGlow=0) {
   if (palette.nightForm) palette.nightForm.value=(actor.move?.spiritSword || actor.move?.variant==="nightfallCut") && !actor.dead ? 1 : 0;
   const tint = palette.stateTint.value;
-  tint.copy(actor.awake ? awakened : actor.frozen ? frost : actor.spawnGuard || actor.wake ? protectedTint : clear);
+  tint.copy(actor.wake ? protectedTint : actor.awake ? awakened : actor.frozen ? frost : actor.spawnGuard ? protectedTint : clear);
   if (redGlow>0) tint.lerp(cleaverRed,redGlow);
   if (flash <= 0) return;
   const hit = impact.kind === "armor" ? armour : contact;

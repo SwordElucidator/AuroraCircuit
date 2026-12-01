@@ -1,3 +1,4 @@
+import {registerCoverSlot} from "./cover-art.js";
 // Depth guide for the authored solid cover and walkable bridge decks. Fine silhouettes
 // (including animated fighters) also test against native full-resolution canvas depth.
 import * as T from "three";
@@ -56,6 +57,7 @@ export function installBlastPass(view) {
   const boxes=new T.InstancedMesh(new T.BoxGeometry(),material,view.solids.length+bridge.length);
   view.solids.forEach((box,i)=>{
     box.getCenter(tmp.position);box.getSize(tmp.scale);tmp.updateMatrix();boxes.setMatrixAt(i,tmp.matrix);
+    registerCoverSlot(view,box.coverIndex,boxes,i);
   });
   bridge.forEach((matrix,i)=>boxes.setMatrixAt(view.solids.length+i,matrix));
   boxes.frustumCulled=false;solidScene.add(boxes);

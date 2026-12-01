@@ -1,3 +1,4 @@
+import { crossingPosts, courtyardTrees } from "./arena-structures.js";
 import * as T from "three";
 import { slideAgainstCover } from "./arena-collision.js";
 
@@ -8,9 +9,13 @@ export class ArenaTerrain {
   constructor() {
     this.solids = [];
     this.floorBase = 0;
+    this.breakableCover = new Map();
   }
   setStage(stage, id) {
     id = stage.theme ?? id;
+    this.layout = stage;
+    this.theme = id;
+    this.breakableCover = new Map();
     const solids = [];
     function box(x, z, width, depth, bottom, height) {
       solids.push(new T.Box3(
@@ -19,20 +24,26 @@ export class ArenaTerrain {
       ));
     }
     for (const [x,z,w,d,h] of stage.cover) box(x,z,w,d,0,h);
-    const district = id === "cloud_harvest" || id === "polar_dock";
-    for (const [x,z,w,d,clearance,thickness] of stage.crossings) {
-      box(x,z,w,d,clearance,thickness);
-      const inset = district ? .48 : .39;
-      const post = district ? (id === "cloud_harvest" ? .58 : .72) : (id === "tidal_lock" ? .39 : .53);
-      for (const a of [-1,1]) for (const b of [-1,1])
-        box(x+a*(w/2-inset), z+b*(d/2-inset), post, post, 0, clearance);
-      if (!district && id !== "tidal_lock")
-        for (const side of [-1,1]) box(x+side*(w/2-.09),z,.16,d,clearance+thickness,.78);
+    for (const [index,maxHp] of stage.breakableCover ?? []) {
+      const box=solids[index];
+      box.coverIndex=index;
+      this.breakableCover.set(index,{box,maxHp,hp:maxHp});
+    }
+    for (const layout of stage.crossings ?? []) {
+      box(...layout);
+      for (const post of crossingPosts(id,layout)) box(...post);
     }
     if (id === "verdant_vault")
-      for (const side of [-1,1]) box(side*13.3,-side*26,.5,.5,2.2,6.4*.62);
+      for (const tree of courtyardTrees) box(tree.x,tree.z,tree.trunkWidth,tree.trunkWidth,tree.base,tree.height*.62);
     this.solids = solids;
     return this;
+  }
+  setCoverHp(index,hp) {
+    const cover=this.breakableCover.get(index);
+    if (!cover || cover.hp===0 || hp>=cover.hp) return false;
+    cover.hp=Math.max(0,hp);
+    if (!cover.hp) this.solids.splice(this.solids.indexOf(cover.box),1);
+    return true;
   }
   supportAt(p, old) {
     let surface = null;
@@ -54,13 +65,22 @@ export class ArenaTerrain {
   slide(old, p) {
     slideAgainstCover(this.solids, old, p);
   }
-  clip(pos, dir, limit) {
+  clip(pos, dir, limit, contact) {
+    if (contact) contact.box=null;
     clipRay.set(pos, dir);
     let best = limit;
     for (const box of this.solids) {
-      if (box.containsPoint(pos)) return 0;
-      if (clipRay.intersectBox(box, clipPoint))
-        best = Math.min(best, clipPoint.distanceTo(pos));
+      if (box.containsPoint(pos)) {
+        if (contact) contact.box=box;
+        return 0;
+      }
+      if (clipRay.intersectBox(box, clipPoint)) {
+        const distance=clipPoint.distanceTo(pos);
+        if (distance<best || (contact && !contact.box && distance===best)) {
+          best=distance;
+          if (contact) contact.box=box;
+        }
+      }
     }
     return best;
   }

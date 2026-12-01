@@ -194,6 +194,8 @@ export function buildImpact() {
     side: DoubleSide, forceSinglePass:true, transparent: true, depthWrite: false, toneMapped: false,
   }), 14);
   sparks.frustumCulled = false;
+  // Compile the instanced-colour shader in the briefing, before the first hit.
+  sparks.setColorAt(0,white);
   sparks.renderOrder = 8;
   root.add(sparks);
   const groundMark=new Mesh(collar,new MeshBasicMaterial({transparent:true,depthWrite:false,toneMapped:false}));
@@ -234,9 +236,9 @@ export function triggerImpact(fx, e, frame) {
   fx.move = e.move;
   fx.comboHits=e.comboHits || 0;
   fx.direction.copy(e.direction);
-  fx.at.copy(e.impactPos || e.pos);
-  fx.needsAnchor = true;
-  fx.size = { armor: 0.56, light: 0.82, heavy: 1.17, knockdown: 1.48 }[e.kind];
+  fx.at.copy(e.contactPoint || e.impactPos || e.pos);
+  fx.needsAnchor = !e.contactPoint;
+  fx.size = { armor: 0.56, light: .98, heavy: 1.38, knockdown: 1.62 }[e.kind];
   fx.duration = e.kind === "knockdown" ? 17 : e.kind === "armor" ? 8 : 13;
   fx.tintStrength=1;
   if(e.move?.variant==="twinRush" && e.kind!=="knockdown") {
@@ -263,7 +265,7 @@ export function triggerImpact(fx, e, frame) {
   fx.pieces[0].geometry=fx.slash ? slashTrace : flare;
   if(fx.slash && fx.element!=="crimson")fx.pieces[3].geometry=strikeWave;
   fx.finisher = accent === 1;
-  fx.sparks.count = fx.finisher ? 14 : fx.slash ? 10 : e.kind === "armor" ? 3 : 6;
+  fx.sparks.count = fx.finisher ? 14 : fx.slash ? 10 : e.kind === "armor" ? 3 : e.kind==="heavy" ? 9 : 7;
   fx.twist = 0.16 + (frame % 3) * 0.19;
   fx.bladeSweep.set(0,0,0);
   if (e.move?.travel?.swordPass) {

@@ -8,9 +8,15 @@ import {officialCatalog,stampCatalog} from "./official-packages.mjs";
 import {acceptsGameOrigin} from "./match-records.mjs";
 import { attachRooms } from "./rooms.mjs";
 import { MatchRecords, serveProfile } from "./match-records.mjs";
+import {analyticsEndpoint} from "./game-analytics.mjs";
+import {AnalyticsWriter} from "./analytics-writer.mjs";
 const dataDir = resolve(process.env.MATCH_DATA_DIR || fileURLToPath(new URL("../.match-data/",import.meta.url)));
 await mkdir(dataDir,{recursive:true});
 const records = new MatchRecords(resolve(dataDir,"records.sqlite"));
+let analytics;
+try { analytics=new AnalyticsWriter(resolve(dataDir,"analytics.sqlite"),officialCatalog); }
+catch { console.error("Game analytics disabled: storage unavailable"); }
+const ingestAnalytics=analyticsEndpoint(analytics);
 const release = process.argv.includes("--release");
 const host = process.env.HOST || (release ? "0.0.0.0" : "127.0.0.1");
 const root = fileURLToPath(new URL(release ? "../dist/" : "../", import.meta.url)),
@@ -43,6 +49,7 @@ const server = createServer(async (req, res) => {
     const url = new URL(req.url, "http://localhost"),
       name = decodeURIComponent(url.pathname),
       path = resolve(root, "." + (name === "/" ? "/index.html" : name));
+    if (name === "/api/game-analytics") { await ingestAnalytics(req,res); return; }
     if (name === "/api/official-packages") {
       if (req.method !== "GET") { res.writeHead(405,{Allow:"GET"}).end(); return; }
       if (!acceptsGameOrigin(req)) { res.writeHead(403).end(); return; }
@@ -51,7 +58,8 @@ const server = createServer(async (req, res) => {
       res.end(JSON.stringify(officialCatalog)); return;
     }
     if (name === "/api/match-profile") { serveProfile(req,res,records); return; }
-    if (!path.startsWith(resolve(root) + sep) || path === dataDir || path.startsWith(dataDir+sep)) throw Error();
+    if (!path.startsWith(resolve(root) + sep) || path === dataDir || path.startsWith(dataDir+sep) ||
+        name.split("/").includes(".match-data")) throw Error();
     const f = await stat(path);
     if (!f.isFile()) throw Error();
     if (!release && path === resolve(root, "index.html")) {
@@ -90,5 +98,6 @@ const server = createServer(async (req, res) => {
     res.end("Not found");
   }
 });
-attachRooms(server,records);
+attachRooms(server,records,analytics);
+server.once("close",()=>analytics?.close());
 server.listen(port, host, () => console.log(`Aurora Circuit ready on http://${host}:${server.address().port}`));

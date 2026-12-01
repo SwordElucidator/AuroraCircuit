@@ -155,7 +155,7 @@ export function placeMobilityFx(fx, a, frame) {
   if (age < 0 || age >= 17 || a.dead || a.down || a.stun || a.cloak) return;
   if (fx.kind === "step" && (a.mobility === "step" || a.mobility === "stepBrake")) {
     placeSweep(fx, a, age);
-  } else if (fx.kind === "dash" && a.mobility === "bd" && age < 11 && !frostSprinting(a)) {
+  } else if (fx.kind === "dash" && a.mobility === "bd" && !a.hot && age < 11 && !frostSprinting(a)) {
     const jet = fx.flare, t = age / 11;
     axis.copy(fx.direction).negate();
     jet.position.copy(a.pos).addScaledVector(axis, .19);

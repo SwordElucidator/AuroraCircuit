@@ -1,3 +1,4 @@
+import {ChordButtons,chordKeys,chordWindow} from "./combo-chords.js";
 import { t } from "./i18n.js";
 import {padBindings, padDefaults} from "./pad-bindings.js";
 
@@ -98,15 +99,54 @@ export class Controls {
     return pads[connected.findIndex(id=>this.padSeats.get(id)===slot)];
   }
   clear(keepMain = false) {
+    const priorSeats = keepMain ? this.chordSeats : null;
     const firing = keepMain ? this.settings.binds.map(b => b.main_shot).filter(k => this.keys.has(k)) : [];
     this.keys = new Set(firing);
     this.taps = [];
     this.chordDirections = new Map();
     this.releases = new Set();
     this.touch = new Set();
+    this.touchPress = [];
+    this.touchReleased = false;
     this.sectors = Array(4).fill(null);
     this.padDirection = Array(4).fill(null);
     this.viewHeld = [];
+    this.sampleFrame=0;
+    this.chordSeats=this.settings.binds.map((_,slot)=>{
+      const buttons=new ChordButtons(), pad=priorSeats?.[slot].pad ?? 0;
+      buttons.down=this.keyboardChord(slot)|pad;
+      buttons.used=(priorSeats?.[slot].buttons.used ?? 0)&buttons.down;
+      return {buttons,changes:[],pad};
+    });
+  }
+  touchDown(action) {
+    if (this.touch.has(action)) return;
+    this.touch.add(action);
+    this.touchPress.push(action);
+    if (action==="sub_shot" || action==="special_melee") {
+      const down=k=>this.touch.has(k) || this.keys.has(this.settings.binds[0][k]);
+      const x=Number(down("right"))-Number(down("left"));
+      const z=Number(down("up"))-Number(down("down"));
+      const n=Math.hypot(x,z);
+      if(n) this.chordDirections.set("touch:"+action,[x/n,z/n]);
+    }
+  }
+  touchUp(action) {
+    if(this.touch.delete(action) && action==="main_shot") this.touchReleased=true;
+  }
+  keyboardChord(slot) {
+    const b=this.settings.binds[slot];
+    return Number(this.keys.has(b.main_shot)) | Number(this.keys.has(b.melee))*2 |
+      Number(jumpBindings.some(k=>b[k] && this.keys.has(b[k])))*4;
+  }
+  recordChordKeys(code) {
+    if (this.settings.comboChords===false) return;
+    for (const [slot,b] of this.settings.binds.entries()) {
+      if (![b.main_shot,b.melee,...jumpBindings.map(k=>b[k])].includes(code)) continue;
+      const x=Number(this.keys.has(b.right))-Number(this.keys.has(b.left));
+      const z=Number(this.keys.has(b.up))-Number(this.keys.has(b.down));
+      this.chordSeats[slot].changes.push({mask:this.keyboardChord(slot),x,z});
+    }
   }
   down(k) {
     if (!k || this.keys.has(k)) return;
@@ -124,16 +164,21 @@ export class Controls {
     // Changing fingers on one held action is still a single press.
     if (!group?.some(action => this.keys.has(binds[action]))) this.taps.push(k);
     this.keys.add(k);
+    this.recordChordKeys(k);
   }
   up(k) {
-    if (this.keys.delete(k)) this.releases.add(k);
+    if (this.keys.delete(k)) { this.releases.add(k); this.recordChordKeys(k); }
   }
   endFrame() {
+    this.sampleFrame++;
+    for (const seat of this.chordSeats) seat.changes.length=0;
     this.taps.length = 0;
+    this.touchPress.length=0;
+    this.touchReleased=false;
     this.chordDirections.clear();
     this.releases.clear();
   }
-  get(slot, count, camera) {
+  get(slot, count, camera, frame=this.sampleFrame) {
     const binds = this.settings.binds[slot],
       held = {},
       press = this.taps
@@ -148,7 +193,7 @@ export class Controls {
       z = +held.up - +held.down;
     const pads = Array.from(navigator.getGamepads?.() || []).filter(Boolean);
     const pad = this.gamepadFor(slot, count === true ? 2 : count || 1, pads);
-    let stick = null;
+    let stick = null, padMask=0, padX=0, padZ=0;
     if (pad) {
       const on = (i) => !!pad.buttons[i]?.pressed;
       const buttons = this.settings.padBinds?.[slot] ?? padDefaults;
@@ -161,6 +206,8 @@ export class Controls {
         -(Math.abs(pad.axes[1]) > 0.17 ? pad.axes[1] : 0) +
         Number(on(buttons.up)) -
         Number(on(buttons.down));
+      padMask=Number(on(buttons.main_shot)) | Number(on(buttons.melee))*2 | Number(on(buttons.jump))*4;
+      padX=px; padZ=pz;
       x += px;
       z += pz;
       if (Math.hypot(px, pz) > 0.55)
@@ -198,7 +245,8 @@ export class Controls {
       up: [0, 1],
       down: [0, -1],
     };
-    const directionTaps = press
+    const touchPress=slot===0 ? this.touchPress : [];
+    const directionTaps = [...press,...touchPress]
       .filter((k) => directions[k])
       .map((k) => tap(k, ...directions[k]));
     if (stick !== null && stick !== this.padDirection[slot]) {
@@ -210,22 +258,54 @@ export class Controls {
     this.viewHeld[slot] = held.view;
     // Preserve a short weapon chord even if the direction is released before the tick.
     const chordAxis = action => {
-      const chord = this.chordDirections.get(slot + ":" + binds[action]);
+      const chord = this.chordDirections.get(slot + ":" + binds[action]) ??
+        (slot===0 && this.chordDirections.get("touch:"+action));
       if (!chord) return;
       const {x,z} = tap(action,...chord);
       return {x,z};
     };
-    return {
-      switchView,
-      directionTaps,
-      subAxis:chordAxis("sub_shot"),
-      specialMeleeAxis:chordAxis("special_melee"),
-      held,
-      press,
-      releaseShot: this.releases.has(binds.main_shot),
+    const sample={
+      switchView,directionTaps,
+      subAxis:chordAxis("sub_shot"),specialMeleeAxis:chordAxis("special_melee"),
+      held,press,releaseShot:this.releases.has(binds.main_shot),
       x: x * -forward.z + z * forward.x,
       z: x * forward.x + z * forward.z,
     };
+    if (this.settings.comboChords!==false) {
+      const seat=this.chordSeats[slot], buttons=seat.buttons;
+      const out={press:[],pending:new Map(),releaseShot:false,previous:buttons.prefix};
+      const captured=(dx,dz)=>{
+        const n=Math.hypot(dx,dz);
+        if(n<.35) return {x:0,z:0};
+        const {x,z}=tap("",dx/n,dz/n);
+        return {x,z};
+      };
+      for(const change of seat.changes) {
+        buttons.sample(change.mask|padMask,frame,captured(change.x+padX,change.z+padZ),out);
+      }
+      seat.changes.length=0;
+      seat.pad=padMask;
+      const mask=this.keyboardChord(slot)|padMask;
+      buttons.sample(mask,frame,{x:sample.x,z:sample.z},out);
+      sample.press=[...press.filter(k=>!chordKeys.includes(k)),...out.press.filter(Boolean)];
+      sample.releaseShot=out.releaseShot;
+      if(out.chord) {
+        sample.chord=out.chord;
+        if(out.from) sample.chordFrom=out.from;
+        if(out.remaining<chordWindow) sample.chordWait=out.remaining;
+      }
+      if(out.chord===3) sample.subAxis=out.axis;
+      if(out.chord===6) sample.specialMeleeAxis=out.axis;
+      for(let i=0;i<3;i++) if(buttons.used&(1<<i)) held[chordKeys[i]]=slot===0 && this.touch.has(chordKeys[i]);
+    }
+    if(touchPress.length) sample.press=[...sample.press,...touchPress];
+    if (slot===0 && (this.touch.has("main_shot") || this.touchReleased)) {
+      const physicalMain=(this.keyboardChord(slot)|padMask)&1;
+      const muted=this.settings.comboChords!==false && (this.chordSeats[slot].buttons.used&1);
+      sample.releaseShot=(sample.releaseShot && !this.touch.has("main_shot")) ||
+        (this.touchReleased && (!physicalMain || !!muted));
+    }
+    return sample;
   }
 }
 const oldP1 = {
@@ -265,6 +345,7 @@ const base = () => ({
   dialogue: .9,
   announcer: .85,
   actionCamera: true,
+  comboChords: true,
   motionStyle: "steady",
   battleBgm: "auto",
   quality: 1,
@@ -288,8 +369,9 @@ export function preferences() {
     if (version < 2) Object.assign(p1, oldP1);
     for (const key of ["master", "music", "sfx", "dialogue", "announcer", "quality", "difficulty"])
       if (Number.isFinite(raw[key])) s[key] = raw[key];
-    s.quality = s.quality > 1 ? 1.3 : 1;
+    s.quality = [0.75,1,1.3].includes(s.quality) ? s.quality : 1;
     if (["steady","light","arcade"].includes(raw.motionStyle)) s.motionStyle = raw.motionStyle;
+    if (typeof raw.comboChords === "boolean") s.comboChords=raw.comboChords;
     if (typeof raw.actionCamera === "boolean") s.actionCamera = raw.actionCamera;
     if (typeof raw.battleBgm === "string") s.battleBgm = raw.battleBgm;
     for (let i = 0; i < defaults.length; i++)

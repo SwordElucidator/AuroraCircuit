@@ -231,11 +231,11 @@ export function sampleShotParticles(mesh, shot) {
   path[0].copy(shot.pos);
   u.bearing.value.copy(shot.dir);
   u.age.value=age;
-  u.radius.value=shot.radius;
+  u.radius.value=shot.modelScale ?? shot.radius;
   if(mesh.frustumCulled) {
     let extentSquared=0;
     for(const previous of path) extentSquared=Math.max(extentSquared,previous.distanceToSquared(shot.pos));
-    mesh.boundingSphere.radius=Math.sqrt(extentSquared)/Math.max(.001,shot.radius)+3;
+    mesh.boundingSphere.radius=Math.sqrt(extentSquared)/Math.max(.001,shot.modelScale ?? shot.radius)+3;
   }
   mesh.userData.sampleAge=age;
 }

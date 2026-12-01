@@ -50,7 +50,7 @@ test("Eleanor's moving heavy ray knocks down on first contact and ends on boost 
   assert.equal(w.f[1].def.hp_max-w.f[1].hp,145);
 });
 test("ordinary lateral movement can clear the heavy ray once its muzzle commits",()=>{
-  for (const shooter of [0,1]) for (const side of [-1,1]) for (const start of [1,15]) {
+  for (const shooter of [0,1]) for (const side of [-1,1]) for (const start of [1,15,30]) {
     const w=duel(20),a=w.f[shooter],b=w.f[1-shooter];
     let mark;
     for (let t=1;t<=55;t++) {
@@ -64,10 +64,10 @@ test("ordinary lateral movement can clear the heavy ray once its muzzle commits"
         assert.ok(beam);
         const aimedAt=mark.clone().add(v(0,1,0)).sub(beam.pos).normalize();
         assert.ok(aimedAt.dot(beam.dir)>.99999);
-        assert.ok(b.pos.distanceTo(mark)>.2);
+        if(start<21) assert.ok(b.pos.distanceTo(mark)>.2);
       }
     }
-    assert.equal(b.def.hp_max-b.hp,start===1 ? 0 : 145);
+    assert.equal(b.def.hp_max-b.hp,start===30 ? 145 : 0);
   }
 });
 test("charged barrage releases three staggered fans of thirteen with a fixed bearing and no CS cooldown",()=>{
@@ -104,7 +104,7 @@ test("ward clips the rendered beam, repels a frontal sword, and leaves the rear 
   const w=duel(5),[guard,attacker]=w.f;
   openWard(w,guard);
   attacker.begin("main_shot");
-  for(let i=0;i<attacker.kit.main_shot.startup_ticks+1;i++)w.tick();
+  for(let i=0;i<attacker.kit.main_shot.startup_ticks+2;i++)w.tick();
   const beam=w.weapons.find(s=>s.type==="beam");
   assert.ok(beam && beam.pos.clone().addScaledVector(beam.dir,beam.length).distanceTo(wardCenter(guard))<.5);
   assert.equal(guard.hp,guard.def.hp_max);
@@ -120,7 +120,9 @@ test("a frontal beam or blade earns one aimed return per mirror, intercepted by 
     openWard(w,guard);
     if(delivery==="beam"){
       assert.ok(source.begin("main_shot"));
-      for(let i=0;i<=source.kit.main_shot.startup_ticks;i++)w.tick();
+      for(let i=0;i<source.kit.main_shot.startup_ticks;i++)w.tick();
+      assert.ok(!w.weapons.some(s=>s.type==="mirrorReturn"));
+      for(let i=0;i<10 && !w.weapons.some(s=>s.type==="mirrorReturn");i++)w.tick();
     } else assert.equal(w.hit(source,guard,source.kit.melee,delivery),false);
     assert.equal(w.weapons.filter(s=>s.type==="mirrorReturn").length,1);
     assert.equal(w.hit(source,guard,source.kit.main_shot,"beam"),false);

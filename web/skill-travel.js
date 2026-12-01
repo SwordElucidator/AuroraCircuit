@@ -139,8 +139,8 @@ const branches = {
     special_shot: {input:"side", name:"双霜穿刺", variant:"twinKunai",
     startup_ticks:14, active_ticks:6, recovery_ticks:26,
     burst_count:2, burst_interval_ticks:3, burst_spread_angle_deg:11,
-    projectile_speed_mps:52, projectile_radius_m:.38, visual_size_scale:1,
-    homing_turn_rate_rad_per_sec:2.2, homing_break_immune:false,
+    projectile_speed_mps:44, projectile_radius_m:.38, visual_size_scale:1,
+    homing_turn_rate_rad_per_sec:1.15, homing_break_immune:false,
     damage:78, down_value:40, damage_mult_vs_frozen:1.55,
     applies_freeze:true, freeze_duration_ticks:200, freeze_speed_mult:.7, projectile_visual_style:"frost_kunai",
       note:"横＋特射，两枚冰苦无间隔 4 帧掷出，向红锁目标收拢。每枚伤害 78，对冻结目标增伤 55%，与霜华雪轮共用弹仓。"} },
@@ -229,7 +229,7 @@ const branches = {
     sub_shot: [{ input: "side", name: "双棱夹照", variant: "flankBeams",
     funnel_count: 0, is_beam: true, is_ashidome: true, beam_count: 2,
     startup_ticks: 17, active_ticks: 25, recovery_ticks: 25,
-    beam_radius_m: .38, beam_length_m: 32, beam_spread_deg: 0, beam_tick_interval: 6,
+    red_lock_range_m:36, beam_radius_m: .38, beam_length_m: 36, beam_spread_deg: 0, beam_tick_interval: 6,
     beam_damage_per_tick: 13, beam_tracks_target: false, beam_blocked_by_terrain: true,
     note: "横方向＋副射，从左右晶体向同一落点照射。离开交点就能避开夹击。" },
     {input:"back", name:"冰环护阵", variant:"frostOrbit", funnel_orbit_guard:true,
@@ -263,7 +263,7 @@ const branches = {
     dash_distance_m:6.8, travel:{start:.62,end:.62,height:3,roll:true}, rush_distance_m:0, stop_on_contact:false,
     super_armor_start_tick:0, super_armor_end_tick:0, applies_lock_break:true, lock_break_duration_ticks:0,
     startupLockBreak:true, damage:39, down_value:14, hitstop_ticks_override:3,
-    projectile_visual_style:"rose_needle", visual_color:[1,.46,.57,1], projectile_speed_mps:56,
+    projectile_visual_style:"rose_needle", visual_color:[1,.46,.57,1], projectile_speed_mps:46,
     projectile_radius_m:.32, projectile_range_m:43, red_lock_range_m:38, homing_turn_rate_rad_per_sec:0,
     burst_count:4, burst_spread_angle_deg:4, cancel_window_start:27, cancel_window_end:56,
     cancel_routes:["special_shot","charge_shot"],
@@ -279,7 +279,7 @@ export function prepareSkill(m, rig) {
   if (rig==="caster_a" && m.move_id==="special_melee")
     Object.assign(m,{name:"星霜折跃·浮游齐阵",note:skillTravel.caster_a.special_melee.note,
       prismVolley:true, prism_snap_ticks:12, funnel_volley_count:3,
-      funnel_shot_damage:29, prism_follow_damage:16, damage:29, red_lock_range_m:28, projectile_speed_mps:82,
+      funnel_shot_damage:29, prism_follow_damage:16, damage:29, red_lock_range_m:28, projectile_speed_mps:48,
       projectile_radius_m:.26, projectile_range_m:44, homing_turn_rate_rad_per_sec:.95,
       projectile_visual_style:"crystal_lance"});
   if (rig==="knight_x" && m.move_id==="special_melee") m.name="绯翼掠影斩";
@@ -303,7 +303,7 @@ export function prepareSkill(m, rig) {
   if (rig === "mecha_s_mecha" && m.move_id === "special_shot")
     Object.assign(m, {startup_ticks: 25, active_ticks: 22, recovery_ticks: 38,
       cancel_window_start: 47, cancel_window_end: 85, beam_tick_interval: 2,
-      super_armor_end_tick: 25, beam_length_m: 32});
+      super_armor_end_tick: 25, beam_length_m: 36});
   if (rig === "polearm_z" && m.move_id === "special_melee") {
     m.name = "截云龙钻";
     m.applies_stun_ticks = 76;

@@ -1,4 +1,5 @@
 // Exercise the player-facing ZIP workflow in two clean browser profiles.
+import openGameHome from "./ui/open-game-home.cjs";
 import assert from "node:assert/strict";
 import {mkdtemp,readFile,writeFile} from "node:fs/promises";
 import {existsSync} from "node:fs";
@@ -38,7 +39,7 @@ async function page(ctx) {
   p.on("console",m=>{if (m.type()==="error") console.error("Console",m.text().slice(0,600));});
   p.on("requestfailed",r=>{if (r.failure()?.errorText!=="net::ERR_ABORTED") console.error("Request",r.url().slice(0,150),r.failure());});
   p.on("pageerror",e=>{errors.push(e.message); console.error("Browser error",e.message);});
-  await p.goto(game,{waitUntil:"domcontentloaded",timeout:120000});
+  await openGameHome(p, game,{waitUntil:"domcontentloaded",timeout:120000});
   await p.waitForSelector("body[data-screen=home]",{timeout:120000});
   return p;
 }

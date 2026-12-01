@@ -2,7 +2,7 @@
 // crystal ridge and a second face whose tint travels with the action clock.
 import {
   BufferGeometry, Color, CylinderGeometry, DoubleSide, Float32BufferAttribute, Group,
-  Mesh, OctahedronGeometry, PlaneGeometry, ShaderMaterial, Vector3,
+  Mesh, OctahedronGeometry, PlaneGeometry, SphereGeometry, ShaderMaterial, Vector3,
 } from "three";
 import { iceCrystal } from "./ice-crystal.js";
 
@@ -10,28 +10,25 @@ const tau=2*Math.PI, forward=new Vector3(0,0,1), up=new Vector3(0,1,0), axis=new
 const clamp=t=>Math.min(1,Math.max(0,t));
 const reusable=g=>{ g.userData.reusable=true; return g; };
 
-const beadFace=reusable(new PlaneGeometry(2,2));
+const beadFace=reusable(new SphereGeometry(1,24,16));
 const beadInks=[0x30cfef,0xa983ff,0xff72ac].map(tint=>{
   const material=new ShaderMaterial({
-    uniforms:{ink:{value:new Color(tint)}}, transparent:true,depthWrite:false,toneMapped:false,
+    uniforms:{ink:{value:new Color(tint)}}, depthWrite:true,toneMapped:false,
     vertexShader:`
       varying vec2 disc;
       void main() {
-        disc=position.xy;
-        vec4 center=modelViewMatrix*vec4(0.,0.,0.,1.);
-        center.xy+=disc*length(modelMatrix[0].xyz);
-        gl_Position=projectionMatrix*center;
+        disc=normalize(normalMatrix*normal).xy;
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
       }`,
     fragmentShader:`
       varying vec2 disc;
       uniform vec3 ink;
       void main() {
-        float r=length(disc);
-        if(r>1.) discard;
+        if(length(disc)>1.) discard;
+        float r=.68*length(disc);
         vec3 color=mix(vec3(1.),ink,smoothstep(.20,.49,r));
         color*=1.-.56*smoothstep(.51,.65,r);
-        float alpha=max(1.-smoothstep(.62,.69,r),.34*(1.-smoothstep(.67,1.,r)));
-        gl_FragColor=vec4(color,alpha);
+        gl_FragColor=vec4(color,1.);
         #include <colorspace_fragment>
       }`,
   });

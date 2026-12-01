@@ -53,6 +53,67 @@ export function clipCameraEye(eye, anchor, clip) {
   return true;
 }
 
+const futureAnchor = new Vector3(), chaseBoom = new Vector3(), shoulderEye = new Vector3(), sightRay = new Vector3();
+function clearSight(eye, target, clip) {
+  sightRay.subVectors(target,eye);
+  const distance = sightRay.length();
+  return distance < .001 || clip(eye,sightRay.divideScalar(distance),distance) >= distance-.001;
+}
+
+// Find the closest clear shoulder around a corner before shortening the chase
+// boom to the pilot's head. The caller eases toward this goal, then clips the
+// interpolated eye as well (two clear endpoints can straddle a wall).
+export function placeChaseEye(eye, anchor, previous, target, clip, travel) {
+  chaseBoom.subVectors(eye,anchor);
+  const full = chaseBoom.length();
+  // A lateral BD can cross the last metre of a facade in three ticks.
+  // Probe along the moving boom before its near end reaches the corner.
+  const predict = travel && travel.lengthSq()>.001;
+  if (predict) futureAnchor.copy(anchor).add(travel);
+  function available(candidate) {
+    sightRay.subVectors(candidate,anchor);
+    const length=sightRay.length();
+    return predict && length>.001 ? clip(futureAnchor,sightRay.divideScalar(length),length) : length;
+  }
+  clipCameraEye(eye,anchor,clip);
+  const lostTarget = target && !clearSight(eye,target,clip) && clearSight(anchor,target,clip);
+  if (available(eye) >= .80*full && !lostTarget) return;
+  const needsSight = target && (lostTarget || clearSight(eye,target,clip));
+  const score = candidate => .25*candidate.distanceTo(anchor) + .75*available(candidate) -
+    (previous ? .24*candidate.distanceTo(previous) : 0) -
+    (previous && !clearSight(previous,candidate,clip) ? full : 0) -
+    (needsSight && !clearSight(candidate,target,clip) ? full : 0);
+  let best = score(eye) + .18;
+  for (const angle of [30,-30,60,-60,85,-85,110,-110]) {
+    const cos = Math.cos(angle*radians), sin = Math.sin(angle*radians);
+    shoulderEye.set(anchor.x+cos*chaseBoom.x-sin*chaseBoom.z, anchor.y+chaseBoom.y,
+      anchor.z+sin*chaseBoom.x+cos*chaseBoom.z);
+    clipCameraEye(shoulderEye,anchor,clip);
+    const value = score(shoulderEye) - .008*Math.abs(angle);
+    if (value > best) { best = value; eye.copy(shoulderEye); }
+  }
+}
+
+const nearEye = new Vector3(), clippedEye = new Vector3();
+// The interpolated eye can be occluded even though its destination is clear.
+// Move it just far enough towards the clear shoulder to see around the edge.
+export function slideChaseEye(eye, anchor, goal, clip) {
+  clippedEye.copy(eye);
+  if (!clipCameraEye(clippedEye,anchor,clip)) return;
+  let blocked = 0, clear = 1;
+  for (let i=0;i<10;i++) {
+    const t = (blocked+clear)/2;
+    nearEye.lerpVectors(eye,goal,t);
+    eyeRay.subVectors(nearEye,anchor);
+    const length = eyeRay.length();
+    if (length && clip(anchor,eyeRay.divideScalar(length),length+.2) < length+.2) blocked=t;
+    else clear=t;
+  }
+  nearEye.lerpVectors(eye,goal,clear);
+  clipCameraEye(nearEye,anchor,clip);
+  eye.copy(nearEye.distanceToSquared(eye)<clippedEye.distanceToSquared(eye) ? nearEye : clippedEye);
+}
+
 export function createActionCamera() {
   return {
     mode: null, beat: 0, weight: 0, actorSlot: -1, confirmedMove:null,

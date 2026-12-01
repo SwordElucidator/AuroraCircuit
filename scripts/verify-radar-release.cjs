@@ -1,5 +1,6 @@
 // Run with Playwright on NODE_PATH and an installed Chrome. An optional second
 // argument supplies a filename prefix for the windup and recovery screenshots.
+const openGameHome = require("./ui/open-game-home.cjs");
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 
@@ -10,7 +11,7 @@ async function verify(browser, url, screenshotPrefix) {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.clock.install();
-  await page.goto(url.href);
+  await openGameHome(page, url.href);
   for (const name of [/单人对战/, /单人 1v1/, /Selene/, /Yura/, /普通/, /赤砂野外观测站/])
     await page.getByRole("button", { name }).first().click();
   await page.locator('body[data-screen="fight"]').waitFor({timeout:90000});

@@ -349,7 +349,7 @@ test("neutral U cleaves vertically and left or right U sweeps with the same maga
   assert.equal(vertical.requiredParts,1);
   assert.equal(vertical.sword_length_m,30);
   assert.deepEqual([vertical.startup_ticks,vertical.active_ticks,vertical.recovery_ticks,
-    vertical.cancel_window_start,vertical.cancel_window_end],[18,20,39,40,67]);
+    vertical.cancel_window_start,vertical.cancel_window_end],[22,20,39,44,71]);
   for(const mask of [0,1,2,8,63]) for(const x of [-1,0,1]) {
     const w=duel(35),[a]=w.f, m=x ? sweep : vertical;
     a.partsAway=mask;

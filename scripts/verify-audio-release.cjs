@@ -1,4 +1,5 @@
 // Run with Playwright on NODE_PATH and an installed Chrome. Pass the HTTP dist URL or standalone file URL.
+const openGameHome = require("./ui/open-game-home.cjs");
 const assert = require("node:assert/strict");
 const {createHash} = require("node:crypto");
 const {readFileSync, readdirSync, existsSync} = require("node:fs");
@@ -140,7 +141,7 @@ async function verify(browser, url) {
       if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({burstMusic:true}));
     });
     await page.addInitScript(traceWebAudio, manifest);
-    await page.goto(url); await screen("home");
+    await openGameHome(page, url); await screen("home");
     await page.keyboard.press("Shift"); await heard("bgm/menu");
     await page.locator("#settingsShortcut").click();
     for (const [label,value] of Object.entries(values)) await page.getByRole("slider",{name:label, exact:true}).fill(value);

@@ -134,6 +134,7 @@ fighters/
 | `theme`、`palette` | 选择基础包八种场景风格之一，提供六个 `#rrggbb` 颜色。风格提供建筑、光照和环境声。 |
 | `radius`、`P1Spawn`、`EnemySpawn` | 使用米为单位的圆形边界，半径为 24 到 128。出生点写作 `[x,0,z]`，为四人赛两侧的队友出生位置留出空地。 |
 | `cover` | 最多 96 个掩体，每个写作 `[x,z,宽,深,高]`。末尾可加 `station`、`screen`、`terrace` 或 `garden`。 |
+| `breakableCover` | 可选。每项写作 `[cover 下标, 耐久]`，下标从 0 起，只能引用 `screen` 一次。耐久为 1–10000 的整数。未列出的掩体永久有效。 |
 | `crossings` | 最多 16 个高架通道，每个写作 `[x,z,宽,深,桥下净高,桥面厚度]`。两组地形都可填空数组。渲染、人物移动与射线碰撞使用同一组尺寸。 |
 | `assets` | 必填 `preview`（WebP）。可选 `sky`、`skyCompact`、`reflection` 与校园风格的 `architecture`（WebP），以及 `music`（MP3）和顶层曲名 `musicTitle`。所有文件路径都相对本地图目录。省略的环境素材和配乐沿用风格默认值。 |
 
@@ -142,3 +143,19 @@ fighters/
 线上匹配和好友房从房间服 `GET /api/official-packages` 获取官方角色和地图清单，创建、加入和排队均校验清单修订号。好友房选图与匹配随机选图都使用该名单，房间服会拒绝客户端提交的 EX 地图。地图布局和素材进入包摘要，客户端会提示版本不一致。好友邀请走同一校验。专用房间服与静态站要使用同一构建，并将 `/api/official-packages` 和 `/api/match-profile` 一并代理到房间服。独立部署后端时将构建产物 `dist/official-rules.json` 与该版服务程序一起部署，或通过 `MATCH_PACKAGE_RULES` 指定文件。官方模型与音频可由静态站提供。
 
 [双角色示例包「港湾社」](media/fighter-packages/harbor-ex.zip) 使用现有游戏素材演示独立角色代号。Tide 可以切换机甲形态，Beacon 使用步枪模板。先构建发布版，再验证 ZIP 分享、跨页插拔和本地实战可运行 `node scripts/verify-fighter-packages.mjs http://127.0.0.1:4174/`。该脚本会打印示例 ZIP 的本地路径。
+
+## 游戏统计
+
+从启用这一版起，打开游戏会计一次访问。浏览器生成的随机标识在本站使用，30 天后轮换。开启「请勿追踪」（DNT）、Global Privacy Control，或在游戏设置里关闭「参与匿名游戏统计」，都会停止采集。直接打开离线 HTML 也会跳过采集。统计库不保存 IP、联机战绩凭据、房间号、输入操作或自定义内容名称。明细保留 90 天。
+
+启动新版游戏服务后，本机运行 `node scripts/game-report.mjs --serve`，打开 [本机统计面板](http://127.0.0.1:4185/)。面板默认展示最近 7 天，可选今天、近 30 天或自定义日期。它只监听本机。也可以直接生成 HTML 或 JSON。
+
+```sh
+node scripts/game-report.mjs --days 7 > game-report.html
+node scripts/game-report.mjs --from 2026-12-01 --to 2026-12-07 --format json
+```
+
+- **访问与时长**按浏览器去重，单人和本地分屏分别统计 1v1／2v2。单机计前台实际对战时间，暂停、选人、加载、结算界面均不计时。分屏只计一台设备。突然关页时可能少计最后 30 秒或更多未送达的进度。
+- **联机**由房间服统计，区分自动匹配和好友房。只有进入队列才算排队，所有玩家加载完成才算开战。成功匹配的等候时间从入队算到最后一次组队成功。取消、加载失败、掉线判负、平局单列。好友房中途离开没有胜方。
+- **对局分析**可看地图、CPU 难度、角色席次、双方阵容与胜负，以及本报表内各浏览器在各模式的局数和时长。未参与统计的联机席位留空，同一房间只计一场。访客编号仅用于当次报表。日期均按上海时间，局数与时长归入开战日。
+- **下次发布**时，前端和房间服须同时包含统计改动。把同源 `POST /api/game-analytics` 转发到房间服，保留原始 Host 和 Origin，关闭此路径的代理访问日志。与现有房间服脚本一起部署 `scripts/game-analytics.mjs`、`scripts/analytics-writer.mjs` 和 `scripts/game-report.mjs`。数据写入 `MATCH_DATA_DIR/analytics.sqlite`，独立于战绩库。报表支持 `--db` 指定路径，在服务器上也可用只读方式导出聚合报表。采集端点只接收事件，统计面板用于本机或运维隧道。

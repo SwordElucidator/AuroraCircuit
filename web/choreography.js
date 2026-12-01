@@ -2,7 +2,7 @@ import { sacredBladeBearing } from "./sylvie.js";
 // Poses describe segment directions in fighter space (+Z forward, +X anatomical left).
 // Turning a segment from its actual bind vector avoids assuming shared bone-roll angles.
 import { Vector3, Quaternion } from "three";
-import { actionPhase, motionFor } from "./move-style.js";
+import { beamSweepProgress, actionPhase, motionFor } from "./move-style.js";
 import { handShapes, scoreFor, sequenceAt, vaultGripWeight } from "./skill-choreography.js";
 import { posePolearm } from "./polearm-grip.js";
 import { gripArm } from "./arm-grip.js";
@@ -616,7 +616,8 @@ function solvePose(cur, a, beams) {
     : 0;
   const landAge = a.landingLength - a.land;
   const compressionTime = Math.min(4, a.landingLength * 0.36);
-  const load = Math.min(1.2, 0.26 + a.landingSpeed / 13);
+  const braceLoad = a.hot ? .38 : a.landingLength >= 30 ? .20 : 0;
+  const load = Math.min(1.2, 0.26 + a.landingSpeed / 13) + braceLoad;
   const landing =
     a.land && !a.stun && !a.down
       ? load *
@@ -637,12 +638,13 @@ function solvePose(cur, a, beams) {
   const heavy = a.hitKind === "heavy" || a.hitKind === "knockdown";
   const brace = a.stun ? ease(a.stun / Math.min(6, duration)) : 0;
   const snap = a.down ? 1 - ease(age / 13) : brace * Math.exp(-age / 5);
+  const bound=a.stun && a.time<cur.paralyzedUntil ? brace*ease(age/6) : 0;
   const recoil =
-    (0.68 * brace + (a.down ? 1.14 : 0.57) * snap) *
+    ((heavy ? .78 : .69) * brace + (a.down ? 1.28 : heavy ? .79 : .65) * snap) *
     Math.min(1.3, a.hitWeight * (heavy ? 1.16 : 1));
   const hitPitch = recoil * a.hitFore,
     hitRoll = recoil * a.hitSide;
-  const fall = a.down ? ease((104 - a.down) / 15) : 0,
+  const fall = a.down ? ease((107 - a.down) / 16) : 0,
     rise = a.down ? ease(1 - a.down / 21) : 0;
   const stagger = fall * (1 - rise),
     getUp = Math.sin(Math.PI * rise);
@@ -660,7 +662,7 @@ function solvePose(cur, a, beams) {
     airSpeed = Math.min(1, speed / a.def.move_speed_air);
   const drift = Math.sin(a.time * 0.092);
   const breath = Math.sin(a.time * 0.052);
-  const hitYaw = recoil * (a.hitSide * 0.42 + (a.hitSide >= 0 ? 1 : -1) * 0.1);
+  const hitYaw = recoil * (a.hitSide * (heavy ? .61 : .50) + (a.hitSide >= 0 ? 1 : -1) * 0.1);
   const phase = m ? actionPhase(m, a.frame) : { weight: 0, strike: 0 },
     w = phase.weight,
     k = m?.melee_rehit_interval_ticks && a.frame>=m.startup_ticks ? 1 : phase.strike;
@@ -718,7 +720,7 @@ function solvePose(cur, a, beams) {
     getUp * 0.56 +
     ready * -.050 +
     compression * .105 + pushOff*.12 +
-    hitPitch * (lily && !a.ground && !a.down ? (heavy ? .43 : .28) : .64) +
+    hitPitch * (lily && !a.ground && !a.down ? (heavy ? .43 : .28) : heavy ? (a.down ? .74 : .63) : .69) +
     fly * (lily ? .035 + .13 * along * airSpeed + .025 * climb : .20 * along * airSpeed - .075 * climb + .012 * drift) +
     (stroke?.pitch ?? 0) +
     (1 - w) *
@@ -733,7 +735,7 @@ function solvePose(cur, a, beams) {
     running * stride * .035 +
       hitYaw + (stroke?.spinYaw ?? 0) + (stroke?.airTurn ?? 0) +
       fly * 0.14 * across,
-    (stroke?.bank ?? 0) - hitRoll * 0.69 -
+    (stroke?.bank ?? 0) - hitRoll * (heavy && !a.down ? .65 : .72) -
       (1 - w) * a.bank * fly * 0.34 * character.bank -
       fly * across * 0.23 * airSpeed + pushOff*across*.14 -
       (1 - w) * across * (0.33 * step + 0.16 * jet + 0.06 * moving),
@@ -783,7 +785,7 @@ function solvePose(cur, a, beams) {
     // Wind the emitting hand towards the first sweep bearing before ignition.
     // The other hand can keep the character's authored guard or casting pose.
     const ray=(cur.beamBearing ??= new Vector3());
-    const age=a.frame-m.startup_ticks, progress=clamp01(age/Math.max(1,m.active_ticks-1));
+    const age=a.frame-m.startup_ticks, progress=beamSweepProgress(age,m.active_ticks);
     if (beams.length) ray.copy(beams[0].dir);
     else {
       ray.copy(a.face);
@@ -997,10 +999,10 @@ function solvePose(cur, a, beams) {
         const near = side * a.hitSide < -0.1 ? 1 : 0.83;
         vec.lerp(
           goal.set(
-            side * (part ? -0.24 + snap * 0.65 : 0.82 + snap * 0.55) -
+            side * (part ? (heavy ? 1.08 : .24) + snap * .74 : (heavy ? 1.54 : 1.15) + snap * .71) -
               a.hitSide * 0.42,
-            part ? 0.79 : -0.34 + snap * (heavy ? 0.85 : 0.55),
-            (part ? 0.73 : 0.32) - a.hitFore * (0.34 + snap * 0.32),
+            part ? (heavy ? .47 : .67)+bound*.87 : -.38 + snap * (heavy ? .91 : .64) + bound*.47,
+            (part ? .73 : .32) - a.hitFore*(heavy ? .20 : .34+snap*.32),
           ),
           Math.min(1, recoil * near),
         );
@@ -1183,8 +1185,15 @@ function solvePose(cur, a, beams) {
     blendClip(
       clips.hit_reaction,
       clips.hit_reaction.duration * clamp01(0.14 + (0.83 * age) / duration),
-      Math.min(0.6, (lily ? .13 : .42) * recoil),
+      Math.min(.60, (lily ? .13 : heavy ? .28 : .39) * recoil),
     );
+  // A confirmed blow recoils the rib cage and head relative to the pelvis.
+  // Leave the airborne gunner's stabilised silhouette and the settled fall intact.
+  if (recoil && !(lily && !a.ground) && lying<1) {
+    const jolt=Math.min(1.5,recoil)*(1-lying);
+    rotateInFrame(rig.chest,lateralAxis,a.hitFore*jolt*(heavy ? .18 : .12),orientation);
+    rotateInFrame(rig.head,axisY,a.hitSide*jolt*(heavy ? .18 : .15),orientation);
+  }
   // Counter-rotate the head to stabilise the gaze while the shoulders bank.
   rig.head.parent.getWorldQuaternion(parentQ).invert();
   tempV.set(0, 0, 1).applyQuaternion(orientation).applyQuaternion(parentQ);
@@ -1357,7 +1366,7 @@ function braceLilyGun(cur,a) {
   gripArm(cur,4,sayaGrip.set(heavy?.30:-.13,y+(heavy?.01:.04),heavy?.35:.53),weight,sayaRotation,point);
 }
 function poseSaya(cur, a) {
-  if (a.down || a.stun || a.dead || a.wake) return;
+  if (a.down || a.stun || a.dead) return;
   const grip = gripAmount(a);
   if (!grip) return;
   const ready = grip * (1 - drawAmount(a));
@@ -1400,21 +1409,29 @@ function braceGreatsword(cur,a) {
   }
   const sacred=cur.rig.id==="sylvie" && a.move?.meleeBranch==="finish";
   const cleaver=cur.rig.id==="chloe" && (a.move?.variant==="horizon" || a.move?.variant==="horizonVertical");
-  if ((!sacred && !cleaver) || (a.partsAway & 2) || a.stun || a.down) return;
+  if ((!sacred && !cleaver) || (cleaver && (a.partsAway & 1)) || a.stun || a.down) return;
   const weight=actionPhase(a.move,a.frame).weight;
   const limbs=cur.rig.limbs;
   cur.root.getWorldQuaternion(gripFrame);
   if(sacred) sacredBladeBearing(a.move,a.frame,hiltSpan).multiplyScalar(.09);
   else cleaverBearing(a.move,a.frame,hiltSpan).multiplyScalar(.14);
   cur.root.worldToLocal(limbs[1].tip.getWorldPosition(guard));
+  if (cleaver && !a.move.ultimateName) {
+    const vertical=a.move.variant==="horizonVertical", side=a.move.reverseSweep ? -1 : 1;
+    cur.root.worldToLocal(limbs[0].bone.getWorldPosition(shoulder));
+    const lift=ease(a.frame/3)*(1-ease((a.frame-a.move.startup_ticks)/5));
+    guard.lerp(pommel.set(vertical ? .10 : -.39*side,vertical ? .49 : -.20,vertical ? .06 : -.13).add(shoulder),lift);
+  }
   // Keep the guard inside both arms' reach, accounting for the distance
   // between the leading hand and the pommel. Elbows retain their bend plane.
-  cur.root.worldToLocal(limbs[4].bone.getWorldPosition(shoulder)).add(hiltSpan);
-  guard.sub(shoulder).clampLength(0,limbs[4].length+limbs[5].length-.008).add(shoulder);
+  if (!(a.partsAway & 2)) {
+    cur.root.worldToLocal(limbs[4].bone.getWorldPosition(shoulder)).add(hiltSpan);
+    guard.sub(shoulder).clampLength(0,limbs[4].length+limbs[5].length-.008).add(shoulder);
+  }
   cur.root.worldToLocal(limbs[0].bone.getWorldPosition(shoulder));
   guard.sub(shoulder).clampLength(0,limbs[0].length+limbs[1].length-.008).add(shoulder);
   gripArm(cur,0,guard,weight,gripFrame,point);
-  gripArm(cur,4,pommel.copy(guard).sub(hiltSpan),weight,gripFrame,point);
+  if (!(a.partsAway & 2)) gripArm(cur,4,pommel.copy(guard).sub(hiltSpan),weight,gripFrame,point);
 }
 
 // A small greeting at shoulder height and a hand over the heart. The wrist

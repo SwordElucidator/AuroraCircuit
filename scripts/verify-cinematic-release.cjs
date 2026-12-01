@@ -1,6 +1,7 @@
 // Exercise the shipped bundle using menu clicks and the default awakening key.
 // The accelerated match clock keeps CPU duels reproducible without modifying
 // scores, life, resources, AI, or the code in either release.
+const openGameHome = require("./ui/open-game-home.cjs");
 const {chromium} = require("playwright");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -95,7 +96,7 @@ async function run() {
           }
         },{capture:i===0 && !legacySlots,legacySlots,name});
         const click=re=>p.getByRole("button",{name:re}).first().click({timeout:120000});
-        await p.goto(url,{timeout:180000});await click(/单人对战/);await click(/单人 1v1/);
+        await openGameHome(p, url,{timeout:180000});await click(/单人对战/);await click(/单人 1v1/);
         await click(new RegExp(name));
         const opponent=name==="DeepSeek"?/Eleanor/:["Noel","Sylvie"].includes(name)?new RegExp(name):/Rin/;
         await click(opponent);await click(/普通/);

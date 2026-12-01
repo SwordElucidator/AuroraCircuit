@@ -308,6 +308,10 @@ test("events build distinct animated layers and retire owned materials exactly o
   for (const style of ["cancelSnap","deflect","sonicRing"]) assert.ok(eventBurstStyles[style]);
   for(const type of Object.keys(eventBurstStyles)){
     const mock={scene:new T.Scene(),fx:[]},e={type,pos:v(),end:v(1,0,3),a:{slot:0},move:{directional_dash:true}};
+    if(type==="coverBreak") {
+      Object.assign(e,{coverIndex:0,hp:0,maxHp:210,size:v(7,2.8,4)});
+      Object.assign(mock,{setCoverHp:()=>true,coverSlots:new Map()});
+    }
     View.prototype.events.call(mock,[e]);
     assert.equal(mock.fx.length,1);
     const fx=mock.fx[0];

@@ -1,3 +1,4 @@
+import {beamStep} from "./beam-flight.js";
 import {punishes} from "./nightmare-punishes.js";
 import {canAimAt,CHARGE_TICKS} from "./combat.js";
 
@@ -42,7 +43,7 @@ export function cutInput(a,b,gap,routes,axis){
         (!m.damage && !m.beam_damage_per_tick) || m.funnel_count || m.rush_distance_m || m.cloak_ticks ||
         m.places_trap || m.field_radius_m || m.sword_length_m || m.counter_stun_ticks)continue;
     if(m.is_beam && gap>m.beam_length_m)continue;
-    const ticks=m.startup_ticks+(m.is_beam?0:60*gap/(m.projectile_speed_mps||34));
+    const ticks=m.startup_ticks+(m.is_beam?gap/beamStep(m):60*gap/(m.projectile_speed_mps||34));
     if(ticks<eta){best=key;eta=ticks;}
   }
   if(!best)return;

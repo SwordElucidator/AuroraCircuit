@@ -1,4 +1,5 @@
 /* Run against a dev server. The fixture only instruments the browser response. */
+const openGameHome = require("./ui/open-game-home.cjs");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -135,7 +136,7 @@ const controls=[/单人对战/,/单人 1v1/,/Volta/,/Rin/,/普通/,/白帆海洋
     }
     write("net-orders",{orders,errors:faults});return;
   }
-  await p.clock.install();await p.goto(url,{timeout:120000});
+  await p.clock.install();await openGameHome(p, url,{timeout:120000});
   const snap=async n=>{
     if(n==="select") {
       const art=p.locator("#fighter-art img.cutout");

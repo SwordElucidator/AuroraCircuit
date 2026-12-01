@@ -233,7 +233,7 @@ test("two kunai spread eleven degrees, converge under guidance and shatter on th
   assert.equal(fires.length,2); assert.equal(fires[1].frame-fires[0].frame,4);
   assert.equal(twin.burst_spread_angle_deg,11);
   for(const {s,direction} of launches) {
-    assert.deepEqual([s.speed,s.turnRate,s.locked],[52,2.2,true]);
+    assert.deepEqual([s.speed,s.turnRate,s.locked],[44,1.15,true]);
     assert.ok((s.index ? 1 : -1)*direction.x>0);
     assert.ok(Math.abs(s.dir.x)<Math.abs(direction.x));
   }

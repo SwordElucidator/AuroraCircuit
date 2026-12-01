@@ -1,0 +1,52 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {preferences,save} from "../web/input.js";
+import {fighterModels,rosterAssets} from "../web/match-loading.js";
+import {DuelFrameBudget,backingRatio} from "../web/frame-budget.js";
+import {compileCombatScene} from "../web/combat-warmup.js";
+import {measureDuelBudget,verifyDuelBudget} from "../scripts/measure-duel-budget.mjs";
+
+test("quality saves exactly three tiers and both lower tiers share standard models", t=>{
+  const previous=Object.getOwnPropertyDescriptor(globalThis,"localStorage");
+  const storage=new Map();
+  Object.defineProperty(globalThis,"localStorage",{configurable:true,value:{
+    getItem:key=>storage.get(key),setItem:(key,val)=>storage.set(key,val)}});
+  t.after(()=>{if(previous)Object.defineProperty(globalThis,"localStorage",previous);else delete globalThis.localStorage;});
+  assert.equal(preferences().quality,1);
+  for(const quality of [.75,1,1.3,0,.8,1.2,5,"0.75",null]) {
+    save({...preferences(),quality});
+    assert.equal(preferences().quality,[.75,1,1.3].includes(quality) ? quality : 1);
+  }
+  assert.deepEqual(fighterModels("mecha_s",.75),fighterModels("mecha_s",1));
+  assert.deepEqual([...rosterAssets(["melody","melody"],.75)],[...rosterAssets(["melody"],1)]);
+  assert.notDeepEqual(fighterModels("rin",1.3),fighterModels("rin",.75));
+});
+
+test("native 60 Hz and isolated misses preserve resolution; sustained pressure and recovery are bounded",()=>{
+  const b=new DuelFrameBudget(),advance=(n,ms)=>{for(let i=0;i<n;i++)b.sample(ms/1000);};
+  for(let i=0;i<48;i++){advance(1,35);advance(5,16.7);}
+  assert.equal(b.level,0);assert.equal(b.scale,1);
+  advance(9,25);assert.equal(b.level,0);advance(1,25);assert.equal(b.level,1);assert.equal(b.scale,1);
+  advance(30,25);assert.equal(b.scale,.94);
+  advance(1500,31);assert.equal(b.level,4);assert.ok(b.scale>=.8);
+  advance(119,16.7);assert.equal(b.level,4);advance(1,16.7);assert.equal(b.level,3);
+  advance(360,16.7);assert.equal(b.level,0);assert.equal(b.scale,1);
+  for(const q of [.75,1,1.3]) {
+    const r=backingRatio(q,2,1920,1080,false), pixels=1920*1080*r*r;
+    assert.ok(Math.abs(pixels-({.75:921600,1:1500000,1.3:2350000})[q])<.01);
+  }
+  assert.equal(backingRatio(.75,1,640,360,false),1);
+});
+
+test("leaving the briefing stops polling a released shader program",async()=>{
+  let current=true, queries=0;
+  const gl={isContextLost:()=>false,getProgramParameter(){assert.ok(current);queries++;return false;}};
+  const renderer={compile(){},getContext:()=>gl,extensions:{get:()=>({COMPLETION_STATUS_KHR:1})},info:{programs:[{program:{}}]}};
+  const warming=compileCombatScene(renderer,{}, {},()=>current);
+  current=false;
+  assert.equal(await warming,false);assert.equal(queries,1);
+});
+
+test("a real duel prewarms effects, skips alternate shadow draws, restores detail and disposes match resources",async()=>{
+  verifyDuelBudget(await measureDuelBudget("polar_dock"));
+});

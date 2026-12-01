@@ -164,7 +164,7 @@ test("the five rays ease toward one point, limit pitch and yaw, then hold their 
     w.tick();
     const point=atTargetPlane(beams[0],28);
     assert.ok(beams.every(s=>atTargetPlane(s,28).distanceTo(point)<1e-6));
-    if(t<m.beam_track_ticks){
+    if(t<=m.beam_track_ticks){
       assert.ok(point.z>last.z && point.z-last.z<.19);
       if(t===1) assert.ok(point.y>1 && point.y<1.06);
     } else assert.ok(point.distanceTo(last)<1e-8);
@@ -189,7 +189,7 @@ test("full spectrum catches a strafing target leaving cover, tracking survives o
       if(evade==="boost" && t===5) assert.ok(beams.every(s=>s.locked));
       if(evade==="step" && t>=5) assert.ok(beams.every((s,i)=>!s.locked && s.dir.equals(before[i])));
     }
-    if(evade==="step") assert.equal(b.hp,b.def.hp_max);
+    if(evade) assert.equal(b.hp,b.def.hp_max);
     else {
       assert.ok(b.pos.z>.8);
       assert.ok(b.hp<b.def.hp_max);
@@ -557,15 +557,18 @@ test("five independent animated emitters sight one lock, clip at cover, and hand
     const attrs=sights.geometry.attributes.position;
     for (let i=0;i<5;i++) {
       const beams=place();
-      assert.equal(attrs.count,10); assert.ok(sights.visible);
+      assert.equal(attrs.count,10); assert.equal(sights.visible,i<3);
       assert.equal(beams.length,i<3 ? 0 : 5);
       for (let n=0;n<5;n++) {
+        if(beams.length) {
+          assert.ok(origins[n].getWorldPosition(v()).distanceTo(beams[n].pos)<.00001);
+          continue;
+        }
         const start=cur.root.localToWorld(v().fromBufferAttribute(attrs,n*2));
         const end=cur.root.localToWorld(v().fromBufferAttribute(attrs,n*2+1));
         assert.ok(start.distanceTo(origins[n].getWorldPosition(v()))<.00001);
         if (covered) assert.ok(Math.abs(end.x-7)<.00001);
         else assert.ok(end.distanceTo(b.pos.clone().add(v(0,1,0)))<.00001);
-        if (beams.length) assert.ok(start.distanceTo(beams[n].pos)<.00001);
       }
       w.tick();
     }
@@ -642,7 +645,7 @@ test("WebGL2 and forced WebGL1 show the five-port handoff and stable three-pass 
     assert.ok(run.melodyResources[0].geometries>0);
     for (const pass of run.melodyResources) assert.deepEqual(pass,run.melodyResources[0]);
     assert.ok(run.tiles.some(t=>t.sights===5 && !t.beams && t.move==="fullSpectrum"));
-    assert.ok(run.tiles.some(t=>t.sights===5 && t.beams===5));
+    assert.ok(run.tiles.some(t=>t.sights===0 && t.beams===5));
     assert.ok(run.tiles.some(t=>t.mode==="clashCloseup" && t.confirmed));
     for (const beat of [1,2]) assert.ok(run.tiles.some(t=>t.mode==="finisherCutin" && t.beat===beat &&
       t.frustum.outside===0 && t.wingExtent>0 && t.wingExtent<1));

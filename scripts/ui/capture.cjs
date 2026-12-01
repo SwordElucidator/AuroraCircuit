@@ -1,4 +1,5 @@
 // The dev-only fixture drives the shipped renderers. No capture API enters the release.
+const openGameHome = require("./open-game-home.cjs");
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -85,7 +86,7 @@ async function run(browser, mode) {
       await route.fulfill({response,body:source+fixture});
     });
     await page.clock.install();
-    await page.goto(url);
+    await openGameHome(page, url);
     await page.locator('.home .row').first().waitFor();
     if(mode==='team'){
       await page.locator('.current .poster-painting').waitFor();await snap('home');

@@ -79,6 +79,32 @@ export function sizeDistrictShadow(view) {
   shadow.map?.dispose();
   shadow.map = null;
   shadow.mapSize.set(size, size);
+  shadow.needsUpdate=true;
+}
+
+// Material maps can be shared by a fighter, its LODs and the stage batches.
+// Record the authored filter once so changing quality in pause is reversible.
+export function collectSamplers(scene) {
+  const samplers=new Map();
+  scene.traverse(node=>{
+    for(const material of Array.isArray(node.material) ? node.material : [node.material]) {
+      if (!material) continue;
+      for(const key of ["map","normalMap","roughnessMap","metalnessMap","emissiveMap"]) {
+        const texture=material[key];
+        if(texture?.anisotropy>2) samplers.set(texture,texture.anisotropy);
+      }
+    }
+  });
+  return samplers;
+}
+export function filterSamplers(samplers,quality) {
+  if (!samplers) return;
+  for(const [texture,authored] of samplers) {
+    const value=quality<1 ? Math.min(2,authored) : authored;
+    if(texture.anisotropy===value) continue;
+    texture.anisotropy=value;
+    texture.needsUpdate=true;
+  }
 }
 
 export function lightDistrict(view, id, radius, assetId = id) {

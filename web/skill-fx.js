@@ -14,7 +14,7 @@ import { placeRinInk } from "./rin-vfx.js";
 import { buildRibbon, traceEdge } from "./weapon-ribbon.js";
 import { quaver, fretBurst } from "./cafe-music-fx.js";
 import { fingerPosition } from "./melody-art.js";
-import { beamOrigin, prismSightTarget } from "./weapons.js";
+import { beamOrigin, prismSightTarget, sniperLanes } from "./weapons.js";
 import { CHARGE_TICKS } from "./combat.js";
 
 const tau = Math.PI * 2;
@@ -212,6 +212,37 @@ function placePrismSights(cur,world,actor,m,frame) {
   fx.sights.material.opacity=.24+.42*frame/m.startup_ticks;
   fx.sights.visible=true;
 }
+function placeSniperSight(cur,world,actor,m,emitter,mark) {
+  const fx=cur.skillFx;
+  const sightKey=mark ? "escortSight" : "sniperSight";
+  let sight=fx[sightKey];
+  if(!sight) {
+    const geometry=new BufferGeometry();
+    geometry.setAttribute("position",new Float32BufferAttribute(12,3));
+    sight=new LineSegments(geometry,new LineBasicMaterial({transparent:true,opacity:.82,depthWrite:false,toneMapped:false}));
+    sight.frustumCulled=false;
+    const glow=new MeshBasicMaterial({toneMapped:false});
+    const bead=new SphereGeometry(.085,10,8);
+    sight.add(new Mesh(bead,glow),new Mesh(bead,glow));
+    fx.root.add(sight);fx[sightKey]=sight;
+  }
+  const lanes=sniperLanes(world,actor,m,emitter,mark);
+  const points=sight.geometry.attributes.position;
+  sight.material.color.set(m.supportShot ? 0x55fffc : 0xff9cba);
+  sight.children[0].material.color.copy(sight.material.color);
+  sight.children[1].visible=lanes.length>1;
+  for(const [i,lane] of lanes.entries()) {
+    cur.root.worldToLocal(lane.pos);cur.root.worldToLocal(lane.end);
+    const progress=clamp(actor.frame/Math.max(1,m.startup_ticks));
+    sight.children[i].scale.setScalar(3.4-1.8*progress);
+    sight.children[i].position.copy(lane.pos);
+    points.setXYZ(2*i,lane.pos.x,lane.pos.y,lane.pos.z);
+    points.setXYZ(2*i+1,lane.end.x,lane.end.y,lane.end.z);
+  }
+  points.needsUpdate=true;
+  sight.geometry.setDrawRange(0,2*lanes.length);
+  sight.visible=true;
+}
 function lensStar() {
   const material = new ShaderMaterial({
     transparent:true,depthWrite:false,toneMapped:false,
@@ -321,11 +352,13 @@ function placeArtsField(cur,a,actor) {
   const hue=cur.palette.skillRim.value;
   if (casting) hue.set(.67,.09,.14,.22+.18*(charging ? power : flare));
   else hue.set(.22,.42,1,.48);
-  const ringSize=1.03+.06*Math.sin(a.time*.13);
+  // Chant grants the buff immediately. Its cast ring closes during recovery.
+  const chantOnset=m?.variant==="tacticalChant" && support ? 1-clamp(a.frame/12) : 0;
+  const ringSize=1.03+.06*Math.sin(a.time*.13)+.48*chantOnset;
   rings.forEach((ring,i)=>{
     ring.visible=!casting;
     ring.position.set(0,.97,0);
-    ring.rotation.set(1.22+.44*i,.20*Math.sin(a.time*.06),a.time*.05);
+    ring.rotation.set(1.22+.44*i-chantOnset*.55,.20*Math.sin(a.time*.06),a.time*.05);
     ring.scale.setScalar(ringSize*(i?.77:1));
   });
   shards.forEach((shard,i)=>{
@@ -489,7 +522,7 @@ export function placeSkillFx(cur,a,state,world,actor=a) {
   const wingMove=m && (m.ultimateName || m.is_beam || m.move_id==="special_melee" || m.variant==="crimsonStep" || m.swordStroke==="uppercut");
   const winged=cur.rig.id==="knight_x" && !a.cloak && (a.awake || wingMove);
   const shielding = a.mobility === "shield";
-  fx.root.visible=!a.dead && !a.down && !!(actor.arts?.emotion || (actor.arts && (a.time<actor.arts.chantUntil || a.time-actor.arts.flashAt<20)) || cur.rig.id==="meridian" || m || shielding || winged || bit || a.frozen || paralyzed || draining || a.broken || a.distracted || a.dispirited || priming);
+  fx.root.visible=!a.dead && !a.down && !!(actor.arts?.emotion || (actor.arts && (a.time<actor.arts.chantUntil || a.time-actor.arts.flashAt<20)) || cur.rig.id==="meridian" || a.mepeTicks || m || shielding || winged || bit || a.frozen || paralyzed || draining || a.broken || a.distracted || a.dispirited || priming);
   if (!fx.root.visible) return;
   if (actor.arts) placeAmiyaArts(cur,a,actor);
   if (cur.rig.id==="meridian") spatialCast(cur,a);
@@ -627,6 +660,8 @@ export function placeSkillFx(cur,a,state,world,actor=a) {
     fx.guard.scale.set(1.25,1.34,1);
     rim.set(ice.r,ice.g,ice.b,.42);
   }
+  const gun=actor.rushClones?.find(c=>c.snipeMark);
+  if(world && gun) placeSniperSight(cur,world,actor,actor.kit.sub_shot,gun,gun.snipeMark);
   if (!m || a.stun) return;
   const f=a.frame, start=Math.max(1,m.startup_ticks), age=f-start;
   const active=age>=0 && age<m.active_ticks;
@@ -634,6 +669,32 @@ export function placeSkillFx(cur,a,state,world,actor=a) {
   if (!m.ultimateName && (m.variant==="artsPalm" || m.variant==="artsPush")) {
     placeArtsPalm(cur,a,age);
     return;
+  }
+  if (world && m.sniperSight && age<0) placeSniperSight(cur,world,actor,m);
+  if (age<0 && !a.cloak && (m.is_beam || m.chimeraCast || m.projectile_visual_style==="rose_rocket")) {
+    const count=m.is_beam ? (m.beam_count || 1) : 1;
+    const ports=fx.chargePorts ??= [];
+    for(let i=0;i<count;i++) {
+      if (!ports[i]) {
+        const ring=new Mesh(new TorusGeometry(1,.085,6,40),new MeshBasicMaterial({
+          transparent:true,depthWrite:false,toneMapped:false,
+        }));
+        fx.root.add(ring);
+        ports.push(ring);
+      }
+      const port=ports[i];
+      if (m.variant==="fullSpectrum" && cur.spectrum) {
+        const muzzle=i ? cur.spectrum.mounts[i-1].mount : cur.spectrum.iris;
+        cur.root.worldToLocal(muzzle.getWorldPosition(port.position));
+      } else if (m.is_beam && world) port.position.copy(cur.root.worldToLocal(beamOrigin(world,a,m,i)));
+      else lightHand(cur,port,m,a);
+      port.material.color.fromArray(m.visual_color).lerp(light,.36);
+      port.material.opacity=.77+.21*charge;
+      port.visible=true;
+      const radius=(count>2 ? .31 : .58)*(1-.48*charge);
+      // The sweep's broad horizontal aperture calls out the attack plane.
+      port.scale.set(radius*(m.beam_sweep_deg ? 1.55 : 1),radius,.12);
+    }
   }
   if (m.chimeraCast) return;
   if (cur.rig.id==="caster_a" && age<0 && (m.ultimateName || m.move_id==="charge_shot" ||

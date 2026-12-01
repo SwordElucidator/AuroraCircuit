@@ -15,8 +15,8 @@ export function amiyaCast(a,m,axis) {
   if (!m.ultimateName && focusMoves.has(m.variant)) {
     const cast={...m,absorption:{owner:a.arts,credited:false}};
     if (m.variant==="artsNeedle") {
-      if (artsSupport(a)) Object.assign(cast,{supportShot:true,startup_ticks:0,recovery_ticks:26,
-        projectile_speed_mps:240,projectile_range_m:Math.max(100,a.pos.distanceTo(a.opponent?.pos ?? a.pos)+12),
+      if (artsSupport(a)) Object.assign(cast,{supportShot:true,sniperSight:true,startup_ticks:6,aim_commit_tick:3,down_value:100,recovery_ticks:26,
+        homing_turn_rate_rad_per_sec:0,homing_pitch_rate_rad_per_sec:0,projectile_speed_mps:145,projectile_range_m:Math.max(100,a.pos.distanceTo(a.opponent?.pos ?? a.pos)+12),
         is_ashidome:true,faceLockOnCast:true,cancel_routes:[],cancel_window_start:0,cancel_window_end:0});
     }
     return cast;

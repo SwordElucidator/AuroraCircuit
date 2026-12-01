@@ -557,7 +557,7 @@ test("input, movement, reload, and landing cues fire only on their physical edge
   assert.equal(empty.length,2); assert.equal(empty[1].frame-empty[0].frame,18);
   r.reload=a.kit.main_shot.ammo_recover_ticks-1; tick();
   assert.equal(r.n,1); assert.ok(w.events.some(e=>e.type==="ammoReload" && e.key==="main_shot"));
-  for (const block of ["stun","wake","spawnGuard","stop","land","hot","dead"]) {
+  for (const block of ["stun","spawnGuard","stop","land","hot","dead"]) {
     const match=duel(), actor=match.f[0]; actor.ammo.main_shot.n=0; actor[block]=2;
     match.readInput(actor,{press:["main_shot"]}); assert.ok(!match.events.some(e=>e.type==="ammoEmpty"),block);
   }
@@ -601,6 +601,25 @@ test("local perspective filters tactical cues, recognizes ally losses and deboun
   bus.event({type:"lowCost",a:b,team:1,frame:111});
   assert.equal(bus.attempts.tactical.low_cost,undefined);
   assert.equal(bus.attempts.tactical.stage_climax_sting,1);
+});
+
+test("an opponent's overheat cuts the spatial boost loop and a heavy touchdown carries a lower, louder impact", () => {
+  const bus=testBus(), [local,enemy]=duel().f;
+  bus.setLocalSlots([local.slot]);
+  bus.tacticalBank=atlas("boost_loop");
+  enemy.mobility="bd";
+  bus.animateEffects([], [local,enemy]);
+  const key=enemy.slot+"/boost_loop";
+  assert.ok(bus.sustains.has(key));
+  enemy.hot=true;
+  bus.animateEffects([], [local,enemy]);
+  assert.ok(!bus.sustains.has(key));
+  const sounds=[];
+  bus.play=(name,pan,volume,rate,opts)=>sounds.push({name,volume,rate,point:opts.point});
+  for(const heavy of [false,true]) bus.event({type:"land",a:enemy,pos:enemy.pos,frame:40,heavy});
+  assert.deepEqual(sounds.map(s=>s.name),["land","land"]);
+  assert.ok(sounds.every(s=>s.point===enemy.pos));
+  assert.ok(sounds[1].volume>=2*sounds[0].volume && sounds[1].rate<.85*sounds[0].rate);
 });
 
 test("loop sprites stay inside their atlas section, track pitch, and release on hurt, pause and disappearance", async () => {

@@ -16,7 +16,7 @@ const rules = {
     [sub]: {name:"冰晶浮游炮·八翼连射", pacedStartup:9, damage:28, down_value:9, cancel_routes:[special,art,cs],
       red_lock_range_m:46, funnel_count:8, funnel_shot_damage:28, funnel_volley_count:2, funnel_volley_interval_ticks:24,
       wingArray:{deploy:8, pairGap:4, fold:10, round:{projectile_visual_style:"crystal_lance",
-        projectile_speed_mps:56, projectile_radius_m:.38, projectile_range_m:64, homing_turn_rate_rad_per_sec:2.55}},
+        projectile_speed_mps:46, projectile_radius_m:.38, projectile_range_m:64, homing_turn_rate_rad_per_sec:1.05}},
       note:"八枚冰晶从身后展翼，四对炮口由内向外接力射击，再扫一轮，共 16 发。红锁 46 米，炮口会预判横移。Step 可切断余下整阵的诱导。"},
     flankBeams: {pacedStartup:20, down_value:14, cancel_window_start:42, cancel_window_end:66, cancel_routes:[special]},
     crystalLances: {damage:36, down_value:20, cancel_window_start:24, cancel_window_end:54, cancel_routes:[sub,special]},

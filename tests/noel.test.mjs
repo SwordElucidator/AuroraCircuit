@@ -239,7 +239,8 @@ test("each cat intercepts a shot on its own lane without screening allies or an 
     assert.equal(!!shot.absorbed,!!clone,String(lane));
     if(clone) {
       assert.ok(!w.weapons.includes(shot));
-      assert.ok(shot.pos.distanceTo(center.clone().add(v(0,1,0)))<1.1);
+      const nose=shot.pos.clone().addScaledVector(shot.dir,shot.front);
+      assert.ok(nose.distanceTo(center.clone().add(v(0,1,0)))<=shot.radius+.70+.001);
     }
     assert.equal(a.hp<a.def.hp_max,["rear","pierce","faded"].includes(lane),String(lane));
   }

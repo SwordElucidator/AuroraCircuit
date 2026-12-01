@@ -31,7 +31,7 @@ test("six separate modules bind once, slash once, and fire from overhead and bot
       }
       if(e.type==="active" && e.move.variant==="bindRay") {
         const emitter=[...limbs].find(s=>s.pos.distanceToSquared(e.pos)<1e-8);
-        assert.equal(emitter.beamLength,140); beamOrigins.add(emitter.index);
+        assert.equal(emitter.beamLength,0); beamOrigins.add(emitter.index);
         timings[emitter.index].push(i);
       }
       if(e.type==="fire" && ["overheadPulse","satellitePulse"].includes(e.move.variant)) {
@@ -74,7 +74,7 @@ test("CS opens two whole arms and two whole legs beside the caster and holds fou
         assert.ok(s.pos.distanceTo(a.pos)<2.3);
         if(s.phase!=="bind") continue;
         assert.ok(s.dir.x>.98);
-        assert.equal(s.beamLength,140);
+        assert.ok(Math.abs(s.beamLength-(s.age-s.fireAt)*s.m.beam_extend_mps/60)<1e-8);
         lit.add(s.index);
       }
       if(parts.some(s=>s.phase==="bind")) {
@@ -202,7 +202,7 @@ test("cover between the deployed thighs and the target clips the visible rays an
   for(let i=0;i<100;i++) {
     w.tick();
     for(const s of thighs) if(s.phase==="bind") {
-      assert.equal(s.beamLength,1.2);
+      assert.equal(s.beamLength,s.age===s.fireAt ? 0 : 1.2);
       clipped.add(s);
     }
     assert.ok(!w.events.some(e=>e.type==="hit" && e.move.variant==="bindRay"));
@@ -408,6 +408,13 @@ test("K can bind a target entering the far extension after the aim was cut",()=>
   w.tick();
   assert.equal(thigh.locked,false);
   assert.equal(thigh.phase,"bind");
+  assert.equal(thigh.beamLength,0);
+  for(let tick=1;tick<Math.ceil(36/(thigh.m.beam_extend_mps/60));tick++) {
+    assert.equal(b.stun,0);
+    w.tick();
+  }
+  assert.equal(b.stun,0);
+  w.tick();
   assert.equal(b.stun,76);
   assert.ok(w.events.some(e=>e.type==="hit" && e.move.variant==="bindRay"));
 });

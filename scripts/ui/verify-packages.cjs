@@ -1,5 +1,6 @@
 // Inspect the actual release bundles over HTTP and from disk. To reproduce two
 // short-lived combat states, stage only the charge and the last KO through CDP.
+const openGameHome = require("./open-game-home.cjs");
 const assert = require('node:assert/strict');
 const {createHash} = require('node:crypto');
 const fs = require('node:fs');
@@ -55,7 +56,7 @@ async function verify(browser,href) {
     report.screens.push(name);
   };
   try{
-    await p.goto(href,{timeout:120000});
+    await openGameHome(p, href,{timeout:120000});
     await screen('home');
     report.textures=await p.evaluate(async manifest=>{
       const css=getComputedStyle(document.documentElement), results={};

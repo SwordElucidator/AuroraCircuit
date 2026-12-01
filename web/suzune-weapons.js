@@ -10,8 +10,11 @@ export function launchDuet(w,a,b,m,origin,aim) {
   const distance=locked ? Math.min(m.deploy_range_m,origin.distanceTo(earLevel(b))) : m.deploy_range_m;
   const focus=origin.clone().addScaledVector(dir,distance);
   const side=new Vector3(dir.z,0,-dir.x).normalize();
+  // At midrange the two emitters sit in front of the target. A lateral dodge
+  // crosses their lanes instead of travelling directly down one barrel.
+  const setback=Math.min(8,Math.max(0,distance-15)*.75);
   for(const [index,sign] of [-1,1].entries()) {
-    const end=focus.clone().addScaledVector(side,sign*m.flank_offset_m).addScaledVector(up,.6);
+    const end=focus.clone().addScaledVector(side,sign*m.flank_offset_m).addScaledVector(dir,-setback).addScaledVector(up,.6);
     keepInsideArena(end,w.stage.arena_radius||w.stage.radius);
     const bend=origin.clone().lerp(end,.47).addScaledVector(side,sign*2.5).addScaledVector(up,1);
     w.weapons.push({type:"duetPick",a,b,m,pos:origin.clone(),origin,bend,end,age:0,index,
@@ -22,7 +25,7 @@ export function launchDuet(w,a,b,m,origin,aim) {
 export function advancePick(w,s,t,bolt) {
   const {a,b,m,pos}=s;
   if(a.dead || !a.hp) return false;
-  if(s.locked && s.epoch===b.trackEpoch && canAimAt(a,b,m)) s.lastAim.copy(earLevel(b));
+  if(t<=s.fireAt-6 && s.locked && s.epoch===b.trackEpoch && canAimAt(a,b,m)) s.lastAim.copy(earLevel(b));
   if(t<m.deploy_ticks && !s.obstructed) {
     const u=(t+1)/m.deploy_ticks;
     const next=s.origin.clone().lerp(s.bend,u).lerp(s.bend.clone().lerp(s.end,u),u);

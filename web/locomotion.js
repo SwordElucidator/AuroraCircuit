@@ -49,6 +49,7 @@ export function jogStride(baseSpeed, speed, id) {
 export function movingState(a, mode = "free") {
   a.mobility = mode;
   a.motionFrame = 0;
+  if (mode === "coast") a.coastBrakeScale = 1;
 }
 export function resetMovement(a) {
   movingState(a);
@@ -64,8 +65,9 @@ export function resetMovement(a) {
   a.queue.delete("step");
   a.queue.delete("shield");
 }
-function spend(w, a, n) {
+function spend(w, a, n, jumpInput=false) {
   const wasHot = a.hot;
+  if (jumpInput && a.chordPrefix?.mask===4) a.chordPrefix.jumpSpent+=Math.min(a.boost,n);
   a.boost = Math.max(0, a.boost - n);
   if (a.boost === 0) a.hot = true;
   if (!wasHot && a.hot) w.emit("overheat", a);
@@ -170,7 +172,10 @@ export function startMovement(w, a) {
     // An earlier or simultaneous CS release must not restart the cast after this cancel.
     a.queue.delete("charge_shot");
     a.lastJump = -Infinity;
-    if (a.move) w.emit("cancelSnap", a, { cancelledMove: a.move });
+    if (a.move) {
+      if (a.chordPrefix?.mask===4 && !a.held.boost) a.chordPrefix.dashParent=a.move;
+      w.emit("cancelSnap", a, { cancelledMove: a.move });
+    }
     a.move = null;
     const ice=(a.def.behaviorId ?? a.def.character_id)==="pyro_f" && a.ground;
     a.impulse
@@ -179,13 +184,13 @@ export function startMovement(w, a) {
       .multiplyScalar(moveSpeed(a) * (ice ? 4.35 : a.def.character_id === "knight_x" ? 4.55 : 3.25));
     a.steerRate = 0;
     // A ground dash skims above the floor long enough for a mobile BR cancel.
-    a.vel.y = ice ? 0 : a.ground ? 9 : Math.max(0, Math.min(a.vel.y, 5));
+    a.vel.y = ice ? 0 : a.ground ? 6 : Math.max(0, Math.min(a.vel.y, 5));
     a.ground = ice;
     if (ice) a.trackEpoch++;
     movingState(a, "bd");
     a.bdAttackReadyAt = a.time + 1 + BD_ATTACK_DELAY;
     a.bdStepReadyAt = a.time + 11 - Math.sign(airHandling(a));
-    spend(w, a, dashCost);
+    spend(w, a, dashCost,!a.held.boost);
     w.emit("dash", a, {frostSprint:ice});
     return;
   }
@@ -195,7 +200,7 @@ export function startMovement(w, a) {
     else movingState(a, "shieldRecovery");
     return;
   }
-  if (a.queue.has("shield") && !a.move && !a.spawnGuard && !a.wake && !a.cloak &&
+  if (a.queue.has("shield") && !a.move && !a.spawnGuard && !a.cloak &&
       (mode === "free" || mode === "coast" || mode === "freefall" || mode === "inertiaJump")) {
     startShield(a);
     return;
@@ -229,10 +234,13 @@ export function startMovement(w, a) {
   if ((mode === "bd" || mode === "coast") && a.boost >= costs.inertiaJump) {
     a.queue.delete("jump");
     a.impulse.set(a.vel.x, 0, a.vel.z);
+    // Keep the jump's ballistic carry through the coast cancel window. Using
+    // actual travel also preserves any wall slide or collision since release.
+    if (mode === "coast") a.impulse.divideScalar(a.coastBrakeScale);
     a.vel.y = 10.8 + airHandling(a) * .25;
     a.ground = false;
     movingState(a, "inertiaJump");
-    spend(w, a, costs.inertiaJump);
+    spend(w, a, costs.inertiaJump,true);
     w.emit("inertiaJump", a);
   } else if (
     a.boost >= costs.jump &&
@@ -243,7 +251,7 @@ export function startMovement(w, a) {
     a.queue.delete("jump");
     a.vel.y = 8.7;
     a.ground = false;
-    spend(w, a, costs.jump);
+    spend(w, a, costs.jump,true);
   }
 }
 export function signedHeading(from, to) {
@@ -272,7 +280,13 @@ export function advanceMovement(w, a, held) {
     if (a.mobility === "shieldRecovery" && !a.ground) a.vel.y -= 18 / 60;
     return true;
   }
-  if (!a.ground && a.mobility !== "bd") a.vel.y -= (a.mobility === "freefall" ? 28.5 : 18) / 60;
+  if (!a.ground && a.mobility !== "bd") {
+    // A mobile BR can use the low dash's remaining lift during shooting coast.
+    const skimShot = a.mobility === "coast" && m?.move_id === "main_shot" && !plantsFeet(m) &&
+      a.pos.y - (w.terrain.height?.(a.pos, a.pos) ?? 0) < 1;
+    const gravity = skimShot ? 5 : a.mobility === "freefall" ? 28.5 : 18;
+    a.vel.y -= gravity / 60;
+  }
   if (m && a.turnShotTicks && a.frame < m.startup_ticks && !a.ground) a.vel.y = 0;
   if (a.down || a.stun || a.land) {
     movingState(a);
@@ -291,17 +305,22 @@ export function advanceMovement(w, a, held) {
   }
   a.motionFrame++;
   switch (a.mobility) {
-    case "step":
-      a.vel.x = a.impulse.x;
-      a.vel.z = a.impulse.z;
+    case "step": {
+      const pace = 1 - .10 * Math.max(0, a.motionFrame - 5);
+      a.vel.x = a.impulse.x * pace;
+      a.vel.z = a.impulse.z * pace;
       if (!a.ground) a.vel.y = Math.min(a.vel.y + 0.24, 0);
       if (a.motionFrame >= STEP_TRAVEL) movingState(a, "stepBrake");
       return true;
-    case "stepBrake":
-      a.vel.x *= 0.7;
-      a.vel.z *= 0.7;
+    }
+    case "stepBrake": {
+      // A held direction carries into normal movement as the foot plants.
+      const stride = a.ground && !a.hot ? speed : 0;
+      a.vel.x += (a.axis.x * stride - a.vel.x) * .38;
+      a.vel.z += (a.axis.z * stride - a.vel.z) * .38;
       if (a.motionFrame >= STEP_BRAKE) movingState(a);
       return true;
+    }
     case "bd": {
       // The nozzle turns first; velocity catches up to the thrust heading.
       const error = a.axis.lengthSq() ? signedHeading(a.impulse, a.axis) : 0;
@@ -310,13 +329,14 @@ export function advanceMovement(w, a, held) {
       const yaw = Math.atan2(a.impulse.x, a.impulse.z) + a.steerRate;
       const cruise = a.impulse.length();
       a.impulse.set(Math.sin(yaw) * cruise, 0, Math.cos(yaw) * cruise);
-      const response = a.def.character_id === "knight_x" ? .49 : .32;
+      // Keep the first lateral push clear of incoming fire on the lower launch.
+      const response = a.def.character_id === "knight_x" ? .49 : a.motionFrame <= 2 ? .34 : .32;
       const pace = 1 - .14 * retreatFraction(a, a.impulse);
       a.vel.x += (a.impulse.x * pace - a.vel.x) * response;
       a.vel.z += (a.impulse.z * pace - a.vel.z) * response;
       a.vel.y *= 0.82;
       if (a.motionFrame >= BD_MIN) {
-        if (!a.hot && (held.jump || held.boost)) spend(w, a, a.motionFrame % 8 === 0 ? 0 : 1);
+        if (!a.hot && (held.jump || held.boost)) spend(w, a, a.motionFrame % 8 === 0 ? 0 : 1,!held.boost);
         else movingState(a, "coast");
       }
       return true;
@@ -325,13 +345,21 @@ export function advanceMovement(w, a, held) {
       a.vel.x *= .993;
       a.vel.z *= .993;
       return true;
-    case "coast":
-      // Ease out of powered flight, then let ordinary airborne drag take over.
-      const drag = 0.984 - 0.022 * Math.sin((Math.PI * a.motionFrame) / COAST);
+    case "coast": {
+      // A moving shot carries through its windup. After four coast ticks,
+      // shed the excess over walking speed, reaching rest with a neutral stick.
+      const remaining = COAST - a.motionFrame;
+      const projected = (a.vel.x * a.axis.x + a.vel.z * a.axis.z) * speed;
+      const speedSq = a.vel.x * a.vel.x + a.vel.z * a.vel.z;
+      const walkShare = speedSq && !a.hot ? Math.max(0, Math.min(1, projected / speedSq)) : 0;
+      const brake = m || a.motionFrame <= 4 ? 1 : (remaining + walkShare) / (remaining + 1);
+      a.coastBrakeScale *= brake;
+      const drag = (.984 - .022 * Math.sin(Math.PI * a.motionFrame / COAST)) * brake;
       a.vel.x *= drag;
       a.vel.z *= drag;
       if (a.motionFrame >= COAST) movingState(a);
       return true;
+    }
     case "inertiaJump":
       a.impulse.multiplyScalar(0.986);
       if (!a.hot && a.axis.lengthSq()) {
@@ -343,7 +371,7 @@ export function advanceMovement(w, a, held) {
       a.vel.z = a.impulse.z;
       if (!a.hot && !m && held.jump && a.motionFrame > 6) {
         if (a.vel.y < 6.4) a.vel.y = Math.min(6.4, a.vel.y + 0.98);
-        spend(w, a, 2);
+        spend(w, a, 2,true);
       }
       if (a.motionFrame >= 42) movingState(a);
       return true;
@@ -364,7 +392,7 @@ export function advanceMovement(w, a, held) {
   }
   if (held.jump && !m && !a.ground) {
     if (a.vel.y < 7.6) a.vel.y = Math.min(7.6, a.vel.y + 0.98);
-    spend(w, a, 2);
+    spend(w, a, 2,true);
     return true;
   }
   return false;

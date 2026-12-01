@@ -1,3 +1,4 @@
+import {bindBeamArt,placeBindBeam} from "./chloe-art.js";
 import {placeChimeraColumn} from "./originium-art.js";
 import {meridianPayload,placeMeridianPayload} from "./meridian-fx.js";
 import { buildPrismSight, placePrismSight, starBead } from "./selene-fx.js";
@@ -142,9 +143,18 @@ export function payloadShape(m) {
 }
 const cafePayload = s => s.type==="cafeStage" || s.type==="resonanceDome" || s.type==="duetPick";
 export function weaponArt(s, floor = 0) {
+  if(s.type==="mirrorReturn") {
+    const sight=new T.Group();
+    const line=new T.BufferGeometry().setFromPoints([new T.Vector3(),new T.Vector3(0,0,1)]);
+    sight.add(new T.Line(line,new T.LineBasicMaterial({color:0xffdf70,toneMapped:false})));
+    return sight;
+  }
+  if(s.type==="beamTail" && s.volley) return bindBeamArt();
   if (s.type==="repulseFront" || (s.type==="gravityWell" && s.m.variant==="meridianWell") || (s.type==="bolt" && s.m.variant==="meridianPoint")) return meridianPayload(s);
   if (s.type==="frostTempest") return frostWheelArt();
-  if (s.m.projectile_visual_style==="star_bead") return starBead(s.index);
+  if (s.m.projectile_visual_style==="star_bead") {
+    return starBead(s.index);
+  }
   if (s.swordOwner) {
     const group=new T.Group(), blade=flyingSilverSword();
     blade.rotation.x=Math.PI/2;
@@ -154,9 +164,12 @@ export function weaponArt(s, floor = 0) {
       particleFamilies.ice,{edgeColor:0x4383ff,secondaryFamily:particleFamilies.stars}]);
     group.userData.particles=dust;
     group.add(blade,dust);
+    group.userData.solidParts=[blade];
     return group;
   }
-  if (s.m.variant==="runicSwordSalvo") return runicSword(s);
+  if (s.m.variant==="runicSwordSalvo") {
+    return runicSword(s);
+  }
   if (s.type==="frostDecoy") {
     const group=new T.Group(), aura=decoyAura();
     group.add(iceCrystal("frostDecoy"),aura);
@@ -172,14 +185,14 @@ export function weaponArt(s, floor = 0) {
     tint = m.variant === "fullSpectrum"
       ? new T.Color(s.index===0 ? 0x82feff : s.index<3 ? 0x984cfd : 0x06a8e6)
       : new T.Color().fromArray(
-        s.type!=="beam" && s.index % 2 && m.burst_alt_visual_color[3]
+        s.type!=="beam" && s.type!=="beamTail" && s.index % 2 && m.burst_alt_visual_color[3]
           ? m.burst_alt_visual_color : m.visual_color,
       );
   // Use the resource hue on the opaque silhouette and a paler centre.
   const core = tint.clone().lerp(new T.Color(0xffffff), 0.66);
   const add = (g, c, x, y, z, sx, sy, sz, opacity, glow) =>
     part(group, g, c, x, y, z, sx, sy, sz, opacity, glow);
-  if (s.type === "beam") {
+  if (s.type === "beam" || s.type === "beamTail") {
     const shaft = new T.Mesh(s.a?.def?.character_id==="mecha_s" ? angelTube : beamTube,beamMaterial(tint,s.a?.def?.character_id));
     group.add(shaft);
     group.userData.beam = shaft;
@@ -231,17 +244,28 @@ export function weaponArt(s, floor = 0) {
   return group;
 }
 export function placeWeapon(obj, s) {
+  if(s.type==="mirrorReturn") {
+    obj.position.copy(s.pos);obj.quaternion.setFromUnitVectors(forward,s.dir);
+    obj.children[0].scale.z=s.length;
+    return;
+  }
+  if(s.type==="beamTail" && s.volley) {
+    obj.position.copy(s.pos);
+    obj.quaternion.setFromUnitVectors(forward,s.dir);
+    placeBindBeam(obj,s.length,s.age);
+    return;
+  }
   if (s.type==="repulseFront" || (s.type==="gravityWell" && s.m.variant==="meridianWell") || (s.type==="bolt" && s.m.variant==="meridianPoint")) return placeMeridianPayload(obj,s);
   if (s.type==="frostTempest") {
     obj.material.uniforms.tick.value=s.age;
     obj.position.copy(s.pos);
     obj.quaternion.setFromUnitVectors(forward,s.dir);obj.rotateZ(s.age*.16);
-    obj.scale.setScalar(s.radius*Math.min(1,.48+s.age*.10));
+    obj.scale.setScalar(s.modelScale ?? s.radius);
     return;
   }
   if (s.m.projectile_visual_style==="star_bead") {
     obj.position.copy(s.pos);
-    obj.scale.setScalar(s.radius/.66);
+    obj.scale.setScalar(s.modelScale ?? s.radius);
     return;
   }
   if (s.swordOwner) {
@@ -251,7 +275,10 @@ export function placeWeapon(obj, s) {
     sampleShotParticles(obj.userData.particles,s);
     return;
   }
-  if (s.m.variant==="runicSwordSalvo") return placeRunicSword(obj,s);
+  if (s.m.variant==="runicSwordSalvo") {
+    placeRunicSword(obj,s);
+    return;
+  }
   if (s.type === "blast") { placeAtomicBlast(obj,s); return; }
   if (s.type === "bolt" && s.m.projectile_visual_style === "thunder_wave") {placeThunderWave(obj,s);return;}
   if (cafePayload(s)) { placeCafeArt(obj,s); return; }
@@ -266,7 +293,7 @@ export function placeWeapon(obj, s) {
     return;
   }
   if (obj.children[0]?.material?.defines?.SELENE_AURORA) obj.userData.crystalAge=s.age;
-  if (s.type === "beam") {
+  if (s.type === "beam" || s.type === "beamTail") {
     obj.position.addScaledVector(s.dir, s.length / 2);
     obj.quaternion.setFromUnitVectors(T.Object3D.DEFAULT_UP, s.dir);
     obj.scale.set(s.radius, s.length, s.radius);
@@ -278,6 +305,8 @@ export function placeWeapon(obj, s) {
       obj.userData.giltSeal.rotation.y=s.age*.045;
     }
     const {muzzleRings,impactCorona} = obj.userData;
+    muzzleRings.visible=s.type!=="beamTail";
+    if(obj.userData.emitter) obj.userData.emitter.visible=muzzleRings.visible;
     const pulse = 1+.09*Math.sin(s.age*.62);
     const angel = s.a?.def?.character_id==="mecha_s";
     const spatial=s.m.variant==="meridianNull";
@@ -303,7 +332,7 @@ export function placeWeapon(obj, s) {
   } else if (s.type === "trap") {
     obj.rotation.x=-Math.PI/2;
     obj.position.y+=.06;
-    obj.scale.setScalar(s.radius);
+    obj.scale.setScalar(s.modelScale ?? s.radius);
     const uniforms=obj.children[0].material.uniforms;
     uniforms.age.value=s.age;
     uniforms.armed.value=Number(s.age >= s.m.trap_arm_ticks);
@@ -321,8 +350,8 @@ export function placeWeapon(obj, s) {
     }
   } else {
     obj.quaternion.setFromUnitVectors(forward, s.dir);
-    obj.scale.setScalar(s.radius);
-    if (obj.userData.chimeraColumn) placeChimeraColumn(obj.userData.chimeraColumn,s.pos.distanceTo(s.chimeraOrigin)/s.radius);
+    obj.scale.setScalar(s.modelScale ?? s.radius);
+    if (obj.userData.chimeraColumn) placeChimeraColumn(obj.userData.chimeraColumn,s.pos.distanceTo(s.chimeraOrigin)/(s.modelScale ?? s.radius));
     if (s.m.variant==="artsNeedle") obj.rotateZ(.35+s.age*.10);
     if (s.m.crossedBlades) obj.rotateZ(s.index ? -.72 : .72);
     if (s.m.projectile_visual_style === "saya_wave") {
@@ -330,8 +359,8 @@ export function placeWeapon(obj, s) {
       obj.userData.sayaInk.material.uniforms.tick.value=s.age;
     }
     if (s.m.projectile_visual_style==="cafe_note")
-      for (const mesh of obj.children.slice(0,2)) mesh.rotation.set(.05,.28+.38*Math.sin(s.age*.12+s.index),.12);
-    if (obj.userData.shape === "blade") obj.rotateY(s.age * 0.51);
+      for (const mesh of obj.children.slice(0,2)) mesh.rotation.z=.12;
+    if (obj.userData.shape === "blade") obj.rotateZ(s.age * 0.51);
     if (s.m.projectile_visual_style==="astral_pearl") obj.children[1].rotation.z=s.age*.092;
     if (s.m.projectile_visual_style==="crown_star") obj.rotateZ(s.age*.068);
     if (obj.userData.shape === "orb") obj.rotateZ(s.age * .035);
@@ -355,14 +384,13 @@ export function showCue(cue, a, style, contact, hasEdge = false) {
     start = Math.max(1, m.startup_ticks),
     age = a.frame - start,
     active = age >= 0 && age < m.active_ticks;
-  const powered =
-    m.is_beam ||
-    (m.move_id === "charge_shot" && m.variant !== "pressure" && m.variant !== "bindArray") || m.variant === "guardSnipe";
-  const charging = powered && age < 0;
+  // Beams and scoped weapons show the tell on their actual ports in placeSkillFx.
+  const charging = age<0 && m.move_id==="charge_shot" && !m.is_beam && !m.sniperSight &&
+    m.variant!=="pressure" && m.variant!=="bindArray";
   const thrust = ["punch", "jab", "hammer", "thrust"].includes(style);
   arc.visible = contact && active && !thrust && !hasEdge;
   tip.visible = contact && active && thrust && !hasEdge;
-  circle.visible = !!charging && m.variant!=="meridianNull" && a.def?.character_id !== "caster_a";
+  circle.visible = charging && m.variant!=="meridianNull" && a.def?.character_id !== "caster_a";
   const tint = new T.Color().fromArray(m.visual_color);
   for (const item of cue.children) item.material.color.copy(tint);
   const reach = m.melee_hitbox_forward_m || 2.5,
@@ -382,6 +410,6 @@ export function showCue(cue, a, style, contact, hasEdge = false) {
   circle.position.set(0, 1.15, 0.52);
   circle.rotation.z = a.frame * 0.096;
   circle.scale.setScalar(
-    0.16 + 0.52 * Math.min(1, a.frame / start),
+    .24 + .44 * Math.min(1, a.frame / start),
   );
 }

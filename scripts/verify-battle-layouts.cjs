@@ -1,4 +1,5 @@
 /* Exercise shipped menus and real viewport geometry, including the touch media query. */
+const openGameHome = require("./ui/open-game-home.cjs");
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||"playwright");
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
 const [url,output,...modes]=process.argv.slice(2);
@@ -80,7 +81,7 @@ function checkMenu() {
       (menus[key]??={})[label]=await p.evaluate(checkMenu);
     }
   };
-  await p.clock.install();await p.goto(url);
+  await p.clock.install();await openGameHome(p, url);
   for(const [index,name] of picks[format].entries()){
     await p.getByRole("button",{name}).first().click();
     const screen=await p.locator("body").getAttribute("data-screen");

@@ -11,6 +11,7 @@ import { ArenaTerrain } from "../web/arena-terrain.js";
 import { Cpu } from "../web/ai.js";
 import { BURST_STOP_TICKS } from "../web/awakening.js";
 import { skillCombatInfo } from "../web/armament-hud.js";
+import { beamSweepProgress } from "../web/move-style.js";
 import { weaponArt } from "../web/weapon-art.js";
 import { View, disposeTransient } from "../web/view.js";
 import { metal, plasma, light, holoTech } from "../web/projectile-surface.js";
@@ -52,8 +53,11 @@ test("either side selects the 38 m fixed dragon sweep, clips each bearing and co
       const ray=w.weapons.find(s=>s.type==="beam");
       assert.ok(ray);
       bearings.push(degrees(ray.dir)-degrees(ray.base));
-      assert.ok(Math.abs(bearings[i]-(-28+56*i/21))<1e-8);
-      assert.ok(Math.abs(ray.length-(wall ? clip(ray.pos,ray.dir,38) : 38))<1e-8);
+      assert.ok(i===0 || bearings[i]>=bearings[i-1]);
+      if(i===0 || i===21) assert.ok(Math.abs(bearings[i]-(i===0 ? -28 : 28))<1e-8);
+      const front=Math.min(38,i*sweep.beam_extend_mps/60);
+      if(wall) assert.ok(ray.length<=clip(ray.pos,ray.dir,front)+1e-8);
+      else assert.ok(Math.abs(ray.length-front)<1e-8);
       // Move off the original aim line. A fixed sweep reaches the new lane late.
       if(!i) b.pos.x=9;
       assert.ok(Math.abs(degrees(ray.base))<.001);
@@ -66,7 +70,7 @@ test("either side selects the 38 m fixed dragon sweep, clips each bearing and co
   }
 });
 
-test("the sweeping lane catches a lateral Step and both cannons can track a lateral BD",()=>{
+test("the sweep catches a dodge into its path while lateral movement clears the straight cannon",()=>{
   for(const evade of ["step","boost"]) for(const sweep of [false,true]) {
     const w=duel(16), hits=[];
     for(let i=0;i<60;i++) {
@@ -75,7 +79,7 @@ test("the sweeping lane catches a lateral Step and both cannons can track a late
       w.tick([attack,defend]);
       hits.push(...w.events.filter(e=>e.type==="hit" && e.delivery==="beam"));
     }
-    assert.equal(hits.length>0,sweep || evade==="boost",evade);
+    assert.equal(hits.length>0,sweep,evade);
   }
 });
 
@@ -281,7 +285,7 @@ test("both wrists track the sweep through windup, ignition and recovery, and the
       if(previous) assert.ok(axis.angleTo(previous)<.55);
       previous=axis;
       if(t>=m.startup_ticks && t<m.startup_ticks+m.active_ticks)
-        assert.ok(Math.abs(degrees(axis)-(-28+(t-m.startup_ticks)*56/21))<.02);
+        assert.ok(Math.abs(degrees(axis)-(-28+56*beamSweepProgress(t-m.startup_ticks,m.active_ticks)))<.02);
     }
   }
   a.vel.set(0,0,14);

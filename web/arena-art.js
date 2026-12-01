@@ -1,3 +1,6 @@
+import {registerCoverSlot} from "./cover-art.js";
+import { crossingPosts } from "./arena-structures.js";
+import { fitSolidSkin } from "./arena-skin.js";
 import {paintCourt,finishCover,rimProps,serviceMarkers} from "./district-courts.js";
 import { districtSurface } from "./district-surfaces.js";
 import { applyWeather, addAirVolumes, blossomFloor } from "./arena-weather.js";
@@ -27,22 +30,18 @@ function deckTexture(stage, id, number, anisotropy = 4) {
   g.translate(canvas.width / 2, canvas.height / 2);
   g.scale(scale, scale);
   const paint = campusThemes[id] ? paintCampusDeck : paintDistrictDeck;
-  paint(g, stage, id, random(741 + number));
+  const breakable=new Map(stage.breakableCover);
+  const permanent=stage.cover.filter((_,i)=>!breakable.has(i));
+  paint(g, {...stage,cover:permanent}, id, random(741 + number));
   paintCourt(g,stage.radius,id,random(291+number));
   // Bake narrow colored contact around cover and around each bridge support.
   g.save();
   g.shadowColor = "rgba(24,26,46,.58)";
   g.shadowBlur = scale * .74;
   g.fillStyle = "rgba(42,36,48,.45)";
-  for (const [x,z,w,h] of stage.cover) g.fillRect(x-w*.5,z-h*.5,w,h);
-  const district=id==="cloud_harvest" || id==="polar_dock";
-  const inset=district?.48:.39;
-  const post=district?(id==="cloud_harvest"?.58:.72):(id==="tidal_lock"?.39:.53);
-  for (const [x,z,w,depth] of stage.crossings) {
-    for (const side of [-1,1]) for (const end of [-1,1]) {
-      g.fillRect(x+side*(w/2-inset)-post/2,z+end*(depth/2-inset)-post/2,post,post);
-    }
-  }
+  for (const [x,z,w,h] of permanent) g.fillRect(x-w*.5,z-h*.5,w,h);
+  for (const layout of stage.crossings)
+    for (const [x,z,w,d] of crossingPosts(id,layout)) g.fillRect(x-w/2,z-d/2,w,d);
   g.restore();
   const texture = new T.CanvasTexture(canvas);
   texture.colorSpace = T.SRGBColorSpace;
@@ -70,6 +69,24 @@ function groupQuadrants(entries) {
   return quadrants.filter(group=>group.length);
 }
 
+export function buildPlayfieldCover(kit,id,stage) {
+  const breakable=new Map(stage.breakableCover);
+  for (const [index, entry] of stage.cover.entries()) {
+    const [x,z,w,d,h] = entry;
+    kit.solid(x,z,w,d,0,h,()=>{
+      if (campusThemes[id]) campusCover(kit, id, entry, index);
+      else districtCover(kit, id, entry, index);
+      finishCover(kit,id,entry,index);
+      if (breakable.has(index)) {
+        // Amber breakaway seams on both broad faces, inside the fitted skin.
+        for (const side of [-1,1]) {
+          if (w>=d) kit.box(0xffad41,x,h*.68,z+side*d*.5,w*.74,.12,.035);
+          else kit.box(0xffad41,x+side*w*.5,h*.68,z,.035,.12,d*.74);
+        }
+      }
+    },breakable.has(index) ? index : undefined);
+  }
+}
 export function buildArena(view, id, s, number) {
   const [, , , dark, paint] = s.palette,
     { environment: env } = view,
@@ -120,7 +137,7 @@ export function buildArena(view, id, s, number) {
     }
   }
   const bridgeOccluders=view.environment.userData.bridgeOccluders=[];
-  let buildingBridge=false;
+  let buildingBridge=false, skin=null, coverIndex;
   function put(shape, tint, x, y, z, w, h, d, rx = 0, ry = 0, rz = 0) {
     if (!pieces.has(shape)) pieces.set(shape, []);
     tmp.position.set(x, y, z);
@@ -128,12 +145,22 @@ export function buildArena(view, id, s, number) {
     tmp.rotation.set(rx, ry, rz);
     tmp.updateMatrix();
     const matrix=tmp.matrix.clone();
-    pieces.get(shape).push([matrix,tint]);
+    pieces.get(shape).push([matrix,tint,undefined,coverIndex]);
+    if (skin && !(shape==="facet" && (id==="verdant_vault" || id==="cloud_harvest"))) {
+      const geo=geos[shape];
+      if (!geo.boundingBox) geo.computeBoundingBox();
+      skin.push({matrix,bounds:geo.boundingBox.clone().applyMatrix4(matrix)});
+    }
     if(buildingBridge && shape!=="lamp")bridgeOccluders.push(matrix);
   }
   const box = (...a) => put("box", ...a),
     drum = (...a) => put("drum", ...a);
-  const kit = { box, drum, put, spar, geos, mark(cell,...transform){
+  const kit = { box, drum, put, spar, geos, solid(x,z,w,d,bottom,h,build,index) {
+    coverIndex=index;
+    skin=[];
+    try { build(); fitSolidSkin(skin,x,z,w,d,bottom,h); }
+    finally { skin=null; coverIndex=undefined; }
+  }, mark(cell,...transform){
     put("coverMark",0xffffff,...transform);pieces.get("coverMark").at(-1)[2]=cell%8;
   }, bridge(build){
     buildingBridge=true;
@@ -206,11 +233,7 @@ export function buildArena(view, id, s, number) {
     put("platform", dark, 0, -1.03, 0, r, 2, r);
     put("platform", paint, 0, -0.38, 0, r + 0.06, 0.18, r + 0.06);
   }
-  for (const [index, entry] of s.cover.entries()) {
-    if (campus) campusCover(kit, id, entry, index);
-    else districtCover(kit, id, entry, index);
-    finishCover(kit,id,entry,index);
-  }
+  buildPlayfieldCover(kit,id,s);
   if(["verdant_vault","tidal_lock","lunar_velodrome"].includes(id))geos.pennant=new T.PlaneGeometry(1,1,9,2);
   rimProps(kit,id,r);
   if (campus) buildCampus(view, kit, id, s);
@@ -291,9 +314,13 @@ export function buildArena(view, id, s, number) {
         ? groupQuadrants(entries) : [entries];
     for (const group of groups) {
       const batch = new T.InstancedMesh(geos[shape], material, group.length);
-      group.forEach(([matrix, tint], i) => {
+      group.forEach(([matrix, tint,,index], i) => {
         batch.setMatrixAt(i, matrix);
         batch.setColorAt(i, new T.Color(tint));
+        if (index!==undefined) {
+          (batch.userData.coverIndices ??= new Map()).set(i,index);
+          registerCoverSlot(view,index,batch,i,true);
+        }
       });
       if(shape==="coverMark")batch.geometry.setAttribute("markerCell",new T.InstancedBufferAttribute(Float32Array.from(group,e=>e[2]),1));
       batch.castShadow = shape !== "lamp" && shape !== "platform" && shape !== "sign" && shape !== "clock";

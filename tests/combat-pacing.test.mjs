@@ -104,7 +104,7 @@ test("a longer beam tell permits a late step and a rifle still gains flight time
   }
   assert.deepEqual(primary("dual_k",3),[13,15]);
   assert.deepEqual(primary("dual_k",20),[13,46]);
-  assert.deepEqual(primary("eleanor",20),[21,21]);
+  assert.deepEqual(primary("eleanor",20),[21,30]);
   assert.deepEqual(primary("eleanor",20,16),[21,undefined]);
 });
 
@@ -143,7 +143,7 @@ test("a defender trying Step each tick regains control after contact, shot and b
   for (const [id,input,hitTick,stun,firstStep] of [
     ["melody",{press:["melee"]},17,40,[62,63]],
     ["melody",{releaseShot:true},18,29,[51,51]],
-    ["rin",{press:["sub_shot"]},20,70,[94,94]],
+    ["rin",{press:["sub_shot"]},21,70,[95,95]],
   ]) for (const seat of [0,1]) {
     const ids=["dual_k","dual_k"]; ids[seat]=id;
     const w=new Match(data,ids,{radius:90,P1Spawn:[0,0,0],EnemySpawn:[4,0,0]});

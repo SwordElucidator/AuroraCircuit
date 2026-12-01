@@ -2,7 +2,7 @@ import {checkLabel,checkPath} from "./package-schema.js";
 import {vocalTracks} from "./vocal-tracks.js";
 
 const stageFiles = {preview:"webp",sky:"webp",skyCompact:"webp",reflection:"webp",architecture:"webp",music:"mp3"};
-const fields = new Set(["id","theme","name","callSign","brief","radius","palette","P1Spawn","EnemySpawn","cover","crossings","assets","musicTitle"]);
+const fields = new Set(["id","theme","name","callSign","brief","radius","palette","P1Spawn","EnemySpawn","cover","breakableCover","crossings","assets","musicTitle"]);
 const fittings = new Set(["station","screen","terrace","garden"]);
 const bounded = (v,min,max) => Number.isFinite(v) && v>=min && v<=max;
 export function checkStage(stage,id) {
@@ -29,6 +29,17 @@ export function checkStage(stage,id) {
     for (const p of [a,b]) for (const offset of [-2.4,0,2.4]) {
       if (Math.abs(p[0]-offset*dz/distance-x)<w/2+.6 && Math.abs(p[2]+offset*dx/distance-z)<d/2+.6)
         fail("地形占用出生点");
+    }
+  }
+  if (stage.breakableCover !== undefined) {
+    const entries=stage.breakableCover, used=new Set();
+    if (!Array.isArray(entries) || entries.length>cover.length) fail("可破坏屏障数量无效");
+    for (const row of entries) {
+      if (!Array.isArray(row) || row.length!==2) fail("可破坏屏障格式无效");
+      const [index,hp]=row;
+      if (!Number.isInteger(index) || cover[index]?.[5]!=="screen" || used.has(index) ||
+          !Number.isInteger(hp) || !bounded(hp,1,10000)) fail("可破坏屏障编号或耐久无效");
+      used.add(index);
     }
   }
   if (!stage.assets?.preview) fail("缺少预览图");

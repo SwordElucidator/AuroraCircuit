@@ -50,7 +50,7 @@ export function recordLabel({wins,losses,draws}) {
 
 // One socket owns one seat. Closing the UI invalidates all callbacks from it.
 export class RoomClient {
-  constructor(request, receive, disconnected) {
+  constructor(request, receive, disconnected, analyticsIdentity) {
     this.slot = 0;
     this.matchCount = request.type === "queue" ? request.count : 0;
     this.lastSent = -Infinity;
@@ -58,7 +58,10 @@ export class RoomClient {
     endpoint.protocol = endpoint.protocol === "https:" ? "wss:" : "ws:";
     this.socket = new WebSocket(endpoint);
     const ws = this.socket;
-    ws.onopen = () => this.send({...request, frameFormat});
+    ws.onopen = () => {
+      const visitor=analyticsIdentity?.();
+      this.send({...request,frameFormat,...(visitor && {analyticsVisitor:visitor})});
+    };
     ws.onmessage = ({data}) => {
       const packet = JSON.parse(data);
       const msg = Array.isArray(packet) ? unpackFrames(packet) : packet;
@@ -84,6 +87,11 @@ export class RoomClient {
     const input = {x:this.compact ? networkAxis(sample.x) : sample.x || 0,
       z:this.compact ? networkAxis(sample.z) : sample.z || 0, held};
     const stable = JSON.stringify(input);
+    if (sample.chord) {
+      input.chord=sample.chord;
+      if(sample.chordFrom) input.chordFrom=sample.chordFrom;
+      if(sample.chordWait!==undefined) input.chordWait=sample.chordWait;
+    }
     input.press = (sample.press || []).filter(k => k !== "view");
     if (sample.subAxis) input.subAxis = sample.subAxis;
     if (sample.specialMeleeAxis) input.specialMeleeAxis = sample.specialMeleeAxis;

@@ -50,7 +50,7 @@ export function blockWithShield(w, a, b, move, delivery, incoming) {
   return true;
 }
 
-export function shieldImpact(w, b) {
+export function shieldImpact(w,b,contactPoint) {
   const lastHit = b.shieldHitFrame;
   b.shieldHitFrame = w.frame;
   if (lastHit === -Infinity) {
@@ -59,8 +59,8 @@ export function shieldImpact(w, b) {
     gainAwakening(w, b, 150);
   }
   if (w.frame - lastHit >= 4) {
-    const pos = b.pos.clone().addScaledVector(b.face, .75);
-    pos.y += 1.1;
+    const pos=contactPoint?.clone() ?? b.pos.clone().addScaledVector(b.face,.75);
+    if(!contactPoint) pos.y+=1.1;
     w.emit("shieldBlock", b, {pos, color:[.36,.88,1,1]});
   }
 }

@@ -1,4 +1,5 @@
 // Run against a local release server or pass --offline for the standalone game.
+import openGameHome from "./ui/open-game-home.cjs";
 import assert from "node:assert/strict";
 import {readFile,mkdtemp} from "node:fs/promises";
 import {existsSync} from "node:fs";
@@ -18,7 +19,7 @@ try {
     p.on("pageerror",e=>errors.push(e.message));
     p.on("request",r=>{if (offline && /^https?:/.test(r.url())) network.push(r.url());});
     p.on("response",r=>{if (r.status()>=400 && r.url().includes("/assets/")) errors.push(r.status()+" "+r.url());});
-    await p.goto(game,{waitUntil:"domcontentloaded",timeout:180000});
+    await openGameHome(p, game,{waitUntil:"domcontentloaded",timeout:180000});
     await p.waitForSelector("body[data-screen=home]",{timeout:120000});
     return p;
   }

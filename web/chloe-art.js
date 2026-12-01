@@ -1,5 +1,6 @@
 import * as T from "three";
 import { jetNames } from "./chloe.js";
+import { BIND_RADIUS } from "./beam-flight.js";
 import { beamMaterial } from "./projectile-beam.js";
 import { horizonBlade, addBladeWake, placeBladeWake } from "./chloe-fx.js";
 import { radiantSteel } from "./oath-blade.js";
@@ -14,6 +15,19 @@ const tangent=new T.Vector3(), normal=new T.Vector3(), basis=new T.Matrix4();
 const dockRotation=new T.Quaternion(), dockScale=new T.Vector3(), dockPosition=new T.Vector3();
 const thighSkin=new T.Matrix4();
 export const chloeDockBlend=distance=>1-T.MathUtils.smoothstep(distance,1.25,3.7);
+
+// A detached pulse uses the same +Z shaft and shader as the mounted emitter.
+export function bindBeamArt() {
+  const beam=new T.Mesh(ray,beamMaterial(new T.Color(0xbcffef),"chloe",forward));
+  beam.scale.set(BIND_RADIUS,BIND_RADIUS,0);
+  return beam;
+}
+export function placeBindBeam(beam,length,age) {
+  beam.visible=length>0;
+  beam.scale.z=length;
+  beam.material.uniforms.span.value=length;
+  beam.material.uniforms.age.value=age;
+}
 
 export function chloeParts(model) {
   return jetNames.map(name=>model.getObjectByName(name));
@@ -91,8 +105,7 @@ export function chloeArmament(s,cur) {
     group.add(emitter); group.userData.emitter=emitter;
     const reticle=luminous(sight,0x9cffee,.75);
     group.add(reticle); group.userData.reticle=reticle;
-    const beam=new T.Mesh(ray,beamMaterial(new T.Color(0xbcffef),"chloe",forward));
-    beam.scale.set(.083,.083,1);
+    const beam=bindBeamArt();
     group.add(beam); group.userData.beam=beam;
   }
   return group;
@@ -110,10 +123,7 @@ export function placeChloeArmament(obj,s,cur) {
     const length=(thrust ? .43 : .16)+.075*Math.cos(s.age*.83+s.index);
     plume.scale.z=length; plume.position.z=-length/2;
     if(obj.userData.beam) {
-      obj.userData.beam.visible=s.phase==="bind" && s.beamLength>.001;
-      obj.userData.beam.scale.z=s.beamLength || 0;
-      obj.userData.beam.material.uniforms.span.value=obj.userData.beam.scale.z;
-      obj.userData.beam.material.uniforms.age.value=s.age;
+      placeBindBeam(obj.userData.beam,s.phase==="bind" ? s.beamLength : 0,s.age);
       const charge=s.phase==="sight" ? 1-Math.min(1,(s.fireAt-s.age)/12) : 0;
       // A second aperture marks the bore axis. It closes onto the near
       // collar as the guidance line fixes its bearing and ignites.

@@ -1,20 +1,22 @@
 // The dark body and hot rim use ordinary alpha so the cores read on bright stages.
-import {BufferGeometry,Color,DoubleSide,Float32BufferAttribute,Group,Mesh,MeshBasicMaterial,
-  PlaneGeometry,ShaderMaterial,Vector3} from "three";
+import {BufferGeometry,Color,DoubleSide,FrontSide,Float32BufferAttribute,Group,Mesh,MeshBasicMaterial,
+  PlaneGeometry,SphereGeometry,ShaderMaterial,Vector3} from "three";
 
 const front=new Vector3(0,0,1), hand=new Vector3(), other=new Vector3();
 const clamp=x=>Math.max(0,Math.min(1,x));
 const quad=new PlaneGeometry(2,2);quad.userData.reusable=true;
+const pointCore=new SphereGeometry(1,24,16);pointCore.userData.reusable=true;
 function lens(color, mode=0) {
   const mat=new ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,side:DoubleSide,
     uniforms:{ink:{value:new Color(color)},tick:{value:0},strength:{value:1},mode:{value:mode}},
-    vertexShader:`varying vec2 p; void main(){p=position.xy;
+    vertexShader:mode===1 ? `varying vec2 p;void main(){p=normalize(normalMatrix*normal).xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}` : `varying vec2 p; void main(){p=position.xy;
       vec4 o=modelViewMatrix*vec4(0.,0.,0.,1.);
       o.xy+=p*vec2(length(modelViewMatrix[0].xyz),length(modelViewMatrix[1].xyz));
       gl_Position=projectionMatrix*o;}`,
     fragmentShader:`varying vec2 p; uniform vec3 ink;uniform float tick,strength,mode;
       void main(){
         float r=length(p),a=atan(p.y,p.x+.00001),t=tick*.075;
+        if(mode==1.) {if(r>1.) discard; r*=.31;}
         float ripple=.52+.24*r+.07*sin(a*3.+t);
         float lens=1.-smoothstep(.28,.305,r);
         float rim=exp(-abs(r-.30)*85.);
@@ -35,7 +37,8 @@ function lens(color, mode=0) {
         if(alpha*strength<.014)discard; gl_FragColor=vec4(c,alpha*strength);
         #include <colorspace_fragment>
       }`});
-  const mesh=new Mesh(quad,mat);mesh.frustumCulled=false;mesh.renderOrder=5;return mesh;
+  if(mode===1){mat.side=FrontSide;mat.transparent=false;mat.depthWrite=true;}
+  const mesh=new Mesh(mode===1 ? pointCore : quad,mat);mesh.frustumCulled=false;mesh.renderOrder=5;return mesh;
 }
 function ribbons(paths) {
   const xyz=[];
@@ -64,7 +67,7 @@ function lineMesh(g,color) {
 function inwardFlow(){
   const mat=new ShaderMaterial({transparent:true,depthWrite:false,side:DoubleSide,toneMapped:false,
     uniforms:{tick:{value:0},fade:{value:1}},
-    vertexShader:`varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    vertexShader:mode===1 ? `varying vec2 p;void main(){p=normalize(normalMatrix*normal).xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}` : `varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader:`varying vec2 p;uniform float tick,fade;
       void main(){float r=length(p),a=atan(p.y,p.x+.0001),t=tick*.031;
         float winding=a*4.+7.*r+t;
@@ -86,7 +89,7 @@ export function meridianPayload(s) {
   if(s.type==="gravityWell"){
     const obj=new Group();obj.add(lens(0x258aff),inwardFlow());return obj;
   }
-  return lens(0x91dfff);
+  return lens(0x91dfff,1);
 }
 export function placeMeridianPayload(obj,s) {
   obj.position.copy(s.pos);
@@ -102,7 +105,7 @@ export function placeMeridianPayload(obj,s) {
     flow.position.y=s.floorY-s.pos.y+.045;flow.scale.setScalar(Math.max(.02,s.radius));
     flow.material.uniforms.tick.value=s.age;flow.material.uniforms.fade.value=fade;
   }else{
-    obj.scale.setScalar(.60);obj.material.uniforms.tick.value=s.age;
+    obj.scale.setScalar(s.radius);obj.material.uniforms.tick.value=s.age;
   }
 }
 export function spatialCast(cur,a) {

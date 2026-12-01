@@ -37,7 +37,7 @@ export function sylvieDefinition(){
     move_speed_ground:5.50,move_speed_air:6.35,awaken_type:"assault",awaken_max:100,awaken_duration_ticks:600,
     npr_rim_color:green,npr_shadow_tint:[.25,.35,.31,1],mecha:{},moves:{
       main_shot:technique("main_shot",[6,4,16],72,35,{variant:"butterflyBuster",projectile_visual_style:"butterfly_pulse",
-        projectile_speed_mps:34,projectile_range_m:61,red_lock_range_m:39,projectile_radius_m:.29,homing_turn_rate_rad_per_sec:.72,
+        projectile_speed_mps:34,projectile_range_m:61,red_lock_range_m:39,projectile_radius_m:.29,homing_turn_rate_rad_per_sec:1.43,
         ammo_max:6,ammo_recover_ticks:91,cooldown_ticks:14,cancel_window_start:8,cancel_window_end:28,
         cancel_routes:["sub_shot","special_shot","special_melee"],note:"引航灯枪单束点射。满帆超载期间，双射口同时打出高速翠光。"}),
       charge_shot:technique("charge_shot",[13,5,24],124,70,{projectile_visual_style:"phantom_wave",arc_visual:true,projectile_speed_mps:39,
@@ -60,7 +60,7 @@ export function sylvieDefinition(){
 }
 export function sailWeapons(defaults,kit) {
   const {sub_shot:shield,special_shot:bird}=kit;
-  const cannon={projectile_visual_style:"butterfly_pulse",projectile_speed_mps:72,projectile_range_m:48,
+  const cannon={projectile_visual_style:"butterfly_pulse",projectile_speed_mps:48,projectile_range_m:48,
     red_lock_range_m:39,projectile_radius_m:.32,homing_turn_rate_rad_per_sec:0,homing_pitch_rate_rad_per_sec:0};
   return {
     whip:{...defaults,...technique("sub_shot",[8,13,19],120,100,{variant:"sailWhip",name:"翠焰横鞭",input:"side",
@@ -83,7 +83,7 @@ export function fullSailKit(kit,{whip,fan,rush}) {
   const active=brace+Math.ceil((shield.active_ticks-brace)*17/12);
   return {...kit,main_shot:{...main,startup_ticks:main.startup_ticks-1,recovery_ticks:main.recovery_ticks-5,
     cancel_window_start:main.cancel_window_start-1,cancel_window_end:main.cancel_window_end-6,
-    cooldown_ticks:9,projectile_speed_mps:64,damage:44,damage_correction_per_hit_pct:15,down_value:main.down_value/2,pairedBuster:true},
+    cooldown_ticks:9,projectile_speed_mps:38,damage:44,damage_correction_per_hit_pct:15,down_value:main.down_value/2,pairedBuster:true},
     sub_shot:{...shield,rush_distance_m:17,rush_speed_mps:shield.rush_speed_mps*17/12,active_ticks:active,
       cancel_window_end:shield.cancel_window_end+active-shield.active_ticks,branch:whip,hudName:"盾冲 / 横鞭"},
     special_shot:fan,special_melee:rush};

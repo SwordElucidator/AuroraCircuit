@@ -99,9 +99,9 @@ export class NightmareTactics {
     const held={main_shot:!!a.chargeHeld};
     const steer=(axis,press=[],keys=held)=>({x:axis.x,z:axis.z,held:{...keys},press});
     const escape=a.def.awaken_type==="extend" && !a.awake && !a.dead && a.hp>0 &&
-      !a.wake && !a.spawnGuard && a.aw>=a.def.awaken_max*.5 && (a.stun>7 || a.down>10);
+      !a.spawnGuard && a.aw>=a.def.awaken_max*.5 && (a.stun>7 || a.down>10);
     if(escape)return steer(a.axis,["awaken"]);
-    if (!a.hp || a.dead || a.down || a.wake || a.stop || a.stun || a.land ||
+    if (!a.hp || a.dead || a.down || a.stop || a.stun || a.land ||
         a.move?.ultimateName) return weaponInput;
     const enemies=w.enemies(a), other=enemies.find(p=>p!==b);
     const axis=b.pos.clone().sub(a.pos).setY(0), gap=axis.length();
