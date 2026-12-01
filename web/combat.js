@@ -588,12 +588,15 @@ export class Fighter {
   }
 }
 export class Match {
-  constructor(data, ids, stage, terrain) {
+  constructor(data, ids, stage, terrain, options = {}) {
     this.stage = stage;
     this.frame = 0;
     this.inputFrame = 0;
     this.burstCutIn = null;
     this.result = null;
+    // Frames before the match is decided on time. 0 disables the limit
+    // entirely, which is what the training ground uses.
+    this.timeLimitTicks = Number.isFinite(options.timeLimitTicks) ? options.timeLimitTicks : 10800;
     this.weapons = [];
     this.events = [];
     // Every simulation owns its destructible state, even when sharing a view or stage package.
@@ -990,7 +993,9 @@ export class Match {
     const lost = this.teams.map(([a]) => a.cost === 0);
     if (lost.some(Boolean))
       this.result = lost[0] === lost[1] ? -1 : lost[0] ? 1 : 0;
-    const timedOut = this.frame >= 10800 && this.result === null;
+    // A time limit of 0 means "no clock": the match only ends on cost.
+    const limit = this.timeLimitTicks;
+    const timedOut = limit > 0 && this.frame >= limit && this.result === null;
     if (timedOut) {
       const [a, b] = this.f;
       const health = team => team.reduce((sum, member) => sum + member.hp, 0);
@@ -1000,9 +1005,11 @@ export class Match {
     const doubleKO = knockedOut.some(a => a.team === 0) && knockedOut.some(a => a.team === 1);
     if (doubleKO && this.result === null) this.emit("doubleKO", this.f[0]);
     if (this.result !== null) this.emit("matchEnd", this.f[0], { winner: this.result, doubleKO, timedOut });
-    else if (this.frame === 9000) this.emit("hurryUp", this.f[0]);
-    else if (this.frame >= 10200 && this.frame % 60 === 0)
-      this.emit("countdownTick", this.f[0], { remainingSeconds: (10800 - this.frame) / 60 });
+    else if (!limit) {
+      // No hurry-up and no countdown without a clock to run out.
+    } else if (this.frame === Math.floor(limit * 5 / 6)) this.emit("hurryUp", this.f[0]);
+    else if (this.frame >= limit - 600 && this.frame % 60 === 0)
+      this.emit("countdownTick", this.f[0], { remainingSeconds: (limit - this.frame) / 60 });
   }
   observeEmptyAmmo(a, key, axis) {
     const r = a.ammo[key];

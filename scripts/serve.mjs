@@ -6,18 +6,27 @@ import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import {officialCatalog,stampCatalog} from "./official-packages.mjs";
 import {acceptsGameOrigin} from "./match-records.mjs";
-import { attachRooms } from "./rooms.mjs";
 import { MatchRecords, serveProfile } from "./match-records.mjs";
 import {analyticsEndpoint} from "./game-analytics.mjs";
 import {AnalyticsWriter} from "./analytics-writer.mjs";
-const dataDir = resolve(process.env.MATCH_DATA_DIR || fileURLToPath(new URL("../.match-data/",import.meta.url)));
-await mkdir(dataDir,{recursive:true});
-const records = new MatchRecords(resolve(dataDir,"records.sqlite"));
-let analytics;
-try { analytics=new AnalyticsWriter(resolve(dataDir,"analytics.sqlite"),officialCatalog); }
-catch { console.error("Game analytics disabled: storage unavailable"); }
-const ingestAnalytics=analyticsEndpoint(analytics);
+// rooms.mjs is imported lazily (see the bottom of this file): the training
+// launcher never loads the room service at all.
 const release = process.argv.includes("--release");
+// --training is the training-ground launcher: the same static build, but the
+// page it serves is pinned to training and the room service is not attached, so
+// there is no path to a real match from that port.
+const trainingOnly = process.argv.includes("--training");
+const dataDir = resolve(process.env.MATCH_DATA_DIR || fileURLToPath(new URL("../.match-data/",import.meta.url)));
+// A training launcher keeps no match history, so it never creates the record
+// store either.
+let records = null, analytics = null, ingestAnalytics = null;
+if (!trainingOnly) {
+  await mkdir(dataDir,{recursive:true});
+  records = new MatchRecords(resolve(dataDir,"records.sqlite"));
+  try { analytics=new AnalyticsWriter(resolve(dataDir,"analytics.sqlite"),officialCatalog); }
+  catch { console.error("Game analytics disabled: storage unavailable"); }
+  ingestAnalytics=analyticsEndpoint(analytics);
+}
 const host = process.env.HOST || (release ? "0.0.0.0" : "127.0.0.1");
 const root = fileURLToPath(new URL(release ? "../dist/" : "../", import.meta.url)),
   port = Number(process.env.PORT || 4174);
@@ -49,7 +58,7 @@ const server = createServer(async (req, res) => {
     const url = new URL(req.url, "http://localhost"),
       name = decodeURIComponent(url.pathname),
       path = resolve(root, "." + (name === "/" ? "/index.html" : name));
-    if (name === "/api/game-analytics") { await ingestAnalytics(req,res); return; }
+    if (name === "/api/game-analytics") { if (!ingestAnalytics) { res.writeHead(404).end(); return; } await ingestAnalytics(req,res); return; }
     if (name === "/api/official-packages") {
       if (req.method !== "GET") { res.writeHead(405,{Allow:"GET"}).end(); return; }
       if (!acceptsGameOrigin(req)) { res.writeHead(403).end(); return; }
@@ -57,11 +66,24 @@ const server = createServer(async (req, res) => {
       res.writeHead(200,{"Content-Type":"application/json","Cache-Control":"no-store",Vary:"Origin"});
       res.end(JSON.stringify(officialCatalog)); return;
     }
-    if (name === "/api/match-profile") { serveProfile(req,res,records); return; }
+    if (name === "/api/match-profile") {
+      if (trainingOnly) { res.writeHead(404).end(); return; }
+      serveProfile(req,res,records); return;
+    }
     if (!path.startsWith(resolve(root) + sep) || path === dataDir || path.startsWith(dataDir+sep) ||
         name.split("/").includes(".match-data")) throw Error();
     const f = await stat(path);
     if (!f.isFile()) throw Error();
+    // The training launcher serves the same page with the mode pinned in the
+    // document, so the pin survives URL edits and deep links alike.
+    if (trainingOnly && path === resolve(root, "index.html")) {
+      const source = await readFile(path, "utf8");
+      const html = (release ? source : await versionedPage(stampCatalog(source), root, true))
+        .replace("</head>", () => '<meta name="training-only" content="1">\n</head>');
+      res.writeHead(200, {"Content-Type": types[".html"], "Cache-Control": "no-store"});
+      res.end(req.method === "HEAD" ? undefined : html);
+      return;
+    }
     if (!release && path === resolve(root, "index.html")) {
       const html = await versionedPage(stampCatalog(await readFile(path, "utf8")), root, true);
       res.writeHead(200, {"Content-Type": types[".html"], "Cache-Control": "no-store"});
@@ -98,6 +120,13 @@ const server = createServer(async (req, res) => {
     res.end("Not found");
   }
 });
-attachRooms(server,records,analytics);
-server.once("close",()=>analytics?.close());
-server.listen(port, host, () => console.log(`Aurora Circuit ready on http://${host}:${server.address().port}`));
+if (trainingOnly) {
+  server.listen(port, host, () => console.log(
+    `Aurora Circuit training launcher ready on http://${host}:${server.address().port}`));
+} else {
+  const { attachRooms } = await import("./rooms.mjs");
+  attachRooms(server,records,analytics);
+  server.once("close",()=>analytics?.close());
+  server.listen(port, host, () => console.log(
+    `Aurora Circuit ready on http://${host}:${server.address().port}`));
+}

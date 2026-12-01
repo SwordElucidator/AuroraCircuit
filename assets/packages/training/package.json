@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "id": "training",
+  "name": "训练场",
+  "version": "1.0.0",
+  "training": true,
+  "stages": [
+    "whitebox_trial"
+  ]
+}

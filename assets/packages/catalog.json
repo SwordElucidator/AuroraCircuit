@@ -1,6 +1,7 @@
 {
   "packages": [
     "base",
-    "arknights"
+    "arknights",
+    "training"
   ]
 }

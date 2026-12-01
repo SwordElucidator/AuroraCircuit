@@ -8,7 +8,11 @@ const bounded = (v,min,max) => Number.isFinite(v) && v>=min && v<=max;
 export function checkStage(stage,id) {
   const fail = detail => { throw Error("地图 "+id+" · "+detail); };
   if (stage?.id!==id || Object.keys(stage).some(key=>!fields.has(key))) fail("地图代号或字段无效");
-  if (!Object.hasOwn(vocalTracks,stage.theme)) fail("未知的场景风格");
+  // A self-contained stage brings its own sky, reflection and track, so its
+  // theme only has to name a style that exists somewhere: either a built-in
+  // vocal track, or itself when it ships the full medium set.
+  if (!Object.hasOwn(vocalTracks,stage.theme) && !(stage.theme===id && stage.assets?.music && stage.assets?.sky))
+    fail("未知的场景风格");
   for (const key of ["name","brief","callSign"]) checkLabel(stage[key]);
   if (stage.musicTitle!==undefined) checkLabel(stage.musicTitle);
   const {radius,palette,cover,crossings,P1Spawn:a,EnemySpawn:b} = stage;

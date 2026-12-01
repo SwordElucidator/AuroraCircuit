@@ -40,7 +40,19 @@ import { directionalScores } from "./directional-choreography.js";
 import { moodLabel } from "./suzune.js";
 import { makeBurstCutIn } from "./burst-cutin.js";
 import { createFinishShot } from "./finish-shot.js";
+import {
+  isTrainingMode, pinTrainingSeats, TRAINING_FIGHTER, TRAINING_STAGE,
+} from "./training-mode.js";
+import {
+  dummyInput, createProbe, probeTick, createTrainingPanel, lockState,
+  createBoxVisual, slotTable,
+  loadTrainingSettings, saveTrainingSettings, meleeVolume,
+  trainingDefaults, dummyModes, guardModes, slowChoices,
+} from "./training.js";
 const $ = (id) => document.getElementById(id);
+// A dedicated training launcher opens this same page with ?mode=training. It
+// keeps every match rule but pins the map, the seat and the entry screen.
+const trainingOnly = isTrainingMode();
 const cfg = preferences();
 const invite = new URL(location.href).searchParams.get("room");
 const inviteRoom = /^[0-9]{6}$/.test(invite) && location.protocol !== "file:";
@@ -121,10 +133,16 @@ let telemetry, teamHeader, banners, hudRefs;
 let burstHud, victoryScene;
 let drawnCutIn = null;
 let finishShot = null, finishResult = null;
+// Training ground. `training` is non-null only while a training match is live;
+// `trainingSettings` persists across matches and sessions.
+let training = null;
+const trainingSettings = loadTrainingSettings();
 let screen = "",
   solo = true,
-  ids = [roster[0], roster[1]],
-  stage = Object.keys(data.stages)[0],
+  // A training-only build starts already seated: Selene on the whitebox trial.
+  ids = trainingOnly ? pinTrainingSeats(null, roster) : [roster[0], roster[1]],
+  stage = trainingOnly && Object.hasOwn(data.stages, TRAINING_STAGE)
+    ? TRAINING_STAGE : Object.keys(data.stages)[0],
   view,
   world,
   cpuBySeat = [],
@@ -394,11 +412,15 @@ function home() {
   usage.end();
   token++;
   net?.close(); net = null;
+  unmountTraining();
   world = null;
   if (packageDirty) installLocalSnapshot();
   view?.reset();
   audio.endBattle();
   audio.setMusic("menu", {fadeMs:220});
+  // The training launcher has exactly one destination. Skip the main menu so
+  // the launcher cannot be used to reach anything else.
+  if (trainingOnly) { solo = true; trainingSetup(); return; }
   title("home", "", t("极光回路"));
   $("caption").replaceChildren();
   const news = btn(t("更新公告"), () => openAnnouncements(news), "v" + LATEST_ANNOUNCEMENT.version + " · " + t("查看变更历史"));
@@ -412,6 +434,7 @@ function home() {
     btn(t("单人对战"), soloModes, t("1v1 / 2v2 电脑对战")),
     btn(t("本地对战"), localModes, t("双人 / 四人分屏")),
     btn(t("线上对战"), onlineModes, t("1v1 / 2v2 胜率匹配")),
+    btn(t("训练场"), () => { solo = true; trainingSetup(); }, t("机体手感调试")),
     btn(t("内容包"),() => packageMenu(),t("角色与地图")),
     btn(t("BGM 库"), musicLibrary),
     news,
@@ -455,7 +478,170 @@ function localModes() {
   ]);
   $("page").insertAdjacentHTML("beforeend",`<p class="details">${t("四人局可用两套键盘键位和两只手柄（P3、P4），也可用四只手柄。设置中可为 P3、P4 绑定键盘。")}</p>`);
 }
+// ---------------------------------------------------------------- training
+
+// Training is a normal solo match with the CPU seat replaced by a scripted
+// dummy. The setup screen writes straight into trainingSettings; nothing here
+// touches `cfg`, so a training session never edits real match preferences.
+function trainingSetup() {
+  // A training-only build pins both the seat and the map, so the setup screen
+  // is a launcher rather than a menu: no fighter picker, no stage picker and
+  // no way back into the rest of the game.
+  if (trainingOnly) {
+    solo = true;
+    ids = pinTrainingSeats(ids, roster);
+    if (Object.hasOwn(data.stages, TRAINING_STAGE)) stage = TRAINING_STAGE;
+  }
+  selectionPortrait(ids[0] ?? roster[0]);
+  audio.setMusic("menu", { fadeMs: 200 });
+  title("modes", t("TRAINING"), trainingOnly ? t("训练场 · 白盒") : t("训练场"), trainingOnly ? null : home);
+  const page = $("page");
+  const rows = [];
+
+  const dummyLabels = {
+    still: t("静止不动"),
+    walk: t("前后移动"),
+    jump: t("原地起跳"),
+    random: t("随机乱动"),
+    mirror: t("复读你的招式"),
+  };
+  const cycles = (key, values) => {
+    const current = trainingSettings[key];
+    trainingSettings[key] = values[(values.indexOf(current) + 1) % values.length];
+    saveTrainingSettings(trainingSettings);
+    audio.interfaceCue("ui_select");
+    trainingSetup();
+  };
+
+  rows.push(btn(
+    t("锁定靶标"), () => {
+      trainingSettings.target = !trainingSettings.target;
+      saveTrainingSettings(trainingSettings);
+      trainingSetup();
+    },
+    trainingSettings.target ? t("开 · 始终锁定木桩") : t("关 · 不自动锁定"),
+  ));
+  rows.push(btn(
+    t("木桩行为"), () => cycles("dummy", dummyModes),
+    dummyLabels[trainingSettings.dummy], "", "ui_select",
+  ));
+  rows.push(btn(
+    t("木桩耐久"), () => {
+      trainingSettings.dummyHp = trainingSettings.dummyHp === "infinite" ? "normal" : "infinite";
+      saveTrainingSettings(trainingSettings);
+      trainingSetup();
+    },
+    trainingSettings.dummyHp === "infinite" ? t("无限 · 打不倒") : t("正常 · 会被击坠"),
+  ));
+  rows.push(btn(
+    t("木桩防御"), () => cycles("guard", guardModes),
+    trainingSettings.guard === "always" ? t("持续举盾 / 反击姿态") : t("不防御"),
+  ));
+  rows.push(btn(
+    t("时间流速"), () => cycles("slow", slowChoices),
+    trainingSettings.slow === 1 ? t("正常") : t("1/{0} 慢放", Math.round(1 / trainingSettings.slow)),
+  ));
+  const toggle = (key, label) => btn(label, () => {
+    trainingSettings[key] = !trainingSettings[key];
+    saveTrainingSettings(trainingSettings);
+    trainingSetup();
+  }, trainingSettings[key] ? t("开") : t("关"));
+  rows.push(toggle("refill", t("补给不回血")));
+  rows.push(toggle("regen", t("击坠立即复位")));
+  rows.push(toggle("showFrames", t("帧数条")));
+  rows.push(toggle("showTelemetry", t("数据读数")));
+  rows.push(toggle("showInput", t("输入监视")));
+  rows.push(toggle("showBoxes", t("判定框")));
+
+  const grid = list(rows, false, 0);
+  grid.classList.add("training-setup");
+
+  const note = document.createElement("p");
+  note.className = "details";
+  note.textContent = trainingOnly
+    ? t("训练场使用与正式对战完全相同的 60 Hz 战斗模拟。木桩只是一段脚本输入，不会改变机体数值。按 Esc 可随时打开调试菜单。本启动器只打开训练场：机体固定为塞雷妮，地图固定为白盒训练场。")
+    : t("训练场使用与正式对战完全相同的 60 Hz 战斗模拟。木桩只是一段脚本输入，不会改变机体数值。按 Esc 可随时打开调试菜单。");
+
+  const start = btn(t("进入训练场"), () => {
+    ids = trainingOnly
+      ? pinTrainingSeats(ids, roster)
+      : [ids[0] ?? roster[0], roster.find(id => id !== (ids[0] ?? roster[0])) ?? roster[0]];
+    launchTraining();
+  }, trainingOnly
+    ? t("{0} · 白盒训练场", fighterName(ids[0]))
+    : t("选择机体后再开始"), "", "ui_ready");
+  start.classList.add("training-start");
+
+  if (trainingOnly) {
+    // The launcher's whole job is one button. Put it above the switches so it
+    // is visible without scrolling and Enter starts the session immediately.
+    grid.before(start);
+    start.after(note);
+  } else {
+    page.append(note, start);
+  }
+  start.focus({ preventScroll: true });
+}
+
+function launchTraining() {
+  training = {
+    probe: createProbe(),
+    settings: trainingSettings,
+    panel: null,
+    boxes: null,
+    lastInput: null,
+    startedAt: performance.now(),
+  };
+  launch();
+}
+
+// The dummy is a scripted input for seat 1. Returning a plain input object keeps
+// `Match` unaware that it is not a player.
+function sampleTrainingDummy(actor) {
+  if (!training) return {};
+  return dummyInput(world, actor, training.settings);
+}
+
+// Top up resources and hold the lock on the dummy. Runs before each tick so the
+// player can chain without waiting for a reload.
+function prepareTrainingTick() {
+  if (!training) return;
+  const player = world.f[0];
+  const dummy = world.f[1];
+  if (training.settings.refill && player) {
+    player.boost = Math.max(player.boost, player.def.boost_max);
+    for (const [key, res] of Object.entries(player.ammo ?? {})) {
+      if (res && res.n !== undefined && res.n < (player.kit[key]?.ammo_max ?? 0)) {
+        res.n = player.kit[key].ammo_max;
+        res.cd = 0;
+        res.reload = 0;
+      }
+    }
+  }
+  if (!dummy) return;
+  if (training.settings.dummyHp === "infinite") {
+    // Top up before the KO check rather than after, so a lethal combo still
+    // shows its damage number but never takes the dummy out of the fight.
+    if (dummy.hp < dummy.def.hp_max) dummy.hp = dummy.def.hp_max;
+    dummy.cost = Math.max(dummy.cost, dummy.def.cost);
+  }
+  // Lock target: the dummy is the only enemy, so keep the player's lock pinned
+  // to it. `Match.tick` re-targets away from a helpless opponent, so this has to
+  // be re-applied every frame rather than set once.
+  if (training.settings.target && player) {
+    player.lock = true;
+    if (player.opponent !== dummy) {
+      player.opponent = dummy;
+      player.trackEpoch++;
+    }
+  }
+  // Remember what the player just committed to, for mirror mode.
+  if (training.settings.dummy === "mirror" && player?.move)
+    dummy.trainingLastPlayerMove = player.move.move_id;
+}
+
 function playerName(i) {
+  if (training && i === 1) return t("木桩");
   if (!solo || i === 0) return "P" + (i + 1);
   if (ids.length === 2) return "CPU";
   return i === 2 ? t("CPU 队友") : t("CPU 对手 {0}", i === 1 ? 1 : 2);
@@ -1299,11 +1485,13 @@ function paused() {
     a.queue.clear();
     a.held = {};
     a.chargeHeld = false;
+    a.holdTicks = 0;
   }
   input.clear(true);
   setBattleMusic({ paused: true });
   $("menu").hidden = true;
   $("battle").hidden = false;
+  if (training) { pausedTraining(); return; }
   dialog(
     t("战斗暂停"),
     t("双方的战斗帧、复活倒计时与弹药恢复均已暂停。")+(cfg.comboChords ? "　"+chordMoves() : ""),
@@ -1318,6 +1506,141 @@ function paused() {
     resume,
   );
 }
+// Training pause doubles as the debug menu: every switch is reachable without
+// leaving the fight, and changes apply on the next tick.
+function pausedTraining() {
+  // Re-entrant: the frame table and move guide both come back here, and title()
+  // has swapped the menu back in by then.
+  if (!training) { home(); return; }
+  $("menu").hidden = true;
+  $("battle").hidden = false;
+  screen = document.body.dataset.screen = "pause";
+  const s = training.settings;
+  const cycle = (key, values) => {
+    s[key] = values[(values.indexOf(s[key]) + 1) % values.length];
+    saveTrainingSettings(s);
+    pausedTraining();
+  };
+  const flip = (key) => {
+    s[key] = !s[key];
+    saveTrainingSettings(s);
+    pausedTraining();
+  };
+  const dummyLabels = {
+    still: t("静止不动"), walk: t("前后移动"), jump: t("原地起跳"),
+    random: t("随机乱动"), mirror: t("复读你的招式"),
+  };
+  dialog(
+    t("训练场调试"),
+    t("战斗帧已暂停。改动立即生效，关闭菜单即继续。"),
+    [
+      [t("继续训练"), resume],
+      [t("木桩：{0}", dummyLabels[s.dummy]), () => cycle("dummy", dummyModes)],
+      [t("锁定靶标：{0}", s.target ? t("开") : t("关")), () => flip("target")],
+      [t("木桩耐久：{0}", s.dummyHp === "infinite" ? t("无限") : t("正常")),
+        () => cycle("dummyHp", ["infinite", "normal"])],
+      [t("木桩防御：{0}", s.guard === "always" ? t("举盾") : t("不防御")),
+        () => cycle("guard", guardModes)],
+      [t("时间流速：{0}", s.slow === 1 ? t("正常") : t("1/{0} 慢放", Math.round(1 / s.slow))),
+        () => cycle("slow", slowChoices)],
+      [t("补给：{0}", s.refill ? t("开") : t("关")), () => flip("refill")],
+      [t("帧数条：{0}", s.showFrames ? t("开") : t("关")), () => flip("showFrames")],
+      [t("数据读数：{0}", s.showTelemetry ? t("开") : t("关")), () => flip("showTelemetry")],
+      [t("输入监视：{0}", s.showInput ? t("开") : t("关")), () => flip("showInput")],
+      [t("重置木桩"), resetDummy],
+      [t("重置统计"), () => { training.probe = createProbe(); resume(); }],
+      [t("招式表"), () => moveGuide(ids[0], pausedTraining, !!world.f[0].form)],
+      [t("帧数据表"), trainingFrameTable],
+      [t("设置与键位"), () => settings("pause")],
+      // The dedicated launcher has nowhere else to go: home() itself returns to
+      // this setup screen, so offering the row would be a dead end that reads
+      // like an exit.
+      ...(trainingOnly ? [] : [[t("返回首页"), () => { unmountTraining(); home(); }]]),
+    ],
+    resume,
+  );
+}
+
+// Put the dummy back on its spawn point with a clean state. Useful after a
+// knockdown chain that pushed it into a corner.
+function resetDummy() {
+  const dummy = world.f[1];
+  if (dummy) {
+    dummy.pos.copy(dummy.spawn);
+    dummy.vel.set(0, 0, 0);
+    dummy.hp = dummy.def.hp_max;
+    dummy.cost = dummy.def.cost;
+    dummy.respawnHp = dummy.def.hp_max;
+    dummy.dead = 0;
+    dummy.hot = false;
+    dummy.land = 0;
+    dummy.move = null;
+    dummy.stun = dummy.down = dummy.stop = dummy.wake = 0;
+    dummy.dv = 0;
+    dummy.combo = dummy.comboDamage = 0;
+    dummy.rate = 100;
+    dummy.spawnGuard = 0;
+    dummy.trackEpoch++;
+    dummy.queue.clear();
+  }
+  const player = world.f[0];
+  if (player) {
+    player.awake = 0;
+    player.spawnGuard = 0;
+    player.queue.clear();
+  }
+  resume();
+}
+
+// Full frame data for the current fighter, as a scrollable table. This is the
+// fastest way to see whether a move's numbers survived prepare()/pacing intact,
+// because it prints the settled values the simulation actually runs on.
+function trainingFrameTable() {
+  const actor = world.f[0];
+  const rows = slotTable(actor);
+  title("modes", t("FRAME DATA"), t("帧数据表"), pausedTraining);
+  const page = $("page");
+  const table = document.createElement("table");
+  table.className = "training-frames";
+  table.innerHTML =
+    "<thead><tr><th>" + t("招式") + "</th><th>" + t("伤害") + "</th><th>" + t("倒地") +
+    "</th><th>" + t("发生") + "</th><th>" + t("判定") + "</th><th>" + t("硬直") +
+    "</th><th>" + t("取消窗口") + "</th><th>" + t("总帧") + "</th></tr></thead>";
+  const body = document.createElement("tbody");
+  for (const row of rows) {
+    const tr = document.createElement("tr");
+    if (row.missing) {
+      tr.innerHTML = "<td></td><td colspan=\"7\">—</td>";
+      tr.firstChild.textContent = row.label;
+    } else {
+      const m = row.meter;
+      const cells = [
+        row.label,
+        row.damage + (row.damageSuffix ?? ""),
+        String(row.down),
+        m.startup + "F",
+        m.active + "F",
+        m.recovery + "F",
+        m.cancelFrom === null ? "—" : m.cancelFrom + "–" + m.cancelTo + "F",
+        m.total + "F",
+      ];
+      for (const [i, text] of cells.entries()) {
+        const td = document.createElement("td");
+        td.textContent = text;
+        if (i === 0) td.className = "tr-move";
+        tr.append(td);
+      }
+      if (m.cancelFrom !== null) tr.dataset.cancel = "yes";
+    }
+    body.append(tr);
+  }
+  table.append(body);
+  page.append(table);
+  const back = btn(t("返回调试菜单"), pausedTraining);
+  page.append(back);
+  back.focus({ preventScroll: true });
+}
+
 function closeOnlineMenu() {
   $("modal").hidden = true; modalBack = null; input.clear();
 }
@@ -1327,9 +1650,12 @@ function setBattleMusic(options) {
 function battleLabels() {
   $("location").textContent = t(data.stages[stage].name);
   const format = ids.length === 4 ? "2v2" : "1v1";
-  $("breadcrumb").textContent = solo ? t("单人 {0} · {1}", format, t(levels[cfg.difficulty])) : (net ? t("线上 ") : t("本地 ")) + format;
-  $("footHint").textContent =
-    t("方向双击 Step　·　后→前举盾　·　跳跃双击 BD，再点惯性跳　·　Esc 暂停");
+  $("breadcrumb").textContent = training
+    ? t("训练场 · {0}", fighterName(ids[0]))
+    : solo ? t("单人 {0} · {1}", format, t(levels[cfg.difficulty])) : (net ? t("线上 ") : t("本地 ")) + format;
+  $("footHint").textContent = training
+    ? t("方向双击 Step　·　后→前举盾　·　跳跃双击 BD　·　Esc 调试菜单")
+    : t("方向双击 Step　·　后→前举盾　·　跳跃双击 BD，再点惯性跳　·　Esc 暂停");
 
   const pilotId=ids[seats[0]];
   $("sortie-banner").querySelector("small").textContent=data.stages[stage].callSign+"　/　"+t(fighterProfiles[pilotId].title);
@@ -1347,7 +1673,7 @@ function resume() {
   $("menu").hidden = true;
   modalBack = null;
   input.clear(true);
-  if (!net) for (const a of world.f) a.chargeHeld = false;
+  if (!net) for (const a of world.f) { a.chargeHeld = false; a.holdTicks = 0; }
   setBattleMusic();
   previous = performance.now();
 }
@@ -1483,9 +1809,16 @@ async function launch() {
     });
     if (seq !== token) return;
     burstHud = cutIn;
-    world = new Match(matchData, ids, matchData.stages[stage], view);
+    // Training has no clock: pass 0 so the only way out is a cost wipe, which
+    // the training loop then clears so the fight never actually stops.
+    world = new Match(matchData, ids, matchData.stages[stage], view,
+      training ? { timeLimitTicks: 0 } : {});
     input.resetPads();
-    cpuBySeat = world.f.map(a => solo && a.slot !== 0 ? new Cpu(cfg.difficulty) : null);
+    cpuBySeat = world.f.map(a =>
+      training ? null : solo && a.slot !== 0 ? new Cpu(cfg.difficulty) : null);
+    // The training dummy replaces the CPU seat with a scripted input source, so
+    // the match still runs the real 60 Hz rules with no AI in the loop.
+    if (training) mountTrainingPanel();
     seats = net ? [net.slot] : solo ? [0] : world.f.map(a => a.slot);
     watching = world.f.map(a => a.slot);
     audio.setLocalSlots(seats);
@@ -1616,6 +1949,48 @@ function setupHud(keepTelemetry = false) {
   });
   $("pause").setAttribute("aria-label", net ? t("联机菜单") : t("暂停"));
 }
+// Live debug overlay. Mounted once per training match and refreshed from
+// render(); it reads only settled simulation state.
+function mountTrainingPanel() {
+  if (!training) return;
+  training.panel?.dispose();
+  training.panel = createTrainingPanel($("battle"));
+  training.panel.root.hidden = false;
+  // Hitbox visual is opt-in; building it costs one geometry pair, so it is
+  // created lazily the first time the switch is on.
+  if (training.settings.showBoxes) mountBoxVisual();
+}
+
+function mountBoxVisual() {
+  if (!view || training?.boxes) return;
+  createBoxVisual().then(boxes => {
+    if (!training) { boxes.dispose(); return; }
+    view.scene.add(boxes.object);
+    training.boxes = boxes;
+  });
+}
+
+function updateBoxVisual() {
+  if (!training) return;
+  if (!training.settings.showBoxes) {
+    if (training.boxes) training.boxes.object.visible = false;
+    return;
+  }
+  if (!training.boxes) { mountBoxVisual(); return; }
+  const volumes = [];
+  for (const actor of world.f) {
+    const volume = meleeVolume(actor);
+    if (volume) volumes.push(volume);
+  }
+  training.boxes.update(volumes);
+}
+
+function unmountTraining() {
+  training?.panel?.dispose();
+  training?.boxes?.dispose();
+  training = null;
+}
+
 function switchPerspective(seat) {
   if (ids.length === 4 && world.frame >= SORTIE_READY_TICKS) {
     drawnCutIn = null;
@@ -1702,12 +2077,19 @@ function render(dt) {
   const alpha = world.burstCutIn ? 1 : fraction;
   const targets = view.draw(world, world.burstCutIn ? 0 : dt, seats, alpha, watching);
   const frame = world.frame + alpha;
-  const remaining = Math.max(0,Math.ceil((10800-world.frame)/60));
+  // A zero limit means no clock. Show "∞" rather than a huge number so the
+  // training ground reads as unlimited at a glance.
+  const limit = world.timeLimitTicks;
+  const unlimited = !limit;
+  const remaining = unlimited ? Infinity : Math.max(0, Math.ceil((limit - world.frame) / 60));
   if (hudRefs.lastClock !== remaining) {
     hudRefs.lastClock = remaining;
-    hudRefs.clockEl.textContent = Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0");
+    hudRefs.clockEl.textContent = unlimited
+      ? "∞"
+      : Math.floor(remaining / 60) + ":" + String(remaining % 60).padStart(2, "0");
+    hudRefs.clockEl.dataset.unlimited = String(unlimited);
   }
-  teamHeader(frame,remaining);
+  teamHeader(frame, unlimited ? Infinity : remaining);
   const introHidden = world.frame>=82 || !!world.burstCutIn;
   if (hudRefs.lastSortieHidden !== introHidden) {
     hudRefs.lastSortieHidden = introHidden;
@@ -1824,9 +2206,11 @@ function render(dt) {
                 shield: t("盾防"),
                 shieldRecovery: t("收盾"),
               }[a.mobility] || "";
-    if (health.lastBoostText !== a.boost) {
-      health.lastBoostText = a.boost;
-      health.resourcesEl.textContent = a.boost;
+    // 气槽已改为 0-100 百分比制，且消耗是浮点（如 100/7），HUD 取整显示。
+    const boostShown = Math.round(a.boost);
+    if (health.lastBoostText !== boostShown) {
+      health.lastBoostText = boostShown;
+      health.resourcesEl.textContent = boostShown;
     }
     const boostStr = "scaleX(" + (a.boost / a.def.boost_max) + ")";
     if (health.lastBoostFrac !== boostStr) {
@@ -1948,8 +2332,24 @@ function render(dt) {
       seatDom.retText.textContent = retTxt;
     }
   });
+  if (training?.panel) {
+    if (training.settings.showTelemetry) {
+      training.panel.update({
+        actor: world.f[0],
+        probe: training.probe,
+        settings: training.settings,
+        inputState: training.lastInput,
+        lock: lockState(world.f[0], world.f[1]),
+      });
+      training.panel.root.hidden = false;
+    } else {
+      training.panel.root.hidden = true;
+    }
+  }
+  updateBoxVisual();
 
 }
+
 function playSortie() {
   if (!view.reducedMotion.matches)
     view.events(world.f.map(a=>({type:"respawn",a,pos:a.pos,frame:world.frame,radius:.86})));
@@ -1967,14 +2367,17 @@ function sampleSeat(seat) {
   return sample;
 }
 function advance() {
+  if (training) prepareTrainingTick();
   const inputs = world.f.map(a => {
     const cpu = cpuBySeat[a.slot];
+    if (training && a.slot !== 0) return sampleTrainingDummy(a);
     if (!cpu) return sampleSeat(a.slot);
     if (world.frame < SORTIE_READY_TICKS) return {};
     return world.burstCutIn?.remaining ? {held:a.held} : cpu.sample(world, a);
   });
   input.endFrame();
   stepWorld(inputs);
+  if (training) training.lastInput = inputs[0];
   if (world.result !== null && !finishShot) results();
 }
 function stepWorld(inputs) {
@@ -1990,7 +2393,13 @@ function stepWorld(inputs) {
     audio.event(e);
     telemetry.observe(e,world.frame);
   }
-  if (world.result !== null) startFinish();
+  if (training) probeTick(training.probe, world, world.f[0], training.settings);
+  if (world.result !== null) {
+    // Training never ends on its own: a real result would freeze the loop, so
+    // clear it and let the next tick continue from the current state.
+    if (training) world.result = null;
+    else startFinish();
+  }
 }
 function startFinish() {
   if (!net) usage.end(world.result);
@@ -2204,7 +2613,11 @@ function loop(now) {
   } else if (screen === "fight") {
     if (padNow.start && !padLast.start) paused();
     else {
-      acc += dt;
+      // Training runs the same fixed 60 Hz step; slow motion stretches wall
+      // time before the accumulator instead of changing the tick length, so
+      // frame data and buffers stay identical to a real match.
+      const timeScale = training?.settings.slow ?? 1;
+      acc += dt * timeScale;
       while (acc >= 1 / 60 && screen === "fight") {
         acc -= 1 / 60;
         advance();
@@ -2239,5 +2652,7 @@ homeLanguage.onchange = () => {
 };
 refreshLocalPackages(exPackages);
 home();
-if (inviteRoom) connectRoom({type:"join",code:invite});
+// A room invite outranks the menu, but never the training launcher: that page
+// has no online path at all.
+if (!trainingOnly && inviteRoom) connectRoom({type:"join",code:invite});
 requestAnimationFrame(loop);

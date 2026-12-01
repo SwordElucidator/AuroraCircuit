@@ -1971,3 +1971,78 @@ body:is([data-screen=fighter],[data-screen=opponent]) .roster-packages .fighter-
   #poster-picker { padding-inline:2px; }
   #poster-picker button { width:clamp(21px,6vw,24px); }
 }
+/* ---------------------------------------------------------------- training
+   The debug overlay sits above the battlefield but below the pause dialog, and
+   never intercepts pointer input: it is a readout, not a control surface. */
+.training-hud {
+  position:absolute; z-index:6; left:50%; bottom:calc(10px + env(safe-area-inset-bottom));
+  transform:translateX(-50%); display:grid; gap:4px; width:min(680px,calc(100% - 20px));
+  padding:6px 10px 7px; pointer-events:none; color:#eaf6ff;
+  background:linear-gradient(#0b1526d9,#0a1120e6);
+  border:1px solid #4f6b9680; border-radius:3px;
+  font:600 10px/1.25 var(--mono); font-variant-numeric:tabular-nums;
+  box-shadow:0 2px 14px #060b14a6;
+}
+.training-hud[hidden] { display:none; }
+.tr-row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.tr-readout { justify-content:space-between; }
+.tr-block { display:grid; gap:1px; min-width:0; }
+.tr-block small { color:#8fa8c8; font-size:8px; letter-spacing:.1em; text-transform:uppercase; }
+.tr-block strong { font-size:12px; font-weight:800; color:#dff2ff; white-space:nowrap; }
+
+/* Lock lamp: same three colours the reticle uses, so the panel and the
+   viewport can never tell the player two different stories. */
+.tr-lock { gap:7px; padding-top:3px; border-top:1px solid #3d547466; }
+.tr-lock .tr-lamp { width:7px; height:7px; border-radius:50%; background:#99ebb5; box-shadow:0 0 6px currentColor; color:#99ebb5; flex:none; }
+.tr-lock[data-state="engaged"] .tr-lamp { background:#ff7487; color:#ff7487; }
+.tr-lock[data-state="immune"]  .tr-lamp { background:#ffe195; color:#ffe195; }
+.tr-lock[data-state="broken"]  .tr-lamp { background:#ffb26b; color:#ffb26b; }
+.tr-lock[data-state="search"]  .tr-lamp { background:#99ebb5; color:#99ebb5; }
+.tr-lock[data-state="lost"]    .tr-lamp { background:#5d6d84; color:#5d6d84; box-shadow:none; }
+.tr-lock span:first-of-type { color:#d8ebff; }
+.tr-lock span:last-of-type { margin-left:auto; color:#9fb6d2; }
+
+/* Frame bar: startup / active / recovery, with cancel and armour windows
+   overlaid as brackets. Widths come from the settled move fields. */
+.tr-bar { position:relative; display:flex; height:9px; border-radius:2px; overflow:hidden; background:#142033; }
+.tr-bar[hidden] { display:none; }
+.tr-seg { height:100%; }
+.tr-startup  { background:linear-gradient(#4a6f9e,#31496b); }
+.tr-active   { background:linear-gradient(#ffd07a,#e59b3d); }
+.tr-recovery { background:linear-gradient(#3f6a55,#2b4a3c); }
+.tr-mark { position:absolute; top:0; height:100%; width:0; pointer-events:none; }
+.tr-cancel { border-inline:1px solid #7ef0c8; background:#7ef0c826; }
+.tr-armor  { border-inline:1px solid #ffab8a; background:#ffab8a24; }
+.tr-head   { position:absolute; top:-2px; width:2px; height:13px; background:#fff; box-shadow:0 0 5px #bfe8ff; transition:none; }
+
+.tr-input { min-height:13px; color:#a9c4e2; }
+.tr-input b { color:#8ee7ff; font-weight:700; }
+.tr-input span { color:#ffd8a1; }
+.tr-input em { color:#ff9ec8; font-style:normal; }
+
+/* Frame data table */
+.training-frames { width:min(760px,100%); margin:6px 0 10px; border-collapse:collapse; font:600 12px/1.5 var(--mono); font-variant-numeric:tabular-nums; }
+.training-frames th { text-align:left; padding:4px 8px; color:#9fb6d2; font-size:10px; letter-spacing:.08em; text-transform:uppercase; border-bottom:1px solid #4f6b9680; }
+.training-frames td { padding:3px 8px; color:#e2f0ff; border-bottom:1px solid #2a3a5266; }
+.training-frames td.tr-move { color:#ffd79a; }
+.training-frames tr[data-cancel="yes"] td:nth-child(7) { color:#7ef0c8; }
+
+/* Setup screen */
+.training-setup { max-width:640px; }
+.training-start { max-width:640px; margin-top:8px; border-color:#7ef0c8aa; }
+
+@media(max-width:620px) {
+  .training-hud { width:calc(100% - 12px); font-size:9px; padding:5px 7px 6px; }
+  .tr-block strong { font-size:11px; }
+  .tr-block:nth-child(n+5) { display:none; }
+  .training-frames { font-size:11px; }
+  .training-frames th, .training-frames td { padding:2px 4px; }
+}
+@media(max-height:480px) and (orientation:landscape) {
+  .training-hud { bottom:4px; padding:4px 8px 5px; }
+  .tr-lock { display:none; }
+}
+
+/* Unlimited clock (training ground): the readout replaces digits with an
+   infinity sign, so an endless session never looks like a frozen timer. */
+.clock strong[data-unlimited="true"] { font-size:clamp(20px,2.4vw,34px); letter-spacing:0; }
