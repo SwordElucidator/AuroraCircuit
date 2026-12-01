@@ -489,6 +489,7 @@ export const ui = {
   "集热塔下 · 折线炉墙": ["Solar tower · Angled furnace walls", "集熱塔の麓 · 折れ曲がる炉壁", "집열탑 아래 · 꺾인 노벽"],
   "云海风场": ["Cloudsea Wind Farm", "雲海風力発電所", "운해 풍력 단지"],
   "高空跑道 · 三级检修台": ["Sky runway · Three-tier service platforms", "高空滑走路 · 三段の整備台", "고공 활주로 · 3층 정비대"],
+  "高空跑道 · 光伏连廊": ["Sky runway · Solar walkways", "高空滑走路 · ソーラーパネルの連絡橋", "고공 활주로 · 태양광 연결 통로"],
   "樱庭教学区": ["Cherry Court Campus", "桜庭校舎区", "벚꽃 정원 캠퍼스"],
   "钟楼中庭 · 架空连廊": ["Clocktower courtyard · Skybridges", "時計塔の中庭 · 空中回廊", "시계탑 안뜰 · 공중 연결로"],
   "赤砂野外观测站": ["Red Dune Field Station", "赤砂野外観測所", "붉은 모래 야외 관측소"],

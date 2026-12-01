@@ -73,7 +73,8 @@ export function stageReplay(run, scenario) {
   if (renderScenarios[scenario]?.cpuDuel) {
     let seed=1601;
     run.cpuPilot=new Cpu(1,()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296));
-    const box=world.terrain.breakableCover.values().next().value.box;
+    run.screen=[...world.terrain.breakableCover.values()].find(c=>c.maxHp===210 && world.stage.cover[c.box.coverIndex][5]==="screen");
+    const box=run.screen.box;
     const center=box.getCenter(new Vector3());
     world.f.forEach((a,i)=>{
       a.pos.set(box.max.x+4,0,center.z+(i?7:-8));
@@ -239,7 +240,7 @@ export function advanceReplay(run, frame, stress) {
       action="hit";
     }
     if (frame===14) {
-      const cover=world.terrain.breakableCover.values().next().value;
+      const cover=run.screen;
       damageCover(world,p,cover.box,cover.maxHp);
       action="coverBreak";
     }

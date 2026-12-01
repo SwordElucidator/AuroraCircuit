@@ -33,7 +33,7 @@ function cornerDash(stage,terrain) {
 function shoulderTrace(stage,terrain) {
   // Walk past the outermost permanent station's right rear corner. Compare the
   // obstructed free-space camera to the actual clipped lens on the same path.
-  const stations=stage.cover.filter(c=>c[5]==="station");
+  const stations=stage.cover.filter((c,i)=>c[5]==="station" && !terrain.breakableCover.has(i));
   const [x,z,w,d]=stations.reduce((right,c)=>c[0]>right[0] ? c : right);
   const duel=projectileDuel("melody",25,terrain,"rin"),[a,b]=duel.f;
   const cameraState=()=>({camera:new PerspectiveCamera(46,16/9,.12,650),heading:v(),look:v(),hitView:{}});
@@ -84,8 +84,9 @@ function coverTape(w,index,wire) {
   const t=w.terrain, [a,b]=w.f, c=t.breakableCover.get(index),log=[];
   const from=a.pos.clone().add(v(0,1,0)), to=b.pos.clone().add(v(0,1,0));
   const durable=t.solids.filter(box=>box!==c.box);
-  assert.equal(c.hp,210);assert.equal(visibleFrom(w,from,to),false);
-  for(let f=1;f<=200;f++){
+  const shots=Math.ceil(c.maxHp/70);
+  assert.equal(c.hp,c.maxHp);assert.equal(visibleFrom(w,from,to),false);
+  for(let f=1;f<=(shots+1)*50;f++){
     const input=(f-1)%50===0 ? {releaseShot:true} : {};
     w.tick([wire ? unpackInput(packInput(input)) : input,{}]);
     for(const e of w.events.filter(e=>e.type==="coverBreak" || e.type==="coverHit")){
@@ -96,22 +97,26 @@ function coverTape(w,index,wire) {
       assert.equal(visibleFrom(w,from,to),e.hp===0,"sight must change on the breaking tick");
     }
   }
-  assert.deepEqual(log.map(e=>e[1]),[140,70,0]);
-  assert.deepEqual(log.map(e=>e[2]),["coverHit","coverHit","coverBreak"]);
+  assert.deepEqual(log.map(e=>e[1]),Array.from({length:shots},(_,i)=>Math.max(0,c.maxHp-70*(i+1))));
+  assert.deepEqual(log.map(e=>e[2]),Array(shots-1).fill("coverHit").concat("coverBreak"));
   assert.deepEqual(t.solids,durable);
-  assert.ok(b.hp<b.def.hp_max,"fourth rifle round must pass");
+  assert.ok(b.hp<b.def.hp_max,"next rifle round must pass");
   return log;
 }
 
-export function breakable(ids) {
+export function breakable(ids=Object.keys(stages)) {
   const defs=projectileDuel("melody",15,{},"rin").f.map(a=>a.def);
   const roster=Object.fromEntries(defs.map(def=>[def.character_id,def]));
-  const breaks=[];
-  let count=0, hp;
+  const durability=new Map();
+  let count=0,total=0;
   for(const id of ids) {
-    const layout=stages[id], template=new ArenaTerrain().setStage(layout,id), times=[];
-    assert.equal(template.breakableCover.size,2,id);
-    for(const [index,{box}] of template.breakableCover) {
+    const layout=stages[id], template=new ArenaTerrain().setStage(layout,id);
+    const n=layout.cover.length;
+    assert.ok(n===8 || n===10,id);
+    assert.equal(template.breakableCover.size,n-2,id);
+    assert.ok(layout.breakableCover.some(([i,hp])=>layout.cover[i][5]==="screen" && hp===210),id);
+    total+=n;
+    for(const [index,{box,maxHp}] of template.breakableCover) {
       const x=box.getCenter(v()).x;
       const field={...layout,P1Spawn:[x,0,box.min.z-4],EnemySpawn:[x,0,box.max.z+4]};
       const start=terrain=>new Match({roster},["melody","rin"],field,terrain);
@@ -120,13 +125,14 @@ export function breakable(ids) {
       assert.deepEqual(coverTape(peer,index,true),tape,id+" lockstep");
       const fresh=start(local.terrain).terrain;
       for(const [i,original] of template.breakableCover) {
-        hp=fresh.breakableCover.get(i).hp;
-        assert.equal(hp,210);assert.equal(original.hp,hp);
-        assert.ok(fresh.solids.includes(fresh.breakableCover.get(i).box));
+        const cover=fresh.breakableCover.get(i);
+        assert.equal(cover.hp,original.maxHp);assert.equal(original.hp,cover.hp);
+        assert.ok(fresh.solids.includes(cover.box));
       }
-      times.push(tape.at(-1)[0]);count++;
+      durability.set(maxHp,tape.length);
+      count++;
     }
-    breaks.push(times.join("/"));
   }
-  return `${count} 块 × ${hp}HP；三枪击碎帧 ${breaks.join("，")}；射界当帧开放、两路输入逐击一致、重开满血`;
+  const tiers=[...durability].sort(([a],[b])=>a-b).map(([hp,hits])=>hp+"HP "+hits+"枪");
+  return `${ids.length} 图 ${count}/${total} 座可拆；${tiers.join("、")}；射界当帧开放，两路逐击一致，重开满血`;
 }

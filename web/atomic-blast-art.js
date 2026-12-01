@@ -220,9 +220,9 @@ function pressureMaterial() {
   });
 }
 
-export function buildAtomicBlast(floor) {
+export function buildAtomicBlast(floor, shellMaterial = fireballMaterial()) {
   const group = new T.Group();
-  const ball = new T.Mesh(volume,fireballMaterial());
+  const ball = new T.Mesh(volume,shellMaterial);
   const front = new T.Mesh(dustBank,pressureMaterial());
   group.add(ball,front);
   group.userData.blast = {ball,front,floor};

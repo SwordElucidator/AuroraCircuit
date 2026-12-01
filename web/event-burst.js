@@ -134,7 +134,7 @@ function prismSplinters() {
   g.setAttribute("color",new Float32BufferAttribute(rgb,3));
   return g;
 }
-function mistSkirt() {
+export function mistSkirt() {
   const g=new CylinderGeometry(.82,1,.42,36,4, true).translate(0,.21,0);
   const p=g.attributes.position, rgba=[];
   for (let i=0;i<p.count;i++) {
@@ -247,11 +247,6 @@ export const eventBurstStyles={
   chimeraFracture:{duration:.26,layers:[
     layer("diamonds",.96,.94,{spin:.48,rise:.12,color:0x783642}),
     layer("cinders",.76,.82,{spin:-.21,color:0xf08668}),
-  ]},
-  coverBreak:{duration:.48,start:.25,layers:[
-    layer("diamonds",1.18,.98,{spin:.62,height:.83,rise:-.30,color:0xd5b590}),
-    layer("diamonds",.79,.95,{spin:-.56,roll:.67,rise:-.38,color:0x60576a}),
-    layer("mist",1.44,.63,{height:.39,rise:.10,color:0xdcccb6}),
   ]},
   wallImpact:{duration:.26,layers:[layer("cinders",.84,.75,{color:0xffcf89}),layer("collar",.76,.34,{tilt:1.45,color:0xcbbd9f})]},
   land:{duration:.28,layers:[layer("ring",1,.52),layer("rays",.78,.47,{height:.18})]},
@@ -380,7 +375,7 @@ export function buildEventBurst(e, style=eventBurstStyles[e.type]) {
   if(e.type==="awaken" && fighterPalettes[e.a?.def?.character_id])tint.set(fighterPalettes[e.a.def.character_id].accent);
   const ground=["wave","land","inertiaJump","awaken","ultimate","respawn"].includes(e.type);
   mesh.position.copy(e.type==="warp" && e.end ? e.end : e.pos);
-  if(e.type!=="coverBreak") mesh.position.y+=ground || style===departure || e.type==="frostDecoyBreak" ? .06 : 1;
+  mesh.position.y+=ground || style===departure || e.type==="frostDecoyBreak" ? .06 : 1;
   const facing=e.type==="warp" && e.end ? direction.subVectors(e.end,e.pos) : e.direction ?? e.a?.face;
   if (facing && (e.type==="warp" || e.type==="active") && facing.lengthSq()>1e-8)
     mesh.quaternion.setFromUnitVectors(forward,direction.copy(facing).normalize());

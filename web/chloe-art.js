@@ -37,6 +37,11 @@ function luminous(geometry,color,opacity) {
     color,transparent:opacity<1,opacity,depthWrite:opacity===1,side:T.DoubleSide,forceSinglePass:true,toneMapped:false
   }));
 }
+export function detachedPart(source, material = new T.MeshStandardMaterial({map:source.material.map,roughness:.68})) {
+  const mesh=new T.Mesh(source.geometry,material);
+  mesh.userData.borrowedGeometry=true;
+  return mesh;
+}
 export function chloeArmament(s,cur) {
   if (s.m.radiantBlade) {
     const group=new T.Group(), blade=radiantSteel();
@@ -64,21 +69,17 @@ export function chloeArmament(s,cur) {
   group.userData.dockBone=source.skeleton.bones[anchor];
   group.userData.dockOffset=source.skeleton.boneInverses[anchor].clone()
     .multiply(basis.makeTranslation(centre.x,centre.y,centre.z)).multiply(basis.makeRotationX(Math.PI/2));
-  const material=new T.MeshStandardMaterial({map:source.material.map,roughness:.68});
-  const part=new T.Mesh(geo,material);
+  const part=detachedPart(source);
   const cradle=new T.Group();
-  part.userData.borrowedGeometry=true;
   part.position.copy(centre).negate();
   cradle.add(part); cradle.rotation.x=-Math.PI*.5; group.add(cradle);
   const joined=s.index>=2 && s.index<4 && !!(s.mask & (1<<(s.index+2)));
   const jet=new T.Group();
   const inlet=bindJoint(s.index<2 ? "Arm" : joined || s.index>=4 ? "UpLeg" : "Leg");
   if(joined) {
-    const thighGeo=cur.parts[s.index+2].geometry;
     const knee=bindJoint("Leg"), hinge=new T.Group();
     hinge.position.copy(knee).sub(centre);
-    const thigh=new T.Mesh(thighGeo,material);
-    thigh.userData.borrowedGeometry=true;
+    const thigh=detachedPart(cur.parts[s.index+2],part.material);
     thigh.position.copy(knee).negate();
     jet.position.copy(inlet).sub(knee);
     hinge.add(thigh,jet); cradle.add(hinge);

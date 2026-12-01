@@ -142,8 +142,8 @@ export const checks=[
   ...fighters.map(id=>entry("P1-1 #7","立回三角",id,()=>triangle(id))),
   entry("P1-2 #12/14","外框、擦角与肩镜",coreMaps.join(" / "),
     async()=>(await import("./audit-feedback-arena.mjs")).architecture(coreMaps)),
-  entry("P1-3 #13","破墙与帧同步",stages.join(" / "),
-    async()=>(await import("./audit-feedback-arena.mjs")).breakable(stages)),
+  entry("P1-3 #13","破墙与帧同步","全部九张官图",
+    async()=>(await import("./audit-feedback-arena.mjs")).breakable()),
   entry("P1-4 #15","组合键与蓄力","melody",chords),
   entry("P2-1 #16","画质与 WebGL 预热","tidal_lock · melody / chloe",renderBudget),
 ];

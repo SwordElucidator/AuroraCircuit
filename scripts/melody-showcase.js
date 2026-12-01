@@ -129,7 +129,8 @@ export async function captureMelody(view,world,step,take) {
 // volleys. Keep the renderer and its caches across all three complete duels.
 export function melodyMirrorPasses(view,data,stage) {
   const readings=[];
-  const [x,z,,depth]=stage.cover[0];
+  const destructible=new Set(stage.breakableCover?.map(([index])=>index));
+  const [x,z,,depth]=stage.cover.find((row,i)=>row[5]==="station" && !destructible.has(i));
   const gap=depth/2+5;
   for (let pass=0;pass<3;pass++) {
     const world=new Match(data,["melody","melody"],{...stage,P1Spawn:[x,0,z-gap],EnemySpawn:[x,0,z+gap]},view);

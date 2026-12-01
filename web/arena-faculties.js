@@ -137,6 +137,7 @@ function observatory(k,r,t) {
   }
   // Flush inlays follow the star chart painted on the playing surface.
   for(const side of [-1,1])for(const [x,z] of [[-23,4],[-17,8],[-13,5],[-9,7],[-4,2]]){
+    if(!k.groundClear(side*x,side*z,.22,.22)) continue;
     k.put("lamp","#adeeea",side*x,.018,side*z,.22,.024,.22);
   }
   const annex=facing(k,r+13,1.18);utilityWing(annex,t,30,7.7,12);

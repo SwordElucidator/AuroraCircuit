@@ -78,10 +78,16 @@ export function buildPlayfieldCover(kit,id,stage) {
       else districtCover(kit, id, entry, index);
       finishCover(kit,id,entry,index);
       if (breakable.has(index)) {
-        // Amber breakaway seams on both broad faces, inside the fitted skin.
+        // A stepped amber joint on both broad faces, sharing the wall's batch.
+        const broadX=w>=d, span=Math.max(w,d), thickness=Math.min(.14,h*.05);
         for (const side of [-1,1]) {
-          if (w>=d) kit.box(0xffad41,x,h*.68,z+side*d*.5,w*.74,.12,.035);
-          else kit.box(0xffad41,x+side*w*.5,h*.68,z,.035,.12,d*.74);
+          const X=x+(broadX ? 0 : side*(w/2+.3)), Z=z+(broadX ? side*(d/2+.3) : 0);
+          for (const half of [-1,1]) {
+            const offset=half*span*.17;
+            kit.box(0xffad41,X+(broadX?offset:0),h*(.5+half*.10),Z+(broadX?0:offset),
+              broadX?span*.34:.04,thickness,broadX?.04:span*.34);
+          }
+          kit.box(0xffad41,X,h*.5,Z,broadX?thickness:.04,h*.2+thickness,broadX?.04:thickness);
         }
       }
     },breakable.has(index) ? index : undefined);
@@ -160,6 +166,8 @@ export function buildArena(view, id, s, number) {
     skin=[];
     try { build(); fitSolidSkin(skin,x,z,w,d,bottom,h); }
     finally { skin=null; coverIndex=undefined; }
+  }, groundClear(x,z,width,depth){
+    return !s.cover.some(([cx,cz,w,d])=>Math.abs(x-cx)<(width+w)/2 && Math.abs(z-cz)<(depth+d)/2);
   }, mark(cell,...transform){
     put("coverMark",0xffffff,...transform);pieces.get("coverMark").at(-1)[2]=cell%8;
   }, bridge(build){

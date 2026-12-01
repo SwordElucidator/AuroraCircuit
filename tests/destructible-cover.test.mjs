@@ -29,31 +29,38 @@ function trace(w,input,frames) {
   }
   return events;
 }
-const coverTrace=events=>events.filter(e=>e.type==="coverHit" || e.type==="coverBreak").map(e=>[e.t,e.hp]);
+const coverTrace=(events,index=0)=>events.filter(e=>e.coverIndex===index && (e.type==="coverHit" || e.type==="coverBreak")).map(e=>[e.t,e.hp]);
 const rifle=f=>(f-1)%50===0 ? {releaseShot:true} : {};
 
-test("two authored secondary screens per official stage, optional and validated for custom stages",()=>{
+test("official stages reserve just their two outer stations, with symmetric durability and permanent crossings",()=>{
   for(const stage of [...Object.values(arenas),chernobog]) {
     checkStage(stage,stage.id);
     const t=new ArenaTerrain().setStage(stage);
-    assert.equal(t.breakableCover.size,2);
-    const pair=[...t.breakableCover.values()];
-    for(const {box,hp,maxHp} of pair) {
-      assert.equal(stage.cover[box.coverIndex][5],"screen");
-      assert.equal(hp,210);assert.equal(maxHp,hp);
+    assert.equal(t.breakableCover.size,stage.cover.length-2);
+    const landmarks=stage.cover.filter((_,i)=>!t.breakableCover.has(i));
+    assert.equal(landmarks.length,2);
+    assert.ok(landmarks.every(row=>row[5]==="station"));
+    assert.equal(landmarks[0][0],-landmarks[1][0]);
+    assert.ok([...t.breakableCover.values()].some(c=>c.maxHp>=280));
+    assert.ok([...t.breakableCover.values()].some(c=>c.maxHp===210 && stage.cover[c.box.coverIndex][5]==="screen"));
+    for(const [index,{hp,maxHp}] of t.breakableCover) {
+      const [x,z,,,,kind]=stage.cover[index];
+      assert.ok(hp===210 || (hp>=280 && hp<=350));
+      if(kind==="screen") assert.equal(hp,210);
+      assert.equal(maxHp,hp);
+      const opposite=stage.cover.findIndex(row=>row[0]===-x && row[1]===-z);
+      assert.equal(t.breakableCover.get(opposite)?.hp,hp);
     }
-    const mid=pair[1].box.getCenter(v()).add(pair[0].box.getCenter(v()));
-    assert.equal(Math.hypot(mid.x,mid.z),0);
     const original=t.solids.slice();
     const w={terrain:t,emit:()=>{}};
     for(const box of original) damageCover(w,{},box,10000);
     assert.deepEqual(t.solids,original.filter(box=>box.coverIndex===undefined));
-    assert.ok(t.solids.includes(original[stage.cover.findIndex(row=>row[5]==="station")]));
+    for(const row of landmarks) assert.ok(t.solids.includes(original[stage.cover.indexOf(row)]));
     for(const deckOrPost of original.slice(stage.cover.length)) assert.ok(t.solids.includes(deckOrPost));
   }
   const {breakableCover,...legacy}=coast;
   checkStage(legacy,legacy.id);assert.equal(new ArenaTerrain().setStage(legacy).breakableCover.size,0);
-  for(const invalid of [null,[[0,0]],[[0,10.5]],[[4,210]],[[999,210]],[[0,20],[0,50]]])
+  for(const invalid of [null,[[0,0]],[[0,10.5]],[[-1,210]],[[999,210]],[[0,20],[0,50]]])
     assert.throws(()=>checkStage({...coast,breakableCover:invalid},coast.id));
   checkStage({...coast,breakableCover:[[1,360]]},coast.id);
 });
@@ -120,6 +127,7 @@ test("spectrum ports share five heat ticks; both Horizon swings only break when 
     const w=duel(id);
     const events=trace(w,f=>f===1 ? input : {},85);
     assert.deepEqual(coverTrace(events),expected);
+    if(id==="melody") assert.deepEqual(coverTrace(events,6),[[66,168],[71,126]]);
     assert.equal(events.find(e=>e.type==="hit")?.t,firstHit);
     assert.equal(w.terrain.breakableCover.get(1).hp,210);
   }
@@ -164,73 +172,135 @@ test("a permanent wall shields secondary screens, a pulse resolves visibility be
   assert.equal(sealed.terrain.breakableCover.get(1).hp,210);
 });
 
-test("WebGL2 and WebGL1 hide only the broken screen, draw and release its shards, and restore on reload",async()=>{
+test("both WebGL backends remove building fittings, lights and occluders, batch simultaneous collapses and restore",async()=>{
   await capture.withBrowser(async(browser,url)=>{
     for(const legacy of [false,true]) {
-      const page=await browser.newPage({viewport:{width:512,height:320}});
+      const page=await browser.newPage({viewport:{width:640,height:360}});
       const errors=[];
       page.on("pageerror",err=>errors.push(err.message));
       page.on("console",msg=>{if(msg.type()==="error") errors.push(msg.text());});
       try {
         await page.goto(url);
-        const result=await page.evaluate(async legacy=>{
-          const [{View},{Match,prepare},T]=await Promise.all([
-            import("/web/view.js"),import("/web/combat.js"),import("three"),
+        const results=await page.evaluate(async legacy=>{
+          const [{View},{Match,prepare},T,{damageCover},{packInput,unpackInput}]=await Promise.all([
+            import("/web/view.js"),import("/web/combat.js"),import("three"),import("/web/cover-damage.js"),
+            import("/web/room-wire.js"),
           ]);
-          const data=prepare(await (await fetch("/assets/game-data.json")).json());
+          const {loadOfficialPackages,mountPackages}=await import("/web/fighter-packages.js");
+          const {stagesIn}=await import("/web/stage-packages.js");
+          const read=async path=>(await fetch(path)).json();
+          const packages=await loadOfficialPackages(read);
+          mountPackages(packages);
+          const data=prepare({...await read("/assets/game-data.json"),stages:stagesIn(packages)});
           const canvas=document.body.appendChild(document.createElement("canvas"));
-          canvas.style.cssText="width:512px;height:320px";
+          canvas.style.cssText="width:640px;height:360px";
           if(legacy) {
             const get=canvas.getContext.bind(canvas);
             canvas.getContext=(type,...args)=>type==="webgl2" ? null : get(type,...args);
           }
-          const view=new View(canvas), ids=["melody","melody"];
+          const view=new View(canvas), ids=["melody","melody"], results=[];
+          const matrix=({batch,slot})=>{const m=new T.Matrix4();batch.getMatrixAt(slot,m);return m;};
           try {
-            await view.load(data,ids,"tidal_lock");
-            const w=new Match(data,ids,data.stages.tidal_lock,view);
-            const [a,b]=w.f; a.pos.set(-14,0,-4);b.pos.set(-14,0,16);
-            a.face.set(0,0,1);b.face.set(0,0,-1);
-            for(let t=0;t<15;t++) w.tick();
-            const slots=view.coverSlots.get(0), peer=view.coverSlots.get(1);
-            function matrix({batch,slot}) { const m=new T.Matrix4();batch.getMatrixAt(slot,m);return m; }
-            const mesh=slots.find(part=>part.color), color=()=>{const c=new T.Color();mesh.batch.getColorAt(mesh.slot,c);return c;};
-            const original=color();
-            let tinted=false, shattered, clones=0, hidden=false, activePeer=false, colliders, freed=0;
-            for(let f=1;f<=130;f++) {
-              w.tick([(f-1)%50===0 ? {releaseShot:true} : {},{}]);
-              const changes=w.events.filter(e=>e.type==="coverBreak" || e.type==="coverHit");
-              view.events(changes);
-              if(changes.length) {
-                view.draw(w,1/60,[0]);
-                if(changes.some(e=>e.type==="coverHit")) tinted=!color().equals(original);
-                if(changes.some(e=>e.type==="coverBreak")) {
-                  shattered=view.fx.find(fx=>fx.mesh.children.some(c=>c.name==="mist"));
-                  clones=shattered.mesh.children.length;
-                  for(const part of shattered.mesh.children) part.material.addEventListener("dispose",()=>freed++);
-                  hidden=slots.every(slot=>matrix(slot).determinant()===0);
-                  activePeer=peer.every(slot=>matrix(slot).equals(slot.matrix));
-                  colliders=view.clip(new T.Vector3(-14,1,-4),new T.Vector3(0,0,1),20);
-                  view.events(changes); // duplicate delivery must not spawn a second burst
+            for(const id of [...Object.keys(data.stages),"tidal_lock"]) {
+              await view.load(data,ids,id);
+              const w=new Match(data,ids,data.stages[id],view), [a,b]=w.f;
+              const [index,station]=[...w.terrain.breakableCover].find(([i])=>w.stage.cover[i][5]==="station");
+              const {box,maxHp}=station, center=box.getCenter(new T.Vector3()),length=box.max.z-box.min.z+8;
+              a.pos.set(center.x,0,box.min.z-4);b.pos.set(center.x,0,box.max.z+4);
+              const remote=new Match(data,ids,data.stages[id]);
+              remote.f.forEach((pilot,i)=>pilot.pos.copy(w.f[i].pos));
+              const origin=a.pos.clone().setY(1),dir=new T.Vector3(0,0,1);
+              const draw=()=>view.draw(w,1/60,[0]);
+              draw();
+              const slots=view.coverSlots.get(index),peer=view.coverSlots.get(index+1);
+              const seamsOnBothFaces=[...w.terrain.breakableCover].every(([i,{box}])=>{
+                const axis=box.max.x-box.min.x>=box.max.z-box.min.z ? "z" : "x";
+                const seams=view.coverSlots.get(i).filter(s=>s.color?.getHex()===0xffad41)
+                  .map(s=>new T.Vector3().setFromMatrixPosition(s.matrix)[axis]);
+                return [box.min[axis],box.max[axis]].every(face=>seams.filter(p=>Math.abs(p-face)<.001).length>=3);
+              });
+              const original=slots.find(s=>s.color);
+              const tint=()=>{const c=new T.Color();original.batch.getColorAt(original.slot,c);return c;};
+              const rubble=view.coverDebris, depthSlots=slots.filter(s=>s.batch.material.colorWrite===false);
+              let tinted=false,breaks=0,shadowDirty=false,liveShots=0;
+              // Test the actual input, gun, hit positions, event delivery and scene renderer.
+              let synced=true;
+              const coverEvents=world=>world.events.filter(e=>e.coverIndex===index)
+                .map(e=>[world.frame,e.type,e.hp,e.pos.toArray(),e.size.toArray()]);
+              for(let f=0;f<300 && station.hp;f++){
+                const input=f%50===0?{releaseShot:true}:{};
+                w.tick([input,{}]);remote.tick([unpackInput(packInput(input)),{}]);
+                synced &&= remote.terrain.breakableCover.get(index).hp===station.hp &&
+                  JSON.stringify(coverEvents(w))===JSON.stringify(coverEvents(remote));
+                const changes=w.events.filter(e=>e.type==="coverBreak" || e.type==="coverHit");
+                view.events(changes);
+                if(changes.length){
+                  liveShots++;
+                  if(station.hp) tinted ||= !tint().equals(original.color);
+                  else {
+                    breaks++;shadowDirty=view.sun.shadow.needsUpdate;
+                    view.events(changes); // a replayed break must not duplicate debris
+                  }
+                  draw();
                 }
               }
+              const hidden=slots.every(s=>matrix(s).determinant()===0);
+              const otherIntact=peer.every(s=>matrix(s).equals(s.matrix));
+              // Scan the real scene independently of the registration map for orphan fittings.
+              const visibleFittings=[];
+              function inspect(environment,boxes) {
+                environment.traverse(node=>{
+                  if(node.isPointLight && boxes.some(box=>box.distanceToPoint(node.position)<1.1))
+                    visibleFittings.push("pointLight");
+                  if(!node.isInstancedMesh) return;
+                  for(let i=0;i<node.count;i++){
+                    const m=matrix({batch:node,slot:i}),p=new T.Vector3().setFromMatrixPosition(m);
+                    if(m.determinant()!==0 && boxes.some(box=>box.containsPoint(p)))
+                      visibleFittings.push([node.userData.shape,...p.toArray()]);
+                  }
+                });
+              }
+              inspect(view.environment,[box]);
+              const single=rubble.rubble.count, released=view.clip(origin,dir,length)===length;
+              w.events.length=0;
+              for(const c of w.terrain.breakableCover.values()) damageCover(w,a,c.box,c.maxHp);
+              view.events(w.events);draw();
+              inspect(view.environment,[...w.terrain.breakableCover.values()].map(c=>c.box));
+              const full=rubble.rubble.count,clouds=rubble.dust.count;
+              const sameBatches=view.coverDebris===rubble && rubble.children.length===2;
+              const counters=[0,0];
+              rubble.children.forEach((m,i)=>{m.onBeforeRender=()=>counters[i]++;});
+              draw();
+              view.updateEffects(w.frame,1,1);
+              const expired=!rubble.visible && rubble.dust.count===0 && rubble.rubble.count===0;
+              const rematch=new Match(data,ids,data.stages[id],view);
+              view.draw(rematch,1/60,[0]);
+              const restored=slots.every(s=>matrix(s).equals(s.matrix)) && tint().equals(original.color) &&
+                [...view.breakableCover.values()].every(c=>c.hp===c.maxHp) && view.clip(origin,dir,length)<length;
+              const gl=view.renderer.getContext();gl.finish();
+              const freed={geometry:0,material:0,batch:0};
+              rubble.children.forEach(m=>{
+                m.addEventListener("dispose",()=>freed.batch++);
+                m.geometry.addEventListener("dispose",()=>freed.geometry++);
+                m.material.addEventListener("dispose",()=>freed.material++);
+              });
+              results.push({id,backend:view.renderer.capabilities.isWebGL2,glError:gl.getError(),
+                shots:liveShots,expectedShots:Math.ceil(maxHp/70),breaks,tinted,hidden,otherIntact,depth:depthSlots.length,
+                shadowDirty,visibleFittings,single,full,clouds,counters,capacity:view.breakableCover.size,
+                released,sameBatches,expired,restored,synced,seamsOnBothFaces,freed});
             }
-            const copies=view.fx.length;
-            view.updateEffects(w.frame,1,1);
-            const detached=!shattered.mesh.parent && !view.fx.includes(shattered);
-            const rematch=new Match(data,ids,data.stages.tidal_lock,view);
-            view.draw(rematch,1/60,[0]);
-            const restored=slots.every(slot=>matrix(slot).equals(slot.matrix)) && color().equals(original) &&
-              view.breakableCover.get(0).hp===210;
-            const renderer=view.renderer, gl=renderer.getContext();
-            gl.finish();
-            const backend=renderer.capabilities.isWebGL2, glError=gl.getError();
-            const linked=renderer.info.programs.every(p=>gl.getProgramParameter(p.program,gl.LINK_STATUS));
-            view.dispose(); // frees any warmed FX material still retained by this view
-            return {backend,glError,linked,tinted,hidden,activePeer,colliders,clones,copies,detached,restored,freed};
-          } finally {canvas.remove();}
+            return results;
+          } finally {view.dispose();canvas.remove();}
         },legacy);
-        assert.deepEqual(result,{backend:!legacy,glError:0,linked:true,tinted:true,hidden:true,activePeer:true,
-          colliders:20,clones:3,copies:1,detached:true,restored:true,freed:3});
+        for(const r of results){
+          assert.equal(r.backend,!legacy);assert.equal(r.glError,0);assert.deepEqual(r.visibleFittings,[],r.id);
+          assert.equal(r.breaks,1);assert.equal(r.shots,r.expectedShots);assert.ok(r.single>0);
+          assert.equal(r.full,r.single*r.capacity);assert.equal(r.clouds,r.capacity);
+          assert.deepEqual(r.counters,[1,1]);assert.equal(r.depth,legacy?0:2);
+          assert.ok(r.tinted && r.hidden && r.otherIntact && r.shadowDirty && r.released && r.restored &&
+            r.sameBatches && r.expired && r.synced && r.seamsOnBothFaces,JSON.stringify(r));
+          assert.deepEqual(r.freed,{geometry:2,material:2,batch:2});
+        }
         assert.deepEqual(errors,[]);
       } finally {await page.close();}
     }

@@ -37,7 +37,7 @@ export function checkStage(stage,id) {
     for (const row of entries) {
       if (!Array.isArray(row) || row.length!==2) fail("可破坏屏障格式无效");
       const [index,hp]=row;
-      if (!Number.isInteger(index) || cover[index]?.[5]!=="screen" || used.has(index) ||
+      if (!Number.isInteger(index) || index<0 || index>=cover.length || used.has(index) ||
           !Number.isInteger(hp) || !bounded(hp,1,10000)) fail("可破坏屏障编号或耐久无效");
       used.add(index);
     }

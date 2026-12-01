@@ -55,17 +55,31 @@ export async function measureDuelBudget(stage) {
           const calls=info.render.calls, extraPrograms=links;
           const linked=info.programs.every(p=>gl.getProgramParameter(p.program,gl.LINK_STATUS));
           gl.linkProgram=link;
-          const materials=new Set(), geometries=new Set();
+          const materials=new Set(), geometries=new Set(), borrowed=new Set(), limbPrograms=new Set();
           view.warmTemplates.traverse(o=>{
             if(o.material)materials.add(o.material);
-            if(o.geometry && !o.isSprite)geometries.add(o.geometry);
+            if(o.userData.borrowedGeometry) {
+              borrowed.add(o.geometry);
+              limbPrograms.add(view.renderer.properties.get(o.material).currentProgram);
+            } else if(o.geometry && !o.isSprite)geometries.add(o.geometry);
           });
-          let freedMaterials=0,freedGeometry=0;
+          let freedMaterials=0,freedGeometry=0,freedBorrowed=0;
           for(const m of materials)m.addEventListener("dispose",()=>freedMaterials++);
           for(const g of geometries)g.addEventListener("dispose",()=>freedGeometry++);
+          for(const g of borrowed)g.addEventListener("dispose",()=>freedBorrowed++);
+          dispatch(w,b,a,b.kit.main_shot);draw();
+          const drawnParts=[];
+          for(const [shot,art] of view.visual) if(shot.type==="limb") art.traverse(mesh=>{
+            if(!mesh.userData.borrowedGeometry)return;
+            const program=view.renderer.properties.get(mesh.material).currentProgram;
+            if(program)drawnParts.push(limbPrograms.has(program));
+          });
           // Compare the same pose over one complete two-draw shadow cycle.
           const averageCalls=()=>{info.reset();draw();draw();return info.render.calls/2;};
+          const wingGlass=view.models[0].spectrum.mounts[0].pinion.material;
+          const glassVersion=wingGlass.version;
           const lowCalls=averageCalls();
+          const stableWingGlass=wingGlass.version===glassVersion;
           view.setQuality(1);
           const restoredFilter=samplers.every(([t,v])=>t.anisotropy===v);
           draw();const native=canvas.width, defaultCalls=averageCalls();
@@ -75,9 +89,9 @@ export async function measureDuelBudget(stage) {
           draw();const recovered=canvas.width;
           view.setQuality(1.3);draw();const high=canvas.width;
           gl.finish();const error=gl.getError();
-          view.reset();await Promise.resolve();
+          view.reset(view.activeAssetUrls);await Promise.resolve();
           return {tiers,calls,linked,high,ports,rounds,events,lowCalls,defaultCalls,cadence,low,lowFilter,restoredFilter,extraPrograms,native,reduced,recovered,error,
-            materials:materials.size,geometries:geometries.size,freedMaterials,freedGeometry,
+            materials:materials.size,geometries:geometries.size,freedMaterials,freedGeometry,drawnParts,freedBorrowed,stableWingGlass,
             retained:!!view.warmTemplates || !!view.warmEffects.size};
         }finally{view.dispose();canvas.remove();}
       },stage);
@@ -94,6 +108,9 @@ export function verifyDuelBudget(result) {
   assert.equal(result.native,result.recovered);assert.ok(result.reduced<result.native);
   assert.ok(result.materials>0 && result.geometries>0);
   assert.equal(result.materials,result.freedMaterials);assert.equal(result.geometries,result.freedGeometry);
+  assert.ok(result.drawnParts.length && result.drawnParts.every(Boolean));
+  assert.equal(result.stableWingGlass,true);
+  assert.equal(result.freedBorrowed,0);
   assert.equal(result.retained,false);assert.deepEqual(result.errors,[]);
   assert.deepEqual(result.tiers,[.75,1,1.3,1]);
   assert.ok(result.ports===5 && result.rounds>=2,"beam or volley absent");

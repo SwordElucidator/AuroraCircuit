@@ -570,18 +570,24 @@ function trackLock(rig, a, weight, verticalLimit, headOnly=false) {
   applyGaze(rig.head,rig.neck ? .65 : 1);
 }
 
+const evasiveStyles = new Set(["slip", "scatter", "retreat", "plant"]);
+const swingStyles = new Set(["slash", "backhand", "staff", "whip", "sweep", "reverse", "throw", "cutshot", "flurry", "warp", "sweepbeam"]);
+const reversedStyles = new Set(["reverse", "backhand", "jab"]);
+function restoreBind(rotation, bone) {
+  bone.quaternion.copy(rotation);
+}
 function solvePose(cur, a, beams) {
   const { rig, root, body } = cur,
     m = a.move,
     yaw = Math.atan2(a.face.x, a.face.z);
-  for (const [bone, bind] of rig.optionalBinds) bone.quaternion.copy(bind);
+  rig.optionalBinds.forEach(restoreBind);
   rig.hips.quaternion.copy(rig.hipsBind);
   rig.chest.quaternion.copy(rig.chestBind);
   if (rig.waist) rig.waist.quaternion.copy(rig.waistBind);
   for (let i=0;i<2;i++) rig.limbs[i*4+1].tip.quaternion.copy(rig.wristBinds[i]);
   rig.head.quaternion.copy(rig.headBind);
-  rig.feet.forEach((b, i) => b.quaternion.copy(rig.localFootBind[i]));
-  for (const [bone, rest] of rig.motion.bones) bone.quaternion.copy(rest);
+  for (let i=0;i<rig.feet.length;i++) rig.feet[i].quaternion.copy(rig.localFootBind[i]);
+  rig.motion.bones.forEach(restoreBind);
   const legLength = rig.legLengths[0][0] + rig.legLengths[0][1];
   const speed = Math.hypot(a.vel.x, a.vel.z);
   const cycleDistance = jogStride(a.def.move_speed_ground, speed, a.def.character_id);
@@ -691,21 +697,9 @@ function solvePose(cur, a, beams) {
   const quiet = (1-moving) * (1-air) * (1-w) * (1-stagger) *
     (1-clamp01(recoil)) * (1-step) * (1-clamp01(landing));
   const ready = lily ? quiet : 0;
-  const evasive = ["slip", "scatter", "retreat", "plant"].includes(style);
-  const swing = [
-    "slash",
-    "backhand",
-    "staff",
-    "whip",
-    "sweep",
-    "reverse",
-    "throw",
-    "cutshot",
-    "flurry",
-    "warp",
-    "sweepbeam",
-  ].includes(style);
-  const sign = ["reverse", "backhand", "jab"].includes(style) ? -1 : 1;
+  const evasive = evasiveStyles.has(style);
+  const swing = swingStyles.has(style);
+  const sign = reversedStyles.has(style) ? -1 : 1;
   const follow = m
     ? Math.sin(
         Math.PI *
@@ -1218,7 +1212,8 @@ function solvePose(cur, a, beams) {
     rig.head.quaternion.premultiply(twistQ.setFromAxisAngle(tempV, -(.52*fly + (lily ? .82 : .55)*running + ready)*lean - .88*waistPitch));
   }
   // Keep the planted sole level, lift the toes before heel strike and point them during flight.
-  for (const [i, foot] of rig.feet.entries()) {
+  for (let i=0;i<rig.feet.length;i++) {
+    const foot=rig.feet[i];
     const footCycle = (cycle + (i ? .5 : 0)) % 1;
     const amount =
         Math.max(compression, plant, ready, amiya ? quiet : 0, (1 - w) * Math.max(moving, air) * (1 - clamp01(recoil)) * (1 - stagger));
@@ -1252,7 +1247,8 @@ function solvePose(cur, a, beams) {
     const fan = m?.move_id==="charge_shot" ? (m.variant==="microMissileArc" ? .88 : .54)*w
       : m?.is_beam ? .45*w : m?.variant==="roseForm" ? .68*w : 0;
     const flare = fan + (a.awake ? .16+.06*Math.sin(a.time*.11) : 0);
-    for (const [i, binder] of rig.binders.entries()) {
+    for (let i=0;i<rig.binders.length;i++) {
+      const binder=rig.binders[i];
       const side = i ? 1 : -1;
       binder.rotation.set(
         0.04 - flare*.46 + kicking*.67 + (stroke?.airKnee ?? 0)*.18 + fly * 0.32 + drift * fly * 0.03 + hitPitch * 0.23,

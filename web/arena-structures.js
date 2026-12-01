@@ -9,7 +9,7 @@ export function crossingPosts(id, [x,z,w,d,clearance]) {
   return posts;
 }
 
-// The two trees within the playable area stand on 2.2 m planting beds.
+// The two courtyard trees are rooted in the open ground beside the crossing.
 export const courtyardTrees = [-1,1].map(side => ({
-  x:side*13.3, z:-side*26, base:2.2, height:6.4, trunkWidth:.5, phase:side*.8,
+  x:side*13.3, z:-side*26, base:0, height:6.4, trunkWidth:.5, phase:side*.8,
 }));

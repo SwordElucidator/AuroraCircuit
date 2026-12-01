@@ -42,9 +42,26 @@ test("leaving the briefing stops polling a released shader program",async()=>{
   let current=true, queries=0;
   const gl={isContextLost:()=>false,getProgramParameter(){assert.ok(current);queries++;return false;}};
   const renderer={compile(){},getContext:()=>gl,extensions:{get:()=>({COMPLETION_STATUS_KHR:1})},info:{programs:[{program:{}}]}};
-  const warming=compileCombatScene(renderer,{}, {},()=>current);
+  const warming=compileCombatScene(renderer,{traverse(){}}, {},()=>current);
   current=false;
   assert.equal(await warming,false);assert.equal(queries,1);
+});
+
+test("loading resolves driver locations for every compiled program before combat",async()=>{
+  for(const ext of [null,{COMPLETION_STATUS_KHR:1}]) {
+    const reflected=[],details=[],defines={FIGHTER_ATLAS:1,FIGHTER_DETAIL:2};
+    const mesh={material:{defines}},scene={traverse:cb=>cb(mesh)},camera={};
+    const programs=[1,2].map(program=>({program,getUniforms:()=>reflected.push(program)}));
+    const gl={isContextLost:()=>false,getProgramParameter:()=>true};
+    const renderer={getContext:()=>gl,extensions:{get:()=>ext},info:{programs},
+      compile(root,lens,target){
+        assert.equal(lens,camera);
+        if(root===mesh)assert.equal(target,scene);else assert.equal(root,scene);
+        details.push(defines.FIGHTER_DETAIL);
+      }};
+    assert.equal(await compileCombatScene(renderer,scene,camera,()=>true),true);
+    assert.deepEqual(reflected,[1,2]);assert.deepEqual(details,[0,1,2]);
+  }
 });
 
 test("a real duel prewarms effects, skips alternate shadow draws, restores detail and disposes match resources",async()=>{

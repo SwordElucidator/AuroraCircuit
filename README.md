@@ -31,6 +31,8 @@ npm start
 
 开发服默认在本机 4174 端口提供游戏和联机接口。
 
+修改角色、特效或逐帧逻辑时，按项目准则核对画质、局内 P99 和最长帧间隔。[性能优化准则](PERFORMANCE.md)
+
 | 命令 | 结果 |
 | --- | --- |
 | `npm test` | 战斗、内容包、联机和渲染回归。浏览器测试使用本机 Chrome 或 `npx playwright install chromium` 安装的 Chromium。 |
@@ -134,7 +136,7 @@ fighters/
 | `theme`、`palette` | 选择基础包八种场景风格之一，提供六个 `#rrggbb` 颜色。风格提供建筑、光照和环境声。 |
 | `radius`、`P1Spawn`、`EnemySpawn` | 使用米为单位的圆形边界，半径为 24 到 128。出生点写作 `[x,0,z]`，为四人赛两侧的队友出生位置留出空地。 |
 | `cover` | 最多 96 个掩体，每个写作 `[x,z,宽,深,高]`。末尾可加 `station`、`screen`、`terrace` 或 `garden`。 |
-| `breakableCover` | 可选。每项写作 `[cover 下标, 耐久]`，下标从 0 起，只能引用 `screen` 一次。耐久为 1–10000 的整数。未列出的掩体永久有效。 |
+| `breakableCover` | 可选。每项写作 `[cover 下标, 耐久]`，下标从 0 起，每座掩体均可指定一次。耐久为 1–10000 的整数。未列出的掩体永久有效。 |
 | `crossings` | 最多 16 个高架通道，每个写作 `[x,z,宽,深,桥下净高,桥面厚度]`。两组地形都可填空数组。渲染、人物移动与射线碰撞使用同一组尺寸。 |
 | `assets` | 必填 `preview`（WebP）。可选 `sky`、`skyCompact`、`reflection` 与校园风格的 `architecture`（WebP），以及 `music`（MP3）和顶层曲名 `musicTitle`。所有文件路径都相对本地图目录。省略的环境素材和配乐沿用风格默认值。 |
 

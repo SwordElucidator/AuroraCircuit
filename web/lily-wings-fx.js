@@ -151,6 +151,12 @@ function add(root,geometry,material,name) {
   return mesh;
 }
 const wingMoves=new Set(["meteorKick","wingWeave","wingPulseBackflip"]);
+export function warmWingEffects() {
+  const group=new Group();
+  group.add(new Mesh(butterflyWings(),ink("FIREFLY")),new Mesh(feathers(),ink("FEATHER")),
+    new Mesh(machCone(),ink("MACH")));
+  return group;
+}
 function assemble(cur,m) {
   const root=new Group();
   root.name="Lily · "+(m.lilyBeat || m.variant);

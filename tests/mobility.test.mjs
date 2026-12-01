@@ -622,7 +622,7 @@ test("scenery and radius expand together on all eight maps; the two spawn points
   const previousRadius = [46.5, 39, 57, 42, 51, 45, 43.5, 36];
   Object.values(arenas).forEach((s, i) => {
     assert.ok(s.radius >= previousRadius[i] * 1.3);
-    assert.ok(s.cover.length >= (s.id === "lunar_velodrome" ? 12 : 14));
+    assert.ok([8,10].includes(s.cover.length));
     assert.ok(s.cover.some(([, , , , height]) => height >= 4));
     assert.ok(v(...s.P1Spawn).distanceTo(v(...s.EnemySpawn)) <= 38);
     assert.ok(s.cover.some(([x, z]) => Math.hypot(x, z) > s.radius * 0.46));

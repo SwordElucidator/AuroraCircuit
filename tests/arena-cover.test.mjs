@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {Box3, Vector3} from "three";
+import chernobog from "../assets/packages/arknights/stages/ak_chernobog/stage.json" with {type:"json"};
 import {arenas} from "../web/arena-layouts.js";
 import {ArenaTerrain} from "../web/arena-terrain.js";
 import {FIGHTER_RADIUS} from "../web/arena-collision.js";
@@ -56,10 +57,17 @@ test("front-on pressure stops and a closed inside corner blocks either solid ord
   }
 });
 
-test("all eight maps register the visible hard cover, decks and pillars to the physics bounds",()=>{
-  for (const [id,s] of Object.entries(arenas)) {
+test("all nine symmetric layouts preserve spawn clearance and align every hard shell, deck, post and trunk",()=>{
+  for (const [id,s] of Object.entries({...arenas,ak_chernobog:chernobog})) {
     const t=new ArenaTerrain().setStage(s,id), remaining=t.solids.slice();
-    for(const box of renderedSolids(id,s)) {
+    assert.ok(s.radius<=56 ? s.cover.length===8 : s.radius>=70 ? s.cover.length===10 : [8,10].includes(s.cover.length),id);
+    if(["polar_dock","cloud_harvest"].includes(id)) assert.ok(s.cover.every(row=>row[5]!=="terrace"),id);
+    const anchors=t.solids.filter(box=>box.coverIndex===undefined);
+    for(const {box} of t.breakableCover.values())
+      assert.ok(anchors.every(anchor=>!box.intersectsBox(anchor)),id+" fixed structure inside destructible footprint");
+    for (const [x,z,...dimensions] of s.cover)
+      assert.ok(s.cover.some(([X,Z,...peer])=>X===-x && Z===-z && JSON.stringify(peer)===JSON.stringify(dimensions)),id);
+    for(const box of renderedSolids(s.theme,s)) {
       const index=remaining.findIndex(b=>b.min.distanceTo(box.min)<1e-5 && b.max.distanceTo(box.max)<1e-5);
       assert.notEqual(index,-1,id+" "+[box.min.toArray(),box.max.toArray()]);
       remaining.splice(index,1);

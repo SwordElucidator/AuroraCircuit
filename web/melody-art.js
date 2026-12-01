@@ -13,13 +13,22 @@ const angles = new T.Euler();
 const wingBank=new T.Quaternion();
 
 export function buildSpectrumWings(root) {
-  const glass = new T.MeshStandardMaterial({color:0xaedbfc, emissive:0x274565,
-    metalness:.43, roughness:.24, transparent:true, opacity:.85, side:T.DoubleSide});
+  const glassBack = new T.MeshStandardMaterial({color:0xaedbfc, emissive:0x274565,
+    metalness:.43, roughness:.24, transparent:true, opacity:.85, side:T.BackSide});
+  const glassFront = glassBack.clone();
+  glassFront.side = T.FrontSide;
   const frame = new T.MeshStandardMaterial({color:0x303854, metalness:.56, roughness:.33});
   const cyan = new T.MeshBasicMaterial({color:0x84fff5, toneMapped:false});
   const violet = new T.MeshBasicMaterial({color:0xd2adff, toneMapped:false});
   const foil = shellGeometry([[0,0,0,.048,.034],[.18,.012,0,.13,.042],
     [.34,.045,0,.14,.032],[.62,.075,0,.081,.018],[.97,.135,0,.002,.002]]);
+  // Three draws transparent DoubleSide back then front. Identical bounds and
+  // consecutive mesh IDs preserve that order without invalidating either material.
+  function glassFoil() {
+    const back = new T.Mesh(foil,glassBack);
+    back.add(new T.Mesh(foil,glassFront));
+    return back;
+  }
   const seam = shellGeometry([[.08,0,0,.008,.007],[.25,.023,0,.013,.009],
     [.59,.069,0,.008,.005],[.91,.125,0,.001,.001]]);
   const collar = new T.TorusGeometry(.055,.012,6,16);
@@ -35,12 +44,12 @@ export function buildSpectrumWings(root) {
     optics.add(strut);
     mount.name = "PrismWing"+(i+1);
     optics.add(mount); mount.add(plume);
-    const hull = new T.Mesh(foil,glass);
+    const hull = glassFoil();
     const stripe = new T.Mesh(seam,high ? cyan : violet);
     plume.add(hull,stripe); stripe.position.z=.038;
     plume.scale.set(side,high ? 1.05 : .78,1);
     plume.rotation.set(-.75,0,-side*(high ? .55 : 1.45));
-    const pinion=new T.Mesh(foil,glass);
+    const pinion=glassFoil();
     pinion.scale.set(.63,.76,.64);
     plume.add(pinion);
     for (const offset of [-.046,.046]) {

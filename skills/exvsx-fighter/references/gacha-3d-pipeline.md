@@ -213,6 +213,8 @@ ffmpeg -i "$RAW_TAKE" -af "silenceremove=start_periods=1:start_threshold=-50dB,a
 
 ### 实拍与发布命令
 
+新增角色、变身或武器特效时，除下列固定镜头预算外，还应在可操作的对局中验证技能首发、重复施放和 LOD 切换的帧间隔。[性能优化准则](../../../PERFORMANCE.md)
+
 性能测试和下列内存实测使用本地 Chrome 的 ANGLE Metal 路径。换平台时记录经验证的图形后端与实际 GPU。角色制作阶段从项目根目录另开终端 `npm start`，采用服务实际 URL。先将新 id 加入下列取景与负载清单。`scripts/capture-material-rsi.cjs` 的 reviewRoster、`scripts/audit-character-rsi.mjs` 的 forms、`scripts/face-review-sheets.py` 的 ROSTER、`scripts/audit-face-phase-a.mjs` 的 pilots／资源指纹。`scripts/verify-battle-rsi.cjs` 的选人画廊显式断言 12。拼表中的 Iron Angel 有单独光学表情，维持其位置／分组。在新的审查目录重建当次证据。拼图和审计的历史根目录硬编码，复用时要定向到本次目录或独立工作副本，保留旧报告。
 
 显存脚本的 order 固定六人轮两遍、断言 12 次 reset。补新人后按实际阵容长度调整循环比较，并保留同阵容零请求测试。`scripts/profile-cinematic.cjs` 默认点选 Eleanor 对 Rin，面部发布脚本默认检验四人，演出发布脚本检验五人，首场由 DeepSeek · 大肥鱼对战 Eleanor。保留原回归并增加新角用例（含新角获胜的取景），这些命令自身不会自动挑中新角。下列为现有入口及真实参数。

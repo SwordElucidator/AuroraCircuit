@@ -96,7 +96,11 @@ test("remote stations, guided rounds, area pulses and long rushes are seen even 
 });
 test("every obstructed approach to the eight maps' authored cover regains a firing lane",()=>{
   const cases=coverTrials();assert.equal(new Set(cases.map(r=>r.id)).size,8);
-  assert.ok(cases.filter(r=>r.open).length>=500);
+  for(const stage of Object.values(d.stages)){
+    const rows=cases.filter(r=>r.id===stage.id);
+    assert.equal(rows.length,stage.cover.length*4,stage.id+" four approaches per building");
+    assert.ok(rows.filter(r=>r.open).length>=rows.length*.9,stage.id+" obstructed approaches exercised");
+  }
   assert.deepEqual(cases.filter(r=>!r.skipped && (!r.open || !r.attack)),[]);
 });
 test("all four lower difficulties produce the frozen input stream",()=>{

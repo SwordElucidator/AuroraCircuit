@@ -174,6 +174,7 @@ export function installEmissiveGlow(view) {
     const instances=dots.instanceMatrix.array;
     for(let i=0;i<count;i++){
       const at=16*i;
+      if(instances[at]===0)continue; // A demolished building's lamp slot is disabled.
       emitter.center.fromArray(instances,at+12);emitter.radius=Math.SQRT2*instances[at];
       if(frustum.intersectsSphere(emitter))return true;
     }

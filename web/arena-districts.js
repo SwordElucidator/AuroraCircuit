@@ -261,8 +261,10 @@ function windFarm(view,k,r) {
   }
   // Recessed approach lights stay flush enough for a dash across the runway shoulder.
   for (let x=-r+8;x<r-5;x+=6) for (const side of [-1,1]) {
-    box("#4e6669",x,.026,side*6.18,.67,.052,.33);
-    put("lamp","#ebedd4",x,.062,side*6.18,.40,.021,.15);
+    const z=side*6.18;
+    if(!k.groundClear(x,z,.67,.33)) continue;
+    box("#4e6669",x,.026,z,.67,.052,.33);
+    put("lamp","#ebedd4",x,.062,z,.40,.021,.15);
   }
   for(let i=0;i<32;i++){
     const a=TAU*i/32,x=(r+.4)*Math.cos(a),z=(r+.4)*Math.sin(a);

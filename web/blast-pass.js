@@ -2,7 +2,7 @@ import {registerCoverSlot} from "./cover-art.js";
 // Depth guide for the authored solid cover and walkable bridge decks. Fine silhouettes
 // (including animated fighters) also test against native full-resolution canvas depth.
 import * as T from "three";
-import { lowFireballMaterial } from "./atomic-blast-art.js";
+import { buildAtomicBlast, lowFireballMaterial } from "./atomic-blast-art.js";
 
 function compositeMaterial() {
   return new T.ShaderMaterial({
@@ -73,6 +73,17 @@ export function installBlastPass(view) {
   const splitShell=new T.SphereGeometry(1,28,22);
   splitShell.userData.reusable=true;
   proxy.matrixAutoUpdate=false;proxy.frustumCulled=false;fireScene.add(proxy);
+  // Offscreen passes compile with the target's output colour space. The shell
+  // returned to the briefing belongs to the normal, canvas-colour pass.
+  view.scene.userData.warmBlast=()=>{
+    const previous=renderer.getRenderTarget();
+    try {
+      renderer.setRenderTarget(depth);
+      renderer.compile(solidScene,view.camera);
+      renderer.compile(fireScene,view.camera);
+    } finally { renderer.setRenderTarget(previous); }
+    return buildAtomicBlast(view.floorBase,compositeMaterial());
+  };
   const frustum=new T.Frustum(), projection=new T.Matrix4();
   view.scene.onBeforeRender=(_,scene,camera)=>{
     if(!camera.isPerspectiveCamera || camera.layers.mask===2)return;

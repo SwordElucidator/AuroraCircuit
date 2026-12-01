@@ -1,3 +1,4 @@
+import {CoverDebris} from "./cover-debris.js";
 import {showCoverHealth} from "./cover-art.js";
 import {armorModel} from "./fighter-packages.js";
 import {spatialBurst,sampleSpatialBurst} from "./meridian-fx.js";
@@ -287,6 +288,7 @@ export class View extends ArenaTerrain {
     this.motion = [];
     this.solids = [];
     this.breakableCover.clear();
+    this.coverDebris=null;
     this.coverSlots=new Map();
     this.fx = [];
     this.tracers = []; this.tracerBatch=null;
@@ -480,6 +482,7 @@ export class View extends ArenaTerrain {
     };
   }
   setStage(stage,id) {
+    this.coverDebris?.clearBursts();
     for (const slots of this.coverSlots.values()) showCoverHealth(slots,1);
     this.lastSplitShadow=null;
     if (this.sun) this.sun.shadow.needsUpdate=true;
@@ -547,6 +550,10 @@ export class View extends ArenaTerrain {
     cacheCoastShadow(this);
     this.samplers=collectSamplers(this.scene);
     filterSamplers(this.samplers,this.quality);
+    if (this.breakableCover.size) {
+      this.coverDebris=new CoverDebris(this.breakableCover.size);
+      this.scene.add(this.coverDebris);
+    }
     const samples=combatWarmup(this,ids.map(cid=>data.roster[cid]));
     this.scene.add(samples);
     await Promise.all(this.spriteLoads.values());
@@ -590,9 +597,7 @@ export class View extends ArenaTerrain {
         if(!e.hp) {
           this.lastSplitShadow=null;
           if(this.sun) this.sun.shadow.needsUpdate=true;
-          const burst=buildEventBurst({...e,radius:Math.min(4,e.size.length()*.38)});
-          this.scene.add(burst.mesh);
-          this.fx.push(burst);
+          this.coverDebris.start(e);
         }
         continue;
       }
@@ -798,6 +803,7 @@ export class View extends ArenaTerrain {
     }
   }
   updateEffects(frame,dt,alpha) {
+    this.coverDebris?.advance(dt);
     if (!this.fx.length) return;
     this.fx = this.fx.filter((f) => {
       if (f.spatial) {
