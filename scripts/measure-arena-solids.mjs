@@ -32,11 +32,14 @@ export function renderedSolids(id,stage) {
       const box=new Box3();
       const faces=parts.map(p=>p.local.clone().applyMatrix4(p.matrix));
       for(const face of faces) box.union(face);
-      // A full-width roof with raised battens needs visible relief after fitting.
-      const cap=parts.findIndex(p=>p.bounds.min.y>y && Math.abs(p.bounds.max.y-y-h)<1e-6 &&
-        p.bounds.max.x-p.bounds.min.x>=w && p.bounds.max.z-p.bounds.min.z>=d);
-      if(cap>=0 && parts.some(p=>p.bounds.max.y>y+h+.02))
-        assert.ok(box.max.y-faces[cap].max.y>.01,id+" roof relief");
+      // At flyover distance a second hard face immediately under roof paint
+      // can win the depth test. Sample the field buildings and crossing decks.
+      const deck=[...stage.cover,...stage.crossings].some(([X,Z,W,D])=>X===x && Z===z && W===w && D===d);
+      if(deck) for(const u of [-.42,-.29,-.137,.003,.16,.41]) for(const t of [-.31,.08,.28]){
+        const X=x+w*u,Z=z+d*t;
+        const nearTop=faces.filter(f=>X>f.min.x && X<f.max.x && Z>f.min.z && Z<f.max.z && f.max.y>y+h-.08);
+        assert.equal(nearTop.length,1,id+" roof surfaces at "+[X,Z]);
+      }
       // Signs are planes facing either way on either wall axis. Check their
       // rendered depth against the wall that would otherwise draw over them.
       const wallIndex=parts.findIndex(p=>["fieldWall","facade","panel"].includes(p.shape));

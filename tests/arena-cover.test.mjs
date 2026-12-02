@@ -9,10 +9,38 @@ import {projectileDuel} from "../scripts/measure-projectiles.mjs";
 import {advanceWeapons,dispatch,splashVisible,visibleFrom} from "../web/weapons.js";
 import {hoverStep} from "../web/hover-flight.js";
 import {renderedSolids} from "../scripts/measure-arena-solids.mjs";
+import capture from "../scripts/capture-character-rsi.cjs";
 
 const v = (x,y,z) => new Vector3(x,y,z);
 
 const corner = {cover:[[3.5,2,7,4,2.8]],crossings:[]}; // same footprint as a Tidal screen
+
+test("the cloud deck has a single visible surface within overhead-camera depth precision",async()=>{
+  await capture.withBrowser(async(browser,url)=>{
+    const page=await browser.newPage();
+    try {
+      await page.goto(url);
+      const samples=await page.evaluate(async stage=>{
+        const {View}=await import("/web/view.js"), {buildArena}=await import("/web/arena-art.js");
+        const {Raycaster,Vector3}=await import("three");
+        const view=new View(document.createElement("canvas"));
+        try {
+          view.setStage(stage,stage.theme);
+          await buildArena(view,stage.theme,stage,1);
+          view.environment.updateMatrixWorld(true);
+          return [[.37,.21],[-.62,.45],[.74,-.53]].map(([x,z])=>{
+            const ray=new Raycaster(new Vector3(x*stage.radius,1,z*stage.radius),new Vector3(0,-1,0),0,1.4);
+            return ray.intersectObjects(view.environment.children).filter(hit=>hit.object.isMesh).map(hit=>hit.point.y);
+          });
+        } finally {view.dispose();}
+      },arenas.cloud_harvest);
+      for(const heights of samples) {
+        assert.equal(heights.length,1,`surfaces under overhead camera at heights ${heights}`);
+        assert.ok(Math.abs(heights[0])<1e-6);
+      }
+    } finally {await page.close();}
+  });
+});
 
 test("a lateral BD and a tracking melee pass the same corner without entering the wall",()=>{
   for (const melee of [false,true]) for (const side of [-1,1]) {

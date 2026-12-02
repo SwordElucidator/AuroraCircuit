@@ -12,12 +12,12 @@ import { arenaMatte } from "./arena-matte.js";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { lightDistrict } from "./arena-lighting.js";
-import { paintDistrictDeck, districtCover, buildDistrict, serviceSkin, collectorSkin, dockRoughness } from "./arena-districts.js";
+import { paintDistrictDeck, districtCover, buildDistrict, serviceSkin, dockRoughness } from "./arena-districts.js";
 import { campusThemes, paintCampusDeck, campusCover, campusSkin, campusGrain } from "./arena-campus-surfaces.js";
 import { buildCampus } from "./arena-campus.js";
 const TAU = Math.PI * 2;
-const closedStructures = new Set([
-  "box", "casing", "panel", "solar", "roof", "windows", "platform", "drum", "facade", "fieldWall",
+const frontSidedShapes = new Set([
+  "box", "casing", "panel", "bridgeDeck", "roof", "planterLid", "windows", "platform", "drum", "facade", "fieldWall", "deckShell",
 ]);
 function random(seed) {
   return () =>
@@ -75,7 +75,7 @@ export function buildPlayfieldCover(kit,id,stage) {
   for (const [index, entry] of stage.cover.entries()) {
     const [x,z,w,d,h] = entry;
     kit.solid(x,z,w,d,0,h,()=>{
-      if (campusThemes[id]) campusCover(kit, id, entry, index);
+      if (campusThemes[id]) campusCover(kit, id, entry);
       else districtCover(kit, id, entry, index);
       finishCover(kit,id,entry,index);
       if (breakable.has(index)) {
@@ -116,6 +116,12 @@ export function buildArena(view, id, s, number) {
     tmp = new T.Object3D();
   geos.coverMark = new T.PlaneGeometry(1,1);
   geos.lamp = new T.BoxGeometry(1, 1, 1);
+  geos.roof = new T.BoxGeometry(1, 1, 1);
+  // Sample only the border colour on the thin fascia. The painted pattern belongs to the lid.
+  const {normal, uv} = geos.roof.attributes;
+  for (let i=0; i<uv.count; i++) if (normal.getY(i)<.9) uv.setXY(i,.005,.005);
+  if (s.crossings.length) geos.bridgeDeck = geos.roof.clone();
+  if (id === "verdant_vault") geos.planterLid = geos.roof.clone();
   if (campus) {
     geos.facade = new T.BoxGeometry(1, 1, 1);
     geos.sign = new T.PlaneGeometry(1, 1);
@@ -133,15 +139,10 @@ export function buildArena(view, id, s, number) {
         uv.setXY(i,(coast?.29:.25)+uv.getX(i)*(coast?.53:.75),coast?.13+uv.getY(i)*.66:uv.getY(i));
     }
     geos.fieldWall = new T.BoxGeometry(1, 1, 1);
-    geos.roof = new T.BoxGeometry(1, 1, 1);
-    // Sample only the border colour on the thin fascia. The painted pattern belongs to the lid.
-    const {normal, uv} = geos.roof.attributes;
-    for (let i=0; i<uv.count; i++) if (normal.getY(i)<.9) uv.setXY(i,.005,.005);
   } else {
     geos.panel = new T.BoxGeometry(1, 1, 1);
     if (id === "cloud_harvest") {
       geos.taper = new T.CylinderGeometry(.56, 1, 1, 24);
-      geos.solar = new T.BoxGeometry(1, 1, 1);
     }
   }
   const bridgeOccluders=view.environment.userData.bridgeOccluders=[];
@@ -244,8 +245,17 @@ export function buildArena(view, id, s, number) {
   surface.rotation.x = -Math.PI / 2;
   env.add(surface);
   if (id !== "tidal_lock") {
-    box(dark, 0, -1.03, 0, 2*r, 2, 2*r);
-    box(paint, 0, -0.38, 0, 2*r + 0.12, 0.18, 2*r + 0.12);
+    // The painted deck is the only lid. Even a small gap above a second lid
+    // collapses to the same depth at the height of the overhead camera.
+    geos.deckShell = new T.PlaneGeometry(1, 1);
+    const rim = (color, top, bottom, yaw) => put("deckShell", color,
+      r*Math.sin(yaw), (top+bottom)/2, r*Math.cos(yaw), 2*r, top-bottom, 1, 0, yaw);
+    for (const yaw of [0, Math.PI/2, Math.PI, -Math.PI/2]) {
+      rim(dark, 0, -.29, yaw);
+      rim(paint, -.29, -.47, yaw);
+      rim(dark, -.47, -2.03, yaw);
+    }
+    put("deckShell", dark, 0, -2.03, 0, 2*r, 2*r, 1, Math.PI/2);
   }
   buildPlayfieldCover(kit,id,s);
   if(["verdant_vault","tidal_lock","lunar_velodrome"].includes(id))geos.pennant=new T.PlaneGeometry(1,1,9,2);
@@ -265,7 +275,7 @@ export function buildArena(view, id, s, number) {
   const multisampled = view.renderer.getContext().getContextAttributes().antialias;
   let facadeMap;
   for (const [shape, entries] of pieces) {
-    const base = closedStructures.has(shape) ? solid : mat;
+    const base = frontSidedShapes.has(shape) ? solid : mat;
     let material = base;
     if(shape==="coverMark")material=serviceMarkers(id);
     else if(shape==="fallenPetals")material=blossomFloor(districtTime);
@@ -281,12 +291,6 @@ export function buildArena(view, id, s, number) {
     else if (shape === "panel") {
       material = base.clone();
       material.map = serviceSkin(id === "cloud_harvest");
-    } else if (shape === "solar") {
-      material = base.clone();
-      material.map = collectorSkin();
-      material.roughness = .19;
-      material.metalness = .33;
-      material.envMapIntensity = 2.6;
     } else if (shape === "facade" || shape === "windows") {
       if (!facadeMap) {
         facadeMap = new T.Texture();
@@ -304,10 +308,14 @@ export function buildArena(view, id, s, number) {
         material.metalness = .18;
         material.envMapIntensity = 2.2;
       }
-    } else if (["fieldWall", "roof", "instrument", "sign", "clock", "seating", "mirror"].includes(shape)) {
+    } else if (["fieldWall", "roof", "bridgeDeck", "planterLid", "instrument", "sign", "clock", "seating", "mirror"].includes(shape)) {
       material = base.clone();
       material.map = campusSkin(id, shape);
-      if (shape === "mirror") {
+      if (shape === "bridgeDeck" && id === "cloud_harvest") {
+        material.roughness = .33;
+        material.metalness = .24;
+        material.envMapIntensity = 2.0;
+      } else if (shape === "mirror") {
         material.roughness = .19;
         material.metalness = .68;
         material.envMapIntensity = 3.4;

@@ -1,5 +1,5 @@
 import { squareRim, squareRimPoint } from "./arena-collision.js";
-import { crossingPosts, courtyardTrees } from "./arena-structures.js";
+import { crossingPosts, courtyardTrees, putBridgeDeck } from "./arena-structures.js";
 import { weatherFinish } from "./arena-weather.js";
 import { setWaterSky, waterSkyShader } from "./water-reflection.js";
 // Architecture beyond the playable boundary, and the two walk-through field structures.
@@ -10,10 +10,10 @@ import { buildFacultyGrounds } from "./arena-faculties.js";
 
 const TAU=Math.PI*2;
 export function courtBridge(k,s,id) {
-  const t=campusThemes[id],pier=id==="tidal_lock";
+  const t=campusThemes[id];
   for(const layout of s.crossings) {
     const [x,z,w,d,clearance,thickness]=layout;
-    const top=clearance+thickness, wood="#bc9975", wide=w>d;
+    const wide=w>d;
     for(const [X,Z,post] of crossingPosts(id,layout)) {
       k.solid(X,Z,post,post,0,clearance,()=>{
         k.box(t.trim,X,clearance/2,Z,post,clearance,post);
@@ -22,13 +22,7 @@ export function courtBridge(k,s,id) {
       });
     }
     k.solid(...layout,()=>{
-      k.box(pier?wood:t.wall,x,clearance+thickness/2,z,w,thickness,d);
-      const length=wide?w:d;
-      for(let i=-length/2+.32;i<length/2;i+=pier?.52:1.7)
-        k.box(pier?"#9c8165":t.base,x+(wide?i:0),top+.009,z+(wide?0:i),
-          wide?.046:w*.99,.018,wide?d*.99:.046);
-      if(!pier) for (const side of [-1,1])
-        k.box(t.trim,x+side*(w/2-.12),top+.018,z,.18,.036,d);
+      putBridgeDeck(k,x,clearance+thickness/2,z,w,thickness,d);
       for(const a of [-1,1]) {
         k.box(t.accent,x+(wide?0:a*w/2),clearance+thickness*.40,z+(wide?a*d/2:0),
           wide?w:.04,.10,wide?.04:d);

@@ -1,5 +1,5 @@
 // Field markings are painted in metres. They stay flush under a dashing fighter.
-import {paintAeolian} from "./district-courts.js";
+import {paintAeolian,paintRoofMarkings} from "./district-courts.js";
 import * as T from "three";
 
 const TAU = Math.PI * 2;
@@ -247,6 +247,38 @@ function roofPaint(g,t,id) {
     for(let i=1;i<5;i++)line(g,[[i*205,20],[i*205,493]],t.base,2);
   }
 }
+function paintBridgeDeck(g,t,id) {
+  const wind=id==="cloud_harvest", polar=id==="polar_dock", pier=id==="tidal_lock";
+  g.save();
+  g.scale(g.canvas.width,g.canvas.height);
+  g.fillStyle=wind ? "#becfce" : polar ? "#a7adb0" : pier ? "#bc9975" : t.wall;
+  g.fillRect(0,0,1,1);
+  if(wind) {
+    for(let i=-2;i<=2;i++){
+      g.save();
+      g.translate(.5+i*.182-.084,.105);g.scale(.168,.79);
+      g.fillStyle="#384962";g.fillRect(0,0,1,1);
+      for(let row=0;row<4;row++)for(let col=0;col<8;col++){
+        g.fillStyle=(row+col)%3===0 ? "#637f9b" : "#506b8a";
+        g.fillRect((col+.03)/8,(row+.03)/4,.94/8,.94/4);
+        g.fillStyle="#91a6b9";g.fillRect((col+.47)/8,(row+.03)/4,.03/8,.94/4);
+      }
+      g.restore();
+    }
+  }else if(polar){
+    g.fillStyle="#677d85";
+    for(let i=-3;i<=3;i++)g.fillRect(.5+i*.14-.004,.045,.008,.91);
+  }else{
+    const seams=pier ? 23 : 8;
+    g.fillStyle=pier ? "#9c8165" : t.base;
+    for(let i=0;i<seams;i++)g.fillRect((i+.5)/seams,.005,.004,.99);
+    if(!pier){
+      g.fillStyle=t.trim;
+      for(const y of [.009,.951])g.fillRect(0,y,1,.04);
+    }
+  }
+  g.restore();
+}
 export function campusGrain(id,radius) {
   const canvas=document.createElement("canvas");canvas.width=canvas.height=256;
   const ctx=canvas.getContext("2d"),image=ctx.createImageData(256,256);
@@ -329,13 +361,31 @@ export function campusSkin(id,kind) {
       g.fillStyle=(Math.floor(j/5)+row)%4===0?"#ddb580":j<14?"#ba786d":"#71a0a7";
       g.fillRect(x,y,29,45); g.fillStyle="#526575";g.fillRect(x,y+45,29,11);
     }
-  } else if(kind==="roof") roofPaint(g,t,id);
+  } else if(kind==="planterLid") {
+    g.fillStyle="#8da38b";g.fillRect(0,0,c.width,c.height);
+    for(let i=0;i<26;i++){
+      const x=c.width*(.5+.42*Math.sin((i+1)*37.2)),y=c.height*(.5+.40*Math.sin(i*19.31));
+      g.save();g.translate(x,y);g.rotate(i);
+      g.fillStyle=i%6===0 ? "#d69aa2" : i%2 ? "#82a081" : "#6e937e";
+      g.beginPath();g.ellipse(0,0,17,8,0,0,TAU);g.fill();
+      line(g,[[-13,0],[11,0]],"#627e71",1.8);
+      g.restore();
+    }
+  } else if(kind==="bridgeDeck") paintBridgeDeck(g,t,id);
+  else if(kind==="roof") {
+    if(t) roofPaint(g,t,id);
+    else {
+      g.fillStyle=id==="cloud_harvest" ? "#c4cfc1" : "#aab7bf";
+      g.fillRect(0,0,c.width,c.height);
+    }
+    paintRoofMarkings(g,id);
+  }
   else coverFace(g,t,id);
   const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=8;
   return map;
 }
 
-export function campusCover(k,id,entry,index) {
+export function campusCover(k,id,entry) {
   const [x,z,w,d,h,kind]=entry,t=campusThemes[id],station=kind==="station";
   const plinth=Math.min(.34,h*.2),lip=Math.min(.16,h*.12);
   k.box(t.base,x,plinth*.5,z,w,plinth,d);
@@ -367,17 +417,7 @@ export function campusCover(k,id,entry,index) {
     k.put("lamp","#e39e75",x+side*(w*.5+.014),h*.62,z+d*.33,.035,.095,.43);
   }
   const garden=id==="verdant_vault" && !station && kind!=="screen";
-  k.put(garden?"box":"roof",garden?"#8da38b":"#ffffff",x,h-lip*.5,z,w+.02,lip,d+.02);
-  // All hard tops terminate at the collision height. A few leaf tips break the planter silhouette.
-  if(id==="verdant_vault" && !station && kind!=="screen") {
-    for(let i=0;i<26;i++) {
-      const u=Math.sin((i+1)*37.2),v=Math.sin(i*19.31+index);
-      k.put("facet",i%6===0?"#d69aa2":i%2?"#82a081":"#6e937e",x+u*w*.42,h-.028,z+v*d*.40,.30,.15,.23,0,i);
-    }
-  } else {
-    for(const side of [-1,1])
-      k.box(t.trim,x+side*w*.43,h+.026,z,.09,.052,d*.84);
-  }
+  k.put(garden?"planterLid":"roof","#ffffff",x,h-lip*.5,z,w+.02,lip,d+.02);
   if(kind==="screen" && (id==="verdant_vault" || id==="tidal_lock")) {
     const side=x<0?1:-1,wide=w>d,span=Math.min(6.4,wide?w*.76:d*.76),height=Math.min(h*.68,span*.44);
     k.put("instrument","#ffffff",x+(wide?0:side*(w/2+.037)),h*.55,z+(wide?side*(d/2+.12):0),

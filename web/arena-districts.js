@@ -1,5 +1,5 @@
 import { squareRimPoint } from "./arena-collision.js";
-import { crossingPosts } from "./arena-structures.js";
+import { crossingPosts, putBridgeDeck } from "./arena-structures.js";
 import { setWaterSky, waterSkyShader } from "./water-reflection.js";
 import * as T from "three";
 
@@ -134,7 +134,8 @@ export function districtCover(k, id, entry, index) {
         box(frame,x+i*w*.185,h*.41,z+edge*d*.5,.24,h*.64,.12);
     }
   }
-  put("box",wind?"#c4cfc1":"#83959e",x,h-cap/2,z,w+.024,cap,d+.024);
+  const roofTint=wind ? "#ffffff" : ["#975443","#507c98","#40817e"][index%3];
+  put("roof",roofTint,x,h-cap/2,z,w+.024,cap,d+.024);
   for(const side of [-1,1]){
     for(const end of [-1,1]) {
       box(frame,x+side*(w/2-.11),(h-cap)*.5,z+end*(d/2-.1),.29,h-cap,.30);
@@ -145,9 +146,6 @@ export function districtCover(k, id, entry, index) {
       put("lamp",wind?"#e8dbad":"#ffcb85",x+w*.27,h*.61,z+side*(d/2+.045),.58,.13,.11);
     }
   }
-  // Roof seams are inset in plan and thin enough to step across.
-  for(const side of [-1,1])
-    box(frame,x+side*w*.415,h+.032,z,.12,.064,d*.83);
 }
 
 export function localFrame(k, x, z, yaw) {
@@ -391,13 +389,12 @@ export function districtCrossing(k,layout,wind) {
   }
   k.solid(...layout,()=>{
     k.box(ink,x,clearance+thick*.35,z,w,thick*.70,d);
-    k.put("box",wind?"#becfce":"#a7adb0",x,top-thick*.15,z,w,thick*.30,d);
+    putBridgeDeck(k,x,top-thick*.15,z,w,thick*.30,d);
     if(wind) {
       for(const side of [-1,1])
         k.box(accent,x,clearance+.38,z+side*(d*.5+.015),w*.98,.13,.07);
       for(let j=-2;j<=2;j++){
         const X=x+j*w*.182;
-        k.put("solar","#ffffff",X,top+.025,z,w*.168,.05,d*.79);
         for(const side of [-1,1])
           k.put("lamp","#e1f0ce",X,clearance-.01,z+side*d*.39,.85,.04,.13);
       }
@@ -407,20 +404,8 @@ export function districtCrossing(k,layout,wind) {
         for(let j=-3;j<=3;j++)
           k.box(ink,x+side*(w*.5+.09),clearance+.41,z+j*d*.135,.09,.52,.31);
       }
-      for(let j=-3;j<=3;j++)k.box("#677d85",x,top+.015,z+j*d*.14,w*.91,.03,.12);
     }
   });
-}
-
-export function collectorSkin() {
-  const c=document.createElement("canvas");c.width=512;c.height=256;
-  const g=c.getContext("2d");g.fillStyle="#365766";g.fillRect(0,0,512,256);
-  for(let row=0;row<4;row++)for(let col=0;col<8;col++){
-    g.fillStyle=(row+col)%3===0?"#608897":"#547c8c";
-    g.fillRect(64*col+2,64*row+2,60,60);
-    g.fillStyle="#8dabb0";g.fillRect(64*col+30,64*row+2,2,60);
-  }
-  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=8;return map;
 }
 
 function harborWater(view,r) {

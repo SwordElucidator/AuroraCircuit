@@ -55,10 +55,6 @@ const maritime={
 };
 const wind={
   lamp:{light:`float beacon=smoothstep(12.,16.,weatherWorld.y);outgoingLight*=1.+.8*beacon*pow(max(0.,cos(districtTime*2.4)),8.);`},
-  solar:{light:`vec2 cell=abs(fract(weatherLocal.xz*vec2(17.,9.)+.5)-.5);
-    float trace=1.-smoothstep(.018,.062+fwidth(cell.x),min(cell.x,cell.y));
-    float angle=1.-abs(dot(normalize(vViewPosition),normal));
-    outgoingLight=mix(outgoingLight*vec3(.70,.78,1.24)+vec3(.03,.024,.11)*angle,vec3(.18,.28,.40),trace*.78);`},
   deck:{light:`float mark=abs(abs(weatherWorld.z+.08*weatherWorld.x)-2.9);
     float tread=(1.-smoothstep(.12,.26,mark))*(.4+.6*smoothstep(-.5,.7,sin(weatherWorld.x*1.8)));
     outgoingLight*=1.-.22*tread*(1.-smoothstep(16.,39.,abs(weatherWorld.x)));`}

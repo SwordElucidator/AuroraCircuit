@@ -13,3 +13,8 @@ export function crossingPosts(id, [x,z,w,d,clearance]) {
 export const courtyardTrees = [-1,1].map(side => ({
   x:side*13.3, z:-side*26, base:0, height:6.4, trunkWidth:.5, phase:side*.8,
 }));
+
+// The bridge texture runs along local X, including on crossings laid north–south.
+export function putBridgeDeck(k,x,y,z,w,h,d) {
+  k.put("bridgeDeck","#ffffff",x,y,z,Math.max(w,d),h,Math.min(w,d),0,w>=d ? 0 : Math.PI/2);
+}

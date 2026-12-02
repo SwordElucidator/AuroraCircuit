@@ -133,7 +133,7 @@ const trim={
   solar_kiln:['#745664','#ffc479','#ae7958'],dune_array:['#aa6d51','#ead0a0','#65565c'],
   prism_relay:['#373954','#dbbd7e','#88d8d6'],lunar_velodrome:['#446e85','#fbda8c','#db795d']
 };
-export function finishCover(k,id,[x,z,w,d,h,kind],index){
+export function finishCover(k,id,[x,z,w,d,h],index){
   const [base,accent,detail]=trim[id];
   // The cap and ribs are surface appliqués on the existing collision footprint.
   for(const side of [-1,1]){
@@ -157,27 +157,37 @@ export function finishCover(k,id,[x,z,w,d,h,kind],index){
     for(const side of [-1,1])k.mark(index,x+w*.21,h*.56,z+side*(d*.5+.135),
       Math.min(w*.30,2.6),Math.min(.60,h*.27),1,0,side<0?Math.PI:0);
   }
-  // High-contrast lids make districts legible in a wide or aerial camera.
-  const tint=id==='polar_dock'?['#975443','#507c98','#40817e'][index%3]:base;
-  if(kind!=='garden'){
-    if(id==='tidal_lock'){
-      // Narrow battens and alternating canvas stripes leave the original trim exposed.
-      for(let i=0;i<7;i++)k.box(i%2?'#e6d6ac':'#78a3a0',x+(i-3)*w*.122,h+.014,z,w*.120,.028,d*.79);
-    }else if(id==='cloud_harvest' || id==='solar_kiln'){
-      for(let i=-2;i<=2;i++)k.box(i%2?detail:accent,x+i*w*.137,h+.021,z,w*.103,.042,d*.63);
-    }else if(id==='prism_relay'){
-      k.box(base,x,h+.012,z,w*.87,.024,d*.71);
-      for(const off of [-1,1])k.spar(accent,x+off*w*.39,h+.04,z-d*.31,x-off*w*.39,h+.04,z+d*.31,.082);
-    }else if(id==='lunar_velodrome'){
-      for(let i=-2;i<=2;i++)k.box(i%2?base:detail,x+i*w*.166,h+.016,z,w*.15,.032,d*.80);
-    }else if(id==='polar_dock'){
-      k.box(tint,x,h+.012,z,w*.94,.024,d*.84);
-      for(let i=-4;i<=4;i++)k.box(detail,x+i*w*.102,h+.028,z,.052,.032,d*.78);
-    }else{
-      k.box(id==='dune_array'?'#bc8d68':'#c6b7a1',x,h+.012,z,w*.92,.024,d*.78);
-    }
+}
+
+// Keep thin roof markings on the lid itself so the GPU filters them together at distance.
+export function paintRoofMarkings(g,id){
+  const [base,accent,detail]=trim[id];
+  g.save();
+  g.translate(g.canvas.width/2,g.canvas.height/2);
+  g.scale(g.canvas.width,g.canvas.height);
+  function panel(color,x,width,depth){
+    g.fillStyle=color;g.fillRect(x-width/2,-depth/2,width,depth);
   }
-  for(const side of [-1,1])k.box(detail,x+side*w*.41,h+.029,z,.12,.013,d*.73);
+  if(id==="tidal_lock"){
+    for(let i=-3;i<=3;i++)panel(i%2 ? "#78a3a0" : "#e6d6ac",i*.122,.120,.79);
+  }else if(id==="cloud_harvest" || id==="solar_kiln"){
+    for(let i=-2;i<=2;i++)panel(i%2 ? detail : accent,i*.137,.103,.63);
+  }else if(id==="prism_relay"){
+    panel(base,0,.87,.71);
+    for(const sign of [-1,1])stroke(g,[[sign*.39,-.31],[-sign*.39,.31]],accent,.014);
+  }else if(id==="lunar_velodrome"){
+    for(let i=-2;i<=2;i++)panel(i%2 ? base : detail,i*.166,.15,.80);
+  }else if(id==="polar_dock"){
+    panel("#e1e1df",0,.94,.84);
+    for(let i=-4;i<=4;i++)panel("#ffffff",i*.102,.012,.78);
+  }else{
+    panel(id==="dune_array" ? "#bc8d68" : "#c6b7a1",0,.92,.78);
+  }
+  for(const sign of [-1,1]){
+    panel(id==="polar_dock" ? "#5f707c" : base,sign*.423,.014,.84);
+    panel(detail,sign*.41,.010,.73);
+  }
+  g.restore();
 }
 export function rimProps(k,id,r){
   if(id==='tidal_lock')for(let i=0;i<18;i++){
