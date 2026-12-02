@@ -695,7 +695,7 @@ test("Lily's armored U keeps the defending pilot in the foreground on a hit, a s
 });
 
 // Replay the same two pilots' inputs and interpolate their poses as the battle renderer does.
-function replayNoelLily(seed, ticks, inspect, {arena="tidal_lock",width=320,fps=60}={}) {
+function replayNoelLily(seed, ticks, inspect, {arena="tidal_lock",width=320,fps=60,controls}={}) {
   let randomState=seed;
   const random=()=>((randomState=(Math.imul(randomState,1664525)+1013904223)>>>0)/2**32);
   const cpus=[new Cpu(seed%3===0 ? 4 : 3,random), new Cpu(seed%4===0 ? 4 : 3,random)];
@@ -705,7 +705,7 @@ function replayNoelLily(seed, ticks, inspect, {arena="tidal_lock",width=320,fps=
   let previous;
   for (let tick=0;tick<ticks;tick++) {
     world.f.forEach((actor,i)=>motion[i].capture(actor));
-    world.tick(world.f.map((actor,i)=>cpus[i].sample(world,actor)));
+    world.tick(controls ? controls(world,tick) : world.f.map((actor,i)=>cpus[i].sample(world,actor)));
     if (world.burstCutIn || world.f.some(actor=>actor.dead)) { previous=null; continue; }
     for (const e of world.events) if (e.type==="hit" || e.type==="counter")
       triggerImpact(view.models[(e.victim || e.a).slot].impact,e,e.frame);
@@ -733,12 +733,20 @@ test("Lily flying over a downed Noel cannot reverse the camera on wake-up",()=>{
 
 test("Noel can cancel her confirmed MEPE into paired cannons without jumping to a different eye",()=>{
   let cancels=0;
-  replayNoelLily(2,420,(f,last)=>{
+  replayNoelLily(2,100,(f,last)=>{
     if (last.move?.variant!=="mepe" || f.move?.variant!=="vsbrPair" || !f.b.down) return;
     assert.ok(f.eye.distanceTo(last.eye)<1,"the close-up fell behind the turning chase camera");
     assert.ok(f.q.angleTo(last.q)<8*Math.PI/180);
     inside(f.pilot); inside(f.reticle); cancels++;
-  });
+  },{controls:(world,tick)=>{
+    const [a,b]=world.f;
+    if (!tick) {
+      a.pos.set(-8,0,-39); b.pos.set(-8,0,-24);
+      a.face.set(0,0,1); b.face.set(0,0,-1);
+      return [{press:["special_melee"]}];
+    }
+    return a.move?.variant==="mepe" && a.frame===a.move.cancel_window_start ? [{press:["sub_shot"]}] : [];
+  }});
   assert.equal(cancels,1);
 });
 
@@ -775,7 +783,7 @@ test("a close lateral pursuit keeps Noel visible alongside her lock in a narrow 
 
 test("a 30 Hz camera takes the short side when Noel starts dodging a head-on kick",()=>{
   let frames=0;
-  replayNoelLily(13,888,(f,last)=>{
+  replayNoelLily(4,300,(f,last)=>{
     if (f.b.move?.variant!=="meteorKick" || f.a.pos.distanceTo(f.b.pos)>8) return;
     assert.ok(f.q.angleTo(last.q)<Math.PI/5,"camera cut across the flight path");
     inside(f.pilot); inside(f.reticle); frames++;

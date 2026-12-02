@@ -70,10 +70,10 @@ test("charged volleys, straight spreads and delayed satellites have weapon-speci
 // Columns: 15 m low fuel / overheat, then 25 m low fuel / overheat.
 const punishes = {
   melody:   ["sub_shot", [-15,7], [-15,18], [-15,1],  [-15,12]],
-  rin:      ["sub_shot", [-28,-9],[-28,1],  [-28,-26],[-28,-14]],
+  rin:      ["sub_shot", [-35,-10],[-28,1],  [-28,-26],[-28,-14]],
   chloe:    ["main_shot",[-23,-9],[-23,2],  [-28,-27],[-28,-15]],
-  ak_amiya: ["main_shot",[-16,6], [-16,16], [-16,-5],[-16,6]],
-  noel:     ["sub_shot", [-16,8], [-16,11], [-16,3],  [-16,15]],
+  ak_amiya: ["main_shot",[-22,5], [-16,16], [-22,-6],[-16,6]],
+  noel:     ["sub_shot", [-22,4], [-16,11], [-16,3],  [-16,15]],
   sylvie:   ["main_shot",[-23,-3],[-23,7],  [-28,-21],[-28,-9]],
   suzune:   ["main_shot",[-23,-6],[-23,5],  [-28,-23],[-28,-11]],
   yura:     ["main_shot",[-23,-7],[-23,3],  [-28,-24],[-28,-13]],

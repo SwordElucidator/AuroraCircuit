@@ -261,7 +261,7 @@ async function verify(browser, url) {
     await click(/再战一场/); await screen("fight");
     await exposeGameObject(client,["stage","frame","result","weapons"],"probeMatch");
     const finish=await mark();
-    await page.evaluate(()=>{for(const a of probeMatch.f) a.hp=1000; probeMatch.frame=10799;});
+    await page.evaluate(()=>{for(const a of probeMatch.f) a.hp=1000; probeMatch.frame=probeMatch.timeLimitFrames-1;});
     await screen("end"); await heard("operator/draw",finish); await heard("bgm/menu",finish); await heard("tactical/result_fanfare",finish);
     out.draw=await page.evaluate(from=>({winner:probeMatch.result,sources:trace.starts.slice(from).map(r=>r.name)}),finish);
     assert.equal(out.draw.winner,-1);

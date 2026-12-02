@@ -842,6 +842,10 @@ export function dispatch(w, a, b, m) {
         base: dir.clone(),
         locked,
         focus: locked ? focus : null,
+        // A sliding Gilt Ray keeps its port trained on the committed world
+        // point as the beam extends, even when the casting pilot stays aloft.
+        castMark: m.variant === "giltRay" && a.levelFlight?.shot === m && a.hasAimPoint
+          ? a.aimPoint.clone().add(up) : null,
         targetEpoch: b.trackEpoch,
         dir,
         side,
@@ -1284,6 +1288,12 @@ function update(w, s) {
         return false;
       }
       if (m.variant !== "flankBeams") pos.copy(beamOrigin(w,a,m,s.index));
+      if (s.castMark) {
+        const mark = s.castMark.clone().sub(pos);
+        if (mark.dot(s.base) > s.length)
+          direction(s.base, yawOf(mark), clamp(pitchOf(mark), beamPitchFloor(m), maxAimPitch(m)));
+        else s.castMark = null;
+      }
       if (s.focus) followSpectrum(s,t);
       else if (
         !a.lock ||

@@ -1,3 +1,5 @@
+import { randomInt } from "node:crypto";
+
 // Integer basis points keep inclusive window boundaries stable.
 const windows = [500, 1000, 1500, 2000, 2500];
 export const windowAt = waitMs => windows[Math.min(windows.length-1, Math.floor(Math.max(0,waitMs)/15000))];
@@ -26,9 +28,23 @@ export function findGroup(queue, count, now) {
   return best || null;
 }
 
-export function arrangeSeats(group, swap) {
+export function findTimedOutGroup(queue, count, now) {
+  if (!queue.some(ticket => now - ticket.since >= 60_000)) return null;
+  // Full human matches go through findGroup and its win-rate windows.
+  return [...queue].sort((a,b) => a.order-b.order).slice(0,count-1);
+}
+
+export function arrangeSeats(group, swap, count = group.length) {
   // P1/P3 play P2/P4. Pair the highest with the lowest for the closest team totals.
   const [a,b,c,d] = group;
-  const slots = d ? [a,b,d,c] : [a,b];
+  let slots;
+  if (count === 2) slots = [a, b ?? null];
+  else if (d) slots = [a,b,d,c];
+  else {
+    const team = [...group];
+    // With three humans, draw who partners the CPU. Either side can be the human pair.
+    const solo = c ? team.splice(randomInt(3),1)[0] : null;
+    slots = [team[0],solo,team[1] ?? null,null];
+  }
   return swap ? slots.map((_,i) => slots[i^1]) : slots;
 }

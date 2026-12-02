@@ -11,13 +11,15 @@ test("all pilots and their modes keep the calibrated turn, fuel, fall and touchd
   assert.equal(all.length, approved.length);
   for (const [i, row] of all.entries()) {
     const tag = [row.id,row.form,row.awake].join("/");
-    assert.deepEqual(row, approved[i], tag);
+    // The historical snapshot predates level flight. The other calibration
+    // values still apply to turning, fuel, ballistic jumps and real landings.
+    assert.deepEqual(row, {...approved[i], descendingBDDrop:0, descendingBDHover:12}, tag);
     assert.ok(row.green.lag < row.low.lag && row.low.lag < row.red.lag,tag);
     for (const landing of [row.green,row.low,row.red]) {
       assert.equal(landing.refill,landing.lag,tag);
       assert.equal(landing.firstAction,landing.refill + 1,tag);
     }
-    assert.ok(row.hover <= 3 && row.fallRebounds === 0 && row.descendingBDHover === 0,tag);
+    assert.ok(row.hover <= 3 && row.fallRebounds === 0,tag);
     assert.ok(row.turn165 > row.turn90 && row.turn165 <= 45,tag);
     if (!row.awake) {
       const burst = all.find(candidate => candidate.id === row.id && candidate.form === row.form && candidate.awake);
@@ -53,13 +55,14 @@ test("awakening and temporary flight modes expire during the same powered BD", (
   }
 });
 
-test("descending air BD brakes vertical speed without sinking through a raised platform", () => {
+test("descending air BD levels at ignition above a raised platform", () => {
   const terrain = {height:() => 4};
   for (const start of [4.22,10]) {
     const w=projectileDuel("melody",25,terrain),[a]=w.f;
     a.pos.y=start; a.ground=false; a.vel.y=-7.2;
     for (let i=0;i<12;i++) w.tick([{x:1,held:{boost:true}}]);
-    if (start===10) assert.ok(a.pos.y<9.65 && a.vel.y<0);
-    else assert.ok(a.pos.y>=4.2 && !a.land);
+    assert.equal(a.pos.y,start);
+    assert.equal(a.vel.y,0);
+    assert.equal(a.land,0);
   }
 });

@@ -458,6 +458,7 @@ function localModes() {
   $("page").insertAdjacentHTML("beforeend",`<p class="details">${t("四人局可用两套键盘键位和两只手柄（P3、P4），也可用四只手柄。设置中可为 P3、P4 绑定键盘。")}</p>`);
 }
 function playerName(i) {
+  if (net?.cpuSlots?.includes(i)) return "P" + (i + 1) + " · AI";
   if (!solo || i === 0) return "P" + (i + 1);
   if (ids.length === 2) return "CPU";
   return i === 2 ? t("CPU 队友") : t("CPU 对手 {0}", i === 1 ? 1 : 2);
@@ -619,7 +620,7 @@ function showQueue(msg) {
     $("page").append(panel);
     const hint = document.createElement("p"); hint.className="details";
     hint.textContent = interrupted ? t("有玩家未完成载入，已保留你的等待时间并重新匹配。") :
-      t("找到足够玩家后自动出击。场次少时，匹配胜率会向 50% 校准。");
+      t("优先匹配真人。队列中有人等满 1 分钟后，空位由 AI 补齐。");
     $("page").append(hint);
     list([btn(t("取消匹配"),leaveMatchmaking)]);
   }
@@ -662,6 +663,7 @@ async function connectRoom(request) {
       if (msg.type === "lobby" && ["connecting","lobby"].includes(screen)) showLobby();
       if (msg.type === "load") {
         if (!Object.hasOwn(onlineData.stages,msg.stage) || !Array.isArray(msg.ids) || msg.ids.some(id=>!Object.hasOwn(onlineData.roster,id))) { disconnected(t("官方内容包版本已变更，请刷新游戏。")); return; }
+        net.cpuSlots = msg.cpuSlots ?? [];
         solo = false; ids = msg.ids; stage = msg.stage; launch();
       }
       if (msg.type === "start" && world && screen === "loading") {
@@ -1656,7 +1658,8 @@ function setupHud(keepTelemetry = false) {
         line.className="enemy-strip";line.dataset.team=a.team;line.dataset.fighter=ids[a.slot];
         line.innerHTML='<img alt=""><div><strong></strong><span></span><i><b></b></i></div><em></em>';
         line.querySelector("img").src=assetUrl("assets/selection/cards/"+ids[a.slot]+".webp");
-        line.querySelector("strong").textContent=fighterName(a.def.character_id);
+        const name=fighterName(a.def.character_id);
+        line.querySelector("strong").textContent=net?.cpuSlots?.includes(a.slot) ? "AI · "+name : name;
         scores.append(line);
         enemyScoreLines[a.slot] = {line,hp:line.querySelector("span"),bar:line.querySelector("b"),state:line.querySelector("em")};
       }
@@ -1773,7 +1776,7 @@ function render(dt) {
   const alpha = world.burstCutIn ? 1 : fraction;
   const targets = view.draw(world, world.burstCutIn ? 0 : dt, seats, alpha, watching);
   const frame = world.frame + alpha;
-  const remaining = Math.max(0,Math.ceil((10800-world.frame)/60));
+  const remaining = Math.ceil(world.remainingFrames / 60);
   if (hudRefs.lastClock !== remaining) {
     hudRefs.lastClock = remaining;
     hudRefs.clockEl.textContent = Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0");

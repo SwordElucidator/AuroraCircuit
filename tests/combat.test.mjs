@@ -98,7 +98,7 @@ test("timeout compares cost then HP then draw; mirror matches track player slots
     const w = match("caster_a", "caster_a");
     w.f[0].cost = c;
     w.f[0].hp = h;
-    w.frame = 10799;
+    w.frame = 240 * 60 - 1;
     run(w, 1);
     assert.equal(w.result, result);
   }

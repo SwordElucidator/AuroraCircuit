@@ -586,6 +586,28 @@ test("awakening, shared-cost KO, reduced respawn and timeout events preserve rec
   assert.deepEqual(tail.filter(e=>e.type==="matchEnd").map(e=>[e.frame,e.winner]),[[10800,w.result]]);
 });
 
+test("1v1 plays through three minutes and cues the final thirty and ten seconds of a four-minute duel", () => {
+  const w = duel();
+  assert.equal(w.remainingFrames, 240 * 60);
+  w.frame = 150 * 60 - 1;
+  const cues = [];
+  while (w.frame < 240 * 60) {
+    w.tick();
+    for (const event of w.events) {
+      if (event.type === "hurryUp" || event.type === "countdownTick")
+        cues.push([event.frame, event.type, event.remainingSeconds]);
+    }
+    if (w.frame < 240 * 60) assert.equal(w.result, null);
+    if (w.frame === 180 * 60) assert.equal(w.remainingFrames, 60 * 60);
+  }
+  assert.deepEqual(cues, [
+    [210 * 60, "hurryUp", undefined],
+    ...Array.from({length:10}, (_, i) => [(230 + i) * 60, "countdownTick", 10 - i]),
+  ]);
+  assert.equal(w.remainingFrames, 0);
+  assert.ok(w.events.some(e => e.type === "matchEnd" && e.timedOut));
+});
+
 test("local perspective filters tactical cues, recognizes ally losses and debounces red lock for 108 ticks", () => {
   const bus=testBus(), w=duel(true), [a,b,c]=w.f;
   bus.setLocalSlots([0]); a.pos.copy(b.pos);

@@ -110,7 +110,7 @@ export const ui = {
   "正在匹配 1v1": ["Finding a 1v1 match", "1対1 の相手を検索中", "1대1 상대 찾는 중"],
   "正在匹配 2v2": ["Finding a 2v2 match", "2対2 のメンバーを検索中", "2대2 상대 찾는 중"],
   "有玩家未完成载入，已保留你的等待时间并重新匹配。": ["A player could not finish loading. Your wait time carries over to the new search.", "読み込みが完了しなかったプレイヤーがいたため、待ち時間を引き継いで再検索します。", "로딩을 마치지 못한 플레이어가 있어 기존 대기 시간을 유지한 채 다시 매칭합니다."],
-  "找到足够玩家后自动出击。场次少时，匹配胜率会向 50% 校准。": ["The match starts when all seats fill. With few matches played, matchmaking weights your win rate toward 50%.", "人数が揃うと自動で出撃します。対戦数が少ない間はマッチング用勝率を50%に近づけて計算します。", "인원이 모이면 자동으로 출격합니다. 경기 수가 적으면 매칭용 승률이 50%에 가깝게 보정됩니다."],
+  "优先匹配真人。队列中有人等满 1 分钟后，空位由 AI 补齐。": ["Matchmaking looks for players first. Once someone has waited a minute, AI fills the open slots.", "プレイヤーを優先してマッチングします。誰かの待ち時間が1分に達すると、空き枠にAIが入ります。", "플레이어를 우선 매칭합니다. 대기 시간이 1분이 된 플레이어가 있으면 AI가 빈자리를 채웁니다."],
   "取消匹配": ["Cancel Search", "検索を取り消す", "매칭 취소"],
   "已等待 {0}:{1}　·　匹配胜率差 ≤ {2} 个百分点": ["Wait {0}:{1} · Win-rate gap ≤ {2} points", "待ち時間 {0}:{1} · 勝率差 {2} ポイント以内", "대기 {0}:{1} · 승률 차이 {2}%p 이하"],
   "正在加入匹配": ["Joining queue", "マッチングに参加中", "매칭 대기열 참가 중"],

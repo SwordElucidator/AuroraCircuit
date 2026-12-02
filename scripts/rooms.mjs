@@ -4,11 +4,12 @@ import { randomInt } from "node:crypto";
 import {rawOfficialData, officialCatalog} from "./official-packages.mjs";
 import { WebSocketServer, WebSocket } from "ws";
 import { Match, prepare } from "../web/combat.js";
+import { Cpu } from "../web/ai.js";
 import { SORTIE_READY_TICKS } from "../web/combat-pacing.js";
 import { MatchRecords, requestPlayer, acceptsGameOrigin } from "./match-records.mjs";
-import { arrangeSeats, findGroup, matchScore, windowAt } from "./matchmaking.mjs";
+import { arrangeSeats, findGroup, findTimedOutGroup, matchScore, windowAt } from "./matchmaking.mjs";
 import { names } from "../web/input.js";
-import { frameFormat, packFrames, unpackInput } from "../web/room-wire.js";
+import { frameFormat, packFrames, packInput, unpackInput } from "../web/room-wire.js";
 
 const frameMs = 1000 / 60;
 const data = prepare(rawOfficialData,{legacyRoster:false});
@@ -46,12 +47,13 @@ function sendText(peer, text) {
 const send = (peer, packet) => sendText(peer, JSON.stringify(packet));
 function broadcast(room, packet) {
   const text = JSON.stringify(packet);
-  for (const peer of room.seats) if (peer) sendText(peer, text);
+  for (const peer of room.seats) if (peer?.ws) sendText(peer, text);
 }
 function broadcastFrames(room, frames) {
   const first = room.world.inputFrame - frames.length + 1;
   let legacy, compact;
   for (const peer of room.seats) {
+    if (peer.cpu) continue;
     const text = peer.compact ? (compact ??= JSON.stringify(packFrames(first, frames))) :
       (legacy ??= JSON.stringify({type:"frames", first, frames}));
     sendText(peer, text);
@@ -72,7 +74,7 @@ function lobby(room) {
 function endRoom(rooms, room, reason) {
   rooms.delete(room.code);
   broadcast(room, {type:"ended", reason});
-  for (const p of room.seats) if (p) { p.room = null; p.ws.close(1000); }
+  for (const p of room.seats) if (p?.ws) { p.room = null; p.ws.close(1000); }
 }
 function nextInput(peer, now, ready) {
   if (now - peer.lastInput > 2000) peer.input = {};
@@ -99,8 +101,9 @@ export function attachRooms(server, records = new MatchRecords(), analytics) {
   }
   function loadRoom(room,now) {
     room.phase = "loading"; room.deadline = now+120000;
-    for (const p of room.seats) { p.loaded = false; p.input = {}; }
-    broadcast(room,{type:"load",ids:room.seats.map(p=>p.fighter),stage:room.stage});
+    for (const p of room.seats) { p.loaded = Boolean(p.cpu); p.input = {}; }
+    const cpuSlots = room.seats.flatMap((p,i) => p.cpu ? [i] : []);
+    broadcast(room,{type:"load",ids:room.seats.map(p=>p.fighter),stage:room.stage,cpuSlots});
   }
   function queueStatus(ticket,now) {
     send(ticket.peer,{type:"queued",count:ticket.count,waitMs:Math.max(0,now-ticket.since),
@@ -115,10 +118,13 @@ export function attachRooms(server, records = new MatchRecords(), analytics) {
   }
   function matchQueues(now) {
     for (const [count,queue] of queues) {
-      let group;
-      while ((group = findGroup([...queue],count,now))) {
+      while (queue.size) {
+        const waiting = [...queue];
+        const group = findGroup(waiting,count,now) ?? findTimedOutGroup(waiting,count,now);
+        if (!group) break;
         const room = newRoom(count,true);
-        room.seats = arrangeSeats(group,randomInt(2)).map((ticket,slot) => {
+        room.seats = arrangeSeats(group,randomInt(2),count).map((ticket,slot) => {
+          if (!ticket) return {cpu:new Cpu(), fighter:fighters[randomInt(fighters.length)]};
           queue.delete(ticket);
           const peer = ticket.peer;
           ticket.found=now-ticket.since;
@@ -136,6 +142,7 @@ export function attachRooms(server, records = new MatchRecords(), analytics) {
     rooms.delete(room.code);
     const now = performance.now();
     for (const peer of room.seats) {
+      if (peer.cpu) continue;
       peer.room = null;
       if (peer.ws.readyState === WebSocket.OPEN && peer !== departed && (departed || peer.loaded)) {
         analytics?.ticket(peer.ticket.measure,"waiting",now-peer.ticket.since);
@@ -152,10 +159,11 @@ export function attachRooms(server, records = new MatchRecords(), analytics) {
     rooms.delete(room.code);
     analytics?.onlineEnd(room.measure,forfeit===null?"complete":"forfeit",(performance.now()-room.started)/1000,winner);
     let saved = true;
-    try { records.finish(room.seats.map(peer=>peer.player),winner); }
+    try { records.finish(room.seats.map(peer=>peer.cpu ? null : peer.player),winner); }
     catch (err) { saved = false; console.error("Match record write failed",err.message); }
     const result = resultPacket(room.world, winner);
     for (const peer of room.seats) {
+      if (peer.cpu) continue;
       send(peer,{...result,forfeit,saved,
         record:peer.ticket && (saved ? records.get(peer.player,room.seats.length) : peer.ticket.record)});
       releaseTicket(peer);
@@ -316,7 +324,11 @@ export function attachRooms(server, records = new MatchRecords(), analytics) {
       const frames = [];
       while (due >= room.nextTick && frames.length < 6 && room.world.result === null) {
         const ready = room.world.frame < SORTIE_READY_TICKS;
-        const inputs = room.seats.map(p => nextInput(p,now,ready));
+        const inputs = room.seats.map((p,slot) => {
+          if (!p.cpu) return nextInput(p,now,ready);
+          // Apply simultaneous held edges in the same order as the compact clients.
+          return ready ? {} : unpackInput(packInput(p.cpu.sample(room.world,room.world.f[slot])));
+        });
         room.world.tick(inputs); frames.push(inputs);
         room.nextTick++;
       }

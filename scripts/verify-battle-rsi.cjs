@@ -218,14 +218,14 @@ const controls=[/单人对战/,/单人 1v1/,/Volta/,/Rin/,/普通/,/白帆海洋
   const seed=()=>p.evaluate(()=>{const w=audit.world,[a,b]=w.f;audit.reset();a.pos.set(-12,0,0);b.pos.set(-9.7,0,0);for(const f of w.f){Object.assign(f,{stop:0,down:0,dead:0,wake:0,stun:0,land:0,awake:0,aw:0,hot:false,spawnGuard:0,escapeGuard:0,guard:0,flash:0,charge:0,dv:0,combo:0,rate:100,hp:f.def.hp_max,boost:f.def.boost_max,lock:true,mobility:"free",move:null});f.vel.set(0,0,0);f.face.copy(f.opponent.pos).sub(f.pos).normalize()}audit.view.captureMotion(w);for(let i=0;i<32;i++)audit.draw()});
   const states={};const record=async name=>{states[name]=await p.evaluate(()=>{const q=document.querySelector(".reticle"),a=audit.world.f[0];return {lock:q.dataset.lock,visible:!q.hidden,target:a.opponent.slot,combo:document.querySelector(".combo-read")?.innerText,energy:document.querySelector(".awakening")?.dataset.phase,rollMode:audit.view.motionStyle,frame:audit.world.frame};});};
   if(mode==="tactics"){
-    await seed();await p.evaluate(()=>{const w=audit.world,[a,b]=w.f;w.frame=9000;a.cost=1500;b.cost=4000;
+    await seed();await p.evaluate(()=>{const w=audit.world,[a,b]=w.f;w.frame=w.timeLimitFrames-30*60;a.cost=1500;b.cost=4000;
       a.ammo.main_shot.n=0;a.ammo.main_shot.cd=30;const sub=a.ammo.sub_shot;sub.cd=30;
       a.charge=120;const e=type=>({type,a,pos:a.pos.clone(),frame:w.frame});
       audit.events([e("hurryUp")]);audit.draw();
     });await snap("hurry");assert.equal(await p.locator(".team-header").getAttribute("data-time"),"low");
     assert.equal(await p.locator('.weapon-tile[data-slot="main_shot"]').first().getAttribute("aria-disabled"),"true");
     assert.equal(await p.locator('.weapon-tile[data-slot="sub_shot"]').first().getAttribute("aria-disabled"),"true");
-    await p.evaluate(()=>{const w=audit.world,[a]=w.f;w.frame=10200;a.spawnGuard=30;a.respawnHp=Math.round(a.def.hp_max*.5);
+    await p.evaluate(()=>{const w=audit.world,[a]=w.f;w.frame=w.timeLimitFrames-10*60;a.spawnGuard=30;a.respawnHp=Math.round(a.def.hp_max*.5);
       a.hot=true;a.boost=0;a.aw=a.def.awaken_max;
       for(const type of ["costOver","form","ultimate"]){
         const event={type,a,pos:a.pos.clone(),frame:w.frame};
@@ -276,7 +276,7 @@ const controls=[/单人对战/,/单人 1v1/,/Volta/,/Rin/,/普通/,/白帆海洋
   await p.clock.runFor(3200);await snap("result");
   assert.equal(await p.locator("body").getAttribute("data-screen"),"end");
   await click(/再战一场/);await p.locator('body[data-screen="fight"]').waitFor();
-  await p.evaluate(()=>{const w=audit.world;w.frame=10799;audit.tick([{},{}]);audit.finishDraw(.34);});await snap("timeout");
+  await p.evaluate(()=>{const w=audit.world;w.frame=w.timeLimitFrames-1;audit.tick([{},{}]);audit.finishDraw(.34);});await snap("timeout");
   assert.equal(await p.locator("#finish-title").innerText(),"TIME UP");await p.clock.runFor(3000);await snap("draw-result");
   const glError=await p.evaluate(()=>audit.view.renderer.getContext().getError());assert.equal(glError,0);
   write("runtime",{glError,faults,external,screen:await p.locator("body").getAttribute("data-screen"),renderer:await p.evaluate(()=>{const g=audit.view.renderer.getContext();return [g.getParameter(g.VERSION),g.getParameter(g.getExtension("WEBGL_debug_renderer_info").UNMASKED_RENDERER_WEBGL)]})});

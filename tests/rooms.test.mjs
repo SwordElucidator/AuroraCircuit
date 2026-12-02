@@ -245,14 +245,75 @@ async function matchingServer(t) {
     assert.equal(res.status,200);
     return {cookie:res.headers.get("set-cookie").split(";")[0], records:await res.json()};
   }
-  const enter = (count,cookie)=>client(url,{type:"queue",count,fighter:"dual_k",wins:999},clients,cookie);
+  const enter = (count,cookie,format)=>client(url,{type:"queue",count,fighter:"dual_k",wins:999,frameFormat:format},clients,cookie);
   function history(cookie,count,wins,losses) {
     const id = requestPlayer({headers:{cookie}});
     const ids = [id,...Array.from({length:count-1},(_,i)=>"fixture-"+i)];
     for (let i=0; i<wins+losses; i++) records.finish(ids,i<wins ? 0 : 1);
   }
-  return {profile,enter,history};
+  return {profile,enter,history,records};
 }
+
+test("timed-out teammates load without AI acknowledgements, share active AI inputs, and save only human records", {timeout:15_000}, async t => {
+  const {profile,enter,records}=await matchingServer(t);
+  const cookies=[(await profile()).cookie,(await profile()).cookie];
+  const a=await enter(4,cookies[0]), b=await enter(4,cookies[1],frameFormat);
+  await Promise.all([a.take("queued"),b.take("queued")]);
+  const clock=performance.now.bind(performance);
+  t.mock.method(performance,"now",()=>clock()+60_000);
+  const [sa,sb]=await Promise.all([a.take("seat"),b.take("seat")]);
+  assert.notEqual(sa.slot,sb.slot);
+  assert.equal(sa.slot%2,sb.slot%2);
+  const [load,other]=await Promise.all([a.take("load"),b.take("load")]);
+  assert.deepEqual(load,other);
+  assert.deepEqual(load.cpuSlots,[0,1,2,3].filter(i=>i%2!==sa.slot%2));
+  assert.ok(load.ids.every(id=>officialCatalog.packages.some(pkg=>pkg.fighters.includes(id))));
+  for (const p of [a,b]) p.send({type:"loaded"});
+  await Promise.all([a.take("start"),b.take("start")]);
+  const active=input=>input.x || input.z || input.press?.length || input.releaseShot || Object.values(input.held??{}).some(Boolean);
+  const moved=new Set();
+  let next=1;
+  while (moved.size<2) {
+    const [legacy,compact]=await Promise.all([a.take("frames"),b.take("frames")]);
+    assert.equal(legacy.first,next);
+    assert.equal(compact.first,next);
+    assert.equal(compact.frames.length,legacy.frames.length);
+    for (const [i,frame] of legacy.frames.entries()) for (const slot of load.cpuSlots) {
+      const input=frame[slot], peer=compact.frames[i][slot];
+      assert.deepEqual(packInput(peer),packInput(input));
+      if (active(input)) { assert.ok(next+i>SORTIE_READY_TICKS); moved.add(slot); }
+    }
+    next+=legacy.frames.length;
+  }
+  a.ws.close();
+  const result=await b.take("result");
+  assert.equal(result.saved,true);
+  assert.equal(result.forfeit,sa.slot);
+  for (const cookie of cookies) assert.deepEqual((await profile(cookie)).records[4],{wins:0,losses:1,draws:0});
+  assert.equal(records.db.prepare("SELECT count(*) AS n FROM records").get().n,2);
+});
+
+test("loading failures discard AI seats and reuse the remaining human's original wait", {timeout:15_000}, async t => {
+  const {profile,enter,records}=await matchingServer(t);
+  const cookie=(await profile()).cookie;
+  const a=await enter(4,cookie), b=await enter(4,(await profile()).cookie);
+  await Promise.all([a.take("queued"),b.take("queued")]);
+  const clock=performance.now.bind(performance);
+  t.mock.method(performance,"now",()=>clock()+60_000);
+  const first=await a.take("load");
+  assert.equal(first.cpuSlots.length,2);
+  await b.take("load"); b.ws.close();
+  assert.ok((await a.take("queued",q=>q.waitMs>=60_000)).waitMs>=60_000);
+  const next=await a.take("load");
+  assert.equal(next.cpuSlots.length,3);
+  a.send({type:"loaded"}); await a.take("start");
+  // The client can receive the close handshake before the server records the forfeit.
+  const saved=Promise.withResolvers();
+  const finish=records.finish.bind(records);
+  t.mock.method(records,"finish",(...args)=>{ finish(...args); saved.resolve(); });
+  const closed=once(a.ws,"close"); a.ws.close(); await Promise.all([closed,saved.promise]);
+  assert.equal((await profile(cookie)).records[4].losses,1);
+});
 
 for(const count of [2,4]) test(`automatic ${count}-seat match assigns players, settles exactly once on forfeit and releases the queue`, async t => {
   const {profile,enter} = await matchingServer(t);

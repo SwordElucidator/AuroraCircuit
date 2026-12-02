@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { arrangeSeats, findGroup, matchScore, windowAt } from "../scripts/matchmaking.mjs";
+import { arrangeSeats, findGroup, findTimedOutGroup, matchScore, windowAt } from "../scripts/matchmaking.mjs";
 import { MatchRecords } from "../scripts/match-records.mjs";
 
 const ticket = (score,order,since=0) => ({score,order,since});
@@ -44,4 +44,22 @@ test("team results and draws persist across reopen, with independent duel and te
     for (const id of ["b","d"]) assert.deepEqual({...next.get(id,4)},{wins:1,losses:0,draws:0});
     assert.equal(next.get("c",2).losses,0);
   } finally { next.close(); }
+});
+
+test("AI fills vacancies at one minute, preserving queue age and grouping humans on the same team", () => {
+  const a=ticket(5000,0), b=ticket(3000,1,58_000), c=ticket(8500,2,59_000);
+  assert.equal(findTimedOutGroup([a],2,59_999),null);
+  assert.equal(findTimedOutGroup([],4,60_000),null);
+  for (const count of [2,4]) for (let humans=1;humans<count;humans++) {
+    const waiting=[a,b,c].slice(0,humans);
+    const group=findTimedOutGroup([...waiting].reverse(),count,60_000);
+    assert.deepEqual(group,waiting);
+    for (const swap of [false,true]) {
+      const seats=arrangeSeats(group,swap,count);
+      assert.equal(seats.length,count);
+      assert.deepEqual(new Set(seats.filter(Boolean)),new Set(waiting));
+      const teams=[0,1].map(team=>seats.filter((p,i)=>p && i%2===team).length);
+      assert.deepEqual(teams.sort(),humans===3 ? [1,2] : [0,humans]);
+    }
+  }
 });

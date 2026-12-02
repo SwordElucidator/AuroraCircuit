@@ -58,8 +58,10 @@ export class MatchRecords {
   finish(ids,winner) {
     this.db.exec("BEGIN IMMEDIATE");
     try {
-      ids.forEach((id,i) => this.add.run(id,ids.length,
-        Number(winner === i%2), Number(winner >= 0 && winner !== i%2), Number(winner === -1)));
+      ids.forEach((id,i) => {
+        if (id === null) return; // CPU seat; keep the original slot for team scoring.
+        this.add.run(id,ids.length, Number(winner === i%2), Number(winner >= 0 && winner !== i%2), Number(winner === -1));
+      });
       this.db.exec("COMMIT");
     } catch (error) { this.db.exec("ROLLBACK"); throw error; }
   }

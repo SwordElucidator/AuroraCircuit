@@ -1,5 +1,6 @@
 import {chordActions,chordWindow,consumesMain,prepareChord} from "./combo-chords.js";
 import {ArenaTerrain} from "./arena-terrain.js";
+import {trackLevelFlight, carryLevelShot, releaseLevelShot, applyLevelFlight} from "./level-flight.js";
 import { balanceWeapon, comboDamage, MIN_COMBO_RATE, COMBO_RESET_TICKS } from "./damage-balance.js";
 import {freezeChimeraRay,zoomFinish} from "./weapons.js";
 // Fixed 60 Hz match simulation. Inputs are frame snapshots, graphics consume events.
@@ -242,6 +243,7 @@ export class Fighter {
       charge: 0,
       chargeHeld: false,
       mobility: "free",
+      levelFlight: null,
       motionFrame: 0,
       bdAttackReadyAt: 0,
       bdStepReadyAt: 0,
@@ -625,6 +627,7 @@ export class Fighter {
     if (this.move.startupStrafe) meleeBearing(this,this.launchDir,opponent);
     else this.launchDir.copy(this.face);
     afterAttackInput(this);
+    carryLevelShot(this, move.move_id === "main_shot" && !drops && (!plantsFeet(move) || move.supportShot));
     if (drops && !this.turnShotTicks) {
       if (carry.lengthSq()>this.vel.x**2+this.vel.z**2) {
         this.vel.x=carry.x; this.vel.z=carry.z;
@@ -651,6 +654,7 @@ export class Match {
     this.lowCostTriggered = [false, false];
     this.emptyCueFrames = new WeakMap();
     if (![2, 4].includes(ids.length)) throw new Error("对战需要两名或四名角色");
+    this.timeLimitFrames = (ids.length === 2 ? 240 : 180) * 60;
     this.teams = [[], []];
     this.f = ids.map((id, i) => {
       const spawn = v(...stage[i % 2 ? "EnemySpawn" : "P1Spawn"]);
@@ -670,6 +674,9 @@ export class Match {
       if (!a.face.lengthSq()) a.face.set(a.slot ? -1 : 1, 0, 0);
       a.ground = a.pos.y <= (this.terrain.height?.(a.pos, a.pos) || 0) + 0.001;
     }
+  }
+  get remainingFrames() {
+    return Math.max(0, this.timeLimitFrames - this.frame);
   }
   enemy(a) {
     return a.opponent;
@@ -718,6 +725,7 @@ export class Match {
     victim.reactionAt = victim.time;
     victim.reactionDuration = Math.max(1, victim.stun);
     victim.move = null;
+    victim.levelFlight = null;
     victim.axis.set(0, 0, 0);
     victim.vel.x = victim.vel.z = 0;
     victim.queue.clear();
@@ -1044,6 +1052,7 @@ export class Match {
       const killer = a.finisher || this.enemies(a)[0];
       a.countDeath();
       a.dead = 180;
+      a.levelFlight = null;
       a.awake = 0;
       a.syncTicks=a.intervalCooldown=0;
       a.mepeTicks = a.phantomTicks = 0;
@@ -1073,7 +1082,8 @@ export class Match {
     const lost = this.teams.map(([a]) => a.cost === 0);
     if (lost.some(Boolean))
       this.result = lost[0] === lost[1] ? -1 : lost[0] ? 1 : 0;
-    const timedOut = this.frame >= 10800 && this.result === null;
+    const remaining = this.remainingFrames;
+    const timedOut = remaining === 0 && this.result === null;
     if (timedOut) {
       const [a, b] = this.f;
       const health = team => team.reduce((sum, member) => sum + member.hp, 0);
@@ -1083,9 +1093,9 @@ export class Match {
     const doubleKO = knockedOut.some(a => a.team === 0) && knockedOut.some(a => a.team === 1);
     if (doubleKO && this.result === null) this.emit("doubleKO", this.f[0]);
     if (this.result !== null) this.emit("matchEnd", this.f[0], { winner: this.result, doubleKO, timedOut });
-    else if (this.frame === 9000) this.emit("hurryUp", this.f[0]);
-    else if (this.frame >= 10200 && this.frame % 60 === 0)
-      this.emit("countdownTick", this.f[0], { remainingSeconds: (10800 - this.frame) / 60 });
+    else if (remaining === 30 * 60) this.emit("hurryUp", this.f[0]);
+    else if (remaining <= 10 * 60 && remaining % 60 === 0)
+      this.emit("countdownTick", this.f[0], { remainingSeconds: remaining / 60 });
   }
   observeEmptyAmmo(a, key, axis) {
     const r = a.ammo[key];
@@ -1342,6 +1352,7 @@ export class Match {
     }
     const priorVelocity = (a.velocityBeforeMotion ??= v()).set(a.vel.x,0,a.vel.z);
     const canAct = !wasHurt && !a.hot && mayAttack(a);
+    trackLevelFlight(a);
     const spent = advanceMovement(this, a, held);
     if (canAct && (!a.land || a.bufferedBranch)) {
       const cancelWindow = a.move && a.frame >= a.move.cancel_window_start && a.frame < a.move.cancel_window_end;
@@ -1557,6 +1568,7 @@ export class Match {
           a.passAirTarget = tracking && !b.ground;
         }
         this.emit("moveRelease", a, {move:m});
+        releaseLevelShot(a, m);
         dispatch(this, a, b, m);
       }
       const active =
@@ -1610,6 +1622,7 @@ export class Match {
       }
     }
     const old = (this.motionOrigin ??= v()).copy(a.pos);
+    applyLevelFlight(a, wasHurt);
     a.pos.addScaledVector(a.vel, 1 / 60);
     const intendedX=a.pos.x, intendedZ=a.pos.z, intendedY=a.pos.y;
     this.terrain.slide?.(old, a.pos);
@@ -1751,6 +1764,7 @@ export class Match {
     a.ground = a.pos.y <= floor + 0.001 && a.vel.y <= 0;
     if (was && !a.ground && a.mobility==="bd" && (a.def.behaviorId ?? a.def.character_id)==="pyro_f") movingState(a,"coast");
     if (a.ground) {
+      a.levelFlight = null;
       a.launchRecoverable = false;
       const impactSpeed = Math.max(0, -a.vel.y);
       a.pos.y = floor;

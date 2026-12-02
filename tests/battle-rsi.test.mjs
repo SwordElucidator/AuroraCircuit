@@ -94,7 +94,7 @@ test("direction contacts follow the observing seat and hide cloaked secondary ta
 test("three-frame knockout accent never appears in timeout ceasefire",()=>{
  const w=match(),[a,b]=w.f;b.hp=1;b.cost=b.def.cost;w.hit(a,b,a.kit.melee,"contact");w.tick([{},{}]);
  const ko=createFinishShot(w);assert.ok(ko.impactFrame);ko.advance(2/60);assert.ok(ko.impactFrame);ko.advance(1/60);assert.equal(ko.impactFrame,false);
- const timeout=match();timeout.frame=10799;timeout.tick([{},{}]);assert.equal(createFinishShot(timeout).impactFrame,false);
+ const timeout=match();timeout.frame=timeout.timeLimitFrames-1;timeout.tick([{},{}]);assert.equal(createFinishShot(timeout).impactFrame,false);
 });
 
 test("each simultaneous cut-in retains its own activation tier after both gauges empty",()=>{

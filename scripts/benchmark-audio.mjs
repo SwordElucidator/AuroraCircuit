@@ -209,8 +209,8 @@ function chaosInputs(w,t) {
 // Separate state-seeded segments make uncommon situations repeatable. Only
 // runtime-generated events enter combat dispatch; setup is never scored as one.
 const scenarios = [
-  {name:"full_duel", ids:ids1, stage:"tidal_lock", ticks:10800, inputs:duelInputs},
-  {name:"chaos_2v2", ids:ids2, stage:"polar_dock", ticks:10800, inputs:chaosInputs},
+  {name:"full_duel", ids:ids1, stage:"tidal_lock", inputs:duelInputs},
+  {name:"chaos_2v2", ids:ids2, stage:"polar_dock", inputs:chaosInputs},
 ];
 const probes = [
   {name:"boost_and_cancel", ticks:690, inputs:mobility},
@@ -226,8 +226,8 @@ const probes = [
     a.aw=a.def.awaken_max-1;
     b.cost=4000; b.hp=200;
   },inputs:(w,t)=>[t===0?{releaseShot:true}:t>60&&t%12===0 ? tap("awaken"):{}]},
-  {name:"clock_expiry", ticks:1802, setup:w=>{w.frame=8998;}, inputs:idle},
-  {name:"draw_expiry", ticks:1, setup:w=>{w.frame=10799; w.f[0].hp=w.f[1].hp=1000;}, inputs:idle},
+  {name:"clock_expiry", ticks:1802, setup:w=>{w.frame=w.timeLimitFrames-30*60-2;}, inputs:idle},
+  {name:"draw_expiry", ticks:1, setup:w=>{w.frame=w.timeLimitFrames-1; w.f[0].hp=w.f[1].hp=1000;}, inputs:idle},
 ].map(s=>({...s,ids:ids1,stage:"tidal_lock"}));
 
 function snapshot(w) {
@@ -254,8 +254,8 @@ function transitions(w, before, obs) {
     if (b.awake && !a.awake) hit("awaken_end");
     if (b.cost>2000 && a.cost<=2000 && a.cost>0) hit("low_cost");
   }
-  if (w.frame===9000) obs.opportunity("hurry_up");
-  if (w.frame>=10200 && w.frame<10800 && w.frame%60===0) obs.opportunity("countdown");
+  if (w.remainingFrames===30*60) obs.opportunity("hurry_up");
+  if (w.remainingFrames<=10*60 && w.remainingFrames>0 && w.remainingFrames%60===0) obs.opportunity("countdown");
   if (w.result!==null) {obs.opportunity("match_end"); obs.opportunity("result_fanfare");}
 }
 function timing(values) {
@@ -273,8 +273,9 @@ function actorStats(actors) {
   return actors;
 }
 async function run(spec, measured=false, muteOperator=false) {
-  const {name,ids,stage,ticks}=spec;
+  const {name,ids,stage}=spec;
   const layout=arenas[stage], w=new Match(data,ids,layout,new ArenaTerrain().setStage(layout,stage));
+  const ticks=spec.ticks ?? w.timeLimitFrames;
   spec.setup?.(w);
   const bus=await audioBus(ids,stage);
   if (muteOperator) bus.settings.announcer=0;
