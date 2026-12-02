@@ -87,6 +87,7 @@ export const ui = {
   "请输入联机版网址开始匹配，也可以打开好友发来的邀请链接。": ["Enter the online game URL to find a match, or open a friend's invitation link.", "オンライン版の URL を入力するか、友達からの招待リンクを開いてください。", "온라인 게임 주소를 입력하거나 친구의 초대 링크를 여세요."],
   "服务器网址": ["Server URL", "サーバー URL", "서버 주소"],
   "打开联机版": ["Open Online Game", "オンライン版を開く", "온라인 버전 열기"],
+  "更换角色": ["Change fighter", "キャラクター変更", "캐릭터 변경"],
   "出战角色": ["Fighter", "出撃キャラクター", "출전 캐릭터"],
   "1v1 匹配": ["Find a 1v1 match", "1対1 マッチング", "1대1 매칭"],
   "2v2 匹配": ["Find a 2v2 match", "2対2 マッチング", "2대2 매칭"],

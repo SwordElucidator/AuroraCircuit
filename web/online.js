@@ -116,7 +116,7 @@ export class RoomClient {
   }
 }
 
-export function lobbyContents(page, net, data, button, leave, randomPicks) {
+export function lobbyContents(page, net, data, button, leave, randomPicks, makePicker) {
   const room = net.lobby, self = room.seats[net.slot], team = room.seats.length === 4;
   const section = document.createElement("section");
   section.className = "room-panel";
@@ -148,13 +148,12 @@ export function lobbyContents(page, net, data, button, leave, randomPicks) {
     l.append(control); section.querySelector(".room-options").append(l);
     return control;
   }
-  const fighters = Object.keys(data.roster).map(id=>[id,fighterName(id)]);
-  for (const [id,pick] of randomPicks) fighters.push([id,t(pick.label)]);
-  const picker = select(t("我的角色"),fighters,net.randomChoice ?? self.fighter,choice=>{
+  const picker = makePicker(t("我的角色"),net.randomChoice ?? self.fighter,choice=>{
     net.randomChoice = randomPicks.has(choice) ? choice : null;
     if (!net.randomChoice) net.send({type:"pick",fighter:choice});
-  },self.ready);
-  picker.dataset.fighterPicker = "";
+  });
+  picker.disabled = self.ready;
+  section.querySelector(".room-options").append(picker);
   select(t("战场"),Object.entries(data.stages).map(([id,s])=>[id,t(s.name)]),room.stage,
     stage=>net.send({type:"stage",stage}),net.slot !== 0 || self.ready);
   const actions = document.createElement("div"); actions.className = "menu-list";

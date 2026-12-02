@@ -480,22 +480,12 @@ async function onlineModes() {
     form.firstChild.focus(); return;
   }
   if (!await readServerRoster("online",onlineModes)) return;
-  const picker = document.createElement("label");
-  picker.className = "match-picker";
-  picker.innerHTML = `<img alt=""><b class="random-mark" aria-hidden="true" hidden>?</b><span>${t("出战角色")}<select aria-label="${t("出战角色")}" data-fighter-picker></select></span>`;
-  const select = picker.querySelector("select");
-  for (const id of Object.keys(onlineData.roster)) select.add(new Option(fighterName(id),id));
-  for (const [id,pick] of onlinePicks) select.add(new Option(t(pick.label),id));
-  select.value = matchChoice;
-  const selectFighter = () => {
-    matchChoice = select.value;
-    setSelectionPalette(matchChoice);
-    const random = onlinePicks.has(matchChoice);
-    picker.firstChild.hidden = random;
-    picker.querySelector(".random-mark").hidden = !random;
-    if (!random) picker.firstChild.src = assetUrl("assets/selection/cards/"+matchChoice+".webp");
-  };
-  select.onchange = selectFighter; selectFighter(); $("page").append(picker);
+  setSelectionPalette(matchChoice);
+  const picker = matchPicker(t("出战角色"),matchChoice,id=>{
+    matchChoice = id;
+    setSelectionPalette(id);
+  });
+  $("page").append(picker);
   const counts = [2,4];
   const matches = counts.map(count => btn(count === 2 ? t("1v1 匹配") : t("2v2 匹配"),
     () => queueMatch(count),t("正在读取战绩…")));
@@ -515,6 +505,74 @@ async function onlineModes() {
     $("page").append(btn(t("重试连接"),onlineModes));
   });
 }
+function matchPicker(label, current, changed) {
+  const picker = document.createElement("button");
+  picker.type = "button";
+  picker.className = "match-picker";
+  picker.setAttribute("aria-haspopup","dialog");
+  picker.setAttribute("aria-controls","modal");
+  picker.innerHTML = '<img alt=""><b class="random-mark" aria-hidden="true" hidden>?</b><span><small></small><strong></strong></span><em></em>';
+  picker.querySelector("small").textContent = label;
+  picker.querySelector("em").textContent = t("更换角色");
+  const updateChoice = id => {
+    current = id;
+    const random = onlinePicks.get(id);
+    const portrait = picker.querySelector("img");
+    portrait.hidden = Boolean(random);
+    picker.querySelector(".random-mark").hidden = !random;
+    if (!random) portrait.src = assetUrl("assets/selection/cards/"+id+".webp");
+    picker.querySelector("strong").textContent = random ? t(random.label) : fighterName(id);
+  };
+  picker.onclick = () => openMatchRoster(picker,current,id=>{
+    updateChoice(id);
+    changed(id);
+  });
+  updateChoice(current);
+  return picker;
+}
+function openMatchRoster(opener, current, choose) {
+  const modal = $("modal");
+  const close = () => {
+    modal.hidden = true;
+    modalBack = null;
+    opener.focus();
+  };
+  dialog(t("出战角色"), "", [], close);
+  const panel = modal.querySelector(".dialog");
+  panel.classList.add("match-roster-dialog");
+  const back = document.createElement("button");
+  back.className = "minor";
+  back.textContent = t("← 返回");
+  back.onclick = close;
+  panel.querySelector("p").replaceWith(back);
+  const grid = panel.querySelector(".menu-list");
+  grid.className = "match-roster";
+  function addChoice(id, label, random) {
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.dataset.choice = id;
+    tile.setAttribute("aria-pressed",String(id === current));
+    if (random) tile.className = "match-random";
+    else {
+      const portrait = document.createElement("img");
+      portrait.alt = "";
+      portrait.src = assetUrl("assets/selection/cards/"+id+".webp");
+      tile.append(portrait);
+    }
+    const name = document.createElement("span");
+    name.textContent = label;
+    tile.append(name);
+    tile.onclick = () => {
+      choose(id);
+      audio.interfaceCue("ui_select");
+      close();
+    };
+    grid.append(tile);
+  }
+  for (const id of Object.keys(onlineData.roster)) addChoice(id,fighterName(id),false);
+  for (const [id,pick] of onlinePicks) addChoice(id,t(pick.label),true);
+  grid.querySelector('[aria-pressed="true"]')?.focus();
+}
 function privateRooms() {
   title("private",t("PRIVATE ROOM"),t("好友房间"),onlineModes);
   list([
@@ -526,13 +584,21 @@ function privateRooms() {
   form.onsubmit = e => { e.preventDefault(); connectRoom({type:"join",code:form.firstChild.value.trim()}); };
 }
 function showLobby() {
-  const choosingFighter = document.activeElement?.matches("select[data-fighter-picker]");
+  const focused = document.activeElement;
+  const choosing = !$("modal").hidden && $("modal").querySelector(".match-roster");
+  const choice = choosing && focused?.dataset.choice;
+  const onPicker = focused?.matches(".match-picker");
   audio.setMusic("menu", {fadeMs:200});
   title("lobby",t("ONLINE ROOM"),net.lobby.seats.length === 4 ? t("2v2 联机房间") : t("1v1 联机房间"),home);
   prepareRoster(net.lobby.seats.filter(seat => seat?.ready).map(seat => seat.fighter));
   setSelectionPalette(net.lobby.seats[net.slot].fighter);
-  lobbyContents($("page"),net,onlineData,btn,home,onlinePicks);
-  if (choosingFighter) $("page").querySelector("select[data-fighter-picker]:enabled")?.focus();
+  lobbyContents($("page"),net,onlineData,btn,home,onlinePicks,matchPicker);
+  const picker = $("page").querySelector(".match-picker:enabled");
+  if (choosing && picker) {
+    picker.click();
+    if (choice) $("modal").querySelector(`[data-choice="${CSS.escape(choice)}"]`)?.focus();
+    else $("modal").querySelector(".minor")?.focus();
+  } else if (onPicker) picker?.focus();
 }
 function leaveMatchmaking() { home(); onlineModes(); }
 function showQueue(msg) {
@@ -2053,8 +2119,8 @@ function nav(dir, vertical = false) {
     active.scrollTop += dir * Math.max(48, Math.floor(active.clientHeight * 0.65));
     if (active.scrollTop !== previous) return;
   }
-  const grid=active?.closest(".grid-menu");
-  if (vertical && grid?.classList.contains("fighter-grid")) {
+  const grid=active?.closest(".grid-menu,.match-roster");
+  if (vertical && grid?.matches(".fighter-grid,.match-roster")) {
     // COST picks start on a fresh row even when the last portrait row is incomplete.
     const ahead = [...grid.children].filter(row => (row.offsetTop-active.offsetTop)*dir > 0);
     if (ahead.length) {
@@ -2218,8 +2284,7 @@ function loop(now) {
   } else if (screen !== "loading") {
     if (screen === "end" && victoryScene && !document.hidden) drawVictory(dt);
     const selector = document.activeElement;
-    const cycleSelector = selector?.matches("select[data-fighter-picker]") ||
-      (screen === "settings" && (selector === $("bindDevice") || selector === $("bindPlayer") || selector === $("language")));
+    const cycleSelector = screen === "settings" && (selector === $("bindDevice") || selector === $("bindPlayer") || selector === $("language"));
     const nextChoice = cycleSelector && ((padNow.right && !padLast.right) || (padNow.ok && !padLast.ok));
     const prevChoice = cycleSelector && padNow.left && !padLast.left;
     if (nextChoice || prevChoice) {

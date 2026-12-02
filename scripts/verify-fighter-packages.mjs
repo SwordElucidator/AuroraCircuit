@@ -81,18 +81,21 @@ try {
   await home(b);
   await b.locator(".menu-list .row").filter({hasText:"线上对战"}).click();
   if (!game.startsWith("file:")) {
-    const allowed=b.locator("select[data-fighter-picker] option"); await allowed.first().waitFor({state:"attached"});
-    assert.equal((await allowed.evaluateAll(rows=>rows.map(r=>r.value))).filter(id=>!id.startsWith("random")).length,16);
-    assert.ok(await allowed.evaluateAll(rows=>rows.some(r=>r.value==="ak_amiya")));
-    assert.equal(await b.locator('option[value="harbor_tide"]').count(),0);
+    await b.locator("button.match-picker").click();
+    const allowed=b.locator(".match-roster button[data-choice]");
+    assert.equal(await allowed.evaluateAll(rows=>rows.filter(r=>!r.dataset.choice.startsWith("random")).length),16);
+    assert.ok(await allowed.evaluateAll(rows=>rows.some(r=>r.dataset.choice==="ak_amiya")));
+    assert.equal(await b.locator('.match-roster [data-choice="harbor_tide"]').count(),0);
+    await b.keyboard.press("Escape");
     await b.locator(".menu-list .row").filter({hasText:"好友房间"}).click();
     await b.locator(".menu-list .row").filter({hasText:"创建 1v1 房间"}).click();
     await b.locator(".room-code strong").waitFor();
     const invite=new URL(game); invite.searchParams.set("room",await b.locator(".room-code strong").textContent());
     const guest=await profileB.newPage(); await guest.goto(invite.href);
     await guest.locator(".room-seats").waitFor();
-    assert.equal(await guest.locator('select[data-fighter-picker] option[value="harbor_tide"]').count(),0);
-    await guest.selectOption("select[data-fighter-picker]","mecha_s");
+    await guest.locator("button.match-picker").click();
+    assert.equal(await guest.locator('.match-roster [data-choice="harbor_tide"]').count(),0);
+    await guest.locator('.match-roster [data-choice="mecha_s"]').click();
     await b.waitForFunction(()=>document.querySelector(".room-seats")?.textContent.includes("莉莉"));
     await guest.close();
     await b.locator(".room-panel .row").filter({hasText:"离开房间"}).click();
