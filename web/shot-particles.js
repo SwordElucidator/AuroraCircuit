@@ -20,10 +20,18 @@ for (let i=0; i<grains+filaments+glints+1; i++) {
   for (const [x,y] of [[-1,-1],[1,-1],[1,1],[-1,1]]) {
     pos.push(x,y,0);
     random.push(...seed);
-    roles.push(role);
+    roles.push(role===1 ? 1+(i-grains)/64 : role);
   }
   const j=i*4;
   indices.push(j,j+1,j+2,j,j+2,j+3);
+}
+// Neighbouring ink cells have the same two end vertices. Reuse their indices
+// so the post-transform cache evaluates 26 ribbon vertices instead of 48.
+const ribbonIndices=indices.slice();
+for(let cell=1;cell<filaments;cell++){
+  const offset=6*(grains+cell),vertex=4*(grains+cell);
+  ribbonIndices[offset]=ribbonIndices[offset+3]=vertex-3;
+  ribbonIndices[offset+5]=vertex-2;
 }
 const geometry=new T.BufferGeometry();
 geometry.setAttribute("position",new T.Float32BufferAttribute(pos,3));
@@ -31,6 +39,10 @@ geometry.setAttribute("seed",new T.Float32BufferAttribute(random,4));
 geometry.setAttribute("role",new T.Float32BufferAttribute(roles,1));
 geometry.setIndex(indices);
 geometry.userData.reusable=true;
+const ribbonGeometry=new T.BufferGeometry();
+for(const [key,attribute] of Object.entries(geometry.attributes))ribbonGeometry.setAttribute(key,attribute);
+ribbonGeometry.setIndex(ribbonIndices);
+ribbonGeometry.userData.reusable=true;
 
 export const pathSampler = `
   vec3 previousPoint(float t) {
@@ -44,13 +56,58 @@ const vertex = `
   attribute float role;
   uniform vec3 path[${historyLength}], bearing;
   uniform float age, offTime, radius, lifetime, spread, flare, nozzle, salt, family, spiral;
+  #ifdef INK_TRAIL
+    uniform vec2 viewportPx;
+    uniform float trailTicks, trailWidth, heel, compactView;
+  #endif
   varying vec2 uvDust;
   varying float opacity, pointRole, variation, trailProgress;
   ${pathSampler}
+  #ifdef INK_TRAIL
+  vec3 historicalHeel(float tick){
+    vec3 direction=previousPoint(max(0.,tick-.25))-previousPoint(min(age,tick+.25));
+    return previousPoint(tick)+heel*(length(direction)>.0001?normalize(direction):bearing);
+  }
+  #endif
   void main() {
+    #ifdef INK_TRAIL
+    if(role>=1. && role<1.5){
+      float cell=(role-1.)*64.;
+      float t=(cell+.5+.5*position.x)/12.;
+      float back=min(age,t*trailTicks);
+      vec3 center=historicalHeel(back);
+      vec4 p=projectionMatrix*viewMatrix*vec4(center,1.);
+      vec2 delta;
+      if(compactView>.5){
+        vec3 tangent=previousPoint(max(0.,back-.25))-previousPoint(min(age,back+.25));
+        // Project a direction through the actual perspective divide. The axial
+        // width still uses this history point's depth, including end-on shots.
+        vec4 heading=projectionMatrix*viewMatrix*vec4(tangent,0.);
+        delta=(heading.xy*p.w-p.xy*heading.w)*viewportPx;
+      }else{
+        vec4 q=projectionMatrix*viewMatrix*vec4(historicalHeel(min(age,back+.25)),1.);
+        vec4 h=projectionMatrix*viewMatrix*vec4(historicalHeel(max(0.,back-.25)),1.);
+        delta=(h.xy/max(.001,h.w)-q.xy/max(.001,q.w))*viewportPx;
+      }
+      vec2 crossDir=vec2(delta.y,-delta.x)/max(.00001,length(delta));
+      float width=trailWidth*(1.-.75*t);
+      p.xy+=crossDir*position.y*width*2./viewportPx*p.w;
+      gl_Position=p;
+      uvDust=vec2(t,position.y);pointRole=1.;variation=0.;trailProgress=t;
+      opacity=(1.-smoothstep(.45,1.,t))*(1.-smoothstep(0.,2.,offTime));
+      return;
+    }
+    #endif
     float cycle=fract(seed.x+salt+(age+offTime)/lifetime);
     trailProgress=cycle;
     float elapsed=cycle*lifetime;
+    // Invisible free grains and spent glints can be clipped before sampling
+    // the flight path or running the motif shader. Every quad has one seed.
+    if((role<1.5 && (elapsed>age+offTime || offTime>elapsed)) ||
+       (role>=1.5 && offTime*1.3>=1.)){
+      gl_Position=vec4(2.,2.,2.,1.);
+      return;
+    }
     float back=max(0.,elapsed-offTime);
     vec3 center=previousPoint(back);
     vec3 segment=center-previousPoint(back+.6);
@@ -110,11 +167,24 @@ const vertex = `
 
 const fragment = `
   uniform vec3 coreColor, dye;
+  #ifdef INK_TRAIL
+    uniform vec3 trailInk,trailColor;
+  #endif
   uniform float family, starWake, secondaryFamily;
   varying vec2 uvDust;
   varying float opacity, pointRole, variation, trailProgress;
   void main() {
     vec2 p=uvDust;
+    #ifdef INK_TRAIL
+    if(pointRole==1.){
+      float edge=abs(p.y);
+      vec3 c=mix(mix(coreColor,vec3(1.,.98,1.),.80),trailColor,smoothstep(.18,.43,edge));
+      c=mix(c,trailInk,smoothstep(.47,.68,edge));
+      gl_FragColor=vec4(c,opacity*(1.-smoothstep(.84,1.,edge)));
+      #include <colorspace_fragment>
+      return;
+    }
+    #endif
     float r2=dot(p,p);
     float soft=exp(-3.8*r2)*(1.-smoothstep(.73,1.,r2));
     float hot=exp(-14.*r2);
@@ -189,13 +259,13 @@ const fragment = `
 
 // lifetime in combat ticks, lateral spread and halo width in collision radii.
 // Options control wake dye, white-core mix, spiral turns and secondary star glints.
-export function shotParticles(shot, tint, [color, lifetime, spread, flare, nozzle, family, options = {}]) {
+export function shotParticles(shot, tint, [color, lifetime, spread, flare, nozzle, family, options = {}], trail) {
   const origin = shot.pos ?? new T.Vector3();
   const path = shotPath(origin);
   const salt = (shot.index || 0)*.38197 + origin.x*.113 + origin.z*.173;
   const mat = new T.ShaderMaterial({
     transparent:true, depthWrite:false, toneMapped:false,
-    defines:{GRAIN_MOTIF:options.grainMotif ?? "family", ...(options.frostHelix ? {FROST_HELIX:1} : {})},
+    defines:{GRAIN_MOTIF:options.grainMotif ?? "family", ...(options.frostHelix ? {FROST_HELIX:1} : {}),...(trail?{INK_TRAIL:1}:{})},
     vertexShader:vertex, fragmentShader:fragment,
     uniforms:{
       path:{value:path}, bearing:{value:new T.Vector3(0,0,1)}, dye:{value:new T.Color(options.edgeColor ?? color).multiply(tint)},
@@ -206,16 +276,38 @@ export function shotParticles(shot, tint, [color, lifetime, spread, flare, nozzl
       flare:{value:flare}, nozzle:{value:nozzle}, family:{value:family}, salt:{value:salt},
     },
   });
-  const mesh=new T.Mesh(geometry,mat);
+  const activeGeometry=trail?ribbonGeometry:geometry;
+  const mesh=new T.Mesh(activeGeometry,mat);
+  if(trail){
+    Object.assign(mat.uniforms,{
+      trailTicks:{value:trail.ticks},trailWidth:{value:trail.width},
+      trailInk:{value:new T.Color(trail.ink)},trailColor:{value:new T.Color(trail.color)},
+      viewportPx:{value:new T.Vector2(1280,720)},heel:{value:0},compactView:{value:0},
+    });
+  }
+  const viewport=new T.Vector4();
+  mesh.onBeforeRender=renderer=>{
+    renderer.getCurrentViewport(viewport);
+    const grid=viewport.z*1.9<renderer.domElement.width && viewport.w*1.9<renderer.domElement.height;
+    // In a quarter-screen most free dust grains cover less than one pixel.
+    // Keep the last eight plus every filament, head glint and nozzle in the same draw.
+    const start=grid?(grains-8)*6:0;
+    // MatchScene clones reusable geometry. Set the range on the actual draw.
+    mesh.geometry.setDrawRange(start,indices.length-start);
+    if(trail){
+      mat.uniforms.viewportPx.value.set(Math.max(1,viewport.z),Math.max(1,viewport.w));
+      mat.uniforms.compactView.value=Number(grid);
+      mat.uniforms.trailWidth.value=trail.width*(grid ? .78 : 1);
+    }
+  };
   // Vertices are positioned in world space. Give each volley its own culling
   // bounds around the head, including curved trails and camera-facing glints.
   mesh.boundingSphere=new T.Sphere(new T.Vector3(),3);
   mesh.userData.sampleAge=-1;
   return mesh;
 }
-export function sampleShotParticles(mesh, shot) {
-  const u=mesh.material.uniforms, path=u.path.value;
-  const age=shot.age, last=mesh.userData.sampleAge;
+export function sampleShotPath(path,shot,last) {
+  const age=shot.age;
   if(last<0 || age<last) {
     for(const p of path) p.copy(shot.pos);
   } else if(age>last) {
@@ -229,9 +321,14 @@ export function sampleShotParticles(mesh, shot) {
     }
   }
   path[0].copy(shot.pos);
+}
+export function sampleShotParticles(mesh,shot){
+  const u=mesh.material.uniforms, path=u.path.value, age=shot.age;
+  sampleShotPath(path,shot,mesh.userData.sampleAge);
   u.bearing.value.copy(shot.dir);
   u.age.value=age;
   u.radius.value=shot.modelScale ?? shot.radius;
+  if(u.heel)u.heel.value=-((shot.back??0)+shot.radius);
   if(mesh.frustumCulled) {
     let extentSquared=0;
     for(const previous of path) extentSquared=Math.max(extentSquared,previous.distanceToSquared(shot.pos));

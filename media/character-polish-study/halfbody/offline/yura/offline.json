@@ -1,0 +1,56 @@
+{
+  "sha256": "17e49a6f20e333f4f72f6d155b09465657a87c12decbb2275f5d5a6463bd3a31",
+  "bytes": 849660090,
+  "fileIdentity": {
+    "inode": 152331926,
+    "mtimeMs": 1796158229610.6257
+  },
+  "runs": [
+    {
+      "subject": "yura",
+      "tier": "standard",
+      "assets": [
+        "assets/packages/base/fighters/yura/models/standard/yura.glb",
+        "assets/packages/base/fighters/rin/models/standard/rin.glb"
+      ],
+      "lost": 0,
+      "sortieLensDraws": 4,
+      "exposureTick": 7.685999988556748,
+      "awakeningLensDraws": 7,
+      "size": [
+        1180,
+        664
+      ],
+      "packed": 247,
+      "glError": 0,
+      "links": 68,
+      "failedUses": [],
+      "shaderErrors": [],
+      "errors": [],
+      "external": []
+    },
+    {
+      "subject": "yura",
+      "tier": "high",
+      "assets": [
+        "assets/packages/base/fighters/yura/models/high/yura.glb",
+        "assets/packages/base/fighters/rin/models/high/rin.glb"
+      ],
+      "lost": 0,
+      "sortieLensDraws": 4,
+      "exposureTick": 7.120000017166788,
+      "awakeningLensDraws": 7,
+      "size": [
+        1180,
+        664
+      ],
+      "packed": 247,
+      "glError": 0,
+      "links": 68,
+      "failedUses": [],
+      "shaderErrors": [],
+      "errors": [],
+      "external": []
+    }
+  ]
+}

@@ -2,7 +2,23 @@
 export const freshArts = () => ({emotion:0, chantUntil:0, lockUntil:0, flashAt:-Infinity});
 const focusMoves=new Set(["artsNeedle","emotionFlare","artsPalm","artsPush"]);
 export const artsSupport = a => !!a.arts && a.time<a.arts.chantUntil;
-export function amiyaCast(a,m,axis) {
+export function preparePalmRoutes(kit) {
+  if (!kit.melee_3) return;
+  const routes={};
+  for (const direction of ["left","right","front"]) {
+    const side=direction==="left" ? 1 : direction==="right" ? -1 : 0;
+    const stages=[kit.melee,kit.melee_2,kit.melee_3].map((m,i)=>({...m,meleeBranch:direction,
+      chainStep:i+1,chainLength:3,followHeight:true,meleePose:m.animation_name,
+      travel:{approach:true,limit:i===0 ? 4 : 2.2,exit:-1.2,arc:i===0 ? side*.5 : 0,start:0,end:1}}));
+    stages[0].startupStrafe=side*.8;
+    stages[0].melee_lunge_max_range_m=side ? 5.5 : 7;
+    stages[0].melee_lunge_speed=side ? 15 : 19;
+    stages[0].nextMelee=stages[1]; stages[1].nextMelee=stages[2];
+    routes[direction]=stages[0];
+  }
+  kit.melee.branches=routes;
+}
+export function amiyaCast(a,m,axis,target) {
   if (m.chimeraCast) {
     a.arts.emotion=0;
     a.chimeraRay=null;
@@ -16,7 +32,7 @@ export function amiyaCast(a,m,axis) {
     const cast={...m,absorption:{owner:a.arts,credited:false}};
     if (m.variant==="artsNeedle") {
       if (artsSupport(a)) Object.assign(cast,{supportShot:true,sniperSight:true,startup_ticks:6,aim_commit_tick:3,down_value:100,recovery_ticks:26,
-        homing_turn_rate_rad_per_sec:0,homing_pitch_rate_rad_per_sec:0,projectile_speed_mps:145,projectile_range_m:Math.max(100,a.pos.distanceTo(a.opponent?.pos ?? a.pos)+12),
+        homing_turn_rate_rad_per_sec:0,homing_pitch_rate_rad_per_sec:0,projectile_speed_mps:145,projectile_range_m:Math.max(100,a.pos.distanceTo(target?.pos ?? a.pos)+12),
         is_ashidome:true,faceLockOnCast:true,cancel_routes:[],cancel_window_start:0,cancel_window_end:0});
     }
     return cast;
@@ -26,7 +42,10 @@ export function amiyaCast(a,m,axis) {
 export function canUseArts(a,m) {
   if (!m || m.ultimateName) return true;
   if (m.chimeraCast && a.arts.emotion<3) return false;
-  if (m.variant==="artsPush" && (a.move?.variant!=="artsPalm" || !a.confirmedMelee())) return false;
+  if (m.variant==="artsPush") {
+    const source=m.move_id==="melee_3" ? "melee_2" : "melee";
+    if (a.move?.move_id!==source || !a.confirmedMelee()) return false;
+  }
   return a.time>=a.arts.lockUntil || m.move_id.startsWith("melee");
 }
 export function spendArts(a,m) {

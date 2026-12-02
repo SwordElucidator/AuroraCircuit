@@ -5,7 +5,7 @@ export function burstDelay(m, index) {
 export function contactMove(m) {
   return (
     !!m &&
-    m.variant !== "horizon" && m.variant !== "horizonVertical" && m.variant !== "orbitCut" &&
+    m.variant !== "horizon" && m.variant !== "horizonVertical" &&
     !m.chimeraCast && m.variant !== "meridianSync" &&
     m.variant !== "roseSnipe" &&
     m.variant !== "starCrown" &&

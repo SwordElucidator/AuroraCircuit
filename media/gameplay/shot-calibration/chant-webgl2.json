@@ -1,0 +1,52 @@
+{
+  "trials": [
+    {
+      "screen": "fight",
+      "wasChant": true,
+      "hits": 1,
+      "programs": 70
+    },
+    {
+      "screen": "fight",
+      "wasChant": true,
+      "hits": 1,
+      "programs": 70
+    },
+    {
+      "screen": "fight",
+      "wasChant": true,
+      "hits": 1,
+      "programs": 70
+    },
+    {
+      "screen": "fight",
+      "wasChant": true,
+      "hits": 1,
+      "programs": 70
+    },
+    {
+      "screen": "fight",
+      "wasChant": true,
+      "hits": 1,
+      "programs": 70
+    },
+    {
+      "screen": "fight",
+      "wasChant": true,
+      "hits": 1,
+      "programs": 70
+    }
+  ],
+  "gpu": {
+    "links": 400,
+    "uses": 53250,
+    "retired": 330,
+    "contexts": [
+      "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    ],
+    "errors": [],
+    "failedUses": [],
+    "phase": "retire"
+  },
+  "messages": []
+}

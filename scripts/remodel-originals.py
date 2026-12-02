@@ -749,6 +749,14 @@ def build(name, options, reference):
             path = Path(staging) / (name + ".glb")
             writer.save(path)
             subprocess.run(["node", ROOT / "scripts/rebake-battle.mjs", path], check=True)
+            if name in ("dual_k", "rin", "yura"):
+                from portrait_paint import polish
+                polish(path)
+            if name in ("eleanor", "suzune", "chloe", "pyro_f", "polearm_z", "mecha_s_human", "knight_x", "dual_k", "caster_a", "melody", "rin", "yura", "noel", "sylvie"):
+                importlib.import_module("portrait-atelier").polish(path)
+            if name == "suzune":
+                subprocess.run(["node", ROOT / "scripts/bake-awakening-lod.mjs", path], check=True)
+            importlib.import_module("refinish-upper-body").finish_model(path)
             final_doc, _ = glb(path)
             counts[tier] = np.array(final_doc["asset"]["extras"]["triangles"])
             path.replace(RIGS / tier / path.name)

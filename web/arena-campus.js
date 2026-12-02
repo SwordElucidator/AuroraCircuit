@@ -1,3 +1,4 @@
+import { squareRim, squareRimPoint } from "./arena-collision.js";
 import { crossingPosts, courtyardTrees } from "./arena-structures.js";
 import { weatherFinish } from "./arena-weather.js";
 import { setWaterSky, waterSkyShader } from "./water-reflection.js";
@@ -149,7 +150,7 @@ function academy(view,k,r,t) {
   clockTower(k,r,t);
   // The clock sits between two staggered teaching wings. A gatehouse closes the opposite view.
   for(const [angle,width,height,depth,floors] of [[-.49,43,13.4,12,3],[.34,47,13.4,12,3],[1.22,38,9.1,11,2],[2.27,44,13,11,3],[3.07,30,9,10,2],[4.41,44,9,11,2],[5.18,31,8.8,10,2]]) {
-    const x=(r+16)*Math.cos(angle),z=(r+16)*Math.sin(angle),yaw=Math.atan2(-x,-z);
+    const [x,z]=squareRimPoint(r+16,angle),yaw=Math.atan2(-x,-z);
     const f=hall(k,x,z,yaw,width,height,depth,t,floors);
     f.box(t.trim,0,3.25,depth*.5+1.5,width*.44,.42,3);
     for(const side of [-1,1]) f.box(t.base,side*width*.19,1.5,depth*.5+2.75,.38,3,.38);
@@ -183,7 +184,7 @@ function academy(view,k,r,t) {
     gate.bar(t.trim,[side*9,1.18,1.2],[side*18.6,1.18,1.2],.09);
   }
   for(let i=0;i<22;i++) {
-    const a=i*TAU/22+.10,rr=r+4+(i%3)*1.75;
+    const a=i*TAU/22+.10,rr=squareRim(r+4+(i%3)*1.75,a);
     cherry(k,rr*Math.cos(a),rr*Math.sin(a),5.8+1.2*Math.sin(i*2.2),i*.9);
   }
   buildCourtyardTrees(k);
@@ -191,11 +192,11 @@ function academy(view,k,r,t) {
 }
 function shoreline(view,k,r) {
   view.scene.userData.waterRadius=r;
-  // Carry the collision disk into a gently scalloped beach. Surf follows this same radial profile.
+  // Carry the square playfield into a gently scalloped beach. Surf follows this same radial profile.
   const pos=[],colors=[],indices=[],count=192,ink=new T.Color();
   for(let i=0;i<=count;i++) {
-    const a=i*TAU/count,coast=r+6+2.8*Math.sin(3*a+.5)+1.45*Math.cos(7*a);
-    for(const [radius,y,tint] of [[r-.17,-.03,"#e7cda2"],[coast,-.68,"#d1b58c"],[coast+3,-1.28,"#a6b79e"],[coast+9,-2.45,"#70bdae"]]) {
+    const a=i*TAU/count,edge=squareRim(r,a),coast=edge+6+2.8*Math.sin(3*a+.5)+1.45*Math.cos(7*a);
+    for(const [radius,y,tint] of [[edge-.17,-.03,"#e7cda2"],[coast,-.68,"#d1b58c"],[coast+3,-1.28,"#a6b79e"],[coast+9,-2.45,"#70bdae"]]) {
       pos.push(radius*Math.cos(a),y,radius*Math.sin(a));ink.set(tint);colors.push(ink.r,ink.g,ink.b);
     }
     if(i<count)for(let j=0;j<3;j++){const n=4*i+j;indices.push(n,n+4,n+1,n+1,n+4,n+5);}
@@ -209,13 +210,13 @@ function shoreline(view,k,r) {
   // Our sloping beach mesh and water use the same angular coast profile.
   weatherFinish(berm.material,"swash",time,{light:`
     float a=atan(weatherWorld.z,weatherWorld.x);
-    float waterline=length(weatherWorld.xz)-${r.toFixed(1)}-6.5-2.8*sin(3.*a+.5)-1.45*cos(7.*a);
+    float waterline=length(weatherWorld.xz)-${r.toFixed(1)}/max(abs(cos(a)),abs(sin(a)))-6.5-2.8*sin(3.*a+.5)-1.45*cos(7.*a);
     float wash=smoothstep(-2.3,.8,waterline+.60*sin(districtTime*1.04+5.*a));
     float gleam=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.);
     outgoingLight=mix(outgoingLight,outgoingLight*.55+vec3(.11,.18,.20)*gleam,wash);`});
   // Outside this radius even the most seaward point of the coast is over 22 m
   // away. The adjacent rings share vertices along their common boundary.
-  const shallowEnd=r+34;
+  const shallowEnd=r*Math.SQRT2+34;
   const water=new T.Mesh(new T.RingGeometry(r-1,shallowEnd,192),new T.ShaderMaterial({
     transparent:true,depthWrite:false,extensions:{derivatives:true},uniforms:{radius:{value:r},time,sunDir:{value:view.sun.position.clone().normalize()}},
     vertexShader:`varying vec3 world;
@@ -224,7 +225,7 @@ function shoreline(view,k,r) {
       varying vec3 world;uniform float radius,time;uniform vec3 sunDir;
       void main() {
         vec2 p=world.xz;float a=atan(p.y,p.x),dist=length(p);
-        float shore=dist-radius-7.2-2.8*sin(3.*a+.5)-1.45*cos(7.*a);
+        float shore=dist-radius/max(abs(cos(a)),abs(sin(a)))-7.2-2.8*sin(3.*a+.5)-1.45*cos(7.*a);
         float chop=sin(dot(p,vec2(.51,.31))+time*.9)*.31+sin(dot(p,vec2(.16,-.72))+time*.65)*.16;
         float glint=sin(dot(p,vec2(.48,.94))+time*1.1)*.59+sin(dot(p,vec2(.12,1.62))-time)*.42;
         vec3 attenuation=exp(-max(shore+.8,0.)*vec3(.26,.075,.048));
@@ -357,7 +358,7 @@ function coast(view,k,r,t) {
   k.geos.towerBand=new T.CylinderGeometry(.89,1,1,32);
   shoreline(view,k,r);
   for(const a of [-.52,.43,1.72,2.86,3.51,4.76]) {
-    const x=(r+2.3)*Math.cos(a),z=(r+2.3)*Math.sin(a);
+    const [x,z]=squareRimPoint(r+2.3,a);
     beachPalm(k,x,z,6.1,a);beachPalm(k,x-2.4*Math.sin(a),z+2.4*Math.cos(a),4.7,a+.8);
   }
   lighthouse(k,r+11,-14);
@@ -367,7 +368,7 @@ function coast(view,k,r,t) {
   for(const [x,z,yaw,scale] of [[r+22,17,.77,1.55],[r*.62,-r-13,2.53,1.14],[-r-19,21,-.75,1.30],[1,r+26,-.45,1.03]]) yacht(k,x,z,yaw,scale);
   // A slimmer timber training pier reaches from dry sand to the dinghy mooring.
   for(const [a,length] of [[.40,20],[2.48,15],[-1.38,16]]) {
-    const x=(r+length*.5+1)*Math.cos(a),z=(r+length*.5+1)*Math.sin(a);
+    const [x,z]=squareRimPoint(r+length*.5+1,a);
     const f=localFrame(k,x,z,-a);
     f.piece("pierPlank","#b29170",0,-.24,0,length,.42,3.15);
     for(const side of [-1,1])for(let u=-length*.42;u<=length*.46;u+=3.4) {
@@ -380,14 +381,14 @@ function coast(view,k,r,t) {
     }
   }
   // A wind pennant and a graduated tide staff mark the seaward end of the main pier.
-  const gauge=localFrame(k,(r+19)*Math.cos(.4),(r+19)*Math.sin(.4),-.4);
+  const gauge=localFrame(k,...squareRimPoint(r+19,.4),-.4);
   gauge.piece("buoyRing",t.accent,0,1.6,1.4,.50,.50,.28);
   gauge.box(t.wall,0,2.3,1.2,.38,5.7,.38);
   for(let i=0;i<8;i++) gauge.box(i%2?t.trim:t.accent,0,.1+i*.54,1.2,.396,.26,.396);
   gauge.bar(t.trim,[0,4.9,1.2],[0,7.65,1.2],.105);
   gauge.piece("pennant",t.accent,.88,7.3,1.2,1.72,.64,.65);
   for(let i=0;i<14;i++) {
-    const a=TAU*i/14+.26,x=(r+17)*Math.cos(a),z=(r+17)*Math.sin(a);
+    const a=TAU*i/14+.26,[x,z]=squareRimPoint(r+17,a);
     k.drum(i%3===0?t.accent:t.light,x,-.67,z,.42,.49,.42);
     k.put("cone",i%3===0?t.accent:t.trim,x,-.21,z,.33,.58,.33);
   }

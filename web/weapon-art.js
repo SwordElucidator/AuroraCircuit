@@ -193,7 +193,9 @@ export function weaponArt(s, floor = 0) {
   const add = (g, c, x, y, z, sx, sy, sz, opacity, glow) =>
     part(group, g, c, x, y, z, sx, sy, sz, opacity, glow);
   if (s.type === "beam" || s.type === "beamTail") {
-    const shaft = new T.Mesh(s.a?.def?.character_id==="mecha_s" ? angelTube : beamTube,beamMaterial(tint,s.a?.def?.character_id));
+    const characterId=s.a?.def?.character_id;
+    const shaft = new T.Mesh(characterId==="mecha_s" || characterId==="meridian" ? angelTube : beamTube,beamMaterial(tint,characterId));
+    if (m.variant==="fullSpectrum") shaft.material.uniforms.dye.value.copy(tint);
     group.add(shaft);
     group.userData.beam = shaft;
     const character=s.a?.def?.character_id, profile = beamDyes[character];
@@ -206,14 +208,11 @@ export function weaponArt(s, floor = 0) {
       end.material.toneMapped=false;
     }
     if(m.variant==="giltRay") {
-      // A narrow, solid filament keeps the line of fire legible against sunlit floors.
-      const thread=new T.Mesh(beamTube,new T.MeshBasicMaterial({color:0xfff0b0,toneMapped:false}));
-      thread.scale.set(.30,1,.30);
-      group.add(thread);
+      const gilt=new T.MeshBasicMaterial({color:0xfff0b0,toneMapped:false});
       const seal=new T.Group(); group.add(seal); seal.position.y=-.5;
       const face=part(seal,ring,tint,0,0,0,.45,.45,.45,.92);face.rotation.x=Math.PI/2;
       for(let i=0;i<6;i++) {
-        const angle=i*Math.PI/3, glint=new T.Mesh(crystal,thread.material);
+        const angle=i*Math.PI/3, glint=new T.Mesh(crystal,gilt);
         glint.position.set(.44*Math.cos(angle),0,.44*Math.sin(angle));
         glint.scale.set(.045,.035,.045);seal.add(glint);
       }

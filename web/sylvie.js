@@ -4,7 +4,7 @@ export const HEAT_TICKS=18*60;
 const SAIL_WEAPON_RELOAD_TICKS=60;
 // Final startup and recovery at 60 Hz. Contact and shield travel keep their active beats.
 export const sylvieTiming={
-  butterflyBuster:[10,23], charge_shot:[13,21], phantomBash:[8,23], mirageBird:[8,28],
+  butterflyBuster:[9,24], charge_shot:[13,21], phantomBash:[8,23], mirageBird:[8,28],
   melee:[14,17], melee_2:[11,18], melee_3:[14,23], phantomLight:[4,16],
   sailWhip:[8,19], harmonica:[12,24], harmonicaRush:[12,24],
 };

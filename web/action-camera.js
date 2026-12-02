@@ -3,6 +3,7 @@
 import { Euler, MathUtils, Quaternion, Vector3 } from "three";
 import { SORTIE_READY_TICKS } from "./combat-pacing.js";
 import { contactMove } from "./move-style.js";
+import { isMoonPass } from "./yura.js";
 
 function profile(heroSide, heroDist, heroHeight, clashTiltDeg, rushOrbitSpeed, finisherBeat2Dist, finisherBeat2Side) {
   return {heroSide, heroDist, heroHeight, clashTiltDeg, rushOrbitSpeed, finisherBeat2Dist, finisherBeat2Side};
@@ -29,17 +30,31 @@ export const cameraProfiles = {
 const rushes = new Set(["twinRush", "moonPass", "moonReturn", "moonFinish"]);
 const heavy = new Set(["horizonVertical", "meteorKick", "vaultCut", "flameRush", "horizon", "auroraLance"]);
 const heavyKits = new Set(["polearm_z", "knight_x", "pyro_f"]);
+// These attacks cross the lock, vault over it, or change the attack axis
+// between hits. Keep that motion on screen when following the cast opponent.
+const chasePasses = new Set(["twinRush","vaultCut","mirageBird"]);
+export function keepsChaseBearing(m) {
+  return !!m && !m.ultimateName && (isMoonPass(m) || m.chainLength>1 || !!m.onHitRush ||
+    m.travel?.swordPass || m.travel?.directionalBlink || chasePasses.has(m.variant));
+}
+export function rushesAt(actor, opponent) {
+  const m=actor.move;
+  return m && !m.ultimateName && actor.castOpponent?.slot===opponent.slot &&
+    (m.rush_distance_m>0 || m.dash_multi_hit);
+}
 const clamp01 = n => MathUtils.clamp(n, 0, 1);
 const mix = MathUtils.lerp;
 const radians = Math.PI / 180;
 // Elevation of the optical axis above/below the horizon, including wall-clipped shots.
 const minBattlePitch = -38 * radians, maxBattlePitch = 32 * radians;
-const maxUpSlope = Math.tan(maxBattlePitch), maxDownSlope = -Math.tan(minBattlePitch);
 const angleDelta = (a, b) => Math.atan2(Math.sin(b-a), Math.cos(b-a));
 const focus = new Vector3(), offset = new Vector3(), axis = new Vector3();
 const guardChest = new Vector3(), guardView = new Vector3(), guardNdc = new Vector3(), guardTo = new Vector3();
 const guardEuler = new Euler(0, 0, 0, "YXZ"), guardQuat = new Quaternion(), guardNudge = new Vector3();
+const limitedAim = new Quaternion();
 const eyeRay = new Vector3();
+
+export const unobstructedCameraPath = (_origin,_direction,length) => length;
 
 // Clip towards the eye from the fighter. A look-at point can be inside a wall
 // or on its far side, even when the camera and the fighter are both clear.
@@ -63,7 +78,7 @@ function clearSight(eye, target, clip) {
 // Find the closest clear shoulder around a corner before shortening the chase
 // boom to the pilot's head. The caller eases toward this goal, then clips the
 // interpolated eye as well (two clear endpoints can straddle a wall).
-export function placeChaseEye(eye, anchor, previous, target, clip, travel) {
+export function placeChaseEye(eye, anchor, previous, clip, travel) {
   chaseBoom.subVectors(eye,anchor);
   const full = chaseBoom.length();
   // A lateral BD can cross the last metre of a facade in three ticks.
@@ -76,13 +91,10 @@ export function placeChaseEye(eye, anchor, previous, target, clip, travel) {
     return predict && length>.001 ? clip(futureAnchor,sightRay.divideScalar(length),length) : length;
   }
   clipCameraEye(eye,anchor,clip);
-  const lostTarget = target && !clearSight(eye,target,clip) && clearSight(anchor,target,clip);
-  if (available(eye) >= .80*full && !lostTarget) return;
-  const needsSight = target && (lostTarget || clearSight(eye,target,clip));
+  if (available(eye) >= .80*full) return;
   const score = candidate => .25*candidate.distanceTo(anchor) + .75*available(candidate) -
     (previous ? .24*candidate.distanceTo(previous) : 0) -
-    (previous && !clearSight(previous,candidate,clip) ? full : 0) -
-    (needsSight && !clearSight(candidate,target,clip) ? full : 0);
+    (previous && !clearSight(previous,candidate,clip) ? full : 0);
   let best = score(eye) + .18;
   for (const angle of [30,-30,60,-60,85,-85,110,-110]) {
     const cos = Math.cos(angle*radians), sin = Math.sin(angle*radians);
@@ -219,7 +231,7 @@ function shotFor(a, contact) {
 // All skill bearings stay in the forward tactical hemisphere (|angle| >= 1.56 rad
 // from the actor->target line, where +/-pi looks straight past the actor toward
 // the locked target) so skill cameras keep the opponent framed naturally.
-function compose(c, mode, a, b, camera, k) {
+function compose(c, mode, a, b, camera, k, lockedPass) {
   const m = a.move, id = a.def.character_id;
   const p = cameraProfiles[id === "mecha_s" ? (a.form ? "mecha_s_mecha" : "mecha_s_human") : id] ?? cameraProfiles.dual_k;
   const side = m.meleeBranch === "left" ? -1 : m.meleeBranch === "right" ? 1 : p.heroSide;
@@ -247,15 +259,20 @@ function compose(c, mode, a, b, camera, k) {
     fov += 7 * release;
     bank = mix(side*2.8, Math.sign(p.finisherBeat2Side)*p.clashTiltDeg*.84, release);
     pair = release > .5;
+  } else if ((lockedPass && mode!=="heavyStrikeFollow") || (mode === "rushOrbit" && isMoonPass(m))) {
+    // A modest push from the current chase eye survives a change of sides.
+    share=.45; pair=true;
+    focus.lerpVectors(a.pos,b.pos,share);
+    offset.subVectors(camera.position,focus);
+    angle=Math.atan2(offset.x,offset.z)-Math.atan2(axis.x,axis.z);
+    distance=Math.max(4.2,Math.hypot(offset.x,offset.z)*.90);
+    height=.90*offset.y; fov=camera.fov-1; bank=0;
   } else if (mode === "rushOrbit") {
     let progress = clamp01((a.frame-m.startup_ticks)/Math.max(1,m.active_ticks-1));
     if (a.struckAt?.has(b.slot) && (m.variant === "twinRush" || m.melee_rehit_interval_ticks)) {
       const hits = m.variant === "twinRush" ? 16 : Math.ceil(m.active_ticks/m.melee_rehit_interval_ticks);
       progress = Math.max(progress,clamp01((b.combo-1)/Math.max(1,hits-1)));
     }
-    if (m.variant === "moonPass") progress *= .55;
-    if (m.variant === "moonReturn") progress = .55 + .23*progress;
-    if (m.variant === "moonFinish") progress = .78 + .22*progress;
     angle = orbitSide * (2.92 - Math.min(1.36, progress * p.rushOrbitSpeed * .65));
     distance = mix(4.3, 3.0, progress);
     height = 1.34 - .32*progress - (a.stop && progress > .94 ? .44 : 0);
@@ -449,7 +466,8 @@ export function sampleActionCamera(state, a, b, dt, frame, snap, actors, view, s
   if (mode) {
     const fresh = c.weight === 0 || c.actorSlot !== a.slot;
     const hold = a.stop > 0 && mode === c.mode;
-    c.axisYaw = compose(c,mode,a,partner,camera,fresh || hold ? 1 : k);
+    const lockedPass = shot?.chasePass && partner.slot===b.slot;
+    c.axisYaw = compose(c,mode,a,partner,camera,fresh || hold ? 1 : k,lockedPass);
     c.actorSlot = a.slot;
     c.confirmedMove = courtThrust(a.move) || chloeClash(a,a.move) || yukinoClash(a) || guitarClash(a.move) || wingCrossClash(a.move) ? a.move : null;
   } else {
@@ -465,7 +483,7 @@ export function sampleActionCamera(state, a, b, dt, frame, snap, actors, view, s
   if (!mode && c.weight < .025) c.weight = 0;
   if (!c.weight) return false;
   c.floor = floor;
-  const clipFn = view.clipCamera ??= view.clip.bind(view);
+  const clipFn = shot?.clip ?? (view.clipCamera ??= view.clip.bind(view));
   let yaw = c.yaw;
   let clear = clearance(c.center,yaw,c.radius,c.lift,floor,clipFn);
   const dist = Math.hypot(c.radius,Math.max(c.lift,floor-c.center.y));
@@ -528,35 +546,118 @@ export function limitBattlePitch(lens) {
   }
 }
 
-// Make room for the pitch limit and keep a crossup clear of the near plane.
-function clearLockEye(lens, chest, anchor, clip) {
-  const eye = lens.position, height = chest.y - eye.y;
-  const required = Math.max(1, height >= 0 ? height / maxUpSlope : -height / maxDownSlope);
-  guardNudge.subVectors(eye, chest).y = 0;
-  if (guardNudge.lengthSq() < required * required) {
-    if (guardNudge.lengthSq() < .01) {
-      guardNudge.subVectors(anchor, chest).y = 0;
-      if (guardNudge.lengthSq() < .01) guardNudge.set(0, 0, 1).applyQuaternion(lens.quaternion).setY(0);
-    }
-    guardNudge.setLength(required);
-    eye.x = chest.x + guardNudge.x;
-    eye.z = chest.z + guardNudge.z;
-    if (clipCameraEye(eye, anchor, clip)) {
-      const gap = Math.hypot(eye.x - chest.x, eye.z - chest.z);
-      eye.y = MathUtils.clamp(eye.y, chest.y - gap * maxUpSlope, chest.y + gap * maxDownSlope);
-      clipCameraEye(eye, anchor, clip);
-    }
+// During a crossup the target can reach the old eye before the boom has
+// turned. Make room *behind both fighters* along the existing boom bearing.
+function clearLockEye(lens, chest, anchor, clip, minPitch, weight, paddingStep) {
+  const halfHeight = 1 / lens.projectionMatrix.elements[5];
+  const maxUpSlope = Math.tan(maxBattlePitch + Math.atan(.60*halfHeight));
+  const maxDownSlope = Math.tan(-minPitch + Math.atan(.40*halfHeight));
+  const eye = lens.position;
+  guardNudge.subVectors(eye,anchor).y = 0;
+  const radius = guardNudge.length();
+  if (radius < .001) guardNudge.set(0,0,1).applyQuaternion(lens.quaternion).setY(0);
+  guardNudge.normalize();
+  const dx = chest.x-anchor.x, dz = chest.z-anchor.z;
+  const behind = dx*guardNudge.x + dz*guardNudge.z;
+  const depth = radius - behind;
+  const side = Math.abs(dx*guardNudge.z - dz*guardNudge.x);
+  const height = chest.y-eye.y;
+  const elevation = chest.y-anchor.y;
+  const nearClearance = 1.4 + 5*MathUtils.smoothstep(behind,-1,3.5)*MathUtils.smoothstep(elevation,-4,0);
+  const lateralClearance = MathUtils.smoothstep(behind,-2,2)*side/(.78*halfHeight*lens.aspect);
+  const pitchClearance = height >= 0 ? height/maxUpSlope : -height/maxDownSlope;
+  // An overhead lock can occupy the upper edge while the pilot fills the
+  // foreground. Reserve the full vertical field for this pair.
+  // Lateral padding can grow as the boom turns after stagger. Keep near-plane
+  // and vertical clearance immediate when either fighter passes the eye.
+  const padding = Math.max(nearClearance,Math.min(14,lateralClearance));
+  const minDepth = Math.max(1.4,Math.min(padding,depth+paddingStep), elevation/(1.78*halfHeight), pitchClearance);
+  if (depth >= minDepth) return;
+  eye.addScaledVector(guardNudge,(minDepth-depth)*weight);
+  if (clipCameraEye(eye,anchor,clip)) {
+    const gap = Math.hypot(eye.x-chest.x,eye.z-chest.z);
+    eye.y = MathUtils.clamp(eye.y, chest.y-gap*maxUpSlope, chest.y+gap*maxDownSlope);
+    clipCameraEye(eye,anchor,clip);
   }
 }
 
-export function aimLock(lens, chest, tracked, anchor, clip, redLock) {
-  if (redLock) clearLockEye(lens,chest,anchor,clip);
-  // Seen from the final eye, this sphere around the real target fits inside
-  // 26% of the narrower half-frustum, even after clipping or a split-screen resize.
-  const slope = .26 * Math.min(1,lens.aspect) / lens.projectionMatrix.elements[5];
+export function aimLock(lens, chest, tracked, anchor, clip, clearance, previous, dt, easePass=false, orbitStep=0, paddingStep=Infinity) {
+  const gap = Math.hypot(chest.x-anchor.x, chest.z-anchor.z);
+  const descent = Math.atan2(Math.max(0,anchor.y-chest.y), Math.max(1,gap));
+  const minPitch = minBattlePitch - Math.min(32*radians,descent);
+  // When a held overhead shot resumes, its current pitch can still see the
+  // target. Extend the boom as the lens levels out, rather than in one tick.
+  const previousPitch = easePass && previous ? guardEuler.setFromQuaternion(previous,"YXZ").x : minPitch;
+  const clearPitch = Math.min(minPitch,previousPitch);
+  if (clearance) clearLockEye(lens,chest,anchor,clip,clearPitch,clearance,paddingStep);
+  const halfHeight = 1 / lens.projectionMatrix.elements[5];
+  const slope = .16 * Math.min(1,lens.aspect) * halfHeight;
   const radius = lens.position.distanceTo(chest) * slope / Math.hypot(1,slope);
   guardTo.subVectors(tracked,chest).clampLength(0,radius).add(chest);
-  lens.lookAt(guardTo);
+  const eye = lens.position;
+  const targetYaw = Math.atan2(eye.x-guardTo.x, eye.z-guardTo.z);
+  const pilotYaw = Math.atan2(eye.x-anchor.x, eye.z-anchor.z);
+  const realYaw = Math.atan2(eye.x-chest.x, eye.z-chest.z);
+  const halfWidth = halfHeight * lens.aspect;
+  // At similar heights keep a crossing lock in the central tracking window.
+  // Steep views need more lateral separation to see past the pilot's body.
+  const level = easePass ? (1-MathUtils.smoothstep(Math.abs(chest.y-anchor.y)/Math.max(1,gap),.4,.9)) *
+    (1-MathUtils.smoothstep(Math.abs(previousPitch),.75,1)) : 0;
+  const safeX = mix(.78,.21,level);
+  const yawMargin = MathUtils.clamp(Math.abs(angleDelta(realYaw,pilotYaw))*.52, Math.atan(.21*halfWidth), Math.atan(mix(.58,.21,level)*halfWidth));
+  const pairYaw = targetYaw + angleDelta(targetYaw,pilotYaw)*.55;
+  const yaw = realYaw + MathUtils.clamp(angleDelta(realYaw,pairYaw),-yawMargin,yawMargin);
+  // In the ordinary chase the target sits about a quarter of the way down the
+  // screen and the pilot occupies the lower half. At contact the two bearings
+  // converge; share the available height instead of cutting to a shoulder.
+  const x = Math.sin(yaw), z = Math.cos(yaw);
+  const pitchAt = p => Math.atan2(p.y-eye.y, (eye.x-p.x)*x + (eye.z-p.z)*z);
+  const targetPitch = pitchAt(guardTo), pilotPitch = pitchAt(anchor);
+  const pitch = (pilotPitch + Math.atan(.42*halfHeight) + targetPitch - Math.atan(.48*halfHeight))*.5;
+  const realPitch = pitchAt(chest);
+  const framedPitch = MathUtils.clamp(pitch,realPitch-Math.atan(.60*halfHeight),realPitch+Math.atan(.62*halfHeight));
+  guardEuler.set(MathUtils.clamp(framedPitch,minPitch,maxBattlePitch), yaw, 0, "YXZ");
+  lens.quaternion.setFromEuler(guardEuler);
+  const gapAngle = previous ? previous.angleTo(lens.quaternion) : 0;
+  // Catch up progressively as the error grows, before the target reaches
+  // the edge and would otherwise require an immediate framing correction.
+  const maxTurn = easePass ? Math.max(orbitStep,135*radians*dt,
+    Math.min(420*radians*dt,gapAngle*-Math.expm1(-dt*15))) : 260*radians*dt;
+  if (previous && gapAngle > maxTurn) {
+    guardQuat.copy(lens.quaternion);
+    lens.quaternion.copy(previous).rotateTowards(guardQuat,maxTurn);
+    guardEuler.setFromQuaternion(lens.quaternion,"YXZ");
+    // A pass can finish a steep dive in the middle of a hit hold. Ease out
+    // of its former pitch while the boom returns to ordinary chase height.
+    const transitionMin = easePass ? minBattlePitch-32*radians : minPitch;
+    guardEuler.set(MathUtils.clamp(guardEuler.x,transitionMin,maxBattlePitch),guardEuler.y,0,"YXZ");
+    lens.quaternion.setFromEuler(guardEuler);
+    // An actual warp can leave the previous frustum in one simulation tick.
+    // A continuous pass can use the slower turn while both fighters fit.
+    lens.updateMatrixWorld();
+    if (!insideGuard(lens,chest,safeX,.65) || (!easePass && !insideGuard(lens,anchor,.85,.92))) {
+      // When the lock just reaches a margin, turn only enough to fit it
+      // again. Keep a direct cut available for a true rear warp.
+      limitedAim.copy(lens.quaternion);
+      const alreadyVisible = insideGuard(lens,chest,.78,.65);
+      lens.quaternion.copy(guardQuat);
+      if (easePass && gapAngle<Math.PI/3) {
+        let outside=0, inside=1;
+        for (let i=0;i<6;i++) {
+          const t=(outside+inside)*.5;
+          lens.quaternion.slerpQuaternions(limitedAim,guardQuat,t);
+          lens.updateMatrixWorld();
+          if (insideGuard(lens,chest,alreadyVisible ? safeX : .78,.65)) inside=t;
+          else outside=t;
+        }
+        lens.quaternion.slerpQuaternions(limitedAim,guardQuat,inside);
+        if (alreadyVisible) {
+          guardQuat.copy(lens.quaternion);
+          lens.quaternion.copy(previous).rotateTowards(guardQuat,Math.max(maxTurn,420*radians*dt));
+        }
+      }
+    }
+  }
 }
 
 // Re-aim (or nudge away from coincident points) only when the locked opponent's

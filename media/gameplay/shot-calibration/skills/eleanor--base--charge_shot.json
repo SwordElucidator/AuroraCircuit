@@ -1,0 +1,190 @@
+{
+  "c": {
+    "id": "eleanor",
+    "form": "base",
+    "path": "charge_shot",
+    "slot": "charge_shot",
+    "follow": false,
+    "expected": "starBall",
+    "utility": false,
+    "range": 25,
+    "end": 200
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 200,
+      "release": 19,
+      "moves": [
+        "starBall"
+      ],
+      "types": {
+        "bolt/starBall": {
+          "first": 19,
+          "radius": 0.189
+        },
+        "starScore/starBall": {
+          "first": 19,
+          "radius": null
+        }
+      },
+      "damage": 38,
+      "stepped": false,
+      "events": [
+        {
+          "t": 19,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "starBall"
+        },
+        {
+          "t": 19,
+          "type": "fire",
+          "slot": 0,
+          "move": "starBall"
+        },
+        {
+          "t": 31,
+          "type": "fire",
+          "slot": 0,
+          "move": "starBall"
+        },
+        {
+          "t": 43,
+          "type": "fire",
+          "slot": 0,
+          "move": "starBall"
+        },
+        {
+          "t": 95,
+          "type": "hit",
+          "slot": 1,
+          "move": "starBall",
+          "damage": 38
+        }
+      ],
+      "flight": 46,
+      "verdict": 95
+    },
+    "shield": {
+      "labels": [
+        "verdict"
+      ],
+      "done": true,
+      "t": 200,
+      "release": 19,
+      "moves": [
+        "starBall"
+      ],
+      "types": {
+        "bolt/starBall": {
+          "first": 19,
+          "radius": 0.189
+        },
+        "starScore/starBall": {
+          "first": 19,
+          "radius": null
+        }
+      },
+      "damage": 38,
+      "stepped": false,
+      "events": [
+        {
+          "t": 19,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "starBall"
+        },
+        {
+          "t": 19,
+          "type": "fire",
+          "slot": 0,
+          "move": "starBall"
+        },
+        {
+          "t": 31,
+          "type": "fire",
+          "slot": 0,
+          "move": "starBall"
+        },
+        {
+          "t": 43,
+          "type": "fire",
+          "slot": 0,
+          "move": "starBall"
+        },
+        {
+          "t": 95,
+          "type": "hit",
+          "slot": 1,
+          "move": "starBall",
+          "damage": 38
+        }
+      ],
+      "flight": 46,
+      "verdict": null
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 200,
+      "release": 19,
+      "moves": [
+        "starBall"
+      ],
+      "types": {
+        "bolt/starBall": {
+          "first": 19,
+          "radius": 0.189
+        },
+        "starScore/starBall": {
+          "first": 19,
+          "radius": null
+        }
+      },
+      "damage": 38,
+      "stepped": true,
+      "events": [
+        {
+          "t": 19,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "starBall"
+        },
+        {
+          "t": 19,
+          "type": "fire",
+          "slot": 0,
+          "move": "starBall"
+        },
+        {
+          "t": 20,
+          "type": "step",
+          "slot": 1
+        },
+        {
+          "t": 31,
+          "type": "fire",
+          "slot": 0,
+          "move": "starBall"
+        },
+        {
+          "t": 43,
+          "type": "fire",
+          "slot": 0,
+          "move": "starBall"
+        },
+        {
+          "t": 95,
+          "type": "hit",
+          "slot": 1,
+          "move": "starBall",
+          "damage": 38
+        }
+      ],
+      "flight": 46,
+      "verdict": 87
+    }
+  }
+}

@@ -82,6 +82,8 @@ def build(archive):
         writer.doc["asset"]["extras"]=dict(original=origin,tier=tier,triangles=counts,**style)
         path=atelier.RIGS/tier/(ID+".glb")
         writer.save(path);subprocess.run(["node",ROOT/"scripts/rebake-battle.mjs",path],check=True)
+        import_module("portrait-atelier").polish(path)
+        import_module("refinish-upper-body").finish_model(path)
     print("Native triangles",count,flush=True)
 
 

@@ -11,11 +11,14 @@ export function costTrail(state,cost,frame) {
 }
 export function battleTelemetry(){
   const lanes=new Map(), chains=new Map(), reads=new Map();
+  const mainShotHits=[];
   let first=true;
   function observe(e,frame){
     let call=callouts[e.type];
     if(e.type==="hit" || e.type==="burn" || (e.type==="counter" && e.comboHits)){
       const victim=(e.victim??e.a).slot,owner=e.attacker.slot;
+      if(e.type==="hit" && e.move?.move_id==="main_shot" && (e.delivery==="shot" || e.delivery==="beam"))
+        (mainShotHits[owner]??=[])[victim]=frame;
       const previous=chains.get(victim);
       const damage=(e.comboHits>1 && previous?.hits===e.comboHits-1 ? previous.damage : 0)+(e.hpLost??e.damage);
       const hit={damage:e.comboDamage??damage,hits:e.comboHits,rate:e.correction??100,frame,kind:e.kind};
@@ -39,7 +42,7 @@ export function battleTelemetry(){
     while(q?.length && frame-q[0].frame>72)q.shift();
     return q?.[0]?.frame<=frame?q[0]:undefined;
   }
-  return {observe,visible,reads};
+  return {observe,visible,reads,mainShotFrame:(owner,victim)=>mainShotHits[owner]?.[victim]??-Infinity};
 }
 export function makeTeamHeader(hud,world){
   const bar=document.createElement("div");bar.className="team-header";

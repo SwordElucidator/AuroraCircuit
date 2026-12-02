@@ -1,0 +1,314 @@
+[
+  {
+    "pilot": "ak_amiya",
+    "scene": "sand",
+    "phase": "flight",
+    "frame": 20,
+    "pixel": [
+      645,
+      252
+    ],
+    "diameter": 0.19766264,
+    "before": 55,
+    "after": 187
+  },
+  {
+    "pilot": "ak_amiya",
+    "scene": "sand",
+    "phase": "farFlight",
+    "frame": 30,
+    "pixel": [
+      641,
+      214
+    ],
+    "diameter": 0.19766264,
+    "before": 22,
+    "after": 55
+  },
+  {
+    "pilot": "ak_amiya",
+    "scene": "sky",
+    "phase": "flight",
+    "frame": 19,
+    "pixel": [
+      642,
+      328
+    ],
+    "diameter": 0.19766264,
+    "before": 22,
+    "after": 230
+  },
+  {
+    "pilot": "ak_amiya",
+    "scene": "sky",
+    "phase": "farFlight",
+    "frame": 30,
+    "pixel": [
+      641,
+      237
+    ],
+    "diameter": 0.19766264,
+    "before": 13,
+    "after": 135
+  },
+  {
+    "pilot": "ak_amiya+chant",
+    "scene": "sand",
+    "phase": "flight",
+    "frame": 10,
+    "pixel": [
+      644,
+      242
+    ],
+    "diameter": 0.19766264,
+    "before": 48,
+    "after": 377
+  },
+  {
+    "pilot": "ak_amiya+chant",
+    "scene": "sand",
+    "phase": "farFlight",
+    "frame": 13,
+    "pixel": [
+      641,
+      214
+    ],
+    "diameter": 0.19766264,
+    "before": 21,
+    "after": 204
+  },
+  {
+    "pilot": "ak_amiya+chant",
+    "scene": "sky",
+    "phase": "flight",
+    "frame": 9,
+    "pixel": [
+      642,
+      354
+    ],
+    "diameter": 0.19766264,
+    "before": 15,
+    "after": 345
+  },
+  {
+    "pilot": "ak_amiya+chant",
+    "scene": "sky",
+    "phase": "farFlight",
+    "frame": 13,
+    "pixel": [
+      640,
+      288
+    ],
+    "diameter": 0.19766264,
+    "before": 15,
+    "after": 281
+  },
+  {
+    "pilot": "caster_a",
+    "scene": "sand",
+    "phase": "flight",
+    "frame": 30,
+    "pixel": [
+      652,
+      259
+    ],
+    "diameter": 0.21052381,
+    "before": 65,
+    "after": 512
+  },
+  {
+    "pilot": "caster_a",
+    "scene": "sand",
+    "phase": "farFlight",
+    "frame": 50,
+    "pixel": [
+      643,
+      216
+    ],
+    "diameter": 0.21052381,
+    "before": 21,
+    "after": 112
+  },
+  {
+    "pilot": "caster_a",
+    "scene": "sky",
+    "phase": "flight",
+    "frame": 29,
+    "pixel": [
+      645,
+      338
+    ],
+    "diameter": 0.21052381,
+    "before": 90,
+    "after": 415
+  },
+  {
+    "pilot": "caster_a",
+    "scene": "sky",
+    "phase": "farFlight",
+    "frame": 49,
+    "pixel": [
+      642,
+      229
+    ],
+    "diameter": 0.21052381,
+    "before": 4,
+    "after": 254
+  },
+  {
+    "pilot": "sylvie+sail",
+    "scene": "sand",
+    "phase": "flight",
+    "frame": 23,
+    "pixel": [
+      651,
+      257
+    ],
+    "diameter": 0.11019999999999999,
+    "before": 73,
+    "after": 280
+  },
+  {
+    "pilot": "sylvie+sail",
+    "scene": "sand",
+    "phase": "farFlight",
+    "frame": 37,
+    "pixel": [
+      643,
+      215
+    ],
+    "diameter": 0.11019999999999999,
+    "before": 23,
+    "after": 72
+  },
+  {
+    "pilot": "sylvie+sail",
+    "scene": "sky",
+    "phase": "flight",
+    "frame": 22,
+    "pixel": [
+      645,
+      334
+    ],
+    "diameter": 0.11019999999999999,
+    "before": 45,
+    "after": 331
+  },
+  {
+    "pilot": "sylvie+sail",
+    "scene": "sky",
+    "phase": "farFlight",
+    "frame": 36,
+    "pixel": [
+      642,
+      242
+    ],
+    "diameter": 0.11019999999999999,
+    "before": 3,
+    "after": 126
+  },
+  {
+    "pilot": "mecha_s+armor",
+    "scene": "sand",
+    "phase": "flight",
+    "frame": 28,
+    "pixel": [
+      681,
+      255
+    ],
+    "diameter": 0.2331,
+    "before": 255,
+    "after": 435
+  },
+  {
+    "pilot": "mecha_s+armor",
+    "scene": "sand",
+    "phase": "farFlight",
+    "frame": 43,
+    "pixel": [
+      650,
+      215
+    ],
+    "diameter": 0.2331,
+    "before": 84,
+    "after": 247
+  },
+  {
+    "pilot": "mecha_s+armor",
+    "scene": "sky",
+    "phase": "flight",
+    "frame": 26,
+    "pixel": [
+      656,
+      339
+    ],
+    "diameter": 0.2331,
+    "before": 155,
+    "after": 343
+  },
+  {
+    "pilot": "mecha_s+armor",
+    "scene": "sky",
+    "phase": "farFlight",
+    "frame": 42,
+    "pixel": [
+      645,
+      236
+    ],
+    "diameter": 0.2331,
+    "before": 50,
+    "after": 312
+  },
+  {
+    "pilot": "noel",
+    "scene": "sand",
+    "phase": "flight",
+    "frame": 24,
+    "pixel": [
+      647,
+      259
+    ],
+    "diameter": 0.24766,
+    "before": 94,
+    "after": 164
+  },
+  {
+    "pilot": "noel",
+    "scene": "sand",
+    "phase": "farFlight",
+    "frame": 40,
+    "pixel": [
+      642,
+      215
+    ],
+    "diameter": 0.24766,
+    "before": 22,
+    "after": 51
+  },
+  {
+    "pilot": "noel",
+    "scene": "sky",
+    "phase": "flight",
+    "frame": 23,
+    "pixel": [
+      643,
+      337
+    ],
+    "diameter": 0.24766,
+    "before": 36,
+    "after": 168
+  },
+  {
+    "pilot": "noel",
+    "scene": "sky",
+    "phase": "farFlight",
+    "frame": 39,
+    "pixel": [
+      641,
+      238
+    ],
+    "diameter": 0.24766,
+    "before": 1,
+    "after": 60
+  }
+]

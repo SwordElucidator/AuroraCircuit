@@ -5,6 +5,9 @@ import { PerspectiveCamera } from "three";
 import { Match, prepare, v } from "../web/combat.js";
 import { createFinishShot } from "../web/finish-shot.js";
 import { ArenaTerrain } from "../web/arena-terrain.js";
+import { poseFighter } from "../web/choreography.js";
+import { DOWN_LIMIT } from "../web/ranged-rules.js";
+import { loadRig } from "../scripts/character-rsi-rig.mjs";
 
 const data = prepare(JSON.parse(readFileSync(new URL("../assets/game-data.json", import.meta.url))));
 const match = () => new Match(data, ["rin","chloe","caster_a","yura"], data.stages.tidal_lock, new ArenaTerrain());
@@ -12,6 +15,41 @@ function ko(a, b, final = true) {
   if (final) b.cost = b.def.cost;
   b.takeDamage(a, b.hp);
 }
+
+test("Rin follows the same airborne KO pose whether the killing shot also filled the down gauge or not", async () => {
+  const rig = await loadRig("rin");
+  const landmarks = [rig.rig.hips, rig.rig.chest, rig.rig.head, ...rig.rig.feet];
+  function finish(direction, downValue) {
+    const world = match(), [rin, attacker] = world.f;
+    rin.ground = false;
+    rin.pos.y += 2;
+    rin.hp = 1;
+    rin.cost = rin.def.cost;
+    rin.dv = downValue;
+    assert.ok(world.hit(attacker, rin, attacker.kit.main_shot, "shot", direction));
+    world.tick();
+    return createFinishShot(world);
+  }
+  function sample(shot, dt) {
+    shot.advance(dt);
+    const pose = shot.actors[0];
+    rig.root.position.copy(pose.pos);
+    poseFighter(rig, pose);
+    return landmarks.map(bone => bone.getWorldPosition(v()).sub(pose.pos));
+  }
+  for (const direction of [v(0,0,1), v(1,0,0), v(0,0,-1)]) {
+    const hit = finish(direction, 0), down = finish(direction, DOWN_LIMIT - 1);
+    const victim = hit.decisive.victim, originalStun = victim.stun;
+    assert.ok(originalStun > 0);
+    assert.equal(down.decisive.victim.stun, 0);
+    for (const dt of [0, .14, ...Array(12).fill(1 / (60 * .22))]) {
+      const actual = sample(hit, dt), expected = sample(down, dt);
+      for (const [i, point] of actual.entries())
+        assert.ok(point.distanceTo(expected[i]) < 1e-5, landmarks[i].name + " at tick " + hit.ticks);
+    }
+    assert.equal(victim.stun, originalStun);
+  }
+});
 
 test("a non-terminal KO on the time limit shows the ceasefire and selects surviving teammates", () => {
   const world = match(), [a,b] = world.f;

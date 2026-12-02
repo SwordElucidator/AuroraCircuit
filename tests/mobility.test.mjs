@@ -583,7 +583,7 @@ test("jumping out of a low shot succeeds; bolts have a tighter pitch budget than
   assert.ok(c.vel.y <= 0);
   d.pos.set(c.pos.x + 1, 10, 0);
   dispatch(w2, c, d, { ...c.kit.main_shot, burst_count: 1 });
-  assert.ok(w2.weapons.at(-1).dir.y <= 0.501);
+  assert.ok(Math.abs(Math.asin(w2.weapons.at(-1).dir.y) - 55*Math.PI/180) < 1e-6);
 });
 test("rainbow Step cancels contact moves; shooting recovery gates jump and Step, permits BD and routed cancels in-window", () => {
   const w = match(),
@@ -619,9 +619,9 @@ test("rainbow Step cancels contact moves; shooting recovery gates jump and Step,
   assert.equal(c.move.move_id, "sub_shot");
 });
 test("scenery and radius expand together on all eight maps; the two spawn points remain in engagement range", () => {
-  const previousRadius = [46.5, 39, 57, 42, 51, 45, 43.5, 36];
+  const previousRadius = [66, 56, 78, 60, 70, 64, 62, 52];
   Object.values(arenas).forEach((s, i) => {
-    assert.ok(s.radius >= previousRadius[i] * 1.3);
+    assert.ok((2*s.radius)**2 >= 1.98*Math.PI*previousRadius[i]**2);
     assert.ok([8,10].includes(s.cover.length));
     assert.ok(s.cover.some(([, , , , height]) => height >= 4));
     assert.ok(v(...s.P1Spawn).distanceTo(v(...s.EnemySpawn)) <= 38);
@@ -686,12 +686,50 @@ test("locked ground and air movement face actual travel, while charging, stoppin
     assert.ok(a.face.x < -0.998);
   }
 });
+test("mobile primaries carry BD through either rear diagonal and plant for a rear turn",()=>{
+  for(const id of ["noel","melody","rin","chloe","pyro_f","caster_a"])
+    for(const side of [-1,1]) for(const angle of [135,145,146,180]) {
+      const w=match([id,"melody"]),[a,b]=w.f;
+      w.tick([{press:["boost"],z:1}]);
+      for(let i=0;i<6;i++) w.tick([{z:1}]);
+      const bearing=a.face.clone().applyAxisAngle(v(0,1,0),side*angle*Math.PI/180);
+      b.pos.copy(a.pos).addScaledVector(bearing,16); b.pos.y=0;
+      w.tick([{releaseShot:true}]);
+      const label=[id,side,angle].join("/");
+      assert.equal(a.move,a.kit.main_shot,label);
+      assert.equal(a.turnShotTicks>0,angle>145,label);
+      assert.equal(Math.hypot(a.vel.x,a.vel.z)>10,angle<=145,label);
+      for(let i=0;i<45 && !a.moveSpent;i++) w.tick();
+      assert.ok(a.moveSpent,label);
+    }
+});
+
+test("mobile rifles aim up and down at a 45-degree target and cap near-vertical fire at 55 degrees",()=>{
+  for(const id of ["noel","melody","dual_k"]) for(const side of [-1,1]) for(const steep of [false,true]) {
+    const w=match([id,"melody"]),[a,b]=w.f;
+    const height=steep ? 18 : 8, gap=steep ? 2 : 8;
+    a.pos.set(0,side<0 ? height : 0,0); b.pos.set(gap,side>0 ? height : 0,0);
+    w.terrain.height=pos=>((pos.x>gap/2)===(side>0) ? height : 0);
+    a.face.set(1,0,0);
+    w.tick([{releaseShot:true}]);
+    let shot;
+    for(let i=0;i<20 && !shot;i++) {
+      w.tick();
+      shot=w.weapons.find(s=>s.a===a && s.type==="bolt");
+    }
+    assert.ok(shot?.locked,id);
+    const pitch=side*Math.asin(shot.dir.y)*180/Math.PI;
+    if(steep) assert.ok(Math.abs(pitch-55)<.01,id);
+    else assert.ok(pitch>40 && pitch<52,id);
+  }
+});
+
 test("a rearward locked primary visibly pivots before firing; manual fire keeps its heading and green fire uses a single bearing", () => {
   for (const [behind, lock, distance, fireFrame] of [
-    [false, true, 14, 13],
-    [true, true, 14, 19],
-    [true, false, 14, 13],
-    [true, true, 45, 13],
+    [false, true, 14, 7],
+    [true, true, 14, 10],
+    [true, false, 14, 7],
+    [true, true, 45, 7],
   ]) {
     const w = match(),
       [a, b] = w.f;
@@ -1029,7 +1067,7 @@ test("short forward weapon dashes bank past a nearby lock without flipping its b
     b.pos.copy(a.pos).add(v(4,0,0));
     const base=a.kit[key];
     const m=branch ? [base.branch,...base.extraBranches??[]].find(x=>x?.input===branch) : base;
-    assert.ok(a.begin(key,m,v(1,0,0)),id);
+    assert.ok(a.begin(key,m,id==="yura" ? v() : v(1,0,0)),id);
     let total=0, peak=0;
     // Horizontal lock bearing, including for the somersault overhead.
     while(a.move===m) {
@@ -1045,7 +1083,7 @@ test("short forward weapon dashes bank past a nearby lock without flipping its b
 
 test("BD duration, landing lag and the first legal Step keep each fighter's handling", () => {
   for (const [id, cruise, shortDashes, firstStep, light, empty] of [
-    ["polearm_z",212,6,13,24,45], ["melody",251,7,12,22,43], ["noel",252,6,11,21,42],
+    ["polearm_z",212,6,12,24,45], ["melody",251,7,12,22,43], ["noel",252,6,11,21,42],
     ["mecha_s",316,9,12,22,43],
   ]) {
     const arena = {radius:400, P1Spawn:[0,0,0], EnemySpawn:[200,0,0]};

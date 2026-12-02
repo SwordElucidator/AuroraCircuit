@@ -10,7 +10,7 @@ const side = new Vector3(), worldUp = new Vector3(0,1,0), eyeRay = new Vector3()
 // and expression on the model; frame headwear, hands and weapons with the lens.
 const shots = {
   //                 sortie                       burst                        ultimate                      victory
-  ak_amiya:      {sortie:[ .18,.045,1.10,.092], burst:[-.28,.075,1.08,.103], ultimate:[ .32,.04,1.48,-.005], victory:[-.18,.08,1.54,.037]},
+  ak_amiya:      {sortie:[ .18,.045,1.10,.092], burst:[-.23,.065,.83,.046], ultimate:[ .32,.04,1.48,-.005], victory:[-.18,.08,1.54,.037]},
   polearm_z:     {sortie:[ .18,.07,1.20,.015], burst:[-.10,.055,1.12,.025], ultimate:[.26,.03,1.25,-.035], victory:[-.35,.11,1.43,-.13]},
   melody:        {sortie:[-.23,.04,1.02,-.025], burst:[-.09,.065,.94,-.013], ultimate:[.23,.035,1.12,-.065], victory:[-.34,.11,1.49,-.17]},
   rin:           {sortie:[ .16,.025,.99,-.03], burst:[-.08,.055,.92,-.02], ultimate:[.30,.045,1.19,-.07], victory:[.34,.09,1.43,-.16]},
@@ -20,12 +20,12 @@ const shots = {
   dual_k:        {sortie:[ .17,.045,1.02,-.02], burst:[-.10,.03,.95,-.012], ultimate:[.06,-.18,1.18,-.06], victory:[.32,.08,1.46,-.155]},
   eleanor:       {sortie:[-.17,.055,1.14,-.035], burst:[.11,.035,.99,-.018], ultimate:[.28,-.035,1.23,-.070], victory:[.24,.075,1.49,-.15]},
   suzune:        {sortie:[ .18,.05,1.05,-.01], burst:[-.10,.055,.98,.005], ultimate:[.25,.035,1.16,-.045], victory:[.32,.08,1.48,-.145]},
-  yura:          {sortie:[-.20,.055,1.14,.025], burst:[-.09,.06,1.09,.035], ultimate:[.21,.04,1.21,-.015], victory:[-.31,.085,1.50,-.12]},
+  yura:          {sortie:[-.20,.055,1.14,.025], burst:[-.14,.06,.88,.002], ultimate:[.21,.04,1.21,-.015], victory:[-.31,.085,1.50,-.12]},
   chloe:         {sortie:[-.29,.055,1.06,.002], burst:[-.14,.065,.99,.008], ultimate:[-.35,.035,1.21,-.055], victory:[-.32,.09,1.46,-.14]},
   mecha_s_human: {sortie:[ .21,.055,1.14,.025], burst:[.10,.05,1.09,.035], ultimate:[-.25,.055,1.26,-.015], victory:[-.12,.055,1.42,-.11]},
-  mecha_s_mecha: {burst:[-.2,.04,1.75,-.08], ultimate:[-.25,.045,2,-.1]},
-  noel:          {sortie:[ .20,.055,1.10,.02], burst:[.07,.06,1.04,.025], ultimate:[.24,.07,1.29,-.045], victory:[-.24,.09,1.47,-.13]},
-  sylvie:        {sortie:[-.31,-.075,.99,.008], burst:[-.17,-.085,.90,.015], ultimate:[-.37,-.14,1.12,-.035], victory:[-.34,-.055,1.42,-.105]},
+  mecha_s_mecha: {burst:[-.24,.055,1.17,-.036], ultimate:[-.25,.045,2,-.1]},
+  noel:          {sortie:[ .20,.055,1.10,.02], burst:[.09,.05,.82,.015], ultimate:[.24,.07,1.29,-.045], victory:[-.24,.09,1.47,-.13]},
+  sylvie:        {sortie:[-.31,-.075,.99,.008], burst:[-.20,-.06,.78,.012], ultimate:[-.37,-.14,1.12,-.035], victory:[-.34,-.055,1.42,-.105]},
   meridian:      {sortie:[ .22,.04,1.06,-.018], burst:[.10,.065,.98,-.012], ultimate:[.31,.04,1.29,-.065], victory:[.33,.055,1.32,-.12]},
 };
 const fallback = {

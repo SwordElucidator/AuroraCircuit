@@ -263,7 +263,7 @@
       "hitstun_ticks_override": 32,
       "hitstop_ticks_override": 7,
       "ammo_max": 1,
-      "ammo_recover_ticks": 175,
+      "ammo_recover_ticks": 60,
       "cooldown_ticks": 45,
       "cancel_window_start": 22,
       "cancel_window_end": 52,

@@ -69,8 +69,8 @@ test("rifle breaks on the third impact; identical input tapes match, shared layo
   const t=new ArenaTerrain().setStage(coast), a=duel("melody",t), b=duel("melody",t);
   const one=trace(a,rifle,205);
   const sample=events=>events.filter(e=>e.type.startsWith("cover")).map(e=>[e.type,e.t,e.coverIndex,e.hp,e.pos.toArray(),e.size.toArray()]);
-  assert.deepEqual(coverTrace(one),[[29,140],[79,70],[129,0]]);
-  assert.deepEqual(one.filter(e=>e.type==="hit").map(e=>e.t),[197]);
+  assert.deepEqual(coverTrace(one),[[23,140],[73,70],[123,0]]);
+  assert.deepEqual(one.filter(e=>e.type==="hit").map(e=>e.t),[190]);
   const broken=one.find(e=>e.type==="coverBreak");
   assert.deepEqual([broken.coverIndex,broken.pos.toArray(),broken.size.toArray()],[0,[-14,1.4,8],[7,2.8,4]]);
   assert.equal(b.terrain.breakableCover.get(0).hp,210);
@@ -172,6 +172,49 @@ test("a permanent wall shields secondary screens, a pulse resolves visibility be
   assert.equal(sealed.terrain.breakableCover.get(1).hp,210);
 });
 
+test("a wall seen from inside contributes half the colour, even with overlapping facade panels",async()=>{
+  await capture.withBrowser(async(browser,url)=>{
+    const page=await browser.newPage();
+    try {
+      await page.goto(url);
+      const samples=await page.evaluate(async()=>{
+        const [T,{registerWallBatch,frameCameraWalls}]=await Promise.all([import("three"),import("/web/camera-walls.js")]);
+        return [true,false].map(antialias=>{
+          const renderer=new T.WebGLRenderer({antialias,alpha:false});
+          renderer.setSize(32,32);renderer.setClearColor(0x0000ff);
+          const gl=renderer.getContext(), scene=new T.Scene(), lens=new T.PerspectiveCamera(46,1,.1,100);
+          const wall={box:new T.Box3(new T.Vector3(-2,-2,-2),new T.Vector3(2,2,2)),slots:[],level:0};
+          const panels=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshBasicMaterial({color:0xff0000}),2);
+          panels.setMatrixAt(0,new T.Matrix4().makeScale(4,4,4));
+          panels.setMatrixAt(1,new T.Matrix4().makeScale(3.8,3.8,3.8));
+          registerWallBatch(panels,[wall,wall],gl.getContextAttributes().antialias);
+          scene.add(panels);
+          function colour() {
+            renderer.render(scene,lens);
+            const pixels=new Uint8Array(16*16*4);
+            gl.readPixels(8,8,16,16,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+            let red=0,blue=0;
+            for(let i=0;i<pixels.length;i+=4){red+=pixels[i];blue+=pixels[i+2];}
+            return [red/256,blue/256];
+          }
+          const seat={}, pilot={pos:new T.Vector3(0,-1,-5)}, enemy={pos:new T.Vector3(0,-1,-10)};
+          frameCameraWalls([wall],seat,lens,pilot,enemy,1);
+          const inside=colour();
+          lens.position.z=5;
+          frameCameraWalls([wall],seat,lens,null,null,2);
+          const outside=colour();
+          panels.dispose();panels.geometry.dispose();panels.material.dispose();renderer.dispose();
+          return {inside,outside};
+        });
+      });
+      for (const {inside,outside} of samples) {
+        assert.ok(inside.every(channel=>channel>=110 && channel<=145),JSON.stringify(inside));
+        assert.deepEqual(outside,[255,0]);
+      }
+    } finally {await page.close();}
+  });
+});
+
 test("both WebGL backends remove building fittings, lights and occluders, batch simultaneous collapses and restore",async()=>{
   await capture.withBrowser(async(browser,url)=>{
     for(const legacy of [false,true]) {
@@ -213,6 +256,14 @@ test("both WebGL backends remove building fittings, lights and occluders, batch 
               const draw=()=>view.draw(w,1/60,[0]);
               draw();
               const slots=view.coverSlots.get(index),peer=view.coverSlots.get(index+1);
+              const owned=new Set();
+              view.environment.traverse(batch=>{
+                for (const wall of batch.userData.cameraWalls ?? []) if(wall) owned.add(wall);
+              });
+              const wall=view.cameraWalls[index];
+              const fadedFittings=wall.level===.5 && slots.every(({batch,slot})=>
+                batch.geometry.getAttribute("cameraWallFade")?.getX(slot)===wall.level);
+              const allWallsDrawn=view.cameraWalls.every(wall=>owned.has(wall));
               const seamsOnBothFaces=[...w.terrain.breakableCover].every(([i,{box}])=>{
                 const axis=box.max.x-box.min.x>=box.max.z-box.min.z ? "z" : "x";
                 const seams=view.coverSlots.get(i).filter(s=>s.color?.getHex()===0xffad41)
@@ -287,7 +338,7 @@ test("both WebGL backends remove building fittings, lights and occluders, batch 
               results.push({id,backend:view.renderer.capabilities.isWebGL2,glError:gl.getError(),
                 shots:liveShots,expectedShots:Math.ceil(maxHp/70),breaks,tinted,hidden,otherIntact,depth:depthSlots.length,
                 shadowDirty,visibleFittings,single,full,clouds,counters,capacity:view.breakableCover.size,
-                released,sameBatches,expired,restored,synced,seamsOnBothFaces,freed});
+                released,sameBatches,expired,restored,synced,seamsOnBothFaces,fadedFittings,allWallsDrawn,freed});
             }
             return results;
           } finally {view.dispose();canvas.remove();}
@@ -298,7 +349,7 @@ test("both WebGL backends remove building fittings, lights and occluders, batch 
           assert.equal(r.full,r.single*r.capacity);assert.equal(r.clouds,r.capacity);
           assert.deepEqual(r.counters,[1,1]);assert.equal(r.depth,legacy?0:2);
           assert.ok(r.tinted && r.hidden && r.otherIntact && r.shadowDirty && r.released && r.restored &&
-            r.sameBatches && r.expired && r.synced && r.seamsOnBothFaces,JSON.stringify(r));
+            r.sameBatches && r.expired && r.synced && r.seamsOnBothFaces && r.fadedFittings && r.allWallsDrawn,JSON.stringify(r));
           assert.deepEqual(r.freed,{geometry:2,material:2,batch:2});
         }
         assert.deepEqual(errors,[]);

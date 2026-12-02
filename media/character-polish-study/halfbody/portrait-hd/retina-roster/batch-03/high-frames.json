@@ -1,0 +1,1022 @@
+{
+ "eleanor / before": {
+  "sortie": {
+   "actorViewport": [
+    0,
+    0,
+    2098,
+    1119
+   ],
+   "battleTarget": null,
+   "width": 2098,
+   "height": 1119,
+   "plateDraws": 0,
+   "calls": 3,
+   "tris": 2300140,
+   "lens": [
+    31,
+    0.8234770298082467,
+    -3.469446951953614e-18,
+    -0.567349611243533,
+    0,
+    -0.04757514597059538,
+    0.996477960556056,
+    -0.0690527306622989,
+    0,
+    0.565351383534227,
+    0.08385507811721037,
+    0.8205767112280802,
+    0,
+    -16.32259235073555,
+    1.7350520439435826,
+    -6.9935934460900455,
+    1
+   ],
+   "kind": "sortie",
+   "actorDraws": [
+    [
+     6900000,
+     0
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/eleanor/models/high/eleanor.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb",
+    "assets/packages/base/fighters/eleanor/models/high/eleanor.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb"
+   ],
+   "gl": 0
+  },
+  "battle": {
+   "actorViewport": [
+    0,
+    0,
+    2098,
+    1119
+   ],
+   "battleTarget": null,
+   "width": 2098,
+   "height": 1119,
+   "plateDraws": 0,
+   "calls": 9,
+   "tris": 143882,
+   "lens": [
+    46,
+    -0.42579703632987953,
+    -1.3877787807814457e-17,
+    0.9048187022009941,
+    0,
+    0.2278833677968644,
+    0.9677649083440213,
+    0.10723923190440676,
+    0,
+    -0.8756517884035013,
+    0.25185528022633974,
+    -0.41207142983694167,
+    0,
+    -21.980264179623216,
+    3.501809510994959,
+    -10.343653731587395,
+    1
+   ],
+   "kind": "battle",
+   "actorDraws": [
+    [
+     360000,
+     6900000
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/eleanor/models/high/eleanor.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb",
+    "assets/packages/base/fighters/eleanor/models/high/eleanor.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb"
+   ],
+   "gl": 0
+  },
+  "ex": {
+   "actorViewport": [
+    0,
+    0,
+    2098,
+    1119
+   ],
+   "battleTarget": null,
+   "width": 2098,
+   "height": 1119,
+   "plateDraws": 0,
+   "calls": 8,
+   "tris": 76475,
+   "lens": [
+    31,
+    0.6586721684642365,
+    -6.938893903907228e-18,
+    -0.7524300462439153,
+    0,
+    -0.03997987075014987,
+    0.9985873734221267,
+    -0.034998108187434804,
+    0,
+    0.7513671435626008,
+    0.053134335809324654,
+    0.6577417106529584,
+    0,
+    -16.232595572292595,
+    1.7064637275761563,
+    -7.284312433982307,
+    1
+   ],
+   "kind": "burst",
+   "actorDraws": [
+    [
+     360000,
+     6900000
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/eleanor/models/high/eleanor.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb",
+    "assets/packages/base/fighters/eleanor/models/high/eleanor.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb"
+   ],
+   "gl": 0
+  }
+ },
+ "eleanor / after": {
+  "sortie": {
+   "actorViewport": [
+    0,
+    0,
+    2738,
+    1460
+   ],
+   "crop": "",
+   "battleTarget": null,
+   "width": 2738,
+   "height": 1460,
+   "plateDraws": 3,
+   "calls": 9,
+   "tris": 53649,
+   "lens": [
+    31,
+    0.8234770298082467,
+    -3.469446951953614e-18,
+    -0.567349611243533,
+    0,
+    -0.04757514597059538,
+    0.996477960556056,
+    -0.0690527306622989,
+    0,
+    0.565351383534227,
+    0.08385507811721037,
+    0.8205767112280802,
+    0,
+    -16.32259235073555,
+    1.7350520439435826,
+    -6.9935934460900455,
+    1
+   ],
+   "kind": "sortie",
+   "actorDraws": [
+    [
+     215994,
+     7424997
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/eleanor/models/high/eleanor.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb",
+    "assets/packages/base/fighters/eleanor/models/high/eleanor.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  },
+  "battle": {
+   "actorViewport": [
+    0,
+    0,
+    2098,
+    1119
+   ],
+   "crop": "inset(23.3562% 23.3747% 0% 0%)",
+   "battleTarget": null,
+   "width": 2738,
+   "height": 1460,
+   "plateDraws": 0,
+   "calls": 9,
+   "tris": 143882,
+   "lens": [
+    46,
+    -0.42579703632987953,
+    -1.3877787807814457e-17,
+    0.9048187022009941,
+    0,
+    0.2278833677968644,
+    0.9677649083440213,
+    0.10723923190440676,
+    0,
+    -0.8756517884035013,
+    0.25185528022633974,
+    -0.41207142983694167,
+    0,
+    -21.980264179623216,
+    3.501809510994959,
+    -10.343653731587395,
+    1
+   ],
+   "kind": "battle",
+   "actorDraws": [
+    [
+     360000,
+     6900000
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/eleanor/models/high/eleanor.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb",
+    "assets/packages/base/fighters/eleanor/models/high/eleanor.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  },
+  "ex": {
+   "actorViewport": [
+    0,
+    0,
+    2327,
+    1241
+   ],
+   "crop": "inset(15% 15.011% 0% 0%)",
+   "battleTarget": null,
+   "width": 2738,
+   "height": 1460,
+   "plateDraws": 3,
+   "calls": 9,
+   "tris": 53649,
+   "lens": [
+    31,
+    0.6586721684642365,
+    -6.938893903907228e-18,
+    -0.7524300462439153,
+    0,
+    -0.03997987075014987,
+    0.9985873734221267,
+    -0.034998108187434804,
+    0,
+    0.7513671435626008,
+    0.053134335809324654,
+    0.6577417106529584,
+    0,
+    -16.232595572292595,
+    1.7064637275761563,
+    -7.284312433982307,
+    1
+   ],
+   "kind": "burst",
+   "actorDraws": [
+    [
+     215994,
+     7424997
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/eleanor/models/high/eleanor.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb",
+    "assets/packages/base/fighters/eleanor/models/high/eleanor.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  }
+ },
+ "chloe / before": {
+  "sortie": {
+   "actorViewport": [
+    0,
+    0,
+    2098,
+    1119
+   ],
+   "battleTarget": null,
+   "width": 2098,
+   "height": 1119,
+   "plateDraws": 0,
+   "calls": 10,
+   "tris": 2289660,
+   "lens": [
+    31,
+    0.7108677925345388,
+    0,
+    -0.7033256582388218,
+    0,
+    -0.035121222290117125,
+    0.9987524231203125,
+    -0.035497845795941,
+    0,
+    0.7024482054087121,
+    0.04993593206604064,
+    0.7099809303120581,
+    0,
+    -16.093995319603813,
+    1.673414871335994,
+    -7.168085470545491,
+    1
+   ],
+   "kind": "sortie",
+   "actorDraws": [
+    [
+     6259914,
+     0
+    ],
+    [
+     227190,
+     0
+    ],
+    [
+     221274,
+     0
+    ],
+    [
+     66642,
+     0
+    ],
+    [
+     66858,
+     0
+    ],
+    [
+     13062,
+     0
+    ],
+    [
+     13332,
+     0
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/chloe/models/high/chloe.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb",
+    "assets/packages/base/fighters/chloe/models/high/chloe.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb"
+   ],
+   "gl": 0
+  },
+  "battle": {
+   "actorViewport": [
+    0,
+    0,
+    2098,
+    1119
+   ],
+   "battleTarget": null,
+   "width": 2098,
+   "height": 1119,
+   "plateDraws": 0,
+   "calls": 17,
+   "tris": 147308,
+   "lens": [
+    46,
+    -0.42579703632987953,
+    -1.3877787807814457e-17,
+    0.9048187022009941,
+    0,
+    0.2278833677968644,
+    0.9677649083440213,
+    0.10723923190440676,
+    0,
+    -0.8756517884035013,
+    0.25185528022633974,
+    -0.41207142983694167,
+    0,
+    -21.980264179623216,
+    3.501809510994959,
+    -10.343653731587395,
+    1
+   ],
+   "kind": "battle",
+   "actorDraws": [
+    [
+     326748,
+     6259914
+    ],
+    [
+     11886,
+     227190
+    ],
+    [
+     11580,
+     221274
+    ],
+    [
+     3492,
+     66642
+    ],
+    [
+     3504,
+     66858
+    ],
+    [
+     684,
+     13062
+    ],
+    [
+     696,
+     13332
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/chloe/models/high/chloe.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb",
+    "assets/packages/base/fighters/chloe/models/high/chloe.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb"
+   ],
+   "gl": 0
+  },
+  "ex": {
+   "actorViewport": [
+    0,
+    0,
+    2098,
+    1119
+   ],
+   "battleTarget": null,
+   "width": 2098,
+   "height": 1119,
+   "plateDraws": 0,
+   "calls": 24,
+   "tris": 119097,
+   "lens": [
+    31,
+    0.57416337229656,
+    0,
+    -0.8187407537878163,
+    0,
+    -0.04622819591213632,
+    0.998404717404321,
+    -0.03241873173810151,
+    0,
+    0.8174346309129256,
+    0.05646255630767922,
+    0.573247419461659,
+    0,
+    -16.0379214143718,
+    1.6785853136232516,
+    -7.350446267554164,
+    1
+   ],
+   "kind": "burst",
+   "actorDraws": [
+    [
+     326748,
+     6259914
+    ],
+    [
+     11886,
+     227190
+    ],
+    [
+     11580,
+     221274
+    ],
+    [
+     3492,
+     66642
+    ],
+    [
+     3504,
+     66858
+    ],
+    [
+     684,
+     13062
+    ],
+    [
+     696,
+     13332
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/chloe/models/high/chloe.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb",
+    "assets/packages/base/fighters/chloe/models/high/chloe.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb"
+   ],
+   "gl": 0
+  }
+ },
+ "chloe / after": {
+  "sortie": {
+   "actorViewport": [
+    0,
+    0,
+    2738,
+    1460
+   ],
+   "crop": "",
+   "battleTarget": null,
+   "width": 2738,
+   "height": 1460,
+   "plateDraws": 4,
+   "calls": 25,
+   "tris": 82347,
+   "lens": [
+    31,
+    0.7108677925345388,
+    0,
+    -0.7033256582388218,
+    0,
+    -0.035121222290117125,
+    0.9987524231203125,
+    -0.035497845795941,
+    0,
+    0.7024482054087121,
+    0.04993593206604064,
+    0.7099809303120581,
+    0,
+    -16.093995319603813,
+    1.673414871335994,
+    -7.168085470545491,
+    1
+   ],
+   "kind": "sortie",
+   "actorDraws": [
+    [
+     215916,
+     6736467
+    ],
+    [
+     11886,
+     227190
+    ],
+    [
+     11580,
+     221274
+    ],
+    [
+     3492,
+     66642
+    ],
+    [
+     3504,
+     66858
+    ],
+    [
+     684,
+     13062
+    ],
+    [
+     696,
+     13332
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/chloe/models/high/chloe.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb",
+    "assets/packages/base/fighters/chloe/models/high/chloe.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  },
+  "battle": {
+   "actorViewport": [
+    0,
+    0,
+    2098,
+    1119
+   ],
+   "crop": "inset(23.3562% 23.3747% 0% 0%)",
+   "battleTarget": null,
+   "width": 2738,
+   "height": 1460,
+   "plateDraws": 0,
+   "calls": 17,
+   "tris": 147308,
+   "lens": [
+    46,
+    -0.42579703632987953,
+    -1.3877787807814457e-17,
+    0.9048187022009941,
+    0,
+    0.2278833677968644,
+    0.9677649083440213,
+    0.10723923190440676,
+    0,
+    -0.8756517884035013,
+    0.25185528022633974,
+    -0.41207142983694167,
+    0,
+    -21.980264179623216,
+    3.501809510994959,
+    -10.343653731587395,
+    1
+   ],
+   "kind": "battle",
+   "actorDraws": [
+    [
+     326748,
+     6259914
+    ],
+    [
+     11886,
+     227190
+    ],
+    [
+     11580,
+     221274
+    ],
+    [
+     3492,
+     66642
+    ],
+    [
+     3504,
+     66858
+    ],
+    [
+     684,
+     13062
+    ],
+    [
+     696,
+     13332
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/chloe/models/high/chloe.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb",
+    "assets/packages/base/fighters/chloe/models/high/chloe.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  },
+  "ex": {
+   "actorViewport": [
+    0,
+    0,
+    2532,
+    1350
+   ],
+   "crop": "inset(7.53425% 7.52374% 0% 0%)",
+   "battleTarget": null,
+   "width": 2738,
+   "height": 1460,
+   "plateDraws": 4,
+   "calls": 25,
+   "tris": 82347,
+   "lens": [
+    31,
+    0.57416337229656,
+    0,
+    -0.8187407537878163,
+    0,
+    -0.04622819591213632,
+    0.998404717404321,
+    -0.03241873173810151,
+    0,
+    0.8174346309129256,
+    0.05646255630767922,
+    0.573247419461659,
+    0,
+    -16.0379214143718,
+    1.6785853136232516,
+    -7.350446267554164,
+    1
+   ],
+   "kind": "burst",
+   "actorDraws": [
+    [
+     215916,
+     6736467
+    ],
+    [
+     11886,
+     227190
+    ],
+    [
+     11580,
+     221274
+    ],
+    [
+     3492,
+     66642
+    ],
+    [
+     3504,
+     66858
+    ],
+    [
+     684,
+     13062
+    ],
+    [
+     696,
+     13332
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/chloe/models/high/chloe.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb",
+    "assets/packages/base/fighters/chloe/models/high/chloe.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  }
+ },
+ "melody / before": {
+  "sortie": {
+   "actorViewport": [
+    0,
+    0,
+    2098,
+    1119
+   ],
+   "battleTarget": null,
+   "width": 2098,
+   "height": 1119,
+   "plateDraws": 0,
+   "calls": 3,
+   "tris": 2300136,
+   "lens": [
+    31,
+    0.40174777448589327,
+    0,
+    -0.9157503621051055,
+    0,
+    -0.057442010126578236,
+    0.9980307407482607,
+    -0.025200317341179782,
+    0,
+    0.9139470122322464,
+    0.0627267129816164,
+    0.4009566289641213,
+    0,
+    -16.025437080088263,
+    1.727608616013821,
+    -7.561638326760479,
+    1
+   ],
+   "kind": "sortie",
+   "actorDraws": [
+    [
+     6899988,
+     0
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/melody/models/high/melody.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb",
+    "assets/packages/base/fighters/melody/models/high/melody.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb"
+   ],
+   "gl": 0
+  },
+  "battle": {
+   "actorViewport": [
+    0,
+    0,
+    2098,
+    1119
+   ],
+   "battleTarget": null,
+   "width": 2098,
+   "height": 1119,
+   "plateDraws": 0,
+   "calls": 33,
+   "tris": 147776,
+   "lens": [
+    46,
+    -0.42579703632987953,
+    -1.3877787807814457e-17,
+    0.9048187022009941,
+    0,
+    0.2278833677968644,
+    0.9677649083440213,
+    0.10723923190440676,
+    0,
+    -0.8756517884035013,
+    0.25185528022633974,
+    -0.41207142983694167,
+    0,
+    -21.980264179623216,
+    3.501809510994959,
+    -10.343653731587395,
+    1
+   ],
+   "kind": "battle",
+   "actorDraws": [
+    [
+     359922,
+     6899988
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/melody/models/high/melody.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb",
+    "assets/packages/base/fighters/melody/models/high/melody.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb"
+   ],
+   "gl": 0
+  },
+  "ex": {
+   "actorViewport": [
+    0,
+    0,
+    2098,
+    1119
+   ],
+   "battleTarget": null,
+   "width": 2098,
+   "height": 1119,
+   "plateDraws": 0,
+   "calls": 8,
+   "tris": 116363,
+   "lens": [
+    31,
+    0.10980798494814348,
+    6.938893903907228e-18,
+    -0.9939528190219235,
+    0,
+    -0.07815797035075545,
+    0.9969035939486042,
+    -0.008634584124725828,
+    0,
+    0.9908751374983019,
+    0.07863348124276665,
+    0.10946797483905857,
+    0,
+    -16.034929638362932,
+    1.74795473271388,
+    -7.875099429342079,
+    1
+   ],
+   "kind": "burst",
+   "actorDraws": [
+    [
+     359922,
+     6899988
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/melody/models/high/melody.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb",
+    "assets/packages/base/fighters/melody/models/high/melody.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb"
+   ],
+   "gl": 0
+  }
+ },
+ "melody / after": {
+  "sortie": {
+   "actorViewport": [
+    0,
+    0,
+    2738,
+    1460
+   ],
+   "crop": "",
+   "battleTarget": null,
+   "width": 2738,
+   "height": 1460,
+   "plateDraws": 3,
+   "calls": 9,
+   "tris": 70715,
+   "lens": [
+    31,
+    0.40174777448589327,
+    0,
+    -0.9157503621051055,
+    0,
+    -0.057442010126578236,
+    0.9980307407482607,
+    -0.025200317341179782,
+    0,
+    0.9139470122322464,
+    0.0627267129816164,
+    0.4009566289641213,
+    0,
+    -16.025437080088263,
+    1.727608616013821,
+    -7.561638326760479,
+    1
+   ],
+   "kind": "sortie",
+   "actorDraws": [
+    [
+     215988,
+     7423683
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/melody/models/high/melody.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb",
+    "assets/packages/base/fighters/melody/models/high/melody.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  },
+  "battle": {
+   "actorViewport": [
+    0,
+    0,
+    2098,
+    1119
+   ],
+   "crop": "inset(23.3562% 23.3747% 0% 0%)",
+   "battleTarget": null,
+   "width": 2738,
+   "height": 1460,
+   "plateDraws": 0,
+   "calls": 33,
+   "tris": 147776,
+   "lens": [
+    46,
+    -0.42579703632987953,
+    -1.3877787807814457e-17,
+    0.9048187022009941,
+    0,
+    0.2278833677968644,
+    0.9677649083440213,
+    0.10723923190440676,
+    0,
+    -0.8756517884035013,
+    0.25185528022633974,
+    -0.41207142983694167,
+    0,
+    -21.980264179623216,
+    3.501809510994959,
+    -10.343653731587395,
+    1
+   ],
+   "kind": "battle",
+   "actorDraws": [
+    [
+     359922,
+     6899988
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/melody/models/high/melody.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb",
+    "assets/packages/base/fighters/melody/models/high/melody.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  },
+  "ex": {
+   "actorViewport": [
+    0,
+    0,
+    2327,
+    1241
+   ],
+   "crop": "inset(15% 15.011% 0% 0%)",
+   "battleTarget": null,
+   "width": 2738,
+   "height": 1460,
+   "plateDraws": 3,
+   "calls": 9,
+   "tris": 70287,
+   "lens": [
+    31,
+    0.10980798494814348,
+    6.938893903907228e-18,
+    -0.9939528190219235,
+    0,
+    -0.07815797035075545,
+    0.9969035939486042,
+    -0.008634584124725828,
+    0,
+    0.9908751374983019,
+    0.07863348124276665,
+    0.10946797483905857,
+    0,
+    -16.034929638362932,
+    1.74795473271388,
+    -7.875099429342079,
+    1
+   ],
+   "kind": "burst",
+   "actorDraws": [
+    [
+     215988,
+     7423683
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/melody/models/high/melody.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb",
+    "assets/packages/base/fighters/melody/models/high/melody.glb",
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  }
+ }
+}

@@ -1,0 +1,100 @@
+{
+  "tests": 1115,
+  "passed": 1115,
+  "failed": 0,
+  "failingCases": [],
+  "targeted": {
+    "tests": 86,
+    "passed": 86,
+    "failingCases": []
+  },
+  "rinTransientMaterial": "ok 958 - the saya crest and blade envelopes own independent shader clocks and release their transient materials",
+  "actionCameraGroupEarlierPass": 47,
+  "embeddedModelCount": 33,
+  "singleFileBytes": 847267850,
+  "singleFileSha256": "0064fc87bd7f765bf4d3fea6337bebb56d93f928352dd07ed463eb225ce7a0aa",
+  "embeddedRenderer": {
+    "sha256": "91b67a90b48e6cad30ca3c0a9d7ac0e2eb3600c23f6b44cdbefa3b3212ff41ac",
+    "bytes": 2405810,
+    "matchesFrozenSourceBuild": true
+  },
+  "offlineRoutes": [
+    {
+      "subject": "suzune",
+      "tier": "standard",
+      "exposureTick": 7.073999982834449,
+      "portraitDraws": {
+        "sortie": 9,
+        "awakening": 13
+      },
+      "programs": 71,
+      "evidence": "offline/offline.json"
+    },
+    {
+      "subject": "suzune",
+      "tier": "high",
+      "exposureTick": 7.835999994278444,
+      "portraitDraws": {
+        "sortie": 9,
+        "awakening": 20
+      },
+      "programs": 71,
+      "evidence": "offline/offline.json"
+    },
+    {
+      "subject": "mecha_s:mecha",
+      "tier": "standard",
+      "exposureTick": 7.160000005722982,
+      "portraitDraws": {
+        "sortie": 5,
+        "awakening": 7
+      },
+      "programs": 83,
+      "evidence": "offline-iron/offline.json"
+    },
+    {
+      "subject": "mecha_s:mecha",
+      "tier": "high",
+      "exposureTick": 7.533999994278961,
+      "portraitDraws": {
+        "sortie": 5,
+        "awakening": 6
+      },
+      "programs": 82,
+      "evidence": "offline-iron/offline.json"
+    },
+    {
+      "subject": "yura",
+      "tier": "standard",
+      "exposureTick": 7.255999994278946,
+      "portraitDraws": {
+        "sortie": 4,
+        "awakening": 7
+      },
+      "programs": 68,
+      "evidence": "offline-yura/offline.json"
+    },
+    {
+      "subject": "ak_amiya",
+      "tier": "high",
+      "exposureTick": 7.193999994278537,
+      "portraitDraws": {
+        "sortie": 4,
+        "awakening": 11
+      },
+      "programs": 71,
+      "evidence": "offline-amiya/offline.json"
+    },
+    {
+      "subject": "chloe",
+      "tier": "standard",
+      "exposureTick": 7.230000000000807,
+      "portraitDraws": {
+        "sortie": 10,
+        "awakening": 24
+      },
+      "programs": 76,
+      "evidence": "offline-chloe/offline.json"
+    }
+  ]
+}

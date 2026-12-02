@@ -115,7 +115,7 @@
     "special_shot": {
       "move_id": "special_shot",
       "animation_name": "special_shot",
-      "startup_ticks": 5,
+      "startup_ticks": 3,
       "active_ticks": 23,
       "recovery_ticks": 17,
       "damage": 0,
@@ -129,11 +129,11 @@
       "variant": "moonVault",
       "directional_dash": true,
       "dash_direction_mode": "input",
-      "dash_distance_m": 7,
+      "dash_distance_m": 14,
       "travel": {
-        "start": 0.85,
+        "start": 1.3,
         "end": 0.18,
-        "height": 3.4,
+        "height": 5.4,
         "roll": true
       },
       "applies_lock_break": true,
@@ -147,7 +147,13 @@
         "special_melee",
         "main_shot"
       ],
-      "note": "朝输入方向腾空画弧，高点可取消接特殊格斗，从上方掠过目标。"
+      "note": "起手切诱导，起跳处的小爆风可打断近敌。单按向前空翻，上输入垂直跃升，下输入后撤急降，左右输入向对应侧远跳。空中可接特格。",
+      "startupLockBreak": true,
+      "shockwave_at": "active_start",
+      "shockwave_radius_m": 3,
+      "shockwave_damage": 45,
+      "shockwave_down_value": 16,
+      "hitstun_ticks_override": 22
     },
     "melee": {
       "move_id": "melee",

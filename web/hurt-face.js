@@ -1,3 +1,4 @@
+import {portraitAct} from "./portrait-cast.js";
 import { BufferGeometry, DynamicDrawUsage, Float32BufferAttribute, MathUtils } from "three";
 
 import {headFrame} from "./head-region.js";
@@ -223,7 +224,18 @@ export function expressionPose(actor, portrait=false) {
   // it readable throughout short editorial cuts, even on the blink tick.
   const phase=(actor.time+63*actor.slot)%211;
   const blink=portrait ? 0 : phase<4 ? MathUtils.smoothstep(phase,0,4) : 1-MathUtils.smoothstep(phase,4,10);
-  return {blink,fierce:0,smile:0};
+  const t=portrait?.age ?? 0;
+  if(portrait?.kind!=="burst")return {blink,fierce:0,smile:0};
+  const press=MathUtils.smoothstep(t,1,7),release=MathUtils.smoothstep(t,9,14);
+  switch(actor.def?.character_id){
+    case "rin": return {blink,fierce:press*(.74-.25*release),smile:0};
+    case "yura": return {blink,fierce:.36*press*(1-release),smile:.65*MathUtils.smoothstep(t,5,13)};
+    case "ak_amiya": return {blink,fierce:.67*press*(1-.42*release),smile:.20*release};
+    default: {
+      const act=portraitAct[actor.def?.character_id==="mecha_s" && !actor.form ? "mecha_s_human" : actor.def?.character_id];
+      return act ? {blink,fierce:press*(act[0]+(act[1]-act[0])*release),smile:act[2]*release} : {blink,fierce:0,smile:0};
+    }
+  }
 }
 
 export function poseHurtFace(meshes, weight, expression={}) {

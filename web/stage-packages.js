@@ -13,9 +13,9 @@ export function checkStage(stage,id) {
   if (stage.musicTitle!==undefined) checkLabel(stage.musicTitle);
   const {radius,palette,cover,crossings,P1Spawn:a,EnemySpawn:b} = stage;
   if (!bounded(radius,24,128) || !Array.isArray(palette) || palette.length!==6 ||
-      !palette.every(c=>typeof c==="string" && /^#[a-f0-9]{6}$/i.test(c))) fail("半径或配色无效");
+      !palette.every(c=>typeof c==="string" && /^#[a-f0-9]{6}$/i.test(c))) fail("半边长或配色无效");
   for (const p of [a,b]) if (!Array.isArray(p) || p.length!==3 || !p.every(Number.isFinite) ||
-      p[1]!==0 || Math.hypot(p[0],p[2])>radius-3.5) fail("出生点必须在场内地面");
+      p[1]!==0 || Math.max(Math.abs(p[0]),Math.abs(p[2]))>radius-3.5) fail("出生点必须在场内地面");
   const dx=b[0]-a[0], dz=b[2]-a[2], distance=Math.hypot(dx,dz);
   if (distance<6) fail("出生点过近");
   if (!Array.isArray(cover) || cover.length>96 || !Array.isArray(crossings) || crossings.length>16) fail("地形数量无效");
@@ -23,7 +23,7 @@ export function checkStage(stage,id) {
     if (!Array.isArray(row) || row.length<5 || row.length>6) fail("地形格式无效");
     const [x,z,w,d,h,extra] = row;
     if (!Number.isFinite(x) || !Number.isFinite(z) || !bounded(w,bridge?2:.5,64) || !bounded(d,bridge?2:.5,64) ||
-        !bounded(h,bridge?2:.25,20) || Math.hypot(Math.abs(x)+w/2,Math.abs(z)+d/2)>radius ||
+        !bounded(h,bridge?2:.25,20) || Math.max(Math.abs(x)+w/2,Math.abs(z)+d/2)>radius ||
         (bridge ? !bounded(extra,.1,4) : extra!==undefined && !fittings.has(extra))) fail("地形尺寸、位置或类型无效");
     // Allow room for the two flanking starts used by the four-seat match.
     for (const p of [a,b]) for (const offset of [-2.4,0,2.4]) {

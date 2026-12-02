@@ -11,6 +11,7 @@ import {projectileCasts,projectileDuel} from "../scripts/measure-projectiles.mjs
 import {solidVertices,measureProfiles} from "../scripts/measure-projectile-shapes.mjs";
 import {profiles} from "../web/projectile-profiles.js";
 import {projectileShape} from "../web/bolt-shape.js";
+import {BIND_RADIUS,beamTouchesBody} from "../web/beam-flight.js";
 import {loadRig} from "../scripts/character-rsi-rig.mjs";
 import {chloeArmament,chloeParts} from "../web/chloe-art.js";
 const EPS=1e-5, forward=new Vector3(0,0,1);
@@ -36,6 +37,43 @@ function draw({s,obj}){
 }
 test("every baked collision profile matches the authored solid mesh at native scale",()=>{
   assert.deepEqual(measureProfiles(),profiles);
+});
+test("Sylvie's normal Buster draws its 24 cm capsule up to the true grazing boundary",()=>{
+  const w=projectileDuel("sylvie",25),[a,b]=w.f;
+  a.lock=false;a.face.copy(forward);
+  dispatch(w,a,b,a.kit.main_shot);
+  const s=w.weapons[0],obj=weaponArt(s);
+  placeWeapon(obj,s);
+  assert.ok(Math.abs(2*s.radius-.24)<EPS);
+  for(const vertex of solidVertices(obj)){
+    const relative=vertex.sub(s.pos),along=relative.dot(s.dir);
+    const cap=Math.max(-s.back,Math.min(s.front,along));
+    assert.ok(Math.abs(relative.addScaledVector(s.dir,-cap).length()-s.radius)<EPS);
+  }
+  for(const [offset,hit] of [[.439,true],[.441,false],[-.439,true],[-.441,false]]){
+    const origin=new Vector3(offset,1,0);
+    b.pos.set(0,0,25);
+    assert.equal(bodyEntry(origin,forward,b,s)<=25,hit);
+  }
+  const paired=projectileShape({...a.kit.main_shot,pairedBuster:true},s.modelScale);
+  assert.ok(Math.abs(2*paired.radius-.1102)<EPS);
+});
+test("thin channels, flat caps and tapered shafts meet the fighter capsule at their drawn width",()=>{
+  const actor={pos:new Vector3()}, s={pos:new Vector3(0,1,0),radius:.6,a:{def:{}}};
+  for(const [character,radius,side] of [["melody",.6,.6],["chloe",BIND_RADIUS,BIND_RADIUS],
+    ["mecha_s",.6,.6*.66],["meridian",.6,.6]]){
+    s.a.def.character_id=character;s.radius=radius;
+    for(const sign of [-1,1])for(const gap of [-.002,.002]){
+      actor.pos.set(sign*(side+.32+gap),0,12);
+      assert.equal(beamTouchesBody(s,forward,25,actor),gap<0);
+    }
+    actor.pos.set(0,0,25.319);assert.ok(beamTouchesBody(s,forward,25,actor));
+    actor.pos.z=25.321;assert.equal(beamTouchesBody(s,forward,25,actor),false);
+  }
+  s.a.def.character_id="mecha_s";actor.pos.set(.65,0,.1);
+  assert.equal(beamTouchesBody(s,forward,25,actor),false);
+  actor.pos.z=8;assert.equal(beamTouchesBody(s,forward,25,actor),true);
+  assert.equal(beamTouchesBody(s,forward,0,actor),false);
 });
 test("both detached arms and joined legs use the native rigid GLB extents in flight",async()=>{
   const cur=await loadRig("chloe");cur.parts=chloeParts(cur.model);

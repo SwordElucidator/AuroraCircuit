@@ -1,0 +1,38 @@
+{
+  "c": {
+    "id": "sylvie",
+    "form": "sail",
+    "path": "sub_shot.branch",
+    "slot": "sub_shot",
+    "input": "side",
+    "follow": false,
+    "expected": "sailWhip",
+    "utility": true,
+    "range": 25,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 8,
+      "moves": [
+        "sailWhip"
+      ],
+      "types": {},
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 8,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "sailWhip"
+        }
+      ],
+      "flight": 11,
+      "verdict": 11
+    }
+  }
+}

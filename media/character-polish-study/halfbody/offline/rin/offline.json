@@ -1,0 +1,56 @@
+{
+  "sha256": "17e49a6f20e333f4f72f6d155b09465657a87c12decbb2275f5d5a6463bd3a31",
+  "bytes": 849660090,
+  "fileIdentity": {
+    "inode": 152331926,
+    "mtimeMs": 1796158229610.6257
+  },
+  "runs": [
+    {
+      "subject": "rin",
+      "tier": "standard",
+      "assets": [
+        "assets/packages/base/fighters/rin/models/standard/rin.glb",
+        "assets/packages/base/fighters/suzune/models/standard/suzune.glb"
+      ],
+      "lost": 0,
+      "sortieLensDraws": 4,
+      "exposureTick": 6.880000017166813,
+      "awakeningLensDraws": 7,
+      "size": [
+        1180,
+        664
+      ],
+      "packed": 249,
+      "glError": 0,
+      "links": 91,
+      "failedUses": [],
+      "shaderErrors": [],
+      "errors": [],
+      "external": []
+    },
+    {
+      "subject": "rin",
+      "tier": "high",
+      "assets": [
+        "assets/packages/base/fighters/rin/models/high/rin.glb",
+        "assets/packages/base/fighters/suzune/models/high/suzune.glb"
+      ],
+      "lost": 0,
+      "sortieLensDraws": 4,
+      "exposureTick": 6.857999982834688,
+      "awakeningLensDraws": 7,
+      "size": [
+        1180,
+        664
+      ],
+      "packed": 249,
+      "glError": 0,
+      "links": 91,
+      "failedUses": [],
+      "shaderErrors": [],
+      "errors": [],
+      "external": []
+    }
+  ]
+}

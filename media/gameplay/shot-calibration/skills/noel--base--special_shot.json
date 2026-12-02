@@ -1,0 +1,37 @@
+{
+  "c": {
+    "id": "noel",
+    "form": "base",
+    "path": "special_shot",
+    "slot": "special_shot",
+    "follow": false,
+    "expected": "saberSpin",
+    "utility": true,
+    "range": 25,
+    "end": 190
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 190,
+      "release": 11,
+      "moves": [
+        "saberSpin"
+      ],
+      "types": {},
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 11,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "saberSpin"
+        }
+      ],
+      "flight": 14,
+      "verdict": 14
+    }
+  }
+}

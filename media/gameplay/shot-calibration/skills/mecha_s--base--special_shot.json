@@ -1,0 +1,146 @@
+{
+  "c": {
+    "id": "mecha_s",
+    "form": "base",
+    "path": "special_shot",
+    "slot": "special_shot",
+    "follow": false,
+    "expected": "rose_rocket",
+    "utility": false,
+    "range": 25,
+    "end": 192
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 192,
+      "release": 30,
+      "moves": [
+        "rose_rocket"
+      ],
+      "types": {
+        "bolt/rose_rocket": {
+          "first": 30,
+          "radius": 0.29900000000000004
+        },
+        "blast/rose_rocket": {
+          "first": 70,
+          "radius": 0.25
+        }
+      },
+      "damage": 250,
+      "stepped": false,
+      "events": [
+        {
+          "t": 30,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "special_shot"
+        },
+        {
+          "t": 30,
+          "type": "fire",
+          "slot": 0,
+          "move": "special_shot"
+        },
+        {
+          "t": 70,
+          "type": "hit",
+          "slot": 1,
+          "move": "special_shot",
+          "damage": 250
+        }
+      ],
+      "flight": 46,
+      "verdict": 70
+    },
+    "shield": {
+      "labels": [],
+      "done": true,
+      "t": 192,
+      "release": 30,
+      "moves": [
+        "rose_rocket"
+      ],
+      "types": {
+        "bolt/rose_rocket": {
+          "first": 30,
+          "radius": 0.29900000000000004
+        }
+      },
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 30,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "special_shot"
+        },
+        {
+          "t": 30,
+          "type": "fire",
+          "slot": 0,
+          "move": "special_shot"
+        },
+        {
+          "t": 69,
+          "type": "shieldBlock",
+          "slot": 1
+        }
+      ],
+      "flight": 46,
+      "verdict": 69
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 192,
+      "release": 30,
+      "moves": [
+        "rose_rocket"
+      ],
+      "types": {
+        "bolt/rose_rocket": {
+          "first": 30,
+          "radius": 0.29900000000000004
+        },
+        "blast/rose_rocket": {
+          "first": 71,
+          "radius": 0.25
+        }
+      },
+      "damage": 150,
+      "stepped": true,
+      "events": [
+        {
+          "t": 30,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "special_shot"
+        },
+        {
+          "t": 30,
+          "type": "fire",
+          "slot": 0,
+          "move": "special_shot"
+        },
+        {
+          "t": 31,
+          "type": "step",
+          "slot": 1
+        },
+        {
+          "t": 74,
+          "type": "hit",
+          "slot": 1,
+          "move": "special_shot",
+          "damage": 150
+        }
+      ],
+      "flight": 46,
+      "verdict": 67
+    }
+  }
+}

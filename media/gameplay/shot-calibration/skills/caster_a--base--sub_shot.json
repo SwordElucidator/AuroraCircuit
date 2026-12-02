@@ -1,0 +1,525 @@
+{
+  "c": {
+    "id": "caster_a",
+    "form": "base",
+    "path": "sub_shot",
+    "slot": "sub_shot",
+    "follow": false,
+    "expected": "ice_orb_glow",
+    "utility": false,
+    "range": 25,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 9,
+      "moves": [
+        "ice_orb_glow"
+      ],
+      "types": {
+        "funnel/ice_orb_glow": {
+          "first": 9,
+          "radius": null
+        },
+        "bolt/crystal_lance": {
+          "first": 17,
+          "radius": 0.306774076
+        }
+      },
+      "damage": 194,
+      "stepped": false,
+      "events": [
+        {
+          "t": 9,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 17,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 17,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 21,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 21,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 25,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 25,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 29,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 29,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 41,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 41,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 45,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 45,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 49,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 49,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 50,
+          "type": "hit",
+          "slot": 1,
+          "move": "sub_shot",
+          "damage": 28
+        },
+        {
+          "t": 50,
+          "type": "hit",
+          "slot": 1,
+          "move": "sub_shot",
+          "damage": 26
+        },
+        {
+          "t": 53,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 53,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 54,
+          "type": "hit",
+          "slot": 1,
+          "move": "sub_shot",
+          "damage": 24
+        },
+        {
+          "t": 54,
+          "type": "hit",
+          "slot": 1,
+          "move": "sub_shot",
+          "damage": 22
+        },
+        {
+          "t": 59,
+          "type": "hit",
+          "slot": 1,
+          "move": "sub_shot",
+          "damage": 20
+        },
+        {
+          "t": 59,
+          "type": "hit",
+          "slot": 1,
+          "move": "sub_shot",
+          "damage": 17
+        },
+        {
+          "t": 63,
+          "type": "hit",
+          "slot": 1,
+          "move": "sub_shot",
+          "damage": 15
+        },
+        {
+          "t": 63,
+          "type": "hit",
+          "slot": 1,
+          "move": "sub_shot",
+          "damage": 13
+        },
+        {
+          "t": 74,
+          "type": "hit",
+          "slot": 1,
+          "move": "sub_shot",
+          "damage": 11
+        },
+        {
+          "t": 74,
+          "type": "hit",
+          "slot": 1,
+          "move": "sub_shot",
+          "damage": 8
+        },
+        {
+          "t": 79,
+          "type": "hit",
+          "slot": 1,
+          "move": "sub_shot",
+          "damage": 6
+        },
+        {
+          "t": 79,
+          "type": "hit",
+          "slot": 1,
+          "move": "sub_shot",
+          "damage": 4
+        }
+      ],
+      "flight": 30,
+      "verdict": 50
+    },
+    "shield": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 9,
+      "moves": [
+        "ice_orb_glow"
+      ],
+      "types": {
+        "funnel/ice_orb_glow": {
+          "first": 9,
+          "radius": null
+        },
+        "bolt/crystal_lance": {
+          "first": 17,
+          "radius": 0.306774076
+        }
+      },
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 9,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 17,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 17,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 21,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 21,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 25,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 25,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 29,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 29,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 41,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 41,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 45,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 45,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 49,
+          "type": "shieldBlock",
+          "slot": 1
+        },
+        {
+          "t": 49,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 49,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 53,
+          "type": "shieldBlock",
+          "slot": 1
+        },
+        {
+          "t": 53,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 53,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 58,
+          "type": "shieldBlock",
+          "slot": 1
+        },
+        {
+          "t": 62,
+          "type": "shieldBlock",
+          "slot": 1
+        },
+        {
+          "t": 73,
+          "type": "shieldBlock",
+          "slot": 1
+        },
+        {
+          "t": 77,
+          "type": "shieldBlock",
+          "slot": 1
+        },
+        {
+          "t": 82,
+          "type": "shieldBlock",
+          "slot": 1
+        },
+        {
+          "t": 86,
+          "type": "shieldBlock",
+          "slot": 1
+        }
+      ],
+      "flight": 30,
+      "verdict": 49
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 9,
+      "moves": [
+        "ice_orb_glow"
+      ],
+      "types": {
+        "funnel/ice_orb_glow": {
+          "first": 9,
+          "radius": null
+        },
+        "bolt/crystal_lance": {
+          "first": 17,
+          "radius": 0.306774076
+        }
+      },
+      "damage": 0,
+      "stepped": true,
+      "events": [
+        {
+          "t": 9,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 10,
+          "type": "step",
+          "slot": 1
+        },
+        {
+          "t": 17,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 17,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 21,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 21,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 25,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 25,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 29,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 29,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 41,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 41,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 45,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 45,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 49,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 49,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 53,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 53,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        }
+      ],
+      "flight": 30,
+      "verdict": 47
+    }
+  }
+}

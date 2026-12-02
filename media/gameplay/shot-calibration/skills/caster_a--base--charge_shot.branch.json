@@ -1,0 +1,194 @@
+{
+  "c": {
+    "id": "caster_a",
+    "form": "base",
+    "path": "charge_shot.branch",
+    "slot": "charge_shot",
+    "input": "side",
+    "follow": false,
+    "expected": "crystalLances",
+    "utility": false,
+    "range": 25,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 16,
+      "moves": [
+        "crystalLances"
+      ],
+      "types": {
+        "bolt/crystalLances": {
+          "first": 16,
+          "radius": 0.387504096
+        }
+      },
+      "damage": 122,
+      "stepped": false,
+      "events": [
+        {
+          "t": 16,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "crystalLances"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "crystalLances"
+        },
+        {
+          "t": 19,
+          "type": "fire",
+          "slot": 0,
+          "move": "crystalLances"
+        },
+        {
+          "t": 22,
+          "type": "fire",
+          "slot": 0,
+          "move": "crystalLances"
+        },
+        {
+          "t": 44,
+          "type": "hit",
+          "slot": 1,
+          "move": "crystalLances",
+          "damage": 46
+        },
+        {
+          "t": 48,
+          "type": "hit",
+          "slot": 1,
+          "move": "crystalLances",
+          "damage": 41
+        },
+        {
+          "t": 51,
+          "type": "hit",
+          "slot": 1,
+          "move": "crystalLances",
+          "damage": 35
+        }
+      ],
+      "flight": 26,
+      "verdict": 44
+    },
+    "shield": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 16,
+      "moves": [
+        "crystalLances"
+      ],
+      "types": {
+        "bolt/crystalLances": {
+          "first": 16,
+          "radius": 0.387504096
+        }
+      },
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 16,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "crystalLances"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "crystalLances"
+        },
+        {
+          "t": 19,
+          "type": "fire",
+          "slot": 0,
+          "move": "crystalLances"
+        },
+        {
+          "t": 22,
+          "type": "fire",
+          "slot": 0,
+          "move": "crystalLances"
+        },
+        {
+          "t": 44,
+          "type": "shieldBlock",
+          "slot": 1
+        },
+        {
+          "t": 48,
+          "type": "shieldBlock",
+          "slot": 1
+        }
+      ],
+      "flight": 26,
+      "verdict": 44
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 16,
+      "moves": [
+        "crystalLances"
+      ],
+      "types": {
+        "bolt/crystalLances": {
+          "first": 16,
+          "radius": 0.387504096
+        }
+      },
+      "damage": 46,
+      "stepped": true,
+      "events": [
+        {
+          "t": 16,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "crystalLances"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "crystalLances"
+        },
+        {
+          "t": 17,
+          "type": "step",
+          "slot": 1
+        },
+        {
+          "t": 19,
+          "type": "fire",
+          "slot": 0,
+          "move": "crystalLances"
+        },
+        {
+          "t": 22,
+          "type": "fire",
+          "slot": 0,
+          "move": "crystalLances"
+        },
+        {
+          "t": 52,
+          "type": "hit",
+          "slot": 1,
+          "move": "crystalLances",
+          "damage": 46
+        }
+      ],
+      "flight": 26,
+      "verdict": 42
+    }
+  }
+}

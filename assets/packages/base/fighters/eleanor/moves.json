@@ -53,7 +53,7 @@
       "cooldown_ticks": 27,
       "cancel_window_start": 19,
       "cancel_window_end": 51,
-      "note": "掌前法阵在起手第 7 帧定下瞄点，第 21 帧出光。提前横移可避开射线。光束持续 0.4 秒，照射中可移动，命中即强制倒地。"
+      "note": "掌前法阵在起手第 7 帧定下瞄点，第 17 帧出光。提前横移可避开射线。光束持续 0.4 秒，照射中可移动，命中即强制倒地。"
     },
     "charge_shot": {
       "move_id": "charge_shot",

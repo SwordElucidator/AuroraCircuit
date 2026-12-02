@@ -64,12 +64,21 @@ test("first-party browser clock excludes background and pause and respects opt-o
 
 test("worker-backed intake accepts a same-origin event, rejects invalid data and ignores privacy signals",async t=>{
   const directory=await mkdtemp(join(tmpdir(),'acgame-analytics-test-')),path=join(directory,'stats.sqlite');
-  const writer=new AnalyticsWriter(path,catalog),server=createServer(analyticsEndpoint(writer));
+  const writer=new AnalyticsWriter(path,catalog), handle=analyticsEndpoint(writer);
+  const server=createServer((req,res)=>handle(req,res,{allowReceipt:req.url==='/api/analytics'}));
   await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
   t.after(async()=>{await new Promise(ok=>server.close(ok)); const done=once(writer.worker,'exit');writer.close();await done;await rm(directory,{recursive:true,force:true});});
   const origin='http://127.0.0.1:'+server.address().port, visitor=randomUUID();
   const send=(event,h={})=>fetch(origin,{method:'POST',headers:{origin,'content-type':'application/json',...h},body:JSON.stringify(event)});
-  assert.equal((await send({type:'visit',visitor,id:randomUUID()})).status,204);
+  const id=randomUUID();
+  assert.equal((await send({type:'visit',visitor,id})).status,204);
+  const receipt=headers=>fetch(origin+'/api/analytics',{headers});
+  const headers={'X-Visit-Id':id,'X-Visitor-Id':visitor};
+  assert.deepEqual(await (await receipt(headers)).json(),{received:true});
+  assert.equal((await receipt({...headers,'X-Visitor-Id':randomUUID()})).status,404);
+  assert.equal((await receipt({})).status,400);
+  assert.equal((await receipt({...headers,origin:'https://other.invalid'})).status,403);
+  assert.equal((await fetch(origin,{headers})).status,405);
   assert.equal((await send({type:'visit',visitor,id:randomUUID()},{dnt:'1'})).status,204);
   assert.equal((await send({type:'visit',visitor,id:randomUUID()},{origin:'https://other.invalid'})).status,403);
   assert.equal((await send({type:'visit',visitor,id:randomUUID(),data:'a'.repeat(2048)})).status,413);

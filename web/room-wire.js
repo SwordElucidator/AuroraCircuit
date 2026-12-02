@@ -14,7 +14,7 @@ export function packInput(input) {
   for (let i = 0; i < actions.length; i++) if (input.held?.[actions[i]]) held |= 1 << i;
   const x = (input.x || 0) * scale, z = (input.z || 0) * scale;
   if (!input.press?.length && !input.directionTaps?.length && !input.releaseShot &&
-      !input.subAxis && !input.specialMeleeAxis) return held || x || z ? [held, x, z] : 0;
+      !input.subAxis && !input.specialShotAxis && !input.specialMeleeAxis) return held || x || z ? [held, x, z] : 0;
   const edges = {};
   if (input.press?.length) edges.press = input.press;
   if(input.chord) {
@@ -24,7 +24,10 @@ export function packInput(input) {
   }
   if (input.directionTaps?.length) edges.directionTaps = input.directionTaps;
   if (input.releaseShot) edges.releaseShot = true;
+  if (input.releaseShot && input.primaryTaps) edges.primaryTaps=input.primaryTaps;
+  if (input.lockView) edges.lockView = input.lockView;
   if (input.subAxis) edges.subAxis = input.subAxis;
+  if (input.specialShotAxis) edges.specialShotAxis = input.specialShotAxis;
   if (input.specialMeleeAxis) edges.specialMeleeAxis = input.specialMeleeAxis;
   return [held, x, z, edges];
 }
@@ -38,8 +41,10 @@ export function unpackInput(packet) {
   for (let i = 0; i < actions.length; i++) if (bits & (1 << i)) held[actions[i]] = true;
   return {held, x:Number.isFinite(x) ? x / scale : 0, z:Number.isFinite(z) ? z / scale : 0,
     press:edges?.press, directionTaps:edges?.directionTaps, releaseShot:edges?.releaseShot,
+    ...(edges?.releaseShot && edges.primaryTaps && {primaryTaps:edges.primaryTaps}),
     ...(edges?.chord && {chord:edges.chord,chordFrom:edges.chordFrom,chordWait:edges.chordWait}),
-    subAxis:edges?.subAxis, specialMeleeAxis:edges?.specialMeleeAxis};
+    ...(edges?.lockView && {lockView:edges.lockView}),
+    subAxis:edges?.subAxis, ...(edges?.specialShotAxis && {specialShotAxis:edges.specialShotAxis}), specialMeleeAxis:edges?.specialMeleeAxis};
 }
 
 export const packFrames = (first, frames) => [first, ...frames.map(frame => frame.map(packInput))];

@@ -1,3 +1,4 @@
+import { squareRim } from "./arena-collision.js";
 import * as T from "three";
 const climates={
  verdant_vault:[0xffb4cb,80,.095,.092],polar_dock:[0xc8dcff,105,.036,.050],
@@ -11,7 +12,7 @@ export function addAtmosphere(view,id,radius){
  for(let i=0;i<count;i++){
    const a=i*2.39996,d=radius*(.59+.37*Math.sin(i*1.8));
    if(id==="solar_kiln" && i%3===0){
-     const tower=radius+14;
+     const tower=squareRim(radius+14,.18);
      positions.push(tower*Math.cos(.18)+1.35*Math.cos(a),26.+(i%5)*.32,tower*Math.sin(.18)+1.35*Math.sin(a));
    }else positions.push(d*Math.cos(a),0,d*Math.sin(a));
    phases.push(i*.617);

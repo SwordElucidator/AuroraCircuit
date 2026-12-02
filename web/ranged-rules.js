@@ -11,7 +11,7 @@ const rules = {
     moonVault: {cancel_routes:[art,main,sub]},
   },
   caster_a: {
-    [main]: {pacedStartup:13, down_value:14, cancel_routes:[sub,special]},
+    [main]: {pacedStartup:9, down_value:14, cancel_routes:[sub,special]},
     [cs]: {pacedStartup:16, down_value:52, damage:90, burst_spread_angle_deg:7.5, cancel_routes:[sub,special]},
     [sub]: {name:"冰晶浮游炮·八翼连射", pacedStartup:9, damage:28, down_value:9, cancel_routes:[special,art,cs],
       red_lock_range_m:46, funnel_count:8, funnel_shot_damage:28, funnel_volley_count:2, funnel_volley_interval_ticks:24,

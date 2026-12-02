@@ -1,0 +1,37 @@
+{
+  "c": {
+    "id": "sylvie",
+    "form": "base",
+    "path": "special_shot",
+    "slot": "special_shot",
+    "follow": false,
+    "expected": "mirageBird",
+    "utility": true,
+    "range": 25,
+    "end": 192
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 192,
+      "release": 8,
+      "moves": [
+        "mirageBird"
+      ],
+      "types": {},
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 8,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "mirageBird"
+        }
+      ],
+      "flight": 11,
+      "verdict": 11
+    }
+  }
+}

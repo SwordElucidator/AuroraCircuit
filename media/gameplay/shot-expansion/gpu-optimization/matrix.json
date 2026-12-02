@@ -1,0 +1,74 @@
+[
+  {
+    "load": "720-volley",
+    "mode": "gpu",
+    "framesPerVersion": 905,
+    "before": 6.131125,
+    "after": 4.799375,
+    "delta": -1.3317499999999995,
+    "pass": true
+  },
+  {
+    "load": "720-volley",
+    "mode": "gpu-paired",
+    "framesPerVersion": 543,
+    "before": 6.4555,
+    "after": 3.899916,
+    "delta": -2.5555839999999996,
+    "pass": true
+  },
+  {
+    "load": "720-mixed",
+    "mode": "gpu",
+    "framesPerVersion": 905,
+    "before": 6.173291,
+    "after": 5.565208,
+    "delta": -0.6080829999999997,
+    "pass": true
+  },
+  {
+    "load": "720-mixed",
+    "mode": "gpu-paired",
+    "framesPerVersion": 543,
+    "before": 9.004208,
+    "after": 5.304375,
+    "delta": -3.699833,
+    "pass": true
+  },
+  {
+    "load": "1080-volley",
+    "mode": "gpu",
+    "framesPerVersion": 905,
+    "before": 6.481457,
+    "after": 6.174291,
+    "delta": -0.3071659999999996,
+    "pass": true
+  },
+  {
+    "load": "1080-volley",
+    "mode": "gpu-paired",
+    "framesPerVersion": 543,
+    "before": 9.100541,
+    "after": 8.337458,
+    "delta": -0.763083,
+    "pass": true
+  },
+  {
+    "load": "1080-mixed",
+    "mode": "gpu",
+    "framesPerVersion": 905,
+    "before": 8.335374,
+    "after": 5.834875,
+    "delta": -2.5004989999999996,
+    "pass": true
+  },
+  {
+    "load": "1080-mixed",
+    "mode": "gpu-paired",
+    "framesPerVersion": 543,
+    "before": 9.323708,
+    "after": 7.192416,
+    "delta": -2.131292,
+    "pass": true
+  }
+]

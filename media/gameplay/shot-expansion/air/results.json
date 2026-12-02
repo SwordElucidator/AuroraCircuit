@@ -1,0 +1,332 @@
+{
+  "down-hit": {
+    "cfg": {
+      "mode": "down",
+      "range": 27,
+      "va": 7,
+      "vb": 7,
+      "on": 0
+    },
+    "release": 9,
+    "pitch": -46.143163320176455,
+    "hpLost": 72,
+    "min": 2.7755575615628914e-16,
+    "closest": 55,
+    "nearMotion": "free",
+    "nearPose": [
+      11.475882521724145,
+      0,
+      -39
+    ],
+    "contact": {
+      "tick": 55,
+      "damage": 72,
+      "point": [
+        11.175166356836222,
+        1.3893477577613547,
+        -38.996414466892666
+      ],
+      "surfaceError": 5.551115123125783e-16,
+      "mobility": "free"
+    },
+    "bdFrames": 0,
+    "minimumFlight": 2.7755575615628914e-16,
+    "feedback": {
+      "flash": true,
+      "pulse": 0.909,
+      "lock": 76,
+      "visible": true,
+      "gl": 0,
+      "anchorError": 0,
+      "screenErrorPx": 4.0700121232390777e-14
+    },
+    "photo": 55
+  },
+  "down-graze": {
+    "cfg": {
+      "mode": "down",
+      "range": 27,
+      "va": 7,
+      "vb": 7,
+      "on": 53
+    },
+    "release": 9,
+    "pitch": -46.143163320176455,
+    "hpLost": 0,
+    "min": 0.00475145797735238,
+    "closest": 55,
+    "nearMotion": "bd",
+    "nearPose": [
+      11.475882521724145,
+      0.20437679999999997,
+      -39.48314860965609
+    ],
+    "bdFrames": 48,
+    "minimumFlight": 0.00475145797735238,
+    "feedback": {
+      "flash": false,
+      "pulse": 0,
+      "lock": 100,
+      "visible": true,
+      "gl": 0
+    },
+    "photo": 55
+  },
+  "up-hit": {
+    "cfg": {
+      "mode": "up",
+      "range": 27,
+      "va": 7,
+      "vb": 10,
+      "on": 0
+    },
+    "release": 9,
+    "pitch": 46.360859053756194,
+    "hpLost": 72,
+    "min": -7.216449660063518e-16,
+    "closest": 56,
+    "nearMotion": "free",
+    "nearPose": [
+      11.475882521724145,
+      20.053333333333335,
+      -39
+    ],
+    "contact": {
+      "tick": 56,
+      "damage": 72,
+      "point": [
+        11.156989503156508,
+        21.35965415240917,
+        -38.99619773856787
+      ],
+      "surfaceError": 8.326672684688674e-16,
+      "mobility": "free"
+    },
+    "bdFrames": 0,
+    "minimumFlight": -7.216449660063518e-16,
+    "feedback": {
+      "flash": true,
+      "pulse": 0.909,
+      "lock": 76,
+      "visible": true,
+      "gl": 0,
+      "anchorError": 0,
+      "screenErrorPx": 8.927446620191739e-14
+    },
+    "photo": 56
+  },
+  "up-graze": {
+    "cfg": {
+      "mode": "up",
+      "range": 26,
+      "va": 7,
+      "vb": 10,
+      "on": 53
+    },
+    "release": 9,
+    "pitch": 48.57957208564712,
+    "hpLost": 0,
+    "min": 0.022921029915029922,
+    "closest": 54,
+    "nearMotion": "bd",
+    "nearPose": [
+      10.064052701428878,
+      20.365234133333335,
+      -39.27670017123334
+    ],
+    "bdFrames": 48,
+    "minimumFlight": 0.022921029915029922,
+    "feedback": {
+      "flash": false,
+      "pulse": 0,
+      "lock": 100,
+      "visible": true,
+      "gl": 0
+    },
+    "photo": 54
+  },
+  "bd-hit": {
+    "cfg": {
+      "mode": "bd",
+      "range": 24,
+      "va": 7,
+      "vb": 10,
+      "on": 47
+    },
+    "release": 9,
+    "pitch": 0.7287278247719456,
+    "hpLost": 72,
+    "min": 6.106226635438361e-16,
+    "closest": 48,
+    "nearMotion": "free",
+    "nearPose": [
+      16,
+      7.186051733333331,
+      -39.27672092485426
+    ],
+    "contact": {
+      "tick": 48,
+      "damage": 72,
+      "point": [
+        15.73144279975082,
+        8.46622325792903,
+        -39.10271804909172
+      ],
+      "surfaceError": 1.4988010832439613e-15,
+      "mobility": "held BD"
+    },
+    "bdFrames": 1,
+    "minimumFlight": 6.106226635438361e-16,
+    "feedback": {
+      "flash": true,
+      "pulse": 0.909,
+      "lock": 76,
+      "visible": true,
+      "gl": 0,
+      "anchorError": 0,
+      "screenErrorPx": 9.397137812445236e-14
+    },
+    "photo": 48
+  },
+  "bd-graze": {
+    "cfg": {
+      "mode": "bd",
+      "range": 27,
+      "va": 7,
+      "vb": 10,
+      "on": 54
+    },
+    "release": 9,
+    "pitch": 0.6691249374987953,
+    "hpLost": 0,
+    "min": 0.012011091718544809,
+    "closest": 54,
+    "nearMotion": "bd",
+    "nearPose": [
+      19,
+      6.613826666666665,
+      -39.104054166666664
+    ],
+    "bdFrames": 47,
+    "minimumFlight": 0.012011091718544809,
+    "feedback": {
+      "flash": false,
+      "pulse": 0,
+      "lock": 100,
+      "visible": true,
+      "gl": 0
+    },
+    "photo": 54
+  },
+  "bd-clean": {
+    "cfg": {
+      "mode": "bd",
+      "range": 25,
+      "va": 7,
+      "vb": 0,
+      "on": 1
+    },
+    "release": 9,
+    "pitch": -2.196276579081702,
+    "hpLost": 0,
+    "min": 3.265467998129932,
+    "closest": 62,
+    "nearMotion": "bd",
+    "nearPose": [
+      17,
+      5,
+      -56.592935235849545
+    ],
+    "bdFrames": 100,
+    "minimumFlight": 3.265467998129932,
+    "feedback": {
+      "flash": false,
+      "pulse": 0,
+      "lock": 100,
+      "visible": true,
+      "gl": 0
+    },
+    "photo": 62
+  },
+  "bd-cross-hit": {
+    "cfg": {
+      "mode": "bd",
+      "range": 27,
+      "va": 7,
+      "vb": 0,
+      "on": 1,
+      "turn": 51
+    },
+    "release": 9,
+    "pitch": -2.0311364440108597,
+    "hpLost": 72,
+    "min": 4.4159870205007223e-10,
+    "closest": 71,
+    "nearMotion": "free",
+    "nearPose": [
+      21.808187233529583,
+      5,
+      -57.471982556126015
+    ],
+    "nearBDTicks": 70,
+    "nearLateralSpeed": -4.0832451866673125,
+    "contact": {
+      "bdTicksBefore": 70,
+      "lateralSpeedBefore": -4.0832451866673125,
+      "tick": 71,
+      "damage": 72,
+      "point": [
+        21.952142784471274,
+        6.001897545505229,
+        -57.186191024843026
+      ],
+      "surfaceError": 1.942890293094024e-15,
+      "mobility": "held BD"
+    },
+    "bdFrames": 70,
+    "minimumFlight": 4.4159870205007223e-10,
+    "feedback": {
+      "flash": true,
+      "pulse": 0.909,
+      "lock": 76,
+      "visible": true,
+      "gl": 0,
+      "anchorError": 0,
+      "screenErrorPx": 9.136265349348076e-14
+    },
+    "photo": 71
+  },
+  "bd-cross-graze": {
+    "cfg": {
+      "mode": "bd",
+      "range": 26.5,
+      "va": 7,
+      "vb": 7,
+      "on": 1,
+      "turn": 47
+    },
+    "release": 9,
+    "pitch": -1.3739093041701655,
+    "hpLost": 0,
+    "min": 0.000347554767578917,
+    "closest": 69,
+    "nearMotion": "bd",
+    "nearPose": [
+      21.83388944068365,
+      5.379629200571715,
+      -56.35154493140498
+    ],
+    "nearBDTicks": 68,
+    "nearLateralSpeed": -1.4819387197269407,
+    "bdFrames": 100,
+    "minimumFlight": 0.000347554767578917,
+    "feedback": {
+      "flash": false,
+      "pulse": 0,
+      "lock": 100,
+      "visible": true,
+      "gl": 0
+    },
+    "photo": 69
+  }
+}

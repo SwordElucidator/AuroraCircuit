@@ -1,0 +1,20 @@
+{
+  "focused": {
+    "tests": 148,
+    "pass": 148,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "full": {
+    "tests": 1055,
+    "pass": 1054,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "fullFailures": [
+    "stage text, weapon guides, form changes and directional branches have complete translations"
+  ],
+  "reason": "左掌格开后，可点按格斗两次接右掌与术震。"
+}

@@ -1,0 +1,56 @@
+{
+  "sha256": "01330012bb7174561c92c186553e7c6dfacb536ee4ae23065248b1416ac201eb",
+  "bytes": 879723174,
+  "fileIdentity": {
+    "inode": 154175514,
+    "mtimeMs": 1796183635356.1453
+  },
+  "runs": [
+    {
+      "subject": "ak_amiya",
+      "tier": "standard",
+      "assets": [
+        "assets/packages/arknights/fighters/ak_amiya/models/standard/ak_amiya.glb",
+        "assets/packages/base/fighters/rin/models/standard/rin.glb"
+      ],
+      "lost": 0,
+      "sortieLensDraws": 13,
+      "exposureTick": 6.822000005722874,
+      "awakeningLensDraws": 13,
+      "size": [
+        2245,
+        1197
+      ],
+      "packed": 249,
+      "glError": 0,
+      "links": 81,
+      "failedUses": [],
+      "shaderErrors": [],
+      "errors": [],
+      "external": []
+    },
+    {
+      "subject": "ak_amiya",
+      "tier": "high",
+      "assets": [
+        "assets/packages/arknights/fighters/ak_amiya/models/high/ak_amiya.glb",
+        "assets/packages/base/fighters/rin/models/high/rin.glb"
+      ],
+      "lost": 0,
+      "sortieLensDraws": 13,
+      "exposureTick": 7.05999998855641,
+      "awakeningLensDraws": 13,
+      "size": [
+        2471,
+        1318
+      ],
+      "packed": 249,
+      "glError": 0,
+      "links": 81,
+      "failedUses": [],
+      "shaderErrors": [],
+      "errors": [],
+      "external": []
+    }
+  ]
+}

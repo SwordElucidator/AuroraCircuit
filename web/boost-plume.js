@@ -73,8 +73,8 @@ export function placePlumes(cur, a) {
     if (!mecha) plume.position.addScaledVector(trail, 0.065);
     plume.quaternion.setFromUnitVectors(forward, trail);
     const flicker = 1 + 0.045 * Math.sin(a.time * 0.71 + i);
-    const radius = (mecha ? 0.085 : 0.061) * (0.55 + 0.45 * power) * (1 + .80 * boost);
-    plume.scale.set(radius, radius, (mecha ? 1.25 : 1.06) * power * flicker * (1 + (a.motionFrame<7?1.2:.88) * boost));
+    const radius = (mecha ? 0.085 : 0.061) * (0.55 + 0.45 * power) * (1 + 1.55 * boost);
+    plume.scale.set(radius, radius, (mecha ? 1.25 : 1.06) * power * flicker * (1 + (a.motionFrame<7?1.6:1.24) * boost));
     plume.material.opacity = Math.min(0.91, power * 1.12);
   }
 }

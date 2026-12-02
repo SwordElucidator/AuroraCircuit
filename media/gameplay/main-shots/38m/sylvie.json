@@ -1,0 +1,295 @@
+{
+  "pilot": "sylvie",
+  "form": "base",
+  "stage": "tidal_lock",
+  "viewport": [
+    1280,
+    720
+  ],
+  "cases": {
+    "hit": {
+      "start": {
+        "range": 38,
+        "hp": 1680
+      },
+      "flight": {
+        "t": 36,
+        "hp": 1680,
+        "initialHP": 1680,
+        "records": [
+          {
+            "type": "moveRelease",
+            "t": 9,
+            "slot": 0
+          }
+        ],
+        "plane": 16.472666868038402,
+        "pixel": [
+          645,
+          235
+        ],
+        "diameter": 0.239999998,
+        "release": 9,
+        "confirm": 0,
+        "lockSize": "100% auto",
+        "guard": false,
+        "flash": false,
+        "reticleVisible": true,
+        "range": 38,
+        "gl": 0
+      },
+      "contact": {
+        "t": 73,
+        "hp": 1608,
+        "initialHP": 1680,
+        "records": [
+          {
+            "type": "moveRelease",
+            "t": 9,
+            "slot": 0
+          },
+          {
+            "type": "hit",
+            "t": 73,
+            "slot": 1,
+            "damage": 72,
+            "point": [
+              29.680005791961158,
+              1.0021869019617182,
+              -38.998074689221404
+            ]
+          }
+        ],
+        "plane": null,
+        "pixel": null,
+        "diameter": null,
+        "release": 9,
+        "confirm": 0.909,
+        "lockSize": "76% auto",
+        "guard": false,
+        "flash": true,
+        "reticleVisible": true,
+        "range": 38,
+        "gl": 0
+      },
+      "end": {
+        "t": 155,
+        "hp": 1608,
+        "initialHP": 1680,
+        "records": [
+          {
+            "type": "moveRelease",
+            "t": 9,
+            "slot": 0
+          },
+          {
+            "type": "hit",
+            "t": 73,
+            "slot": 1,
+            "damage": 72,
+            "point": [
+              29.680005791961158,
+              1.0021869019617182,
+              -38.998074689221404
+            ]
+          }
+        ],
+        "plane": null,
+        "pixel": null,
+        "diameter": null,
+        "release": 9,
+        "confirm": 0,
+        "lockSize": "100% auto",
+        "guard": false,
+        "flash": false,
+        "reticleVisible": true,
+        "range": 38.29836288438871,
+        "gl": 0
+      }
+    },
+    "guard": {
+      "start": {
+        "range": 38,
+        "hp": 1680
+      },
+      "flight": {
+        "t": 36,
+        "hp": 1680,
+        "initialHP": 1680,
+        "records": [
+          {
+            "type": "moveRelease",
+            "t": 9,
+            "slot": 0
+          }
+        ],
+        "plane": 16.472666868038402,
+        "pixel": [
+          645,
+          235
+        ],
+        "diameter": 0.239999998,
+        "release": 9,
+        "confirm": 0,
+        "lockSize": "100% auto",
+        "guard": false,
+        "flash": false,
+        "reticleVisible": true,
+        "range": 38,
+        "gl": 0
+      },
+      "contact": {
+        "t": 72,
+        "hp": 1680,
+        "initialHP": 1680,
+        "records": [
+          {
+            "type": "moveRelease",
+            "t": 9,
+            "slot": 0
+          },
+          {
+            "type": "shieldBlock",
+            "t": 72,
+            "slot": 1
+          }
+        ],
+        "plane": null,
+        "pixel": null,
+        "diameter": null,
+        "release": 9,
+        "confirm": 0.923,
+        "lockSize": "100% auto",
+        "guard": true,
+        "flash": false,
+        "reticleVisible": true,
+        "range": 38,
+        "gl": 0
+      },
+      "end": {
+        "t": 155,
+        "hp": 1680,
+        "initialHP": 1680,
+        "records": [
+          {
+            "type": "moveRelease",
+            "t": 9,
+            "slot": 0
+          },
+          {
+            "type": "shieldBlock",
+            "t": 72,
+            "slot": 1
+          }
+        ],
+        "plane": null,
+        "pixel": null,
+        "diameter": null,
+        "release": 9,
+        "confirm": 0,
+        "lockSize": "100% auto",
+        "guard": false,
+        "flash": false,
+        "reticleVisible": true,
+        "range": 38,
+        "gl": 0
+      }
+    },
+    "step": {
+      "start": {
+        "range": 38,
+        "hp": 1680
+      },
+      "flight": {
+        "t": 36,
+        "hp": 1680,
+        "initialHP": 1680,
+        "records": [
+          {
+            "type": "moveRelease",
+            "t": 9,
+            "slot": 0
+          },
+          {
+            "type": "step",
+            "t": 10,
+            "slot": 1
+          }
+        ],
+        "plane": 16.472666868038402,
+        "pixel": [
+          699,
+          236
+        ],
+        "diameter": 0.239999998,
+        "release": 9,
+        "confirm": 0,
+        "lockSize": "100% auto",
+        "guard": false,
+        "flash": false,
+        "reticleVisible": true,
+        "range": 38.16750161500786,
+        "gl": 0
+      },
+      "contact": {
+        "t": 73,
+        "hp": 1680,
+        "initialHP": 1680,
+        "records": [
+          {
+            "type": "moveRelease",
+            "t": 9,
+            "slot": 0
+          },
+          {
+            "type": "step",
+            "t": 10,
+            "slot": 1
+          }
+        ],
+        "plane": 37.438695078162965,
+        "pixel": [
+          711,
+          192
+        ],
+        "diameter": 0.239999998,
+        "release": 9,
+        "confirm": 0,
+        "lockSize": "100% auto",
+        "guard": false,
+        "flash": false,
+        "reticleVisible": true,
+        "range": 38.16750161500786,
+        "gl": 0
+      },
+      "end": {
+        "t": 155,
+        "hp": 1680,
+        "initialHP": 1680,
+        "records": [
+          {
+            "type": "moveRelease",
+            "t": 9,
+            "slot": 0
+          },
+          {
+            "type": "step",
+            "t": 10,
+            "slot": 1
+          }
+        ],
+        "plane": null,
+        "pixel": null,
+        "diameter": null,
+        "release": 9,
+        "confirm": 0,
+        "lockSize": "100% auto",
+        "guard": false,
+        "flash": false,
+        "reticleVisible": true,
+        "range": 38.16750161500786,
+        "gl": 0
+      }
+    }
+  }
+}

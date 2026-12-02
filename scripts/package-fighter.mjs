@@ -25,7 +25,11 @@ export async function packageFighter(file) {
     if(used!==vertexCount)throw Error("Portrait not compacted: "+file);
     const coverage=inflateSync(Buffer.from(prim.extras.complexionV1,"base64"));
     prim.extras.complexionV1=deflateSync(Buffer.from(oldId.map(old=>coverage[old]))).toString("base64");
-    for(const entry of [main,...prim.extras.battleLodsV1]){
+    const indicesToPack=[main,...prim.extras.battleLodsV1];
+    if(prim.extras.splitLodsV1)indicesToPack.push(...prim.extras.splitLodsV1);
+    if(prim.extras.awakeningLodV1)indicesToPack.push(prim.extras.awakeningLodV1);
+    if(prim.extras.portraitCrownLodV1)indicesToPack.push(prim.extras.portraitCrownLodV1);
+    for(const entry of indicesToPack){
       const bytes=data(entry.bufferView),Type=indexType(entry.componentType);
       const original=new Type(bytes.buffer,bytes.byteOffset,entry.count);
       const remapped=original.map(old=>nextId[old]);

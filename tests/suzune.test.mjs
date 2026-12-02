@@ -103,7 +103,7 @@ test("duet picks crossfire from opposite flanks, including after canceling into 
   assert.equal(shots[1][0]-shots[0][0],10);
   assert.ok(shots[0][1].z*shots[1][1].z<0 && shots.every(([,p])=>Math.abs(p.z)>=5.9 && Math.abs(p.x-b.pos.x)<.8));
   assert.equal(hits.filter(e=>e.move.variant==="pickDuet").length,2);
-  assert.ok(hits.some(e=>e.move.applies_stun_ticks===48));
+  assert.ok(hits.some(e=>e.move.applies_stun_ticks===72));
   assert.ok(b.distracted && b.dispirited);
 });
 
@@ -134,7 +134,7 @@ test("a late arrival in the net is paralyzed immediately; cover, allies, altitud
   b.pos.y=25;advance(w,area.m.field_windup+5);assert.equal(b.distracted,0);
   assert.equal(friend.distracted,0);assert.equal(other.distracted,0);
   b.pos.copy(area.pos);w.tick();
-  assert.equal(b.stun,48);assert.ok(b.distracted && b.dispirited);
+  assert.equal(b.stun,72);assert.ok(b.distracted && b.dispirited);
   const hp=b.hp;b.pos.z+=8;w.tick();b.pos.z-=8;w.tick();assert.equal(b.hp,hp);
   b.hp=0;w.tick();assert.equal(b.distracted+b.dispirited,0);
 });
@@ -157,6 +157,26 @@ test("the self-centered encore catches the rear and overhead simultaneously, cut
     if(w.events.some(e=>e.type==="hit" && e.a===b && e.move.move_id==="main_shot")) confirm=true;
   }
   assert.ok(confirm);assert.equal(air.hp,air.def.hp_max-90);
+});
+
+test("one pressure wave holds each enemy for its own full window before Step",()=>{
+  const w=new Match(data,["suzune","dual_k","rin","chloe"],stage);
+  const [caster,near,ally,far]=w.f;
+  caster.pos.set(0,0,0);near.pos.set(3,0,0);ally.pos.set(0,0,3);far.pos.set(-8,0,0);
+  const hits=new Map(),steps=new Map();
+  for(let tick=1;tick<=160;tick++){
+    const inputs=w.f.map(a=>hits.has(a) ? {press:["step"],z:1} : {});
+    if(tick===1)inputs[0]={press:["special_melee"]};
+    w.tick(inputs);
+    for(const e of w.events){
+      if(e.type==="hit"){assert.ok(!hits.has(e.a));hits.set(e.a,tick);}
+      if(e.type==="step" && !steps.has(e.a))steps.set(e.a,tick);
+    }
+  }
+  assert.equal(hits.size,2);
+  assert.ok(hits.get(far)>hits.get(near));
+  for(const enemy of [near,far])assert.equal(steps.get(enemy)-hits.get(enemy),97);
+  assert.equal(ally.hp,ally.def.hp_max);
 });
 
 test("Suzune holds a rest before the mask breaks on the first expanding frame",()=>{
@@ -191,7 +211,7 @@ test("encore covers the full sphere without a target lock and respects its edge,
     const hits=[];
     for(let i=0;i<35;i++){w.tick();hits.push(...w.events.filter(e=>e.type==="hit"));}
     assert.equal(hits.length,expected?1:0,JSON.stringify([xyz,block,guard]));
-    if(expected) assert.equal(hits[0].move.applies_stun_ticks,70);
+    if(expected) assert.equal(hits[0].move.applies_stun_ticks,90);
   }
 });
 
@@ -201,7 +221,7 @@ test("encore stops a rear boost dash entering the expanding sphere from outside 
   w.tick([{press:["special_melee"]},{press:["boost"],x:1}]);
   assert.equal(b.mobility,"bd");
   while(w.frame<40 && !b.stun) w.tick([{}, {x:1,held:{boost:true}}]);
-  assert.equal(b.stun,70);assert.equal(b.mobility,"free");
+  assert.equal(b.stun,90);assert.equal(b.mobility,"free");
   assert.ok(b.pos.x < 0 && b.pos.distanceTo(a.pos)<=10);
   assert.ok(a.face.x>.99);
 });

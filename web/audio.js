@@ -1,3 +1,4 @@
+import {bladeBeat,contactStroke} from "./impact-timing.js";
 import {stageEntry} from "./stage-packages.js";
 import {fighterEntry} from "./fighter-packages.js";
 import { earMix, moonEffect, fighterLineCandidates, candidatesForLine, availableLines, linePriority, shotTake } from "./fighter-audio.js";
@@ -649,7 +650,7 @@ export class AudioBus {
     }
     if (e.type === "counter" && e.victim?.hp) this.speak(e.victim,"hurt");
     if (!a?.def || this.settings.sfx === 0) return;
-    const impact = ["hit","counter","ko","wardImpact","shieldBlock"].includes(e.type);
+    const impact = ["hit","counter","ko","wardImpact","shieldBlock","bladeClash"].includes(e.type);
     const play=(name,stereo,volume,rate,opts)=>this.play(name,stereo,volume,rate,{
       point:location, ...(impact ? {category:"impact"} : {}), ...opts,
       priority:(opts?.priority ?? (opts?.important ? 3 : 1)) + (localAttack ? 1 : 0),
@@ -661,6 +662,9 @@ export class AudioBus {
       play(cue,pan,volume,rate,{bank,...opts});
       return true;
     };
+    if(e.type==="bladeClash") {
+      play("metal",pan,.95,1.28,{important:true});play("guard",pan,.32,.88);return;
+    }
     const moon = this.fighterBanks.get("moon");
     if (e.type==="tracer" && m?.variant==="mirrorReturn") {
       play("energy",pan,.82,1.18);
@@ -711,7 +715,9 @@ export class AudioBus {
         return;
       }
     }
-    const variation = 1 + .035*Math.sin(e.frame*2.1 + a.slot);
+    // Authored chain tones rise by stage. Per-hit detuning can invert adjacent notes.
+    const chainContact=e.delivery==="contact" && m?.chainLength;
+    const variation = chainContact ? 1 : 1 + .035*Math.sin(e.frame*2.1 + a.slot);
     if (e.type === "hit" || e.type === "counter") {
       const victim = e.victim || a;
       const accent = impactAccent(e, e.frame-(this.lastImpact.get(victim) ?? -Infinity));
@@ -724,7 +730,7 @@ export class AudioBus {
         rate:1+Math.min(.25, combo*.035), category:"impact", priority:3});
       let cue = "shot_hit";
       if (e.type === "counter") cue = "counter";
-      else if (e.kind === "knockdown") cue = "heavy";
+      else if (e.kind === "knockdown" || (e.kind === "heavy" && e.delivery === "shot")) cue = "heavy";
       else if (e.kind === "armor") cue = "armor";
       else if (e.delivery === "contact" && e.attacker.def.character_id!=="suzune") {
         if (e.attacker.form) cue = "punch";
@@ -737,16 +743,22 @@ export class AudioBus {
         if (!native("fx_heavy",.76,.84,{important:true})) play("heavy",pan,.77,.84,{important:true});
         return;
       }
-      const pitch=cue==="armor" ? .78*variation : e.type==="counter" ? 1.08*variation : m?.variant==="twinRush" && e.kind!=="knockdown"
-        ? variation*(m.rushHand>0 ? 1.21 : .96) : variation;
+      const stroke=e.delivery==="contact" ? contactStroke(m) : null;
+      const stagePitch=stroke ? 1+.045*Math.min(4,bladeBeat(m)) : 1;
+      const pitch=stagePitch*(stroke==="slam" ? .81*variation : stroke==="thrust" ? 1.18*variation :
+        stroke==="heavy" && cue==="metal" ? .90*variation : cue==="heavy" && e.kind==="heavy" ? 1.15*variation : cue==="armor" ? .78*variation : e.type==="counter" ? 1.08*variation : m?.variant==="twinRush" && e.kind!=="knockdown"
+        ? variation*(m.rushHand>0 ? 1.21 : .96) : variation);
       const contact = e.delivery === "contact" || e.type === "counter";
-      if (native("fx_hit", (contact ? .52 : .25)+.42*accent,pitch,{important:true})) {
-        if (cue === "heavy" || cue === "armor" || cue === "counter" || !contact)
+      if(chainContact && e.kind==="knockdown"){
+        if(!native("fx_hit",.76,pitch,{important:true}))play(e.attacker.form?"punch":"metal",pan,.58,pitch);
+        if(!native("fx_heavy",.64,.81,{important:true}))play("heavy",pan,.66,.81,{important:true});
+      } else if (native("fx_hit", (contact ? .52 : .25)+.42*accent,pitch,{important:true})) {
+        if (cue === "heavy" || cue === "armor" || cue === "counter" || stroke==="thrust" || !contact)
           play(cue,pan,.23+.23*accent,pitch);
       } else play(cue,pan,.48+.55*accent,pitch,{important:true});
       return;
     }
-    if(e.type==="intervalGuard" || e.type==="wardImpact" || e.type==="shieldBlock") { this.tacticalCue("hit_confirm_guard", {pan,level,category:"impact"}); if(a.def.character_id!=="sylvie" || !native("fx_shield",.88,1)) play("guard",pan,.82,1.12); return; }
+    if(e.type==="intervalGuard" || e.type==="wardImpact" || e.type==="shieldBlock") { this.tacticalCue("hit_confirm_guard", {pan,level,category:"impact"}); if(a.def.character_id!=="sylvie" || !native("fx_shield",.88,1)) play("guard",pan,e.melee?.96:.82,e.melee?.79:1.12); return; }
     if (e.type === "fire") {
       if (this.lastShot.get(a) === e.frame) return; // one muzzle accent per simultaneous volley
       this.lastShot.set(a,e.frame);
@@ -813,7 +825,8 @@ export class AudioBus {
       return;
     }
     if (e.type === "land") {
-      play("land",pan,e.heavy ? .68 : .34,variation * (e.heavy ? .82 : 1));
+      const down = !!a.down;
+      play("land",pan,down ? .86 : e.heavy ? .68 : .34,variation * (down ? .68 : e.heavy ? .82 : 1));
       return;
     }
     const cues = {dash:"boost",step:"step",inertiaJump:"jump",warp:"warp",awaken:"awaken",

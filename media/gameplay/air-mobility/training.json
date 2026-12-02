@@ -1,0 +1,398 @@
+[
+  {
+    "batch": 1,
+    "job": "melody",
+    "before": {
+      "bd": 1,
+      "reverse90": 30,
+      "jump": 53,
+      "overheat": null,
+      "touch": 148,
+      "recover": 173,
+      "drop12": 0
+    },
+    "after": {
+      "bd": 1,
+      "reverse90": 24,
+      "jump": 53,
+      "overheat": null,
+      "touch": 147,
+      "recover": 170,
+      "drop12": 0.397
+    }
+  },
+  {
+    "batch": 1,
+    "job": "caster_a",
+    "before": {
+      "bd": 1,
+      "reverse90": 30,
+      "jump": 53,
+      "overheat": null,
+      "touch": 147,
+      "recover": 173,
+      "drop12": 0
+    },
+    "after": {
+      "bd": 1,
+      "reverse90": 24,
+      "jump": 53,
+      "overheat": null,
+      "touch": 146,
+      "recover": 170,
+      "drop12": 0.397
+    }
+  },
+  {
+    "batch": 1,
+    "job": "eleanor",
+    "before": {
+      "bd": 1,
+      "reverse90": 30,
+      "jump": 53,
+      "overheat": null,
+      "touch": 147,
+      "recover": 173,
+      "drop12": 0
+    },
+    "after": {
+      "bd": 1,
+      "reverse90": 25,
+      "jump": 53,
+      "overheat": null,
+      "touch": 146,
+      "recover": 171,
+      "drop12": 0.397
+    }
+  },
+  {
+    "batch": 1,
+    "job": "ak_amiya-chant",
+    "before": {
+      "bd": 1,
+      "reverse90": 30,
+      "jump": 53,
+      "overheat": null,
+      "touch": 147,
+      "recover": 173,
+      "drop12": 0
+    },
+    "after": {
+      "bd": 1,
+      "reverse90": 24,
+      "jump": 53,
+      "overheat": null,
+      "touch": 146,
+      "recover": 170,
+      "drop12": 0.397
+    }
+  },
+  {
+    "batch": 1,
+    "job": "melody-base-base-hot",
+    "before": {
+      "bd": 1,
+      "reverse90": 28,
+      "jump": null,
+      "overheat": 29,
+      "touch": 79,
+      "recover": 122,
+      "drop12": 0
+    },
+    "after": {
+      "bd": 1,
+      "reverse90": 30,
+      "jump": null,
+      "overheat": 31,
+      "touch": 79,
+      "recover": 122,
+      "drop12": 0.397
+    }
+  },
+  {
+    "batch": 2,
+    "job": "rin",
+    "before": {
+      "bd": 1,
+      "reverse90": 30,
+      "jump": 53,
+      "overheat": null,
+      "touch": 147,
+      "recover": 173,
+      "drop12": 0
+    },
+    "after": {
+      "bd": 1,
+      "reverse90": 23,
+      "jump": 53,
+      "overheat": null,
+      "touch": 146,
+      "recover": 170,
+      "drop12": 0.397
+    }
+  },
+  {
+    "batch": 2,
+    "job": "dual_k",
+    "before": {
+      "bd": 1,
+      "reverse90": 30,
+      "jump": 53,
+      "overheat": null,
+      "touch": 148,
+      "recover": 173,
+      "drop12": 0
+    },
+    "after": {
+      "bd": 1,
+      "reverse90": 23,
+      "jump": 53,
+      "overheat": null,
+      "touch": 147,
+      "recover": 170,
+      "drop12": 0.397
+    }
+  },
+  {
+    "batch": 2,
+    "job": "polearm_z",
+    "before": {
+      "bd": 1,
+      "reverse90": 30,
+      "jump": 53,
+      "overheat": null,
+      "touch": 146,
+      "recover": 174,
+      "drop12": 0
+    },
+    "after": {
+      "bd": 1,
+      "reverse90": 26,
+      "jump": 53,
+      "overheat": null,
+      "touch": 144,
+      "recover": 170,
+      "drop12": 0.397
+    }
+  },
+  {
+    "batch": 2,
+    "job": "chloe",
+    "before": {
+      "bd": 1,
+      "reverse90": 30,
+      "jump": 53,
+      "overheat": null,
+      "touch": 147,
+      "recover": 173,
+      "drop12": 0
+    },
+    "after": {
+      "bd": 1,
+      "reverse90": 25,
+      "jump": 53,
+      "overheat": null,
+      "touch": 146,
+      "recover": 170,
+      "drop12": 0.397
+    }
+  },
+  {
+    "batch": 3,
+    "job": "mecha_s-armor",
+    "before": {
+      "bd": 1,
+      "reverse90": 30,
+      "jump": 53,
+      "overheat": null,
+      "touch": 148,
+      "recover": 172,
+      "drop12": 0
+    },
+    "after": {
+      "bd": 1,
+      "reverse90": 26,
+      "jump": 53,
+      "overheat": null,
+      "touch": 147,
+      "recover": 172,
+      "drop12": 0.397
+    }
+  },
+  {
+    "batch": 3,
+    "job": "knight_x",
+    "before": {
+      "bd": 1,
+      "reverse90": 29,
+      "jump": 53,
+      "overheat": null,
+      "touch": 147,
+      "recover": 173,
+      "drop12": 0
+    },
+    "after": {
+      "bd": 1,
+      "reverse90": 21,
+      "jump": 53,
+      "overheat": null,
+      "touch": 146,
+      "recover": 171,
+      "drop12": 0.397
+    }
+  },
+  {
+    "batch": 3,
+    "job": "pyro_f",
+    "before": {
+      "bd": 1,
+      "reverse90": 30,
+      "jump": 53,
+      "overheat": null,
+      "touch": 147,
+      "recover": 173,
+      "drop12": 0
+    },
+    "after": {
+      "bd": 1,
+      "reverse90": 25,
+      "jump": 53,
+      "overheat": null,
+      "touch": 146,
+      "recover": 171,
+      "drop12": 0.397
+    }
+  },
+  {
+    "batch": 3,
+    "job": "suzune",
+    "before": {
+      "bd": 1,
+      "reverse90": 30,
+      "jump": 53,
+      "overheat": null,
+      "touch": 147,
+      "recover": 173,
+      "drop12": 0
+    },
+    "after": {
+      "bd": 1,
+      "reverse90": 24,
+      "jump": 53,
+      "overheat": null,
+      "touch": 146,
+      "recover": 171,
+      "drop12": 0.397
+    }
+  },
+  {
+    "batch": 3,
+    "job": "mecha_s-armor-base-hot",
+    "before": {
+      "bd": 1,
+      "reverse90": 29,
+      "jump": null,
+      "overheat": 30,
+      "touch": 80,
+      "recover": 123,
+      "drop12": 0
+    },
+    "after": {
+      "bd": 1,
+      "reverse90": 29,
+      "jump": null,
+      "overheat": 30,
+      "touch": 78,
+      "recover": 123,
+      "drop12": 0.397
+    }
+  },
+  {
+    "batch": 4,
+    "job": "yura",
+    "before": {
+      "bd": 1,
+      "reverse90": 30,
+      "jump": 53,
+      "overheat": null,
+      "touch": 150,
+      "recover": 174,
+      "drop12": 0
+    },
+    "after": {
+      "bd": 1,
+      "reverse90": 23,
+      "jump": 53,
+      "overheat": null,
+      "touch": 148,
+      "recover": 170,
+      "drop12": 0.397
+    }
+  },
+  {
+    "batch": 4,
+    "job": "noel-mepe-awake",
+    "before": {
+      "bd": 1,
+      "reverse90": 30,
+      "jump": 53,
+      "overheat": null,
+      "touch": 150,
+      "recover": 174,
+      "drop12": 0
+    },
+    "after": {
+      "bd": 1,
+      "reverse90": 22,
+      "jump": 53,
+      "overheat": null,
+      "touch": 148,
+      "recover": 170,
+      "drop12": 0.397
+    }
+  },
+  {
+    "batch": 4,
+    "job": "sylvie-sail",
+    "before": {
+      "bd": 1,
+      "reverse90": 30,
+      "jump": 53,
+      "overheat": null,
+      "touch": 150,
+      "recover": 174,
+      "drop12": 0
+    },
+    "after": {
+      "bd": 1,
+      "reverse90": 23,
+      "jump": 53,
+      "overheat": null,
+      "touch": 148,
+      "recover": 170,
+      "drop12": 0.397
+    }
+  },
+  {
+    "batch": 4,
+    "job": "meridian-sync",
+    "before": {
+      "bd": 1,
+      "reverse90": 30,
+      "jump": 53,
+      "overheat": null,
+      "touch": 150,
+      "recover": 174,
+      "drop12": 0
+    },
+    "after": {
+      "bd": 1,
+      "reverse90": 23,
+      "jump": 53,
+      "overheat": null,
+      "touch": 148,
+      "recover": 170,
+      "drop12": 0.397
+    }
+  }
+]

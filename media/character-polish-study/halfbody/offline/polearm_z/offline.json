@@ -1,0 +1,56 @@
+{
+  "sha256": "17e49a6f20e333f4f72f6d155b09465657a87c12decbb2275f5d5a6463bd3a31",
+  "bytes": 849660090,
+  "fileIdentity": {
+    "inode": 152331926,
+    "mtimeMs": 1796158229610.6257
+  },
+  "runs": [
+    {
+      "subject": "polearm_z",
+      "tier": "standard",
+      "assets": [
+        "assets/packages/base/fighters/polearm_z/models/standard/polearm_z.glb",
+        "assets/packages/base/fighters/rin/models/standard/rin.glb"
+      ],
+      "lost": 0,
+      "sortieLensDraws": 4,
+      "exposureTick": 7.632000000000845,
+      "awakeningLensDraws": 9,
+      "size": [
+        1180,
+        664
+      ],
+      "packed": 249,
+      "glError": 0,
+      "links": 69,
+      "failedUses": [],
+      "shaderErrors": [],
+      "errors": [],
+      "external": []
+    },
+    {
+      "subject": "polearm_z",
+      "tier": "high",
+      "assets": [
+        "assets/packages/base/fighters/polearm_z/models/high/polearm_z.glb",
+        "assets/packages/base/fighters/rin/models/high/rin.glb"
+      ],
+      "lost": 0,
+      "sortieLensDraws": 4,
+      "exposureTick": 7.4100000057227895,
+      "awakeningLensDraws": 9,
+      "size": [
+        1180,
+        664
+      ],
+      "packed": 249,
+      "glError": 0,
+      "links": 69,
+      "failedUses": [],
+      "shaderErrors": [],
+      "errors": [],
+      "external": []
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "sha256": "0064fc87bd7f765bf4d3fea6337bebb56d93f928352dd07ed463eb225ce7a0aa",
+  "bytes": 847267850,
+  "runs": [
+    {
+      "subject": "chloe",
+      "tier": "standard",
+      "assets": [
+        "assets/packages/base/fighters/chloe/models/standard/chloe.glb",
+        "assets/packages/base/fighters/rin/models/standard/rin.glb"
+      ],
+      "lost": 0,
+      "sortieLensDraws": 10,
+      "exposureTick": 7.230000000000807,
+      "awakeningLensDraws": 24,
+      "size": [
+        1180,
+        664
+      ],
+      "packed": 249,
+      "glError": 0,
+      "links": 76,
+      "failedUses": [],
+      "shaderErrors": [],
+      "errors": [],
+      "external": []
+    }
+  ]
+}

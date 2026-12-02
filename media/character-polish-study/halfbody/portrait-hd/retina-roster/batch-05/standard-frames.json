@@ -1,0 +1,890 @@
+{
+ "mecha_s_human / before": {
+  "sortie": {
+   "actorViewport": [
+    0,
+    0,
+    1676,
+    894
+   ],
+   "battleTarget": null,
+   "width": 1676,
+   "height": 894,
+   "plateDraws": 0,
+   "calls": 4,
+   "tris": 605948,
+   "lens": [
+    31,
+    0.1841939002468156,
+    1.734723475976807e-18,
+    -0.9828899262439647,
+    0,
+    -0.030684677925638282,
+    0.9995125733943113,
+    -0.005750318885186952,
+    0,
+    0.98241083954345,
+    0.031218834486275927,
+    0.18410411923922965,
+    0,
+    -15.799980395884504,
+    1.690174405026153,
+    -7.751829990399521,
+    1
+   ],
+   "kind": "sortie",
+   "actorDraws": [
+    [
+     1800000,
+     0
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/mecha_s/models/standard/mecha_s_human.glb",
+    "assets/packages/base/fighters/mecha_s/models/iron_angel.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/mecha_s/models/standard/mecha_s_human.glb",
+    "assets/packages/base/fighters/mecha_s/models/iron_angel.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0
+  },
+  "battle": {
+   "actorViewport": [
+    0,
+    0,
+    1676,
+    894
+   ],
+   "battleTarget": null,
+   "width": 1676,
+   "height": 894,
+   "plateDraws": 0,
+   "calls": 21,
+   "tris": 115386,
+   "lens": [
+    46,
+    -0.42579703632987953,
+    -1.3877787807814457e-17,
+    0.9048187022009941,
+    0,
+    0.2278833677968644,
+    0.9677649083440213,
+    0.10723923190440676,
+    0,
+    -0.8756517884035013,
+    0.25185528022633974,
+    -0.41207142983694167,
+    0,
+    -21.980264179623216,
+    3.501809510994959,
+    -10.343653731587395,
+    1
+   ],
+   "kind": "battle",
+   "actorDraws": [
+    [
+     240000,
+     1800000
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/mecha_s/models/standard/mecha_s_human.glb",
+    "assets/packages/base/fighters/mecha_s/models/iron_angel.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/mecha_s/models/standard/mecha_s_human.glb",
+    "assets/packages/base/fighters/mecha_s/models/iron_angel.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0
+  },
+  "ex": {
+   "actorViewport": [
+    0,
+    0,
+    1676,
+    894
+   ],
+   "battleTarget": null,
+   "width": 1676,
+   "height": 894,
+   "plateDraws": 0,
+   "calls": 9,
+   "tris": 50625,
+   "lens": [
+    31,
+    0.4088532488500467,
+    1.734723475976807e-18,
+    -0.9126001429458368,
+    0,
+    -0.016125693159117917,
+    0.9998438724204382,
+    -0.0072244586953298705,
+    0,
+    0.9124576608944108,
+    0.017670053290880304,
+    0.40878941558190773,
+    0,
+    -15.936070281147368,
+    1.6852246770828012,
+    -7.518075082148131,
+    1
+   ],
+   "kind": "burst",
+   "actorDraws": [
+    [
+     240000,
+     1800000
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/mecha_s/models/standard/mecha_s_human.glb",
+    "assets/packages/base/fighters/mecha_s/models/iron_angel.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/mecha_s/models/standard/mecha_s_human.glb",
+    "assets/packages/base/fighters/mecha_s/models/iron_angel.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0
+  }
+ },
+ "mecha_s_human / after": {
+  "sortie": {
+   "actorViewport": [
+    0,
+    0,
+    2449,
+    1306
+   ],
+   "crop": "",
+   "battleTarget": null,
+   "width": 2449,
+   "height": 1306,
+   "plateDraws": 4,
+   "calls": 11,
+   "tris": 39143,
+   "lens": [
+    31,
+    0.1841939002468156,
+    1.734723475976807e-18,
+    -0.9828899262439647,
+    0,
+    -0.030684677925638282,
+    0.9995125733943113,
+    -0.005750318885186952,
+    0,
+    0.98241083954345,
+    0.031218834486275927,
+    0.18410411923922965,
+    0,
+    -15.799980395884504,
+    1.690174405026153,
+    -7.751829990399521,
+    1
+   ],
+   "kind": "sortie",
+   "actorDraws": [
+    [
+     156000,
+     2160000
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/mecha_s/models/standard/mecha_s_human.glb",
+    "assets/packages/base/fighters/mecha_s/models/iron_angel.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/mecha_s/models/standard/mecha_s_human.glb",
+    "assets/packages/base/fighters/mecha_s/models/iron_angel.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  },
+  "battle": {
+   "actorViewport": [
+    0,
+    0,
+    1676,
+    894
+   ],
+   "crop": "inset(31.5467% 31.5639% 0% 0%)",
+   "battleTarget": null,
+   "width": 2449,
+   "height": 1306,
+   "plateDraws": 0,
+   "calls": 21,
+   "tris": 115386,
+   "lens": [
+    46,
+    -0.42579703632987953,
+    -1.3877787807814457e-17,
+    0.9048187022009941,
+    0,
+    0.2278833677968644,
+    0.9677649083440213,
+    0.10723923190440676,
+    0,
+    -0.8756517884035013,
+    0.25185528022633974,
+    -0.41207142983694167,
+    0,
+    -21.980264179623216,
+    3.501809510994959,
+    -10.343653731587395,
+    1
+   ],
+   "kind": "battle",
+   "actorDraws": [
+    [
+     240000,
+     1800000
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/mecha_s/models/standard/mecha_s_human.glb",
+    "assets/packages/base/fighters/mecha_s/models/iron_angel.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/mecha_s/models/standard/mecha_s_human.glb",
+    "assets/packages/base/fighters/mecha_s/models/iron_angel.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  },
+  "ex": {
+   "actorViewport": [
+    0,
+    0,
+    2265,
+    1208
+   ],
+   "crop": "inset(7.50383% 7.51327% 0% 0%)",
+   "battleTarget": null,
+   "width": 2449,
+   "height": 1306,
+   "plateDraws": 4,
+   "calls": 11,
+   "tris": 39143,
+   "lens": [
+    31,
+    0.4088532488500467,
+    1.734723475976807e-18,
+    -0.9126001429458368,
+    0,
+    -0.016125693159117917,
+    0.9998438724204382,
+    -0.0072244586953298705,
+    0,
+    0.9124576608944108,
+    0.017670053290880304,
+    0.40878941558190773,
+    0,
+    -15.936070281147368,
+    1.6852246770828012,
+    -7.518075082148131,
+    1
+   ],
+   "kind": "burst",
+   "actorDraws": [
+    [
+     156000,
+     2160000
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/mecha_s/models/standard/mecha_s_human.glb",
+    "assets/packages/base/fighters/mecha_s/models/iron_angel.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/mecha_s/models/standard/mecha_s_human.glb",
+    "assets/packages/base/fighters/mecha_s/models/iron_angel.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  }
+ },
+ "polearm_z / before": {
+  "sortie": {
+   "actorViewport": [
+    0,
+    0,
+    1676,
+    894
+   ],
+   "battleTarget": null,
+   "width": 1676,
+   "height": 894,
+   "plateDraws": 0,
+   "calls": 3,
+   "tris": 600136,
+   "lens": [
+    31,
+    0.20919796079802677,
+    3.469446951953614e-18,
+    -0.9778733114253334,
+    0,
+    -0.054277277138843796,
+    0.9984583854174883,
+    -0.011611622448888644,
+    0,
+    0.9763658076685912,
+    0.055505428468775826,
+    0.20887545817102882,
+    0,
+    -15.650159219738752,
+    1.7427809469348536,
+    -7.678197397016211,
+    1
+   ],
+   "kind": "sortie",
+   "actorDraws": [
+    [
+     1799988,
+     0
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/polearm_z/models/standard/polearm_z.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/polearm_z/models/standard/polearm_z.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0
+  },
+  "battle": {
+   "actorViewport": [
+    0,
+    0,
+    1676,
+    894
+   ],
+   "battleTarget": null,
+   "width": 1676,
+   "height": 894,
+   "plateDraws": 0,
+   "calls": 12,
+   "tris": 108064,
+   "lens": [
+    46,
+    -0.42579703632987953,
+    -1.3877787807814457e-17,
+    0.9048187022009941,
+    0,
+    0.2278833677968644,
+    0.9677649083440213,
+    0.10723923190440676,
+    0,
+    -0.8756517884035013,
+    0.25185528022633974,
+    -0.41207142983694167,
+    0,
+    -21.980264179623216,
+    3.501809510994959,
+    -10.343653731587395,
+    1
+   ],
+   "kind": "battle",
+   "actorDraws": [
+    [
+     239994,
+     1799988
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/polearm_z/models/standard/polearm_z.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/polearm_z/models/standard/polearm_z.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0
+  },
+  "ex": {
+   "actorViewport": [
+    0,
+    0,
+    1676,
+    894
+   ],
+   "battleTarget": null,
+   "width": 1676,
+   "height": 894,
+   "plateDraws": 0,
+   "calls": 8,
+   "tris": 27456,
+   "lens": [
+    31,
+    0.5076537671610629,
+    3.469446951953614e-18,
+    -0.8615611717615769,
+    0,
+    -0.02798788306325257,
+    0.9994722205329586,
+    -0.01649117292840973,
+    0,
+    0.8611064574655211,
+    0.03248507938911361,
+    0.5073858379263891,
+    0,
+    -15.864768913344653,
+    1.720312161310811,
+    -7.364614625838546,
+    1
+   ],
+   "kind": "burst",
+   "actorDraws": [
+    [
+     239994,
+     1799988
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/polearm_z/models/standard/polearm_z.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/polearm_z/models/standard/polearm_z.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0
+  }
+ },
+ "polearm_z / after": {
+  "sortie": {
+   "actorViewport": [
+    0,
+    0,
+    2449,
+    1306
+   ],
+   "crop": "",
+   "battleTarget": null,
+   "width": 2449,
+   "height": 1306,
+   "plateDraws": 3,
+   "calls": 9,
+   "tris": 38613,
+   "lens": [
+    31,
+    0.20919796079802677,
+    3.469446951953614e-18,
+    -0.9778733114253334,
+    0,
+    -0.054277277138843796,
+    0.9984583854174883,
+    -0.011611622448888644,
+    0,
+    0.9763658076685912,
+    0.055505428468775826,
+    0.20887545817102882,
+    0,
+    -15.650159219738752,
+    1.7427809469348536,
+    -7.678197397016211,
+    1
+   ],
+   "kind": "sortie",
+   "actorDraws": [
+    [
+     156000,
+     2159982
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/polearm_z/models/standard/polearm_z.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/polearm_z/models/standard/polearm_z.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  },
+  "battle": {
+   "actorViewport": [
+    0,
+    0,
+    1676,
+    894
+   ],
+   "crop": "inset(31.5467% 31.5639% 0% 0%)",
+   "battleTarget": null,
+   "width": 2449,
+   "height": 1306,
+   "plateDraws": 0,
+   "calls": 12,
+   "tris": 108064,
+   "lens": [
+    46,
+    -0.42579703632987953,
+    -1.3877787807814457e-17,
+    0.9048187022009941,
+    0,
+    0.2278833677968644,
+    0.9677649083440213,
+    0.10723923190440676,
+    0,
+    -0.8756517884035013,
+    0.25185528022633974,
+    -0.41207142983694167,
+    0,
+    -21.980264179623216,
+    3.501809510994959,
+    -10.343653731587395,
+    1
+   ],
+   "kind": "battle",
+   "actorDraws": [
+    [
+     239994,
+     1799988
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/polearm_z/models/standard/polearm_z.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/polearm_z/models/standard/polearm_z.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  },
+  "ex": {
+   "actorViewport": [
+    0,
+    0,
+    2265,
+    1208
+   ],
+   "crop": "inset(7.50383% 7.51327% 0% 0%)",
+   "battleTarget": null,
+   "width": 2449,
+   "height": 1306,
+   "plateDraws": 3,
+   "calls": 9,
+   "tris": 22614,
+   "lens": [
+    31,
+    0.5076537671610629,
+    3.469446951953614e-18,
+    -0.8615611717615769,
+    0,
+    -0.02798788306325257,
+    0.9994722205329586,
+    -0.01649117292840973,
+    0,
+    0.8611064574655211,
+    0.03248507938911361,
+    0.5073858379263891,
+    0,
+    -15.864768913344653,
+    1.720312161310811,
+    -7.364614625838546,
+    1
+   ],
+   "kind": "burst",
+   "actorDraws": [
+    [
+     156000,
+     2159982
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/polearm_z/models/standard/polearm_z.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/polearm_z/models/standard/polearm_z.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  }
+ },
+ "pyro_f / before": {
+  "sortie": {
+   "actorViewport": [
+    0,
+    0,
+    1676,
+    894
+   ],
+   "battleTarget": null,
+   "width": 1676,
+   "height": 894,
+   "plateDraws": 0,
+   "calls": 3,
+   "tris": 600140,
+   "lens": [
+    31,
+    0.5999423534049415,
+    0,
+    -0.8000432317012253,
+    0,
+    0.10242715851496331,
+    0.9917706789823066,
+    0.0768088374441703,
+    0,
+    0.7934594191195231,
+    -0.12802702961083803,
+    0.5950052351866617,
+    0,
+    -16.071628107293627,
+    1.5190926996840002,
+    -7.325396434048734,
+    1
+   ],
+   "kind": "sortie",
+   "actorDraws": [
+    [
+     1800000,
+     0
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/pyro_f/models/standard/pyro_f.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/pyro_f/models/standard/pyro_f.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0
+  },
+  "battle": {
+   "actorViewport": [
+    0,
+    0,
+    1676,
+    894
+   ],
+   "battleTarget": null,
+   "width": 1676,
+   "height": 894,
+   "plateDraws": 0,
+   "calls": 11,
+   "tris": 101578,
+   "lens": [
+    46,
+    -0.42579703632987953,
+    -1.3877787807814457e-17,
+    0.9048187022009941,
+    0,
+    0.2278833677968644,
+    0.9677649083440213,
+    0.10723923190440676,
+    0,
+    -0.8756517884035013,
+    0.25185528022633974,
+    -0.41207142983694167,
+    0,
+    -21.980264179623216,
+    3.501809510994959,
+    -10.343653731587395,
+    1
+   ],
+   "kind": "battle",
+   "actorDraws": [
+    [
+     240000,
+     1800000
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/pyro_f/models/standard/pyro_f.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/pyro_f/models/standard/pyro_f.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0
+  },
+  "ex": {
+   "actorViewport": [
+    0,
+    0,
+    1676,
+    894
+   ],
+   "battleTarget": null,
+   "width": 1676,
+   "height": 894,
+   "plateDraws": 0,
+   "calls": 6,
+   "tris": 50473,
+   "lens": [
+    31,
+    0.3304823900052717,
+    0,
+    -0.943812158163055,
+    0,
+    0.10856819814041294,
+    0.9933618358768387,
+    0.038015909510895375,
+    0,
+    0.9375469781557335,
+    -0.11503157402816216,
+    0.32828859366060215,
+    0,
+    -15.985571888439841,
+    1.5359229109657981,
+    -7.631190545910709,
+    1
+   ],
+   "kind": "burst",
+   "actorDraws": [
+    [
+     240000,
+     1800000
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/pyro_f/models/standard/pyro_f.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/pyro_f/models/standard/pyro_f.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0
+  }
+ },
+ "pyro_f / after": {
+  "sortie": {
+   "actorViewport": [
+    0,
+    0,
+    2449,
+    1306
+   ],
+   "crop": "",
+   "battleTarget": null,
+   "width": 2449,
+   "height": 1306,
+   "plateDraws": 3,
+   "calls": 7,
+   "tris": 48651,
+   "lens": [
+    31,
+    0.5999423534049415,
+    0,
+    -0.8000432317012253,
+    0,
+    0.10242715851496331,
+    0.9917706789823066,
+    0.0768088374441703,
+    0,
+    0.7934594191195231,
+    -0.12802702961083803,
+    0.5950052351866617,
+    0,
+    -16.071628107293627,
+    1.5190926996840002,
+    -7.325396434048734,
+    1
+   ],
+   "kind": "sortie",
+   "actorDraws": [
+    [
+     156000,
+     2159994
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/pyro_f/models/standard/pyro_f.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/pyro_f/models/standard/pyro_f.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  },
+  "battle": {
+   "actorViewport": [
+    0,
+    0,
+    1676,
+    894
+   ],
+   "crop": "inset(31.5467% 31.5639% 0% 0%)",
+   "battleTarget": null,
+   "width": 2449,
+   "height": 1306,
+   "plateDraws": 0,
+   "calls": 11,
+   "tris": 101578,
+   "lens": [
+    46,
+    -0.42579703632987953,
+    -1.3877787807814457e-17,
+    0.9048187022009941,
+    0,
+    0.2278833677968644,
+    0.9677649083440213,
+    0.10723923190440676,
+    0,
+    -0.8756517884035013,
+    0.25185528022633974,
+    -0.41207142983694167,
+    0,
+    -21.980264179623216,
+    3.501809510994959,
+    -10.343653731587395,
+    1
+   ],
+   "kind": "battle",
+   "actorDraws": [
+    [
+     240000,
+     1800000
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/pyro_f/models/standard/pyro_f.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/pyro_f/models/standard/pyro_f.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  },
+  "ex": {
+   "actorViewport": [
+    0,
+    0,
+    2265,
+    1208
+   ],
+   "crop": "inset(7.50383% 7.51327% 0% 0%)",
+   "battleTarget": null,
+   "width": 2449,
+   "height": 1306,
+   "plateDraws": 3,
+   "calls": 7,
+   "tris": 35133,
+   "lens": [
+    31,
+    0.3304823900052717,
+    0,
+    -0.943812158163055,
+    0,
+    0.10856819814041294,
+    0.9933618358768387,
+    0.038015909510895375,
+    0,
+    0.9375469781557335,
+    -0.11503157402816216,
+    0.32828859366060215,
+    0,
+    -15.985571888439841,
+    1.5359229109657981,
+    -7.631190545910709,
+    1
+   ],
+   "kind": "burst",
+   "actorDraws": [
+    [
+     156000,
+     2159994
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/pyro_f/models/standard/pyro_f.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/pyro_f/models/standard/pyro_f.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  }
+ }
+}

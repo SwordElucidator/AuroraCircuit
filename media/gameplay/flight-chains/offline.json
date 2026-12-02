@@ -1,0 +1,97 @@
+{
+  "stats": {
+    "screen": "fight",
+    "location": "白帆海洋实习场",
+    "clock": "2:57",
+    "packed": 248,
+    "canvas": 1100,
+    "hud": "时间\n2:57\n蓝队\n6000\n红队\n6000\nP1 星律\n1632\nHP\n倒地值 24\n244\n1%\nCPU 凛\n1810\nHP\n收招\n238\n0%\n主射\n指尖脉冲\n7\nCS\n三棱和弦\n∞\n副射\n双轨截击\n2\n特射\n全谱齐射\n1\n格斗\n相位双刃\n∞\n特格\n矢量横滚\n2\n4 m"
+  },
+  "network": [],
+  "errors": [],
+  "engine": {
+    "roofChains": [
+      {
+        "dashes": [
+          1,
+          13
+        ],
+        "steps": [
+          12,
+          125
+        ],
+        "ignition": 34,
+        "locked": true,
+        "cut": true,
+        "jump": 20,
+        "landing": 94,
+        "lag": 30,
+        "fuel": 24,
+        "roof": 2.3,
+        "refill": 124
+      },
+      {
+        "dashes": [
+          1,
+          13
+        ],
+        "steps": [
+          12,
+          123
+        ],
+        "ignition": 32,
+        "locked": true,
+        "cut": true,
+        "jump": 20,
+        "landing": 94,
+        "lag": 28,
+        "fuel": 30,
+        "roof": 2.3,
+        "refill": 122
+      }
+    ],
+    "thresholds": [
+      {
+        "gas": 33,
+        "accepted": false,
+        "remaining": 31,
+        "red": false,
+        "held": 31
+      },
+      {
+        "gas": 34,
+        "accepted": true,
+        "remaining": 0,
+        "red": true,
+        "held": 0
+      },
+      {
+        "gas": 35,
+        "accepted": true,
+        "remaining": 1,
+        "red": false,
+        "held": 0
+      }
+    ],
+    "shortBD": 4.6830981651682295,
+    "rinStep": 12,
+    "descendingDrop": 0.39691496205778876,
+    "green": {
+      "damage": 70,
+      "guide": false,
+      "cross": null
+    },
+    "yellow": {
+      "damage": 0,
+      "guide": false,
+      "cross": {
+        "height": 0.19857506293086113,
+        "down": 35
+      }
+    },
+    "bundleSha256": "df2e97108d183c6192191a781e02af40309ca19b87c999b65da6c144e1f93270"
+  },
+  "file": "Aurora Circuit.html",
+  "bytes": 846846403,
+  "fileSha256": "eab45f601e58a00a15530274bd6e92ae60aef4b2f796f36736e367211406d8ae"
+}

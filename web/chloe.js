@@ -24,9 +24,9 @@ export function cleaverBearing(m,frame,out) {
 }
 export const wholeLeg = shin => (1<<shin) | (1<<(shin+2));
 const diagonalPairs = [1 | wholeLeg(3), 2 | wholeLeg(2)];
-export function relayPair(actor) {
+export function relayPair(actor,away=actor.partsAway) {
   const first = actor.nextDiagonal || 0;
-  return [diagonalPairs[first], diagonalPairs[1-first]].find(mask => !(actor.partsAway & mask)) || 0;
+  return [diagonalPairs[first], diagonalPairs[1-first]].find(mask => !(away & mask)) || 0;
 }
 export function needsDockedParts(m, a) {
   if (a.partsAway & m.requiredParts) return true;

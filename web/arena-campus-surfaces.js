@@ -160,7 +160,9 @@ export function paintCampusDeck(g,s,id,rng) {
     g.fillRect((rng()*2-1)*r,(rng()*2-1)*r,.035+rng()*.12,.035+rng()*.07);
   }
   for(const [x,,z] of [s.P1Spawn,s.EnemySpawn]) ring(g,x,z,1.65,t.light,.095,[.94,.42]);
-  ring(g,0,0,r-.95,id==="tidal_lock"?"#b68b63":t.accent,.20,[2.5,.65]);
+  g.strokeStyle=id==="tidal_lock"?"#b68b63":t.accent;
+  g.lineWidth=.20; g.setLineDash([2.5,.65]);
+  g.strokeRect(.95-r,.95-r,2*r-1.9,2*r-1.9); g.setLineDash([]);
 }
 
 function coverFace(g,t,id) {

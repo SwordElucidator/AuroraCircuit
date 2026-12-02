@@ -1,0 +1,38 @@
+{
+  "c": {
+    "id": "knight_x",
+    "form": "base",
+    "path": "sub_shot.branch",
+    "slot": "sub_shot",
+    "input": "front",
+    "follow": false,
+    "expected": "crimsonStep",
+    "utility": true,
+    "range": 25,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 5,
+      "moves": [
+        "crimsonStep"
+      ],
+      "types": {},
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 5,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "crimsonStep"
+        }
+      ],
+      "flight": 8,
+      "verdict": 8
+    }
+  }
+}

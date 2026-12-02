@@ -49,7 +49,10 @@ const server = createServer(async (req, res) => {
     const url = new URL(req.url, "http://localhost"),
       name = decodeURIComponent(url.pathname),
       path = resolve(root, "." + (name === "/" ? "/index.html" : name));
-    if (name === "/api/game-analytics") { await ingestAnalytics(req,res); return; }
+    if (name === "/api/game-analytics" || name === "/api/analytics") {
+      await ingestAnalytics(req,res,{allowReceipt:name==="/api/analytics"});
+      return;
+    }
     if (name === "/api/official-packages") {
       if (req.method !== "GET") { res.writeHead(405,{Allow:"GET"}).end(); return; }
       if (!acceptsGameOrigin(req)) { res.writeHead(403).end(); return; }

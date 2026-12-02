@@ -6,6 +6,9 @@ media/fighter-packages/*.zip filter=lfs diff=lfs merge=lfs -text
 media/arknights/amiya-pv/*-4k.mp4 filter=lfs diff=lfs merge=lfs -text
 media/arknights/amiya-pv/B-roll-4K/*.mp4 filter=lfs diff=lfs merge=lfs -text
 media/gameplay/mobility-and-combat-4k60.mp4 filter=lfs diff=lfs merge=lfs -text
+media/character-polish-study/**/*.png filter=lfs diff=lfs merge=lfs -text
+media/character-polish-study/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+media/gameplay/*/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
 *.webp -text
 *.mp3 -text
 *.wav -text

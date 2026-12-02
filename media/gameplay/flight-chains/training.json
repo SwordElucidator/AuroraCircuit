@@ -1,0 +1,8738 @@
+[
+  {
+    "id": "melody",
+    "form": "base",
+    "awake": false,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 142,
+        "fuel": 24,
+        "touch": 94,
+        "roof": 2.3,
+        "edge": 1.919,
+        "lag": 30,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 34,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 3.355,
+        "hpLost": 0,
+        "finalFuel": 123
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 38,
+        "slide": 8.546,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 174,
+        "gas60": 114,
+        "hot": 117,
+        "peak": 16.387,
+        "touch": 223,
+        "lag": 43,
+        "roof": 2.3,
+        "refill": 266,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 94,
+        "lag": 22,
+        "refill": 93,
+        "lands": 1,
+        "outside": 4.467
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 114,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 25,
+        "refill": 171,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "melody",
+    "form": "base",
+    "awake": true,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 142,
+        "fuel": 24,
+        "touch": 94,
+        "roof": 2.3,
+        "edge": 2.36,
+        "lag": 30,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 5.877,
+        "hpLost": 0,
+        "finalFuel": 123
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 27,
+        "slide": 8.348,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 174,
+        "gas60": 114,
+        "hot": 117,
+        "peak": 16.387,
+        "touch": 223,
+        "lag": 43,
+        "roof": 2.3,
+        "refill": 266,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 94,
+        "lag": 22,
+        "refill": 93,
+        "lands": 1,
+        "outside": 5.817
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 114,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 25,
+        "refill": 171,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "polearm_z",
+    "form": "base",
+    "awake": false,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 139,
+        "fuel": 21,
+        "touch": 91,
+        "roof": 2.3,
+        "edge": 1.456,
+        "lag": 32,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 34,
+        "turns": [
+          43,
+          null
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 1.631,
+        "hpLost": 70,
+        "finalFuel": 109
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 51,
+        "slide": 8.694,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 140,
+        "gas60": 80,
+        "hot": 100,
+        "peak": 14.233,
+        "touch": 201,
+        "lag": 45,
+        "roof": 2.3,
+        "refill": 246,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 96,
+        "lag": 24,
+        "refill": 95,
+        "lands": 1,
+        "outside": 3.302
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 80,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 28,
+        "refill": 174,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 12,
+        "initial": 21,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "polearm_z",
+    "form": "base",
+    "awake": true,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 139,
+        "fuel": 21,
+        "touch": 89,
+        "roof": 2.3,
+        "edge": 0.951,
+        "lag": 32,
+        "refill": 121,
+        "next": 122,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          43,
+          null
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 1.112,
+        "hpLost": 70,
+        "finalFuel": 109
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 46,
+        "slide": 8.624,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 140,
+        "gas60": 80,
+        "hot": 100,
+        "peak": 14.233,
+        "touch": 201,
+        "lag": 45,
+        "roof": 2.3,
+        "refill": 246,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 96,
+        "lag": 24,
+        "refill": 95,
+        "lands": 1,
+        "outside": 3.598
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 80,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 28,
+        "refill": 174,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 21,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "caster_a",
+    "form": "base",
+    "awake": false,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 151,
+        "fuel": 24,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 1.588,
+        "lag": 31,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 34,
+        "turns": [
+          40,
+          40
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 2.454,
+        "hpLost": 0,
+        "finalFuel": 116
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 45,
+        "slide": 8.568,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 88,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 170,
+        "gas60": 110,
+        "hot": 115,
+        "peak": 16.133,
+        "touch": 221,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 265,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 3.671
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 110,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "caster_a",
+    "form": "base",
+    "awake": true,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 151,
+        "fuel": 24,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 2.163,
+        "lag": 31,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          40,
+          40
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.387,
+        "hpLost": 0,
+        "finalFuel": 116
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 32,
+        "slide": 8.42,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 170,
+        "gas60": 110,
+        "hot": 115,
+        "peak": 16.133,
+        "touch": 221,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 265,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 4.885
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 110,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "pyro_f",
+    "form": "base",
+    "awake": false,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 150,
+        "fuel": 23,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 1.661,
+        "lag": 31,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 34,
+        "turns": [
+          41,
+          null
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 1.138,
+        "hpLost": 70,
+        "finalFuel": 123
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 40,
+        "slide": 8.468,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 160,
+        "gas60": 100,
+        "hot": 110,
+        "peak": 15.5,
+        "touch": 214,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 258,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 36,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 4.026
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 100,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 23,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "pyro_f",
+    "form": "base",
+    "awake": true,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 150,
+        "fuel": 23,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 1.933,
+        "lag": 31,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          41,
+          42
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 0.978,
+        "hpLost": 0,
+        "finalFuel": 106
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 34,
+        "slide": 8.446,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 160,
+        "gas60": 100,
+        "hot": 110,
+        "peak": 15.5,
+        "touch": 214,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 258,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 4.63
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 100,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 23,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "mecha_s",
+    "form": "base",
+    "awake": false,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 145,
+        "fuel": 30,
+        "touch": 94,
+        "roof": 2.3,
+        "edge": 1.853,
+        "lag": 30,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 3.193,
+        "hpLost": 0,
+        "finalFuel": 180
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 39,
+        "slide": 8.553,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 230,
+        "gas60": 170,
+        "hot": 145,
+        "peak": 19.933,
+        "touch": 260,
+        "lag": 43,
+        "roof": 2.3,
+        "refill": 303,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 94,
+        "lag": 22,
+        "refill": 93,
+        "lands": 1,
+        "outside": 4.367
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 170,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 30,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "mecha_s",
+    "form": "base",
+    "awake": true,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 145,
+        "fuel": 30,
+        "touch": 94,
+        "roof": 2.3,
+        "edge": 2.159,
+        "lag": 30,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.236,
+        "hpLost": 0,
+        "finalFuel": 180
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 32,
+        "slide": 8.228,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 230,
+        "gas60": 170,
+        "hot": 145,
+        "peak": 19.933,
+        "touch": 260,
+        "lag": 43,
+        "roof": 2.3,
+        "refill": 303,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 94,
+        "lag": 22,
+        "refill": 93,
+        "lands": 1,
+        "outside": 5.002
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 170,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 30,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "mecha_s",
+    "form": "armor",
+    "awake": false,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 154,
+        "fuel": 30,
+        "touch": 94,
+        "roof": 2.3,
+        "edge": 1.903,
+        "lag": 32,
+        "refill": 126,
+        "next": 127,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 34,
+        "turns": [
+          44,
+          null
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 1.1,
+        "hpLost": 70,
+        "finalFuel": 201
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 36,
+        "slide": 8.504,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 230,
+        "gas60": 170,
+        "hot": 145,
+        "peak": 19.933,
+        "touch": 260,
+        "lag": 45,
+        "roof": 2.3,
+        "refill": 305,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 96,
+        "lag": 24,
+        "refill": 95,
+        "lands": 1,
+        "outside": 4.367
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 170,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 30,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "mecha_s",
+    "form": "armor",
+    "awake": true,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 154,
+        "fuel": 30,
+        "touch": 94,
+        "roof": 2.3,
+        "edge": 2.218,
+        "lag": 32,
+        "refill": 126,
+        "next": 127,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          44,
+          44
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 1.161,
+        "hpLost": 0,
+        "finalFuel": 186
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 31,
+        "slide": 8.561,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 230,
+        "gas60": 170,
+        "hot": 145,
+        "peak": 19.933,
+        "touch": 260,
+        "lag": 45,
+        "roof": 2.3,
+        "refill": 305,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 96,
+        "lag": 24,
+        "refill": 95,
+        "lands": 1,
+        "outside": 5.002
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 170,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 30,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "knight_x",
+    "form": "base",
+    "awake": false,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 140,
+        "fuel": 22,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 1.688,
+        "lag": 31,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          35,
+          35
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.293,
+        "hpLost": 0,
+        "finalFuel": 96
+      },
+      "wall": {
+        "frames": 62,
+        "images": 16,
+        "contact": 34,
+        "slide": 8.54,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 150,
+        "gas60": 90,
+        "hot": 105,
+        "peak": 14.867,
+        "touch": 207,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 251,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 3.671
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 90,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 27,
+        "refill": 173,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 22,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "knight_x",
+    "form": "base",
+    "awake": true,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 140,
+        "fuel": 22,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 1.842,
+        "lag": 31,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          35,
+          35
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.998,
+        "hpLost": 0,
+        "finalFuel": 96
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 30,
+        "slide": 8.26,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 150,
+        "gas60": 90,
+        "hot": 105,
+        "peak": 14.867,
+        "touch": 207,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 251,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 3.991
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 90,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 27,
+        "refill": 173,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 22,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "rin",
+    "form": "base",
+    "awake": false,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 141,
+        "fuel": 23,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 1.745,
+        "lag": 31,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          37,
+          37
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 3.049,
+        "hpLost": 0,
+        "finalFuel": 117
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 41,
+        "slide": 8.639,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 168,
+        "gas60": 108,
+        "hot": 114,
+        "peak": 16.007,
+        "touch": 219,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 263,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 4.096
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 108,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 23,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "rin",
+    "form": "base",
+    "awake": true,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 141,
+        "fuel": 23,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 2.031,
+        "lag": 31,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          37,
+          37
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.014,
+        "hpLost": 0,
+        "finalFuel": 117
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 34,
+        "slide": 8.399,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 168,
+        "gas60": 108,
+        "hot": 114,
+        "peak": 16.007,
+        "touch": 219,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 263,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 4.706
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 108,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 23,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "noel",
+    "form": "base",
+    "awake": false,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 151,
+        "fuel": 24,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.189,
+        "lag": 29,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          36,
+          36
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.28,
+        "hpLost": 0,
+        "finalFuel": 124
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 33,
+        "slide": 8.442,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 178,
+        "gas60": 118,
+        "hot": 119,
+        "peak": 16.64,
+        "touch": 226,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 268,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 4.977
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 118,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "noel",
+    "form": "base",
+    "awake": true,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 151,
+        "fuel": 24,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.444,
+        "lag": 29,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          36,
+          36
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 5.566,
+        "hpLost": 0,
+        "finalFuel": 124
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 28,
+        "slide": 8.367,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 178,
+        "gas60": 118,
+        "hot": 119,
+        "peak": 16.64,
+        "touch": 226,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 268,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 5.655
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 118,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "noel",
+    "form": "mepe",
+    "awake": false,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 151,
+        "fuel": 24,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.363,
+        "lag": 29,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          36,
+          36
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 5.858,
+        "hpLost": 0,
+        "finalFuel": 124
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 27,
+        "slide": 8.327,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 178,
+        "gas60": 118,
+        "hot": 119,
+        "peak": 16.64,
+        "touch": 226,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 268,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 5.795
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 118,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "noel",
+    "form": "mepe",
+    "awake": true,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 151,
+        "fuel": 24,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 1.652,
+        "lag": 29,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          36,
+          36
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 7.512,
+        "hpLost": 0,
+        "finalFuel": 124
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 23,
+        "slide": 8.293,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 178,
+        "gas60": 118,
+        "hot": 119,
+        "peak": 16.64,
+        "touch": 226,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 268,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 6.5
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 118,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "dual_k",
+    "form": "base",
+    "awake": false,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 155,
+        "fuel": 28,
+        "touch": 94,
+        "roof": 2.3,
+        "edge": 1.87,
+        "lag": 30,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          38,
+          38
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 3.232,
+        "hpLost": 0,
+        "finalFuel": 156
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 39,
+        "slide": 8.56,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 210,
+        "gas60": 150,
+        "hot": 135,
+        "peak": 18.667,
+        "touch": 247,
+        "lag": 43,
+        "roof": 2.3,
+        "refill": 290,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 94,
+        "lag": 22,
+        "refill": 93,
+        "lands": 1,
+        "outside": 4.367
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 150,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 28,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "dual_k",
+    "form": "base",
+    "awake": true,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 155,
+        "fuel": 28,
+        "touch": 93,
+        "roof": 2.3,
+        "edge": 1.579,
+        "lag": 30,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          38,
+          38
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 5.64,
+        "hpLost": 0,
+        "finalFuel": 156
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 28,
+        "slide": 8.464,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 210,
+        "gas60": 150,
+        "hot": 135,
+        "peak": 18.667,
+        "touch": 247,
+        "lag": 43,
+        "roof": 2.3,
+        "refill": 290,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 94,
+        "lag": 22,
+        "refill": 93,
+        "lands": 1,
+        "outside": 5.704
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 150,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 28,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "chloe",
+    "form": "base",
+    "awake": false,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 141,
+        "fuel": 23,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 1.693,
+        "lag": 31,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          41,
+          40
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 2.664,
+        "hpLost": 0,
+        "finalFuel": 114
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 42,
+        "slide": 8.404,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 165,
+        "gas60": 105,
+        "hot": 113,
+        "peak": 15.88,
+        "touch": 218,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 262,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 4.026
+      },
+      "release": {
+        "frames": 190,
+        "images": 48,
+        "height60": 7.625,
+        "fuel": 105,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 23,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "chloe",
+    "form": "base",
+    "awake": true,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 141,
+        "fuel": 23,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 2.31,
+        "lag": 31,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          41,
+          40
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.775,
+        "hpLost": 0,
+        "finalFuel": 114
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 31,
+        "slide": 8.538,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 165,
+        "gas60": 105,
+        "hot": 113,
+        "peak": 15.88,
+        "touch": 218,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 262,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 5.308
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 105,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 23,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "eleanor",
+    "form": "base",
+    "awake": false,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 140,
+        "fuel": 22,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 1.707,
+        "lag": 31,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          41,
+          null
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 1.046,
+        "hpLost": 70,
+        "finalFuel": 124
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 43,
+        "slide": 8.614,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 158,
+        "gas60": 98,
+        "hot": 109,
+        "peak": 15.373,
+        "touch": 213,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 257,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 4.026
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 98,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 22,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "eleanor",
+    "form": "base",
+    "awake": true,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 140,
+        "fuel": 22,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 2.329,
+        "lag": 31,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          41,
+          42
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 1.177,
+        "hpLost": 0,
+        "finalFuel": 107
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 31,
+        "slide": 8.57,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 158,
+        "gas60": 98,
+        "hot": 109,
+        "peak": 15.373,
+        "touch": 213,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 257,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 5.308
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 98,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 22,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "suzune",
+    "form": "base",
+    "awake": false,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 149,
+        "fuel": 22,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 1.738,
+        "lag": 31,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 2.804,
+        "hpLost": 0,
+        "finalFuel": 101
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 42,
+        "slide": 8.576,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 155,
+        "gas60": 95,
+        "hot": 108,
+        "peak": 15.247,
+        "touch": 211,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 255,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 36,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 4.096
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 95,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 27,
+        "refill": 173,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 22,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "suzune",
+    "form": "base",
+    "awake": true,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 149,
+        "fuel": 22,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 1.897,
+        "lag": 31,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 3.303,
+        "hpLost": 0,
+        "finalFuel": 101
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 38,
+        "slide": 8.509,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 155,
+        "gas60": 95,
+        "hot": 108,
+        "peak": 15.247,
+        "touch": 211,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 255,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 4.44
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 95,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 27,
+        "refill": 173,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 22,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "yura",
+    "form": "base",
+    "awake": false,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 142,
+        "fuel": 24,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.119,
+        "lag": 29,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          37,
+          37
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.04,
+        "hpLost": 0,
+        "finalFuel": 126
+      },
+      "wall": {
+        "frames": 62,
+        "images": 16,
+        "contact": 34,
+        "slide": 8.44,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 177,
+        "gas60": 117,
+        "hot": 119,
+        "peak": 16.64,
+        "touch": 226,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 268,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 4.853
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 117,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "yura",
+    "form": "base",
+    "awake": true,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 142,
+        "fuel": 24,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.473,
+        "lag": 29,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          37,
+          37
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 5.281,
+        "hpLost": 0,
+        "finalFuel": 126
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 29,
+        "slide": 8.415,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 177,
+        "gas60": 117,
+        "hot": 119,
+        "peak": 16.64,
+        "touch": 226,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 268,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 5.523
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 117,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "sylvie",
+    "form": "base",
+    "awake": false,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 140,
+        "fuel": 25,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.151,
+        "lag": 29,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          37,
+          37
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.159,
+        "hpLost": 0,
+        "finalFuel": 136
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 33,
+        "slide": 8.312,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 186,
+        "gas60": 126,
+        "hot": 123,
+        "peak": 17.147,
+        "touch": 231,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 273,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 4.916
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 126,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 25,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "sylvie",
+    "form": "base",
+    "awake": true,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 140,
+        "fuel": 25,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.49,
+        "lag": 29,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          37,
+          37
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 5.418,
+        "hpLost": 0,
+        "finalFuel": 136
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 29,
+        "slide": 8.539,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 186,
+        "gas60": 126,
+        "hot": 123,
+        "peak": 17.147,
+        "touch": 231,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 273,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 5.59
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 126,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 25,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "sylvie",
+    "form": "sail",
+    "awake": false,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 140,
+        "fuel": 25,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.25,
+        "lag": 29,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          37,
+          37
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 6.308,
+        "hpLost": 0,
+        "finalFuel": 136
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 26,
+        "slide": 8.39,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 186,
+        "gas60": 126,
+        "hot": 123,
+        "peak": 17.147,
+        "touch": 231,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 273,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 5.998
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 126,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 25,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "sylvie",
+    "form": "sail",
+    "awake": true,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 140,
+        "fuel": 25,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 1.423,
+        "lag": 29,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          37,
+          37
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 8.065,
+        "hpLost": 0,
+        "finalFuel": 136
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 23,
+        "slide": 8.63,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 186,
+        "gas60": 126,
+        "hot": 123,
+        "peak": 17.147,
+        "touch": 231,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 273,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 6.703
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 126,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 25,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "meridian",
+    "form": "base",
+    "awake": false,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 139,
+        "fuel": 24,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.089,
+        "lag": 29,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          38
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 3.881,
+        "hpLost": 0,
+        "finalFuel": 128
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 35,
+        "slide": 8.546,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 178,
+        "gas60": 118,
+        "hot": 119,
+        "peak": 16.64,
+        "touch": 226,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 268,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 4.79
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 118,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 12,
+        "initial": 24,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "meridian",
+    "form": "base",
+    "awake": true,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 139,
+        "fuel": 24,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.437,
+        "lag": 29,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          38
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 5.116,
+        "hpLost": 0,
+        "finalFuel": 128
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 30,
+        "slide": 8.552,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 178,
+        "gas60": 118,
+        "hot": 119,
+        "peak": 16.64,
+        "touch": 226,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 268,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 5.456
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 118,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "meridian",
+    "form": "sync",
+    "awake": false,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 139,
+        "fuel": 24,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.089,
+        "lag": 29,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          38
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 3.881,
+        "hpLost": 0,
+        "finalFuel": 128
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 35,
+        "slide": 8.546,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 178,
+        "gas60": 118,
+        "hot": 119,
+        "peak": 16.64,
+        "touch": 226,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 268,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 4.79
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 118,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "meridian",
+    "form": "sync",
+    "awake": true,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 139,
+        "fuel": 24,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.437,
+        "lag": 29,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          38
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 5.116,
+        "hpLost": 0,
+        "finalFuel": 128
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 30,
+        "slide": 8.552,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 178,
+        "gas60": 118,
+        "hot": 119,
+        "peak": 16.64,
+        "touch": 226,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 268,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 5.456
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 118,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "ak_amiya",
+    "form": "base",
+    "awake": false,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 141,
+        "fuel": 23,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 1.716,
+        "lag": 31,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 2.714,
+        "hpLost": 0,
+        "finalFuel": 109
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 42,
+        "slide": 8.413,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 160,
+        "gas60": 100,
+        "hot": 110,
+        "peak": 15.5,
+        "touch": 214,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 258,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 4.026
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 100,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 23,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "ak_amiya",
+    "form": "base",
+    "awake": true,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 141,
+        "fuel": 23,
+        "touch": 91,
+        "roof": 2.3,
+        "edge": 0.602,
+        "lag": 31,
+        "refill": 122,
+        "next": 123,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.816,
+        "hpLost": 0,
+        "finalFuel": 109
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 30,
+        "slide": 8.301,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 160,
+        "gas60": 100,
+        "hot": 110,
+        "peak": 15.5,
+        "touch": 214,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 258,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 5.308
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 100,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 23,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "ak_amiya",
+    "form": "chant",
+    "awake": false,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 141,
+        "fuel": 23,
+        "touch": 91,
+        "roof": 2.3,
+        "edge": -0.024,
+        "lag": 31,
+        "refill": 122,
+        "next": 123,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 2.714,
+        "hpLost": 0,
+        "finalFuel": 109
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 42,
+        "slide": 8.413,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 160,
+        "gas60": 100,
+        "hot": 110,
+        "peak": 15.5,
+        "touch": 214,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 258,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 4.026
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 100,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 23,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "ak_amiya",
+    "form": "chant",
+    "awake": true,
+    "version": "before",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 141,
+        "fuel": 23,
+        "touch": 91,
+        "roof": 2.3,
+        "edge": 0.602,
+        "lag": 31,
+        "refill": 122,
+        "next": 123,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.816,
+        "hpLost": 0,
+        "finalFuel": 109
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 30,
+        "slide": 8.301,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 160,
+        "gas60": 100,
+        "hot": 110,
+        "peak": 15.5,
+        "touch": 214,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 258,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 5.308
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 100,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 23,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "melody",
+    "form": "base",
+    "awake": false,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 142,
+        "fuel": 24,
+        "touch": 94,
+        "roof": 2.3,
+        "edge": 1.919,
+        "lag": 30,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 34,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 3.355,
+        "hpLost": 0,
+        "finalFuel": 123
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 38,
+        "slide": 8.546,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 180,
+        "gas60": 120,
+        "hot": 120,
+        "peak": 16.767,
+        "touch": 227,
+        "lag": 43,
+        "roof": 2.3,
+        "refill": 270,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 94,
+        "lag": 22,
+        "refill": 93,
+        "lands": 1,
+        "outside": 4.467
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 120,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 25,
+        "refill": 171,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 24,
+        "hot": false,
+        "afterRelease": 24,
+        "afterNextHold": 16,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "melody",
+    "form": "base",
+    "awake": true,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 142,
+        "fuel": 30,
+        "touch": 94,
+        "roof": 2.3,
+        "edge": 2.36,
+        "lag": 28,
+        "refill": 122,
+        "next": 123,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 5.877,
+        "hpLost": 0,
+        "finalFuel": 133
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 27,
+        "slide": 8.348,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 180,
+        "gas60": 120,
+        "hot": 120,
+        "peak": 16.767,
+        "touch": 227,
+        "lag": 43,
+        "roof": 2.3,
+        "refill": 270,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 5.817
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 120,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 24,
+        "hot": false,
+        "afterRelease": 24,
+        "afterNextHold": 16,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "polearm_z",
+    "form": "base",
+    "awake": false,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 139,
+        "fuel": 21,
+        "touch": 91,
+        "roof": 2.3,
+        "edge": 1.482,
+        "lag": 32,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 34,
+        "turns": [
+          40,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 2.21,
+        "hpLost": 0,
+        "finalFuel": 92
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 48,
+        "slide": 8.534,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 146,
+        "gas60": 86,
+        "hot": 103,
+        "peak": 14.613,
+        "touch": 205,
+        "lag": 45,
+        "roof": 2.3,
+        "refill": 250,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 96,
+        "lag": 24,
+        "refill": 95,
+        "lands": 1,
+        "outside": 3.302
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 86,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 28,
+        "refill": 174,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 12,
+        "initial": 21,
+        "afterHold": 21,
+        "hot": false,
+        "afterRelease": 21,
+        "afterNextHold": 13,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "polearm_z",
+    "form": "base",
+    "awake": true,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 139,
+        "fuel": 34,
+        "touch": 89,
+        "roof": 2.3,
+        "edge": 0.978,
+        "lag": 28,
+        "refill": 117,
+        "next": 118,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          40,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 2.577,
+        "hpLost": 0,
+        "finalFuel": 108
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 44,
+        "slide": 8.59,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 146,
+        "gas60": 86,
+        "hot": 103,
+        "peak": 14.613,
+        "touch": 205,
+        "lag": 45,
+        "roof": 2.3,
+        "refill": 250,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 3.598
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 86,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 25,
+        "refill": 171,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 21,
+        "afterHold": 21,
+        "hot": false,
+        "afterRelease": 21,
+        "afterNextHold": 13,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "caster_a",
+    "form": "base",
+    "awake": false,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 151,
+        "fuel": 24,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 1.608,
+        "lag": 31,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 34,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 2.646,
+        "hpLost": 0,
+        "finalFuel": 116
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 43,
+        "slide": 8.451,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 88,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 176,
+        "gas60": 116,
+        "hot": 118,
+        "peak": 16.513,
+        "touch": 225,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 269,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 3.671
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 116,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 24,
+        "hot": false,
+        "afterRelease": 24,
+        "afterNextHold": 16,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "caster_a",
+    "form": "base",
+    "awake": true,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 151,
+        "fuel": 30,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 2.191,
+        "lag": 29,
+        "refill": 121,
+        "next": 122,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.673,
+        "hpLost": 0,
+        "finalFuel": 126
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 31,
+        "slide": 8.416,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 176,
+        "gas60": 116,
+        "hot": 118,
+        "peak": 16.513,
+        "touch": 225,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 269,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 94,
+        "lag": 22,
+        "refill": 93,
+        "lands": 1,
+        "outside": 4.885
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 116,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 25,
+        "refill": 171,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 24,
+        "hot": false,
+        "afterRelease": 24,
+        "afterNextHold": 16,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "pyro_f",
+    "form": "base",
+    "awake": false,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 150,
+        "fuel": 23,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 1.682,
+        "lag": 31,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 34,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 3.217,
+        "hpLost": 0,
+        "finalFuel": 106
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 39,
+        "slide": 8.562,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 166,
+        "gas60": 106,
+        "hot": 113,
+        "peak": 15.88,
+        "touch": 218,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 262,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 36,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 4.026
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 106,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 23,
+        "afterHold": 23,
+        "hot": false,
+        "afterRelease": 23,
+        "afterNextHold": 15,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "pyro_f",
+    "form": "base",
+    "awake": true,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 150,
+        "fuel": 36,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 1.958,
+        "lag": 28,
+        "refill": 120,
+        "next": 121,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.255,
+        "hpLost": 0,
+        "finalFuel": 119
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 33,
+        "slide": 8.475,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 166,
+        "gas60": 106,
+        "hot": 113,
+        "peak": 15.88,
+        "touch": 218,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 262,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 4.63
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 106,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 23,
+        "afterHold": 23,
+        "hot": false,
+        "afterRelease": 23,
+        "afterNextHold": 15,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "mecha_s",
+    "form": "base",
+    "awake": false,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 145,
+        "fuel": 30,
+        "touch": 94,
+        "roof": 2.3,
+        "edge": 1.853,
+        "lag": 30,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 3.193,
+        "hpLost": 0,
+        "finalFuel": 180
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 39,
+        "slide": 8.553,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 236,
+        "gas60": 176,
+        "hot": 148,
+        "peak": 20.313,
+        "touch": 263,
+        "lag": 43,
+        "roof": 2.3,
+        "refill": 306,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 94,
+        "lag": 22,
+        "refill": 93,
+        "lands": 1,
+        "outside": 4.367
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 176,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 30,
+        "afterHold": 30,
+        "hot": false,
+        "afterRelease": 30,
+        "afterNextHold": 22,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "mecha_s",
+    "form": "base",
+    "awake": true,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 145,
+        "fuel": 40,
+        "touch": 94,
+        "roof": 2.3,
+        "edge": 2.159,
+        "lag": 27,
+        "refill": 121,
+        "next": 122,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.236,
+        "hpLost": 0,
+        "finalFuel": 192
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 32,
+        "slide": 8.228,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 236,
+        "gas60": 176,
+        "hot": 148,
+        "peak": 20.313,
+        "touch": 263,
+        "lag": 43,
+        "roof": 2.3,
+        "refill": 306,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 92,
+        "lag": 20,
+        "refill": 91,
+        "lands": 1,
+        "outside": 5.002
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 176,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 22,
+        "refill": 168,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 30,
+        "afterHold": 0,
+        "hot": true,
+        "afterRelease": 0,
+        "afterNextHold": 0,
+        "bd": 3
+      }
+    }
+  },
+  {
+    "id": "mecha_s",
+    "form": "armor",
+    "awake": false,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 154,
+        "fuel": 30,
+        "touch": 94,
+        "roof": 2.3,
+        "edge": 1.903,
+        "lag": 32,
+        "refill": 126,
+        "next": 127,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 34,
+        "turns": [
+          41,
+          40
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 3.594,
+        "hpLost": 0,
+        "finalFuel": 186
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 36,
+        "slide": 8.504,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 236,
+        "gas60": 176,
+        "hot": 148,
+        "peak": 20.313,
+        "touch": 263,
+        "lag": 45,
+        "roof": 2.3,
+        "refill": 308,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 96,
+        "lag": 24,
+        "refill": 95,
+        "lands": 1,
+        "outside": 4.367
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 176,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 30,
+        "afterHold": 30,
+        "hot": false,
+        "afterRelease": 30,
+        "afterNextHold": 22,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "mecha_s",
+    "form": "armor",
+    "awake": true,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 154,
+        "fuel": 43,
+        "touch": 94,
+        "roof": 2.3,
+        "edge": 2.218,
+        "lag": 29,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          41,
+          40
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.79,
+        "hpLost": 0,
+        "finalFuel": 198
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 31,
+        "slide": 8.561,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 236,
+        "gas60": 176,
+        "hot": 148,
+        "peak": 20.313,
+        "touch": 263,
+        "lag": 45,
+        "roof": 2.3,
+        "refill": 308,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 94,
+        "lag": 22,
+        "refill": 93,
+        "lands": 1,
+        "outside": 5.002
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 176,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 30,
+        "afterHold": 30,
+        "hot": false,
+        "afterRelease": 30,
+        "afterNextHold": 22,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "knight_x",
+    "form": "base",
+    "awake": false,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 140,
+        "fuel": 22,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 1.688,
+        "lag": 31,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          35,
+          35
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.293,
+        "hpLost": 0,
+        "finalFuel": 96
+      },
+      "wall": {
+        "frames": 62,
+        "images": 16,
+        "contact": 34,
+        "slide": 8.54,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 156,
+        "gas60": 96,
+        "hot": 108,
+        "peak": 15.247,
+        "touch": 211,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 255,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 3.671
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 96,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 22,
+        "afterHold": 22,
+        "hot": false,
+        "afterRelease": 22,
+        "afterNextHold": 14,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "knight_x",
+    "form": "base",
+    "awake": true,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 140,
+        "fuel": 35,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 1.842,
+        "lag": 27,
+        "refill": 119,
+        "next": 120,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          35,
+          35
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.998,
+        "hpLost": 0,
+        "finalFuel": 113
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 30,
+        "slide": 8.26,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 156,
+        "gas60": 96,
+        "hot": 108,
+        "peak": 15.247,
+        "touch": 211,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 255,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 92,
+        "lag": 20,
+        "refill": 91,
+        "lands": 1,
+        "outside": 3.991
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 96,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 23,
+        "refill": 169,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 22,
+        "afterHold": 22,
+        "hot": false,
+        "afterRelease": 22,
+        "afterNextHold": 14,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "rin",
+    "form": "base",
+    "awake": false,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 141,
+        "fuel": 23,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 1.745,
+        "lag": 31,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          37,
+          37
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 3.049,
+        "hpLost": 0,
+        "finalFuel": 117
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 41,
+        "slide": 8.639,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 174,
+        "gas60": 114,
+        "hot": 117,
+        "peak": 16.387,
+        "touch": 223,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 267,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 4.096
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 114,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 23,
+        "afterHold": 23,
+        "hot": false,
+        "afterRelease": 23,
+        "afterNextHold": 15,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "rin",
+    "form": "base",
+    "awake": true,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 141,
+        "fuel": 34,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 2.031,
+        "lag": 28,
+        "refill": 120,
+        "next": 121,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          37,
+          37
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.014,
+        "hpLost": 0,
+        "finalFuel": 129
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 34,
+        "slide": 8.399,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 174,
+        "gas60": 114,
+        "hot": 117,
+        "peak": 16.387,
+        "touch": 223,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 267,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 4.706
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 114,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 23,
+        "afterHold": 23,
+        "hot": false,
+        "afterRelease": 23,
+        "afterNextHold": 15,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "noel",
+    "form": "base",
+    "awake": false,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 151,
+        "fuel": 24,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.189,
+        "lag": 29,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          36,
+          36
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.28,
+        "hpLost": 0,
+        "finalFuel": 124
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 33,
+        "slide": 8.442,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 184,
+        "gas60": 124,
+        "hot": 122,
+        "peak": 17.02,
+        "touch": 230,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 272,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 4.977
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 124,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 24,
+        "hot": false,
+        "afterRelease": 24,
+        "afterNextHold": 16,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "noel",
+    "form": "base",
+    "awake": true,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 151,
+        "fuel": 37,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.444,
+        "lag": 26,
+        "refill": 121,
+        "next": 122,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          36,
+          36
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 5.566,
+        "hpLost": 0,
+        "finalFuel": 137
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 28,
+        "slide": 8.367,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 184,
+        "gas60": 124,
+        "hot": 122,
+        "peak": 17.02,
+        "touch": 230,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 272,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 91,
+        "lag": 19,
+        "refill": 90,
+        "lands": 1,
+        "outside": 5.655
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 124,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 22,
+        "refill": 168,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 24,
+        "hot": false,
+        "afterRelease": 24,
+        "afterNextHold": 16,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "noel",
+    "form": "mepe",
+    "awake": false,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 151,
+        "fuel": 24,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.363,
+        "lag": 29,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          36,
+          36
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 5.858,
+        "hpLost": 0,
+        "finalFuel": 124
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 27,
+        "slide": 8.327,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 184,
+        "gas60": 124,
+        "hot": 122,
+        "peak": 17.02,
+        "touch": 230,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 272,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 5.795
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 124,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 24,
+        "hot": false,
+        "afterRelease": 24,
+        "afterNextHold": 16,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "noel",
+    "form": "mepe",
+    "awake": true,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 151,
+        "fuel": 37,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 1.652,
+        "lag": 26,
+        "refill": 121,
+        "next": 122,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          36,
+          36
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 7.512,
+        "hpLost": 0,
+        "finalFuel": 137
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 23,
+        "slide": 8.293,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 184,
+        "gas60": 124,
+        "hot": 122,
+        "peak": 17.02,
+        "touch": 230,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 272,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 91,
+        "lag": 19,
+        "refill": 90,
+        "lands": 1,
+        "outside": 6.5
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 124,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 22,
+        "refill": 168,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 24,
+        "hot": false,
+        "afterRelease": 24,
+        "afterNextHold": 16,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "dual_k",
+    "form": "base",
+    "awake": false,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 155,
+        "fuel": 28,
+        "touch": 94,
+        "roof": 2.3,
+        "edge": 1.87,
+        "lag": 30,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          38,
+          38
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 3.232,
+        "hpLost": 0,
+        "finalFuel": 156
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 39,
+        "slide": 8.56,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 216,
+        "gas60": 156,
+        "hot": 138,
+        "peak": 19.047,
+        "touch": 251,
+        "lag": 43,
+        "roof": 2.3,
+        "refill": 294,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 94,
+        "lag": 22,
+        "refill": 93,
+        "lands": 1,
+        "outside": 4.367
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 156,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 28,
+        "afterHold": 28,
+        "hot": false,
+        "afterRelease": 28,
+        "afterNextHold": 20,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "dual_k",
+    "form": "base",
+    "awake": true,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 155,
+        "fuel": 34,
+        "touch": 93,
+        "roof": 2.3,
+        "edge": 1.579,
+        "lag": 28,
+        "refill": 121,
+        "next": 122,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          38,
+          38
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 5.64,
+        "hpLost": 0,
+        "finalFuel": 166
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 28,
+        "slide": 8.464,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 216,
+        "gas60": 156,
+        "hot": 138,
+        "peak": 19.047,
+        "touch": 251,
+        "lag": 43,
+        "roof": 2.3,
+        "refill": 294,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 5.704
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 156,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 23,
+        "refill": 169,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 28,
+        "afterHold": 28,
+        "hot": false,
+        "afterRelease": 28,
+        "afterNextHold": 20,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "chloe",
+    "form": "base",
+    "awake": false,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 141,
+        "fuel": 23,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 1.693,
+        "lag": 31,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          41,
+          40
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 2.664,
+        "hpLost": 0,
+        "finalFuel": 114
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 42,
+        "slide": 8.404,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 171,
+        "gas60": 111,
+        "hot": 116,
+        "peak": 16.26,
+        "touch": 222,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 266,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 4.026
+      },
+      "release": {
+        "frames": 190,
+        "images": 48,
+        "height60": 7.625,
+        "fuel": 111,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 23,
+        "afterHold": 23,
+        "hot": false,
+        "afterRelease": 23,
+        "afterNextHold": 15,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "chloe",
+    "form": "base",
+    "awake": true,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 141,
+        "fuel": 29,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 2.31,
+        "lag": 29,
+        "refill": 121,
+        "next": 122,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          41,
+          40
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.775,
+        "hpLost": 0,
+        "finalFuel": 124
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 31,
+        "slide": 8.538,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 171,
+        "gas60": 111,
+        "hot": 116,
+        "peak": 16.26,
+        "touch": 222,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 266,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 94,
+        "lag": 22,
+        "refill": 93,
+        "lands": 1,
+        "outside": 5.308
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 111,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 25,
+        "refill": 171,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 23,
+        "afterHold": 23,
+        "hot": false,
+        "afterRelease": 23,
+        "afterNextHold": 15,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "eleanor",
+    "form": "base",
+    "awake": false,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 140,
+        "fuel": 22,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 1.707,
+        "lag": 31,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          40,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 2.697,
+        "hpLost": 0,
+        "finalFuel": 107
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 43,
+        "slide": 8.614,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 164,
+        "gas60": 104,
+        "hot": 112,
+        "peak": 15.753,
+        "touch": 217,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 261,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 4.026
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 104,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 22,
+        "afterHold": 22,
+        "hot": false,
+        "afterRelease": 22,
+        "afterNextHold": 14,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "eleanor",
+    "form": "base",
+    "awake": true,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 140,
+        "fuel": 28,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 2.329,
+        "lag": 29,
+        "refill": 121,
+        "next": 122,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          40,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.806,
+        "hpLost": 0,
+        "finalFuel": 117
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 31,
+        "slide": 8.57,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 164,
+        "gas60": 104,
+        "hot": 112,
+        "peak": 15.753,
+        "touch": 217,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 261,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 94,
+        "lag": 22,
+        "refill": 93,
+        "lands": 1,
+        "outside": 5.308
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 104,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 25,
+        "refill": 171,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 22,
+        "afterHold": 22,
+        "hot": false,
+        "afterRelease": 22,
+        "afterNextHold": 14,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "suzune",
+    "form": "base",
+    "awake": false,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 149,
+        "fuel": 22,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 1.738,
+        "lag": 31,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 2.804,
+        "hpLost": 0,
+        "finalFuel": 101
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 42,
+        "slide": 8.576,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 161,
+        "gas60": 101,
+        "hot": 111,
+        "peak": 15.627,
+        "touch": 215,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 259,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 36,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 4.096
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 101,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 22,
+        "afterHold": 22,
+        "hot": false,
+        "afterRelease": 22,
+        "afterNextHold": 14,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "suzune",
+    "form": "base",
+    "awake": true,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 149,
+        "fuel": 36,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 1.897,
+        "lag": 27,
+        "refill": 119,
+        "next": 120,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 3.303,
+        "hpLost": 0,
+        "finalFuel": 117
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 38,
+        "slide": 8.509,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 161,
+        "gas60": 101,
+        "hot": 111,
+        "peak": 15.627,
+        "touch": 215,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 259,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 92,
+        "lag": 20,
+        "refill": 91,
+        "lands": 1,
+        "outside": 4.44
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 101,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 23,
+        "refill": 169,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 22,
+        "afterHold": 22,
+        "hot": false,
+        "afterRelease": 22,
+        "afterNextHold": 14,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "yura",
+    "form": "base",
+    "awake": false,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 142,
+        "fuel": 24,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.119,
+        "lag": 29,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          37,
+          37
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.04,
+        "hpLost": 0,
+        "finalFuel": 126
+      },
+      "wall": {
+        "frames": 62,
+        "images": 16,
+        "contact": 34,
+        "slide": 8.44,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 183,
+        "gas60": 123,
+        "hot": 122,
+        "peak": 17.02,
+        "touch": 230,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 272,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 4.853
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 123,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 24,
+        "hot": false,
+        "afterRelease": 24,
+        "afterNextHold": 16,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "yura",
+    "form": "base",
+    "awake": true,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 142,
+        "fuel": 35,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.473,
+        "lag": 26,
+        "refill": 121,
+        "next": 122,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          37,
+          37
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 5.281,
+        "hpLost": 0,
+        "finalFuel": 138
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 29,
+        "slide": 8.415,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 183,
+        "gas60": 123,
+        "hot": 122,
+        "peak": 17.02,
+        "touch": 230,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 272,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 91,
+        "lag": 19,
+        "refill": 90,
+        "lands": 1,
+        "outside": 5.523
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 123,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 22,
+        "refill": 168,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 24,
+        "hot": false,
+        "afterRelease": 24,
+        "afterNextHold": 16,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "sylvie",
+    "form": "base",
+    "awake": false,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 140,
+        "fuel": 25,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.151,
+        "lag": 29,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          37,
+          37
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.159,
+        "hpLost": 0,
+        "finalFuel": 136
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 33,
+        "slide": 8.312,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 192,
+        "gas60": 132,
+        "hot": 126,
+        "peak": 17.527,
+        "touch": 235,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 277,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 4.916
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 132,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 25,
+        "afterHold": 25,
+        "hot": false,
+        "afterRelease": 25,
+        "afterNextHold": 17,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "sylvie",
+    "form": "base",
+    "awake": true,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 140,
+        "fuel": 35,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.49,
+        "lag": 26,
+        "refill": 121,
+        "next": 122,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          37,
+          37
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 5.418,
+        "hpLost": 0,
+        "finalFuel": 148
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 29,
+        "slide": 8.539,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 192,
+        "gas60": 132,
+        "hot": 126,
+        "peak": 17.527,
+        "touch": 235,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 277,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 91,
+        "lag": 19,
+        "refill": 90,
+        "lands": 1,
+        "outside": 5.59
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 132,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 22,
+        "refill": 168,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 25,
+        "afterHold": 25,
+        "hot": false,
+        "afterRelease": 25,
+        "afterNextHold": 17,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "sylvie",
+    "form": "sail",
+    "awake": false,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 140,
+        "fuel": 25,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.25,
+        "lag": 29,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          37,
+          37
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 6.308,
+        "hpLost": 0,
+        "finalFuel": 136
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 26,
+        "slide": 8.39,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 192,
+        "gas60": 132,
+        "hot": 126,
+        "peak": 17.527,
+        "touch": 235,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 277,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 5.998
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 132,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 25,
+        "afterHold": 25,
+        "hot": false,
+        "afterRelease": 25,
+        "afterNextHold": 17,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "sylvie",
+    "form": "sail",
+    "awake": true,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 140,
+        "fuel": 35,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 1.423,
+        "lag": 26,
+        "refill": 121,
+        "next": 122,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          37,
+          37
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 8.065,
+        "hpLost": 0,
+        "finalFuel": 148
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 23,
+        "slide": 8.63,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 192,
+        "gas60": 132,
+        "hot": 126,
+        "peak": 17.527,
+        "touch": 235,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 277,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 91,
+        "lag": 19,
+        "refill": 90,
+        "lands": 1,
+        "outside": 6.703
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 132,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 22,
+        "refill": 168,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 25,
+        "afterHold": 25,
+        "hot": false,
+        "afterRelease": 25,
+        "afterNextHold": 17,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "meridian",
+    "form": "base",
+    "awake": false,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 139,
+        "fuel": 24,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.089,
+        "lag": 29,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          38
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 3.881,
+        "hpLost": 0,
+        "finalFuel": 128
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 35,
+        "slide": 8.546,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 184,
+        "gas60": 124,
+        "hot": 122,
+        "peak": 17.02,
+        "touch": 230,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 272,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 4.79
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 124,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 12,
+        "initial": 24,
+        "afterHold": 24,
+        "hot": false,
+        "afterRelease": 24,
+        "afterNextHold": 16,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "meridian",
+    "form": "base",
+    "awake": true,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 139,
+        "fuel": 34,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.437,
+        "lag": 26,
+        "refill": 121,
+        "next": 122,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          38
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 5.116,
+        "hpLost": 0,
+        "finalFuel": 140
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 30,
+        "slide": 8.552,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 184,
+        "gas60": 124,
+        "hot": 122,
+        "peak": 17.02,
+        "touch": 230,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 272,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 91,
+        "lag": 19,
+        "refill": 90,
+        "lands": 1,
+        "outside": 5.456
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 124,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 22,
+        "refill": 168,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 24,
+        "hot": false,
+        "afterRelease": 24,
+        "afterNextHold": 16,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "meridian",
+    "form": "sync",
+    "awake": false,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 139,
+        "fuel": 24,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.089,
+        "lag": 29,
+        "refill": 124,
+        "next": 125,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          38
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 3.881,
+        "hpLost": 0,
+        "finalFuel": 128
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 35,
+        "slide": 8.546,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 184,
+        "gas60": 124,
+        "hot": 122,
+        "peak": 17.02,
+        "touch": 230,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 272,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 93,
+        "lag": 21,
+        "refill": 92,
+        "lands": 1,
+        "outside": 4.79
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 124,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 24,
+        "refill": 170,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 24,
+        "hot": false,
+        "afterRelease": 24,
+        "afterNextHold": 16,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "meridian",
+    "form": "sync",
+    "awake": true,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 139,
+        "fuel": 34,
+        "touch": 95,
+        "roof": 2.3,
+        "edge": 2.437,
+        "lag": 26,
+        "refill": 121,
+        "next": 122,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          38
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 5.116,
+        "hpLost": 0,
+        "finalFuel": 140
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 30,
+        "slide": 8.552,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 184,
+        "gas60": 124,
+        "hot": 122,
+        "peak": 17.02,
+        "touch": 230,
+        "lag": 42,
+        "roof": 2.3,
+        "refill": 272,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 91,
+        "lag": 19,
+        "refill": 90,
+        "lands": 1,
+        "outside": 5.456
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 124,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 22,
+        "refill": 168,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 24,
+        "afterHold": 24,
+        "hot": false,
+        "afterRelease": 24,
+        "afterNextHold": 16,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "ak_amiya",
+    "form": "base",
+    "awake": false,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 141,
+        "fuel": 23,
+        "touch": 92,
+        "roof": 2.3,
+        "edge": 1.716,
+        "lag": 31,
+        "refill": 123,
+        "next": 124,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 2.714,
+        "hpLost": 0,
+        "finalFuel": 109
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 42,
+        "slide": 8.413,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 166,
+        "gas60": 106,
+        "hot": 113,
+        "peak": 15.88,
+        "touch": 218,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 262,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 4.026
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 106,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 23,
+        "afterHold": 23,
+        "hot": false,
+        "afterRelease": 23,
+        "afterNextHold": 15,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "ak_amiya",
+    "form": "base",
+    "awake": true,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 141,
+        "fuel": 29,
+        "touch": 91,
+        "roof": 2.3,
+        "edge": 0.602,
+        "lag": 29,
+        "refill": 120,
+        "next": 121,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.816,
+        "hpLost": 0,
+        "finalFuel": 119
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 30,
+        "slide": 8.301,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 166,
+        "gas60": 106,
+        "hot": 113,
+        "peak": 15.88,
+        "touch": 218,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 262,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 94,
+        "lag": 22,
+        "refill": 93,
+        "lands": 1,
+        "outside": 5.308
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 106,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 25,
+        "refill": 171,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 23,
+        "afterHold": 23,
+        "hot": false,
+        "afterRelease": 23,
+        "afterNextHold": 15,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "ak_amiya",
+    "form": "chant",
+    "awake": false,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 141,
+        "fuel": 23,
+        "touch": 91,
+        "roof": 2.3,
+        "edge": -0.024,
+        "lag": 31,
+        "refill": 122,
+        "next": 123,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 2.714,
+        "hpLost": 0,
+        "finalFuel": 109
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 42,
+        "slide": 8.413,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 166,
+        "gas60": 106,
+        "hot": 113,
+        "peak": 15.88,
+        "touch": 218,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 262,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 95,
+        "lag": 23,
+        "refill": 94,
+        "lands": 1,
+        "outside": 4.026
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 106,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 26,
+        "refill": 172,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 23,
+        "afterHold": 23,
+        "hot": false,
+        "afterRelease": 23,
+        "afterNextHold": 15,
+        "bd": null
+      }
+    }
+  },
+  {
+    "id": "ak_amiya",
+    "form": "chant",
+    "awake": true,
+    "version": "after",
+    "scenes": {
+      "chain": {
+        "frames": 145,
+        "images": 37,
+        "bd": 1,
+        "melee": "melee",
+        "step": 12,
+        "epochCut": 1,
+        "trackedBefore": true,
+        "cutLive": true,
+        "reBD": 13,
+        "jump": 20,
+        "initial": 141,
+        "fuel": 29,
+        "touch": 91,
+        "roof": 2.3,
+        "edge": 0.602,
+        "lag": 29,
+        "refill": 120,
+        "next": 121,
+        "lands": 1,
+        "hpLost": 0
+      },
+      "dodge": {
+        "frames": 135,
+        "images": 0,
+        "turns": [
+          39,
+          39
+        ],
+        "volleys": [
+          8,
+          55,
+          102
+        ],
+        "closest": 4.816,
+        "hpLost": 0,
+        "finalFuel": 119
+      },
+      "wall": {
+        "frames": 62,
+        "images": 0,
+        "contact": 30,
+        "slide": 8.301,
+        "reversals": 0,
+        "stalls": 0,
+        "penetrations": 0,
+        "cleared": true
+      },
+      "rise": {
+        "frames": 350,
+        "images": 0,
+        "height30": 3.825,
+        "height60": 7.625,
+        "gas30": 166,
+        "gas60": 106,
+        "hot": 113,
+        "peak": 15.88,
+        "touch": 218,
+        "lag": 44,
+        "roof": 2.3,
+        "refill": 262,
+        "riseReversals": 0
+      },
+      "edge": {
+        "frames": 140,
+        "images": 0,
+        "touch": 71,
+        "roof": 0,
+        "step": 94,
+        "lag": 22,
+        "refill": 93,
+        "lands": 1,
+        "outside": 5.308
+      },
+      "release": {
+        "frames": 190,
+        "images": 0,
+        "height60": 7.625,
+        "fuel": 106,
+        "peak": 9.167,
+        "touch": 146,
+        "roof": 2.3,
+        "lag": 25,
+        "refill": 171,
+        "reaccelerations": 0
+      },
+      "threshold": {
+        "frames": 44,
+        "images": 0,
+        "initial": 23,
+        "afterHold": 23,
+        "hot": false,
+        "afterRelease": 23,
+        "afterNextHold": 15,
+        "bd": null
+      }
+    }
+  }
+]

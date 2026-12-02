@@ -1,0 +1,15 @@
+{
+  "previousHTML": "a28c1bdff75149989bd97d9fc0379e94bc70f9cc95690197e5fb67e5604565c9",
+  "finalHTML": "edea1fab162382fcd2491c6316a73b476cce21a5b887b0d4d25ecd02f2bff3ca",
+  "previousBytes": 849457228,
+  "finalBytes": 851906304,
+  "originalBundle": "b21c51616681116fc25d0f9f12d3ce4075078a60ba4bde25061eac414caa6183",
+  "finalBundle": "5b10b27d2530057887a105a0ec34d14508ced0809f099516453dc454a4161342",
+  "embeddedEntries": 373,
+  "changedEmbeddedEntries": [
+    "assets/packages/base/fighters/suzune/models/high/suzune.glb",
+    "assets/packages/base/fighters/suzune/models/standard/suzune.glb"
+  ],
+  "unchangedAuthoringGLBs": 31,
+  "ironArmourSourceIdentical": true
+}

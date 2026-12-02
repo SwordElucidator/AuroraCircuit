@@ -1,0 +1,29 @@
+{
+  "sha256": "0064fc87bd7f765bf4d3fea6337bebb56d93f928352dd07ed463eb225ce7a0aa",
+  "bytes": 847267850,
+  "runs": [
+    {
+      "subject": "ak_amiya",
+      "tier": "high",
+      "assets": [
+        "assets/packages/arknights/fighters/ak_amiya/models/high/ak_amiya.glb",
+        "assets/packages/base/fighters/rin/models/high/rin.glb"
+      ],
+      "lost": 0,
+      "sortieLensDraws": 4,
+      "exposureTick": 7.193999994278537,
+      "awakeningLensDraws": 11,
+      "size": [
+        1180,
+        664
+      ],
+      "packed": 249,
+      "glError": 0,
+      "links": 71,
+      "failedUses": [],
+      "shaderErrors": [],
+      "errors": [],
+      "external": []
+    }
+  ]
+}

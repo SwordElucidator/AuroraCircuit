@@ -166,7 +166,10 @@ test("portrait LOD belongs to the focused seat, and four seats share the middle 
   camera.position.set(0,1,1);camera.updateMatrixWorld();
   bindMainLod(mesh,root,view);
   const draw=()=>{mesh.onBeforeRender(renderer,null,camera);return [geo.drawRange.start,geo.drawRange.count]};
-  assert.deepEqual(draw(),ranges[0]);view.portraitSubject=null;assert.deepEqual(draw(),ranges[1]);
+  assert.deepEqual(draw(),ranges[0]);
+  root.userData.nearPortrait=true;assert.deepEqual(draw(),ranges[1]);
+  root.userData.nearPortrait=false;assert.deepEqual(draw(),ranges[0]);
+  view.portraitSubject=null;assert.deepEqual(draw(),ranges[1]);
   view.portraitSubject=root;view.splitCount=4;assert.deepEqual(draw(),ranges[2]);
   mesh.onBeforeShadow();assert.equal(geo.drawRange.start,ranges[3][0]);mesh.onAfterShadow();
   assert.equal(geo.drawRange.start,ranges[2][0]);

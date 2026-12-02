@@ -1,0 +1,134 @@
+{
+  "c": {
+    "id": "mecha_s",
+    "form": "armor",
+    "path": "special_shot",
+    "slot": "special_shot",
+    "follow": false,
+    "expected": "special_shot",
+    "utility": false,
+    "range": 25,
+    "end": 203
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 203,
+      "release": 31,
+      "moves": [
+        "special_shot"
+      ],
+      "types": {
+        "beam/": {
+          "first": 31,
+          "radius": 1.2
+        }
+      },
+      "damage": 149,
+      "stepped": false,
+      "events": [
+        {
+          "t": 31,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "special_shot"
+        },
+        {
+          "t": 42,
+          "type": "hit",
+          "slot": 1,
+          "move": "special_shot",
+          "damage": 42
+        },
+        {
+          "t": 42,
+          "type": "hit",
+          "slot": 1,
+          "move": "special_shot",
+          "damage": 39
+        },
+        {
+          "t": 46,
+          "type": "hit",
+          "slot": 1,
+          "move": "special_shot",
+          "damage": 36
+        },
+        {
+          "t": 46,
+          "type": "hit",
+          "slot": 1,
+          "move": "special_shot",
+          "damage": 32
+        }
+      ],
+      "flight": 35,
+      "verdict": 42
+    },
+    "shield": {
+      "labels": [],
+      "done": true,
+      "t": 203,
+      "release": 31,
+      "moves": [
+        "special_shot"
+      ],
+      "types": {
+        "beam/": {
+          "first": 31,
+          "radius": 1.2
+        }
+      },
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 31,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "special_shot"
+        },
+        {
+          "t": 42,
+          "type": "shieldBlock",
+          "slot": 1
+        }
+      ],
+      "flight": 35,
+      "verdict": 42
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 203,
+      "release": 31,
+      "moves": [
+        "special_shot"
+      ],
+      "types": {
+        "beam/": {
+          "first": 31,
+          "radius": 1.2
+        }
+      },
+      "damage": 0,
+      "stepped": true,
+      "events": [
+        {
+          "t": 31,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "special_shot"
+        },
+        {
+          "t": 32,
+          "type": "step",
+          "slot": 1
+        }
+      ],
+      "flight": 35,
+      "verdict": 41
+    }
+  }
+}

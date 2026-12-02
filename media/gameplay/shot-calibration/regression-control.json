@@ -1,0 +1,47 @@
+{
+  "original": [
+    "ordinary and awakened main shots require a full cast per trigger and reload the empty magazine",
+    "chant fixes its sight on F3, fires on F6 beyond normal range and roots the caster",
+    "all 16 forms meet primary and neutral melee timing floors and preparation is idempotent",
+    "a longer beam tell permits a late step and a rifle still gains flight time with distance",
+    "S grants ranged links only after commitment, F grants shot-to-blade, E keeps neutral routes",
+    "all 16 loaded kits separate natural, BD, linked and S-burst release intervals",
+    "ordinary lateral movement can clear the heavy ray once its muzzle commits",
+    "CPU can commit to a confirmed return through normal input",
+    "ground BR at 15 m fires three primaries through two paid cancels",
+    "BD into BR at 15 m fires three primaries through two paid cancels",
+    "a held follow-up punishes actual low-fuel and overheated recovery after a clean first dodge",
+    "all sixteen official kits and their secondary forms have a measured 15/25/35 m flight budget",
+    "Selene turns to red lock on input while the stick still selects the weapon in either seat"
+  ],
+  "with": [
+    "ordinary and awakened main shots require a full cast per trigger and reload the empty magazine",
+    "chant fixes its sight on F3, fires on F6 beyond normal range and roots the caster",
+    "all 16 forms meet primary and neutral melee timing floors and preparation is idempotent",
+    "a longer beam tell permits a late step and a rifle still gains flight time with distance",
+    "S grants ranged links only after commitment, F grants shot-to-blade, E keeps neutral routes",
+    "all 16 loaded kits separate natural, BD, linked and S-burst release intervals",
+    "ordinary lateral movement can clear the heavy ray once its muzzle commits",
+    "CPU can commit to a confirmed return through normal input",
+    "ground BR at 15 m fires three primaries through two paid cancels",
+    "BD into BR at 15 m fires three primaries through two paid cancels",
+    "a held follow-up punishes actual low-fuel and overheated recovery after a clean first dodge",
+    "all sixteen official kits and their secondary forms have a measured 15/25/35 m flight budget",
+    "Selene turns to red lock on input while the stick still selects the weapon in either seat"
+  ],
+  "without": [
+    "ordinary and awakened main shots require a full cast per trigger and reload the empty magazine",
+    "chant fixes its sight on F3, fires on F6 beyond normal range and roots the caster",
+    "all 16 forms meet primary and neutral melee timing floors and preparation is idempotent",
+    "a longer beam tell permits a late step and a rifle still gains flight time with distance",
+    "S grants ranged links only after commitment, F grants shot-to-blade, E keeps neutral routes",
+    "all 16 loaded kits separate natural, BD, linked and S-burst release intervals",
+    "ordinary lateral movement can clear the heavy ray once its muzzle commits",
+    "CPU can commit to a confirmed return through normal input",
+    "ground BR at 15 m fires three primaries through two paid cancels",
+    "BD into BR at 15 m fires three primaries through two paid cancels",
+    "a held follow-up punishes actual low-fuel and overheated recovery after a clean first dodge",
+    "all sixteen official kits and their secondary forms have a measured 15/25/35 m flight budget",
+    "Selene turns to red lock on input while the stick still selects the weapon in either seat"
+  ]
+}

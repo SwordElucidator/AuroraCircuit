@@ -71,7 +71,7 @@ test("ordinary and awakened main shots require a full cast per trigger and reloa
         if(e.type==="hit") hits.push({down:!!b.down,dv:b.dv,stun:b.stun});
       }
     }
-    assert.deepEqual(shots,[[13,14],[53,14],[93,14]]);
+    assert.deepEqual(shots,[[8,9],[48,9],[88,9]]);
     assert.deepEqual(hits,[{down:false,dv:50,stun:26},{down:true,dv:0,stun:0}]);
     if(!awakened) assert.equal(b.def.hp_max-b.hp,173);
     step(w,140);assert.equal(a.ammo.main_shot.n,3);
@@ -129,7 +129,7 @@ test("chant fixes its sight on F3, fires on F6 beyond normal range and roots the
   assert.equal(b.wake,0);
   assert.equal(redReticle(a,b),a.time<a.arts.chantUntil);
   step(w,250);assert.equal(redReticle(a,b),false);
-  assert.equal(a.kit.main_shot.startup_ticks,14);
+  assert.equal(a.kit.main_shot.startup_ticks,9);
 });
 test("Chimera protects through release and each distinct knockdown restores exactly one Emotion",()=>{
   const w=match(),[a,b]=w.f;a.arts.emotion=3;a.begin("special_melee");
@@ -235,12 +235,14 @@ test("the palm tell follows the striking hand and the Chimera crest clears betwe
     assert.ok(rings.every(ring=>ring.visible));
   }
 });
-test("the second palm requires the first to connect and the pair deals 145",()=>{
+test("the palm string requires contact at each link and only the third palm knocks down",()=>{
   const w=match(1.5),[a,b]=w.f;
   assert.ok(a.begin("melee"));assert.equal(a.begin("melee_2"),false);
   for(let i=0;i<40 && (!a.confirmedMelee() || a.stop);i++) w.tick();
-  assert.ok(a.begin("melee_2"));step(w,36);
-  assert.equal(b.def.hp_max-b.hp,145);assert.ok(b.down);
+  assert.ok(a.begin("melee_2"));assert.equal(a.begin("melee_3"),false);
+  for(let i=0;i<40 && (!a.confirmedMelee() || a.stop);i++) w.tick();
+  assert.equal(b.down,0);assert.ok(a.begin("melee_3"));step(w,36);
+  assert.equal(b.def.hp_max-b.hp,144);assert.ok(b.down);
 });
 test("Yingxiao keeps its steel point, heats the spine on draw and sheds sparks only on a stroke",()=>{
   const hand=new Group(),fire=buildYingxiao(hand),other=buildYingxiao(new Group());

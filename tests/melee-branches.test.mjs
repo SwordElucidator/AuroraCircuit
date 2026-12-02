@@ -95,7 +95,7 @@ test("cross-through and reverse pass swap sides twice even when the player stops
   }
 });
 
-test("held melee pursues by hit confirmation and releasing the button or losing the target stops the route", () => {
+test("held melee continues through a search switch and ends on release, Step or a miss", () => {
   for (const mode of ["full","release","step","lock","miss"]) {
     const w=new Match(data,["yura","rin","rin","rin"],{radius:90,P1Spawn:[0,0,0],EnemySpawn:[5,0,0]});
     const [a,b,ally,other]=w.f;
@@ -114,8 +114,11 @@ test("held melee pursues by hit confirmation and releasing the button or losing 
       if (!a.move) {ended=true; break;}
     }
     assert.ok(ended,mode);
-    assert.equal(a.hitCount,mode==="full" ? 5 : mode==="miss" ? 0 : 2,mode);
-    assert.equal(!!b.down,mode==="full",mode);
+    const completed=mode==="full" || mode==="lock";
+    assert.equal(a.hitCount,completed ? 5 : mode==="miss" ? 0 : 2,mode);
+    assert.equal(!!b.down,completed,mode);
+    if (mode==="lock") assert.equal(a.opponent,other);
+    assert.equal(other.hp,other.def.hp_max);
   }
 });
 
@@ -292,7 +295,7 @@ test("Step, BD and interruption discard a prebuffered return; no hit follows fro
   }
 });
 
-test("on-hit routes require the original staggered lock and cannot confirm through armor or on a teammate", () => {
+test("a buffered follow-up keeps its staggered victim after search switches, even when the opener hits two enemies", () => {
   const w = new Match(data,["dual_k","rin","rin","rin"],{P1Spawn:[0,0,0],EnemySpawn:[4,0,0],radius:45});
   const [a,b,ally,other] = w.f;
   for(const f of [b,ally,other]) f.pos.copy(a.pos).add(v(4,0,0));
@@ -300,12 +303,20 @@ test("on-hit routes require the original staggered lock and cannot confirm throu
   until(w,()=>a.stop);
   assert.equal(ally.hp,ally.def.hp_max);
   assert.ok(other.hp<other.def.hp_max);
+  const collateralHp=other.hp, originalHp=b.hp;
+  other.pos.set(-20,0,15);
   w.tick([tap("melee")]);
   w.tick([tap("lock")]);
-  until(w,()=>a.opponent===other);
+  assert.equal(a.opponent,other);
+  until(w,()=>a.move?.chainStep===2);
+  assert.equal(a.castOpponent,b);
   until(w,()=>!a.move);
-  assert.equal(a.hitCount,2);
+  assert.ok(b.hp<originalHp);
+  assert.equal(other.hp,collateralHp);
+  assert.equal(a.hitCount,3);
+});
 
+test("on-hit routes cannot confirm through armor", () => {
   const armored=scene("rin",2), [actor,victim]=armored.f;
   victim.move={...victim.kit.melee, damage:0, startup_ticks:100, super_armor_start_tick:0, super_armor_end_tick:100};
   armored.tick([tap("melee",directions.front)]);
@@ -314,6 +325,55 @@ test("on-hit routes require the original staggered lock and cannot confirm throu
   armored.tick([tap("melee")]);
   until(armored,()=>!actor.move);
   assert.equal(actor.hitCount,1);
+});
+
+test("a side branch entered after search switches strafes around the struck enemy",()=>{
+  const w=new Match(data,["rin","dual_k","melody","caster_a"],{P1Spawn:[0,0,0],EnemySpawn:[2,0,0],radius:80});
+  const [a,b,ally,other]=w.f;
+  ally.pos.set(-30,0,30);
+  other.pos.set(-20,0,a.pos.z);
+  w.tick([tap("melee")]);
+  until(w,()=>a.confirmedMelee());
+  const hp=b.hp;
+  w.tick([tap("lock")]);
+  w.tick([tap("melee",{z:1})]);
+  until(w,()=>a.move?.meleeBranch==="left");
+  assert.equal(a.opponent,other);
+  assert.equal(a.castOpponent,b);
+  assert.ok(a.launchDir.dot(b.pos.clone().sub(a.pos).setY(0).normalize())>.95);
+  until(w,()=>b.hp<hp);
+  assert.equal(other.hp,other.def.hp_max);
+});
+
+test("2v2 search during hitstop lets tapped neutral and held directional strings finish on the first enemy", () => {
+  for (const mode of ["neutral","front"]) {
+    const w=new Match(data,["dual_k","rin","rin","rin"],{P1Spawn:[0,0,0],EnemySpawn:[2,0,0],radius:60});
+    const [a,b,ally,other]=w.f;
+    ally.pos.set(-20,0,20);
+    other.pos.set(0,0,-15);
+    w.tick([tap("melee",directions[mode])]);
+    const length=a.move.chainLength ?? 3, stages=new Set();
+    until(w,()=>a.confirmedMelee());
+    w.tick([tap("lock")]);
+    assert.equal(a.opponent,other);
+    assert.equal(a.castOpponent,b);
+    let last=null;
+    for (let i=0;i<250 && !b.down;i++) {
+      const tapped=a.confirmedMelee() && last!==a.move;
+      if (tapped) { last=a.move; stages.add(a.move); }
+      w.tick([mode==="front" ? {held:{melee:true}} : tapped ? tap("melee") : {}]);
+      assert.equal(a.opponent,other);
+      if (a.move) assert.equal(a.castOpponent,b);
+    }
+    assert.ok(b.down,mode);
+    stages.add(a.move);
+    assert.equal(stages.size,length,mode);
+    assert.equal(other.hp,other.def.hp_max);
+    until(w,()=>!a.move);
+    w.tick([{releaseShot:true}]);
+    assert.equal(a.castOpponent,other);
+    until(w,()=>other.hp<other.def.hp_max);
+  }
 });
 
 test("wing drain, frost and armored shoulder use the fighter's own combat effects", () => {

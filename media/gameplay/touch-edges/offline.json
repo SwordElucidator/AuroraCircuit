@@ -1,0 +1,92 @@
+{
+  "hash": "91b67a90b48e6cad30ca3c0a9d7ac0e2eb3600c23f6b44cdbefa3b3212ff41ac",
+  "counts": {
+    "lock": 656,
+    "expiry": 744,
+    "travel": 632,
+    "rear": 80
+  },
+  "step": {
+    "frame": 117,
+    "events": [
+      "lockSwitch",
+      "step"
+    ],
+    "press": [
+      "lock",
+      "step"
+    ],
+    "held": false,
+    "release": false,
+    "target": 3,
+    "error": 1.1429099239850493e-06
+  },
+  "release": {
+    "frame": 134,
+    "events": [],
+    "press": [],
+    "held": false,
+    "release": true,
+    "target": 3,
+    "error": null
+  },
+  "layout": "layout-4",
+  "scene": "fight",
+  "assets": 234,
+  "otherFingerHeld": true,
+  "network": [],
+  "errors": [],
+  "file": "Aurora Circuit.html",
+  "bytes": 847267850,
+  "fileSha256": "0064fc87bd7f765bf4d3fea6337bebb56d93f928352dd07ed463eb225ce7a0aa",
+  "viewport": [
+    844,
+    390
+  ],
+  "deviceScaleFactor": 1,
+  "portrait": {
+    "hash": "91b67a90b48e6cad30ca3c0a9d7ac0e2eb3600c23f6b44cdbefa3b3212ff41ac",
+    "step": {
+      "frame": 139,
+      "events": [
+        "lockSwitch",
+        "step"
+      ],
+      "press": [
+        "lock",
+        "step"
+      ],
+      "held": false,
+      "release": false,
+      "target": 3,
+      "error": 1.0073278460283642e-05
+    },
+    "release": {
+      "frame": 156,
+      "events": [],
+      "press": [],
+      "held": false,
+      "release": true,
+      "target": 3,
+      "error": null
+    },
+    "layout": "layout-4",
+    "scene": "fight",
+    "assets": 234,
+    "otherFingerHeld": true,
+    "viewport": [
+      390,
+      844
+    ],
+    "deviceScaleFactor": 3,
+    "network": [],
+    "errors": []
+  },
+  "workspaceSuite": {
+    "tests": 1115,
+    "pass": 1115,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "sha256": "46e8fa0610b0b371ef55beecabeb9e919e5ebe557959a1ec35c3330682db155c",
+  "bytes": 877128304,
+  "fileIdentity": {
+    "inode": 153916076,
+    "mtimeMs": 1796179637539.6653
+  },
+  "runs": [
+    {
+      "subject": "mecha_s",
+      "tier": "high",
+      "assets": [
+        "assets/packages/base/fighters/mecha_s/models/high/mecha_s_human.glb",
+        "assets/packages/base/fighters/mecha_s/models/iron_angel.glb",
+        "assets/packages/base/fighters/rin/models/high/rin.glb"
+      ],
+      "lost": 0,
+      "sortieLensDraws": 12,
+      "exposureTick": 6.994000011445003,
+      "awakeningLensDraws": 12,
+      "size": [
+        2245,
+        1197
+      ],
+      "packed": 246,
+      "glError": 0,
+      "links": 92,
+      "failedUses": [],
+      "shaderErrors": [],
+      "errors": [],
+      "external": []
+    }
+  ]
+}

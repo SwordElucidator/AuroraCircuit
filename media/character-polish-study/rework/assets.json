@@ -1,0 +1,538 @@
+[
+  {
+    "path": "assets/packages/arknights/fighters/ak_amiya/models/high/ak_amiya.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 43571964,
+    "packedBytes": 18046664,
+    "sourceImages": [
+      "92bd3bbab9c85c4e673f5b1ca80395b2edd53a18728170ff0117eb2c9b5a01b0"
+    ],
+    "previousImages": [
+      "318840da8c6435aabd932c7974be8ec329480f3fb3be87e6189af6ad3962fbfd"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "3f3bb8e5ee3bfbfde9f8961b5e1e15c7713f125d38488f1a240f540cf863505e"
+  },
+  {
+    "path": "assets/packages/arknights/fighters/ak_amiya/models/standard/ak_amiya.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 30689332,
+    "packedBytes": 14414700,
+    "sourceImages": [
+      "f9b071ed8d90b6945dc03e1f34f46ec98511e847f24c1d239d8b21b2cb460a73"
+    ],
+    "previousImages": [
+      "0430539806df66f97d7097c8f445289b4a367ed40340efab5fabc074bfbed52e"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "4842a6fcbc75c9a349183070ae2a2145615738a6ecd052cbfe84f824271107f0"
+  },
+  {
+    "path": "assets/packages/base/fighters/caster_a/models/high/caster_a.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 97233116,
+    "packedBytes": 32025136,
+    "sourceImages": [
+      "e224671accbee1eb69f47e0b2d325ff0db222f428c4f46d3fb90d10be645421e"
+    ],
+    "previousImages": [
+      "a743884f4bf0742e98de84c27bd932bdcee358fee46cf7b18c7fb0e28eabdf41"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "6cb6968c5dda7ebc7820ee63b3de93658d598811ac1f8f60de7fb0c599a1f53d"
+  },
+  {
+    "path": "assets/packages/base/fighters/caster_a/models/standard/caster_a.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 28139968,
+    "packedBytes": 9742756,
+    "sourceImages": [
+      "e3f5de9091f8be45e1df2bb2eeae16dc90aabe36030717b5ed11eeb421b83652"
+    ],
+    "previousImages": [
+      "e1309e770e418eb1d1c4e49965ccb49a76aba9bd2a1545e9c6dbb9b8ff4cc720"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "03d8de95ccb5ad56ec2f05a0c33fa166acffd6c76a2d6eceb8b9eb468ffe5db7"
+  },
+  {
+    "path": "assets/packages/base/fighters/chloe/models/high/chloe.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 90510120,
+    "packedBytes": 29633212,
+    "sourceImages": [
+      "ad7ea1372e5ad2b92ed252e06e02496ce5f5082d147eedf1b8ccdcdfe6996509"
+    ],
+    "previousImages": [
+      "2d5c66ecdc2027d01593a87818e3256e6611506d560b608826fc51e132704916"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "41debd31331b0f357295519ac2cb064690f4ff013f074c009fe5a2d77c2f9349"
+  },
+  {
+    "path": "assets/packages/base/fighters/chloe/models/standard/chloe.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 26126208,
+    "packedBytes": 9033696,
+    "sourceImages": [
+      "d50cd855816f277639351d07cb3810f21db66c9d03a41691b2bebc57b0033732"
+    ],
+    "previousImages": [
+      "181a8f3041606910c7d834f785de76fd7086b14038030868d5882dbc62866f12"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "872b32b80f9fc3c0a487d3337aa1246558634d6acb189c4fe5f6edc4a00fec1b"
+  },
+  {
+    "path": "assets/packages/base/fighters/dual_k/models/high/dual_k.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 44537772,
+    "packedBytes": 17190092,
+    "sourceImages": [
+      "a0de8458b0bb14cc6d2f42d2663d0e0727d158800ba624f3e6ec9da0b6262ff6"
+    ],
+    "previousImages": [
+      "8be010938c6a80ac7baf400653600bd04290af6f76d8559cdbdd95971524e89d"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "698dd8704a68bdb8600d73dfd8c097ad519626586e2283503cac9df313935fa6"
+  },
+  {
+    "path": "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 25656604,
+    "packedBytes": 8298308,
+    "sourceImages": [
+      "66555f4d5895c6af031ee7f655c3c34beea5760874609231bb9662672d05d3af"
+    ],
+    "previousImages": [
+      "77189da3ab7c2ebcf63eca295ba9c7432882c143390f07215e61f337840bd0c7"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "6e21deac7c527ed32bf5f1635466cde4f9c2ca07ae74503aee37836505db2385"
+  },
+  {
+    "path": "assets/packages/base/fighters/eleanor/models/high/eleanor.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 107804912,
+    "packedBytes": 42824944,
+    "sourceImages": [
+      "b0ab13105412e4c6780f5808bf17f67381b84eb37980894c44cadf6839b7f80b",
+      "db78fc027ee22e77279c8cab047af4b7d4c258c656ff2964fee72dac2216578b",
+      "876b1180ee83c5fd26babbafe2e404fbac9c58b9865a9a9fa5f5557b53461219"
+    ],
+    "previousImages": [
+      "bdc2de47d9173200d86cb3ac0b844e15b2597198033f1e89f1177ce5e59095ef",
+      "db78fc027ee22e77279c8cab047af4b7d4c258c656ff2964fee72dac2216578b",
+      "876b1180ee83c5fd26babbafe2e404fbac9c58b9865a9a9fa5f5557b53461219"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "4940545ef60aa74fb26e6f4ab5da16da50f14748c3802de1115a6169b30c3fc3"
+  },
+  {
+    "path": "assets/packages/base/fighters/eleanor/models/standard/eleanor.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 30223928,
+    "packedBytes": 11945404,
+    "sourceImages": [
+      "a5094e5b27a53cc5c53890258da897c6e6513018a4e60f425c5c25f01c53829e",
+      "fd32d187bf092de94ddb169c25477e714e5de5278f717bfcd7b4ba347cfe1b88",
+      "9a3cba07343f88f06fd13ce987555ddd7284f448c7c4b49be86d8c5f5ca38d98"
+    ],
+    "previousImages": [
+      "3773286142db71df8258428664b0c36dc33d24625a547b27c869a6262e69868d",
+      "fd32d187bf092de94ddb169c25477e714e5de5278f717bfcd7b4ba347cfe1b88",
+      "9a3cba07343f88f06fd13ce987555ddd7284f448c7c4b49be86d8c5f5ca38d98"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "4a84947f54e4cf81e6353557fb9b031f6e240f33a7b51f5b85943f9c531f96e0"
+  },
+  {
+    "path": "assets/packages/base/fighters/knight_x/models/high/knight_x.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 96927760,
+    "packedBytes": 32616384,
+    "sourceImages": [
+      "6c608e4356d5e53e8ae4859f23618ca68b72c670dd2623371de54cc25a540d8a"
+    ],
+    "previousImages": [
+      "52adfd4809262f252d047d0df58525f7d24ead0e462f132859549564ae14a723"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "cfd3e2288c312e668982d2733d798b271cc73879e11ddf8e27aa6ad084ef848d"
+  },
+  {
+    "path": "assets/packages/base/fighters/knight_x/models/standard/knight_x.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 27636124,
+    "packedBytes": 9720744,
+    "sourceImages": [
+      "e47ec4495fe779746a694404c9e77b90ad30ab0fef241b890174abaf058fbba0"
+    ],
+    "previousImages": [
+      "c976bfbc7027ecd5af1be278fcf4b7ec9d877da96de1632e297c20d4fe57acfb"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "46ae2fa0d9387390233f78820ab5f7517c0bdb1d1be7cc0d4d49af69457d512b"
+  },
+  {
+    "path": "assets/packages/base/fighters/mecha_s/models/high/mecha_s_human.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 95550192,
+    "packedBytes": 31896448,
+    "sourceImages": [
+      "265a6fab98c688e8d3b0b8521d8652055d275693dc45e601f7ab3cbda10a646a"
+    ],
+    "previousImages": [
+      "dca78a1352a27e9ba069024d86fa4b43788d4242eddaec6bdc3897e03b01cab7"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "adbae8284f59065496050a8537500d4e8a0020b06ab7f8b683dafeb20505c9c8"
+  },
+  {
+    "path": "assets/packages/base/fighters/mecha_s/models/iron_angel.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 4539348,
+    "packedBytes": 4539348,
+    "sourceImages": [
+      "b091a8ae7e5426c18fa3fb2b2122948dd094917e8b7f90218d4b3b1078091398",
+      "538e9a1980beeb2b0b6ecf90be7a41fc1c9edfa5152b8dcb91085bda341f9853",
+      "d6d7f03c277303d6924bd38a344090f1bd0c3ff4a44d37f189e67828cf3bf937",
+      "21aec505f9666558af529731252b679ec6122b37a78b00fc3f61f57649bab4f4"
+    ],
+    "previousImages": [
+      "b091a8ae7e5426c18fa3fb2b2122948dd094917e8b7f90218d4b3b1078091398",
+      "538e9a1980beeb2b0b6ecf90be7a41fc1c9edfa5152b8dcb91085bda341f9853",
+      "d6d7f03c277303d6924bd38a344090f1bd0c3ff4a44d37f189e67828cf3bf937",
+      "21aec505f9666558af529731252b679ec6122b37a78b00fc3f61f57649bab4f4"
+    ],
+    "exTriangles": null,
+    "machinedOptic": {
+      "segments": 96,
+      "triangles": 1824
+    },
+    "embeddedGLBSha256": "7e2fa97bfc833c8d9d26071184d3edff8a4266598b2c0ebd98612374e3b72a10"
+  },
+  {
+    "path": "assets/packages/base/fighters/mecha_s/models/standard/mecha_s_human.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 26953312,
+    "packedBytes": 9329096,
+    "sourceImages": [
+      "5d6f4901bd86f3261365cc56aaf021eda75b0bc72c716e7102bcfeb0930306ae"
+    ],
+    "previousImages": [
+      "f8caec659dfbf6f19ec1f203e6c22fc5957e39dd548869507e4f8a69faf1cf64"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "3c7f315ab8c7e13557b70acaf0ae378d7fd8ff43955d4676f8809df802c578f9"
+  },
+  {
+    "path": "assets/packages/base/fighters/melody/models/high/melody.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 96432076,
+    "packedBytes": 33883400,
+    "sourceImages": [
+      "3bfc9c32a6b2e046a5c77a4e474c1ef2ffa60ae0396ec3a74cb39aaeff3d7d53"
+    ],
+    "previousImages": [
+      "7e96d4edf51f873ebed77e2ff0391dd5abffe85ed929cb0046c0c2623634bdf0"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "28a75a338dffc8133b1dc238dc33faa53c2047e02f47da0d754d02883b6d838d"
+  },
+  {
+    "path": "assets/packages/base/fighters/melody/models/standard/melody.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 27201864,
+    "packedBytes": 9590392,
+    "sourceImages": [
+      "44e6f4d9d9b72188d90cc40232711d2b0347d8bf4f8c103cf4dffba0f0b47d98"
+    ],
+    "previousImages": [
+      "47ed9257b384080eb8f3663d62b7c9b65713f837891f429904ef4bf685fba0ea"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "a2cd8192857f911b997ca3a4222121f5571e5cacd0c2c13acba56b6b8d256817"
+  },
+  {
+    "path": "assets/packages/base/fighters/meridian/models/high/meridian.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 63412588,
+    "packedBytes": 21817188,
+    "sourceImages": [
+      "b770b405a6a42b1097ae8359c7fc23ed5d4b69e2a0c615d380b3e975c6c0b546",
+      "ba64c82a9641909132539a998be39e98c52c3bc9ab3daf2c91ec90f82ca040f8",
+      "5b2afd84d068fcc5a21da84a204310729ee52d21c0ab6997e260dbb3bad435a1"
+    ],
+    "previousImages": [
+      "824324a3bc76971a46d312c86e3073adb2ebed33c731a9f170b295ee9c03a9bf",
+      "ba64c82a9641909132539a998be39e98c52c3bc9ab3daf2c91ec90f82ca040f8",
+      "5b2afd84d068fcc5a21da84a204310729ee52d21c0ab6997e260dbb3bad435a1"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "d6d7a4f81ceef4fb921d6c4ddb2c78d3fe6b3d0e49f6e91b6f5fe476b85dbac0"
+  },
+  {
+    "path": "assets/packages/base/fighters/meridian/models/standard/meridian.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 26126120,
+    "packedBytes": 8708380,
+    "sourceImages": [
+      "5fb428e04e5f369bf7e6651366922a7a3be5bbaca36c30fad4a17915ce996241",
+      "ebf42363f3a536f29325d216fde5a25b28bdf5680b3bc3e0c580f4aa8bd34cc4",
+      "a7eda7ecd8cbbbf3776d7ba7b6793b6035a3187970f04b523408f291644d30d2"
+    ],
+    "previousImages": [
+      "ee69910d0f6c9a5cd8bea0c808bd5893ddac793eb9188709e55b6b339142c36a",
+      "ebf42363f3a536f29325d216fde5a25b28bdf5680b3bc3e0c580f4aa8bd34cc4",
+      "a7eda7ecd8cbbbf3776d7ba7b6793b6035a3187970f04b523408f291644d30d2"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "ed6a6abcbeec15142a022abf2e2d3133f06f949c028ebac321c131d8284d720e"
+  },
+  {
+    "path": "assets/packages/base/fighters/noel/models/high/noel.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 5703384,
+    "packedBytes": 4630168,
+    "sourceImages": [
+      "85f954940bc23a4cc57e4e255b900b327127e667b28a484df8fa38280bb33c69"
+    ],
+    "previousImages": [
+      "30f5a2c47141cd9cc3b6d75de5d78aaa2f9221bfb9548bf930ced05685af9e95"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "4ed3c7d6b89ea493cc073f005acc7f946388a4298eed8ed771c25896958c070c"
+  },
+  {
+    "path": "assets/packages/base/fighters/noel/models/standard/noel.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 2884392,
+    "packedBytes": 1836668,
+    "sourceImages": [
+      "aca6af4aab7b53e0cd252e2ca185db0ce25e69f6abe8385e9f8d9e677ca19963"
+    ],
+    "previousImages": [
+      "c69ad3185cc8692858432688e96ab40b55aad632ca999ce91c5bd8e16459d802"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "a508bcb5efdd85d9fc7c1ee1a7a92000c39b7fb70ad7d1f79e13ae35ee15f47f"
+  },
+  {
+    "path": "assets/packages/base/fighters/polearm_z/models/high/polearm_z.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 94293180,
+    "packedBytes": 30823880,
+    "sourceImages": [
+      "36ebd81aa0b61163e2de229d85b33207b889c14eb2217a439fc352c2b0221352"
+    ],
+    "previousImages": [
+      "aa0d43971616f8c20f1717eaead59b1a51c8eb5b2cdcf805b7fd65302e19d3ee"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "e68a83b0878092e24784c890ba802257e9f1fac2241d7de5b9db7f1c1842e1bb"
+  },
+  {
+    "path": "assets/packages/base/fighters/polearm_z/models/standard/polearm_z.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 26642508,
+    "packedBytes": 9040300,
+    "sourceImages": [
+      "b2d6cd76e51efae13c06a1dcddd4a3d7a49c1df1f8c09227efb9972058c194d9"
+    ],
+    "previousImages": [
+      "a7ca7e5778ffeda3bb808aa23210a69da3c356e285640105cfc917e8d93f3be8"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "d7fb335d6bb3cc3832acdab8f73535cdc13238e90a70b1b039a4e2da219c7d59"
+  },
+  {
+    "path": "assets/packages/base/fighters/pyro_f/models/high/pyro_f.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 101694900,
+    "packedBytes": 37220004,
+    "sourceImages": [
+      "593bae8ec5bbcc8051e7e919f63f074e90482cf3e1fcc5638a274a0f938af409",
+      "2baecc0e0ea78ea3ddc17a91523cdd17555316989c5baf0736408ca4bc4d0840",
+      "e433f9aa3f4208f41a0da4b0623b7dd8135b0b6ac7f4b9c673e5192ff4207b97"
+    ],
+    "previousImages": [
+      "de62159aca8a8caeadf413a88f40266def814b32377d41773e6f532cdd2fe70f",
+      "2baecc0e0ea78ea3ddc17a91523cdd17555316989c5baf0736408ca4bc4d0840",
+      "e433f9aa3f4208f41a0da4b0623b7dd8135b0b6ac7f4b9c673e5192ff4207b97"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "eb5db57576adf7d26cc0100eaaebf9bef16654b983d48228e773115dbfe71eef"
+  },
+  {
+    "path": "assets/packages/base/fighters/pyro_f/models/standard/pyro_f.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 28970788,
+    "packedBytes": 10974352,
+    "sourceImages": [
+      "e9abc14f02dbea5b6288412181fa016b0d967e8b68ed0cc3740bb9cc6e387e8c",
+      "8ba7475cd520fd121c69f645bba1688a01c21445824e52af00d3ce83be56fee8",
+      "dfdc120ff4fdca1f8a38b21201f970e0361b7f84e8ed7944352a658c8f003b4d"
+    ],
+    "previousImages": [
+      "66a01058020ea912c6f332eee1dc02f0936949b8ddfb5cf156f9bec7e1080352",
+      "8ba7475cd520fd121c69f645bba1688a01c21445824e52af00d3ce83be56fee8",
+      "dfdc120ff4fdca1f8a38b21201f970e0361b7f84e8ed7944352a658c8f003b4d"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "69bd32e3f35d14c8410e059f2b0f98529936aa2bf26226878a750a35487445a8"
+  },
+  {
+    "path": "assets/packages/base/fighters/rin/models/high/rin.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 69391180,
+    "packedBytes": 23265456,
+    "sourceImages": [
+      "2604eaf52661eb090516ccdc1a1e38caadf2a4307ebd342e19d1d577683042eb"
+    ],
+    "previousImages": [
+      "d035252c74c03f4d251be55fc1f527ad90f64b624093ba59c4dfafa42895d340"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "753a417639154a4db40b9576bbf67fcd039bcc259d82daccb8ec427254d9edab"
+  },
+  {
+    "path": "assets/packages/base/fighters/rin/models/standard/rin.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 26263820,
+    "packedBytes": 8308316,
+    "sourceImages": [
+      "f050f8fc8c14ad6de6c6658a396f76abeed713b7b68339f6fef7cc4d41ce5872"
+    ],
+    "previousImages": [
+      "a0a3ee66c75176229f650a828f21ff6564f1d53967baa6a8ea1a54b32bb0bd00"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "b070b7be99d948825f80d2be2b70c7089e216c46667d9a8daf0bc33e018559b7"
+  },
+  {
+    "path": "assets/packages/base/fighters/suzune/models/high/suzune.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 98451012,
+    "packedBytes": 33127604,
+    "sourceImages": [
+      "d050a98fe339afaa8af2fc8cb626de0d8602568979c413c0d5f181f7025fbd94"
+    ],
+    "previousImages": [
+      "e771d2562adcf33bcf986fec5a132cf9b6530a1c09705f5686d9a99e801ab778"
+    ],
+    "exTriangles": 51190,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "e692934343770560ef65673a00639171433808b6c895c07c05da47e099858c74"
+  },
+  {
+    "path": "assets/packages/base/fighters/suzune/models/standard/suzune.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 28062096,
+    "packedBytes": 9503764,
+    "sourceImages": [
+      "2416e2e110fa554fc84f027e05041aef609a643de30e6480d8530355976bfd02"
+    ],
+    "previousImages": [
+      "a054d0b17333618d354f7a55f335f8684cdd0be8e3d011ac5c05dda2edeb9c6d"
+    ],
+    "exTriangles": 35316,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "5ca13e969e88dc0e2fd114da69544725b9afae44296a96cbfe0bed0941402dc5"
+  },
+  {
+    "path": "assets/packages/base/fighters/sylvie/models/high/sylvie.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 105316820,
+    "packedBytes": 40711884,
+    "sourceImages": [
+      "978d6795a4894827112c3f5b09ef3f90063a58cbd259bd4505a16820980accf7",
+      "d128b8091a1a8d6eb13452474082c9584bcf6e68b01f84e5c1dd3e022f579be0",
+      "047a62509c4280a6d12eb3a1cc3c11249f7cbca144dce38cf72b73224fc77e4a"
+    ],
+    "previousImages": [
+      "9fda339628515ee379a4110d1dd43944014e0143b40953d5dfc53902f12f7e66",
+      "d128b8091a1a8d6eb13452474082c9584bcf6e68b01f84e5c1dd3e022f579be0",
+      "047a62509c4280a6d12eb3a1cc3c11249f7cbca144dce38cf72b73224fc77e4a"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "665c3fb7c66141c203a653d38ddab05b9f6b6564b6fd95a87823a08138e694fd"
+  },
+  {
+    "path": "assets/packages/base/fighters/sylvie/models/standard/sylvie.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 29911928,
+    "packedBytes": 11780784,
+    "sourceImages": [
+      "1722d30405ac733e02bd8a4e835c71d52f43f1e4fe0bd59a280e5bebaf5a6928",
+      "180b86282d4679c9896fd8b0ff099f16f3f769f29413829defbede15c4f4eeda",
+      "3af53ffd36b9a0fcbae5d4a122eb6e47b780f0a5abe48f5b252af4707d99ecfa"
+    ],
+    "previousImages": [
+      "ce24c6a6feff0cc6d38374ed4d99773712310521d9e3885ce2becfc5df03ae4e",
+      "180b86282d4679c9896fd8b0ff099f16f3f769f29413829defbede15c4f4eeda",
+      "3af53ffd36b9a0fcbae5d4a122eb6e47b780f0a5abe48f5b252af4707d99ecfa"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "505c2a14eeab71ff54af618d557ba62f563e861f9d19141f2295df111acc5004"
+  },
+  {
+    "path": "assets/packages/base/fighters/yura/models/high/yura.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 95610668,
+    "packedBytes": 30815208,
+    "sourceImages": [
+      "010f2df63f719203a4abb931f780d1dbcee644997a907be078a0f1b98053bb99"
+    ],
+    "previousImages": [
+      "4bd714e4841e0f587312748af081d7922b45e6224c808313a050ceb75fb95365"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "c861dfafdb171facc1edbab5c85e688f5db023e68f5c46f153fc1dd90a586053"
+  },
+  {
+    "path": "assets/packages/base/fighters/yura/models/standard/yura.glb",
+    "shippingImagesMatchSource": true,
+    "bytes": 27224760,
+    "packedBytes": 9048220,
+    "sourceImages": [
+      "393cc5b2849a3c57ada9e0247234a3857a88e65ffdc6742e8cb9675bd9f14c6b"
+    ],
+    "previousImages": [
+      "23316d07b8d7ec7c3d5bb24fea90a17c07bf72e68554c337f6b8a8fcc0ca8044"
+    ],
+    "exTriangles": null,
+    "machinedOptic": null,
+    "embeddedGLBSha256": "bae2343eb3f9affc9c172cfadea0165feb3fb8c91c69b82b89ca5d046357c7b6"
+  }
+]

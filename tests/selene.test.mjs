@@ -29,7 +29,7 @@ const duel = (height, distance) => new Match(data, ["caster_a", "dual_k"], {
 
 test("Selene turns to red lock on input while the stick still selects the weapon in either seat", () => {
   for (const slot of [0,1]) for (const [key,forward,side,variant,windup] of [
-    ["main_shot",-1,0,undefined,14], ["charge_shot",-1,0,undefined,17],
+    ["main_shot",-1,0,undefined,10], ["charge_shot",-1,0,undefined,17],
     ["charge_shot",0,1,"crystalLances",17], ["sub_shot",-1,0,"frostOrbit",7],
     ["sub_shot",0,1,"flankBeams",20], ["special_shot",-1,0,undefined,26],
     ["special_melee",-1,0,undefined,6], ["special_melee",1,0,"auroraLance",7],

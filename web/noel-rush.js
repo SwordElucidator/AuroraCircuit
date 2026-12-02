@@ -160,12 +160,18 @@ export function advanceRushClones(world,noel,fireVsbr) {
       const m=noel.kit.sub_shot;
       const until=(volleyTicks.find(t=>t>=elapsed) ?? Infinity)-elapsed;
       if(until>=escortWindup) clone.snipeMark=null;
-      else if(!clone.snipeMark || (until>=escortWindup-escortCommit && clone.snipeEpoch===target.trackEpoch)) {
+      else if(!clone.snipeMark || (until>=escortWindup-escortCommit && clone.snipeGuided &&
+          clone.snipeEpoch===target.trackEpoch && canAimAt(noel,target,m,clone.pos))) {
         clone.snipeEpoch=target.trackEpoch;
-        const dir=aimEscort(noel,clone,target,m);
-        const yaw=Math.atan2(dir.x*noel.face.z-dir.z*noel.face.x,dir.x*noel.face.x+dir.z*noel.face.z);
-        dir.applyAxisAngle(up,Math.max(-escortGunArc,Math.min(escortGunArc,yaw))-yaw);
-        clone.snipeMark=clone.pos.clone().add(up).addScaledVector(dir,clone.pos.distanceTo(target.pos));
+        clone.snipeGuided=canAimAt(noel,target,m,clone.pos);
+        if (!clone.snipeGuided && noel.lock && target.hp && !target.dead) {
+          clone.snipeMark=target.pos.clone().add(up);
+        } else {
+          const dir=aimEscort(noel,clone,target,m);
+          const yaw=Math.atan2(dir.x*noel.face.z-dir.z*noel.face.x,dir.x*noel.face.x+dir.z*noel.face.z);
+          dir.applyAxisAngle(up,Math.max(-escortGunArc,Math.min(escortGunArc,yaw))-yaw);
+          clone.snipeMark=clone.pos.clone().add(up).addScaledVector(dir,clone.pos.distanceTo(target.pos));
+        }
       }
       const flat=(clone.snipeMark ? clone.snipeMark.clone().sub(clone.pos) : aimEscort(noel,clone,target,m)).setY(0);
       if (flat.lengthSq()>.001) clone.face.copy(flat.normalize());

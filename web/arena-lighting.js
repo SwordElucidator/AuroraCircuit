@@ -72,7 +72,9 @@ export function sizeDistrictShadow(view) {
     : view.quality > 1 ? (small ? 1024 : 2048)
     : view.quality < 1 ? 1024
     : (small ? 1024 : 1536);
-  const splitCap = view.reducedShadow ? (view.quality <= 1 ? 1024 : 1536) : resolution;
+  // A 540-pixel chase tile reads the shared directional map four times.
+  // Keep filtered contact edges while limiting the depth pass to the tile scale.
+  const splitCap = view.reducedShadow ? (view.quality <= 1 ? 768 : 1024) : resolution;
   const size = Math.min(view.renderer.capabilities.maxTextureSize, splitCap, resolution);
   const shadow = view.sun.shadow;
   if (size === shadow.mapSize.x) return;
@@ -97,10 +99,10 @@ export function collectSamplers(scene) {
   });
   return samplers;
 }
-export function filterSamplers(samplers,quality) {
+export function filterSamplers(samplers,quality,grid=false) {
   if (!samplers) return;
   for(const [texture,authored] of samplers) {
-    const value=quality<1 ? Math.min(2,authored) : authored;
+    const value=quality<1 || grid ? Math.min(2,authored) : authored;
     if(texture.anisotropy===value) continue;
     texture.anisotropy=value;
     texture.needsUpdate=true;
@@ -119,7 +121,7 @@ export function lightDistrict(view, id, radius, assetId = id) {
   scene.fog = new T.FogExp2(settings.fog, settings.density);
   renderer.shadowMap.enabled = sun.castShadow = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
-  const extent = radius + 9;
+  const extent = radius * Math.SQRT2 + 9;
   const camera = sun.shadow.camera;
   Object.assign(camera, {left:-extent, right:extent, bottom:-extent, top:extent, near:3, far:radius * 3.7});
   camera.updateProjectionMatrix();

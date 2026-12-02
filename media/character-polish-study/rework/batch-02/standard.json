@@ -1,0 +1,57 @@
+[
+  {
+    "shot": "melody-star",
+    "box": [
+      437,
+      124,
+      737,
+      322
+    ],
+    "pixelChanged": 66.28,
+    "delta8": 25.46
+  },
+  {
+    "shot": "melody-heart",
+    "box": [
+      674,
+      182,
+      974,
+      380
+    ],
+    "pixelChanged": 94.7,
+    "delta8": 59.63
+  },
+  {
+    "shot": "dual-buckle",
+    "box": [
+      635,
+      143,
+      935,
+      341
+    ],
+    "pixelChanged": 46.68,
+    "delta8": 15.35
+  },
+  {
+    "shot": "dual-buckle",
+    "box": [
+      616,
+      448,
+      916,
+      646
+    ],
+    "pixelChanged": 76.62,
+    "delta8": 25.84
+  },
+  {
+    "shot": "eleanor-trim",
+    "box": [
+      694,
+      322,
+      994,
+      520
+    ],
+    "pixelChanged": 92.22,
+    "delta8": 27.26
+  }
+]

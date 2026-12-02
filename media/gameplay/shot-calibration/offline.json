@@ -1,0 +1,18 @@
+{
+  "screen": "fight",
+  "packedAssets": 243,
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "glError": 0,
+  "links": 67,
+  "failedUses": [],
+  "errors": [],
+  "chantHUD": "∞ 3.9s",
+  "ammoBefore": "6",
+  "ammoAfter": "5",
+  "mainHUD": "主射\n术针\n5",
+  "clock": "时间\n2:57",
+  "runtimeErrors": [],
+  "httpResponses": [],
+  "sha256": "69e0399a1be148c9f8eda70d302c594459c6c4a4388ca732706d66affffc137f",
+  "bytes": 846812614
+}

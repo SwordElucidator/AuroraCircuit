@@ -1,0 +1,142 @@
+{
+  "c": {
+    "id": "meridian",
+    "form": "base",
+    "path": "special_shot",
+    "slot": "special_shot",
+    "follow": false,
+    "expected": "meridianRecoil",
+    "utility": false,
+    "range": 18,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 16,
+      "moves": [
+        "meridianRecoil"
+      ],
+      "types": {
+        "repulseFront/meridianRecoil": {
+          "first": 16,
+          "radius": 1.3038825732788588
+        }
+      },
+      "damage": 128,
+      "stepped": false,
+      "events": [
+        {
+          "t": 16,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "meridianRecoil"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "meridianRecoil"
+        },
+        {
+          "t": 28,
+          "type": "hit",
+          "slot": 1,
+          "move": "meridianRecoil",
+          "damage": 128
+        }
+      ],
+      "flight": 20,
+      "verdict": 28
+    },
+    "shield": {
+      "labels": [
+        "verdict"
+      ],
+      "done": true,
+      "t": 185,
+      "release": 16,
+      "moves": [
+        "meridianRecoil"
+      ],
+      "types": {
+        "repulseFront/meridianRecoil": {
+          "first": 16,
+          "radius": 1.3038825732788588
+        }
+      },
+      "damage": 128,
+      "stepped": false,
+      "events": [
+        {
+          "t": 16,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "meridianRecoil"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "meridianRecoil"
+        },
+        {
+          "t": 28,
+          "type": "hit",
+          "slot": 1,
+          "move": "meridianRecoil",
+          "damage": 128
+        }
+      ],
+      "flight": 20,
+      "verdict": null
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 16,
+      "moves": [
+        "meridianRecoil"
+      ],
+      "types": {
+        "repulseFront/meridianRecoil": {
+          "first": 16,
+          "radius": 1.3038825732788588
+        }
+      },
+      "damage": 128,
+      "stepped": true,
+      "events": [
+        {
+          "t": 16,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "meridianRecoil"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "meridianRecoil"
+        },
+        {
+          "t": 17,
+          "type": "step",
+          "slot": 1
+        },
+        {
+          "t": 28,
+          "type": "hit",
+          "slot": 1,
+          "move": "meridianRecoil",
+          "damage": 128
+        }
+      ],
+      "flight": 20,
+      "verdict": 27
+    }
+  }
+}

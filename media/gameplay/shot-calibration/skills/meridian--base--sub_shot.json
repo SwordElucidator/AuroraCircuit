@@ -1,0 +1,198 @@
+{
+  "c": {
+    "id": "meridian",
+    "form": "base",
+    "path": "sub_shot",
+    "slot": "sub_shot",
+    "follow": false,
+    "expected": "meridianWell",
+    "utility": false,
+    "range": 25,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 16,
+      "moves": [
+        "meridianWell"
+      ],
+      "types": {
+        "gravityWell/meridianWell": {
+          "first": 16,
+          "radius": 0
+        }
+      },
+      "damage": 97,
+      "stepped": false,
+      "events": [
+        {
+          "t": 16,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "meridianWell"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "meridianWell"
+        },
+        {
+          "t": 24,
+          "type": "hit",
+          "slot": 1,
+          "move": "meridianWell",
+          "damage": 28
+        },
+        {
+          "t": 42,
+          "type": "hit",
+          "slot": 1,
+          "move": "meridianWell",
+          "damage": 26
+        },
+        {
+          "t": 60,
+          "type": "hit",
+          "slot": 1,
+          "move": "meridianWell",
+          "damage": 23
+        },
+        {
+          "t": 78,
+          "type": "hit",
+          "slot": 1,
+          "move": "meridianWell",
+          "damage": 20
+        }
+      ],
+      "flight": 16,
+      "verdict": 24
+    },
+    "shield": {
+      "labels": [
+        "verdict"
+      ],
+      "done": true,
+      "t": 185,
+      "release": 16,
+      "moves": [
+        "meridianWell"
+      ],
+      "types": {
+        "gravityWell/meridianWell": {
+          "first": 16,
+          "radius": 0
+        }
+      },
+      "damage": 97,
+      "stepped": false,
+      "events": [
+        {
+          "t": 16,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "meridianWell"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "meridianWell"
+        },
+        {
+          "t": 24,
+          "type": "hit",
+          "slot": 1,
+          "move": "meridianWell",
+          "damage": 28
+        },
+        {
+          "t": 42,
+          "type": "hit",
+          "slot": 1,
+          "move": "meridianWell",
+          "damage": 26
+        },
+        {
+          "t": 60,
+          "type": "hit",
+          "slot": 1,
+          "move": "meridianWell",
+          "damage": 23
+        },
+        {
+          "t": 78,
+          "type": "hit",
+          "slot": 1,
+          "move": "meridianWell",
+          "damage": 20
+        }
+      ],
+      "flight": 16,
+      "verdict": null
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 16,
+      "moves": [
+        "meridianWell"
+      ],
+      "types": {
+        "gravityWell/meridianWell": {
+          "first": 16,
+          "radius": 0
+        }
+      },
+      "damage": 77,
+      "stepped": true,
+      "events": [
+        {
+          "t": 16,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "meridianWell"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "meridianWell"
+        },
+        {
+          "t": 17,
+          "type": "step",
+          "slot": 1
+        },
+        {
+          "t": 42,
+          "type": "hit",
+          "slot": 1,
+          "move": "meridianWell",
+          "damage": 28
+        },
+        {
+          "t": 60,
+          "type": "hit",
+          "slot": 1,
+          "move": "meridianWell",
+          "damage": 26
+        },
+        {
+          "t": 78,
+          "type": "hit",
+          "slot": 1,
+          "move": "meridianWell",
+          "damage": 23
+        }
+      ],
+      "flight": 16,
+      "verdict": 17
+    }
+  }
+}

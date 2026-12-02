@@ -2,7 +2,7 @@ import {projectileKind} from "./bolt-shape.js";
 import * as T from "three";
 import {addOriginium} from "./originium-art.js";
 import { shellGeometry } from "./anime-modeling.js";
-import { ProjectileModel, bodyMaterial, energyEdgeMaterial, metal, light, plasma, crystalGlow, darkRunic, holoTech } from "./projectile-surface.js";
+import { ProjectileModel, bodyMaterial, energyEdgeMaterial, flightInkMaterial, metal, light, plasma, crystalGlow, darkRunic, holoTech } from "./projectile-surface.js";
 
 import { moonGrainMotif } from "./yura-fx.js";
 import { moonClaw, moonPair, moonClawLip, moonPairLips } from "./moon-blades.js";
@@ -18,6 +18,10 @@ const pearl=0xe9faff, silver=0x9eb8d4, steel=0x344567, midnight=0x273660;
 const gold=0xf1ba56, gilt=0xffebaa;
 const garnet=0xa52653, blush=0xff95ad, brass=0xa87235;
 const models=new Map();
+// Both rifles keep the same contact collar. The solid bright facet fills
+// more of its interior, leaving the finger shot's longer four vanes distinct.
+const rifleNeedle=model=>pulseNeedle(model,.395);
+const fingerNeedle=model=>pulseNeedle(model,.36);
 
 function ribs(count, draw, phase=0) {
   for (let i=0;i<count;i++) draw(phase+tau*i/count,i);
@@ -85,7 +89,7 @@ function vulcanRound(model) {
     [.25,.29],[.52,.25],[.85,.14],[1.06,.025],[1.08,0]],gold);
   model.turned([[-1.11,.11],[-1.12,.23],[-1.04,.28],[-.87,.27]],steel);
   model.hoop(.22,.035,-1.11,gilt);
-  model.turned([[-1.14,0],[-1.14,.135],[-1.10,.16]],0xffdf95,light);
+  model.turned([[-1.14,0],[-1.14,.19],[-1.10,.21]],0xffefc8,light);
   model.hoop(.285,.028,.17,brass);
   model.turned([[.28,.292],[.47,.26],[.72,.19],[1.10,.014],[1.12,0]],0xffe4a0);
   model.hoop(.309,.024,-.70,gilt);
@@ -133,9 +137,9 @@ function roseCalyx(model) {
 }
 function roseBud(model) {
   roseCalyx(model);
-  rosePetals(model,5,.53,.89,.88,garnet);
+  rosePetals(model,5,.53,.89,.88,0x851b49);
   rosePetals(model,4,.34,.99,1.32,blush,.63);
-  model.gem(.22,1.16,0xffcca0,6,plasma);
+  model.gem(.28,1.16,0xffebbe,6,plasma);
 }
 function crystalRose(model) {
   roseCalyx(model);
@@ -166,7 +170,7 @@ function thornEdge(model) {
 
 // A thin luminous edge preserves the identity of cuts and thrusts at range.
 function stormSpine(model) {
-  model.gem(.13,2.62,0xa3fbff,5,plasma);
+  model.gem(.23,2.62,0xddffff,5,plasma);
   ribs(2,a=>model.vane([[.15,.11,.025,.018],[.52,.31,.11,.065],
     [.70,.17,.078,.042],[1.45,0,.004,.004]],a,0x87bfff,holoTech));
 }
@@ -214,10 +218,10 @@ function moonEdge(model) {
 }
 
 function wingedSpear(model) {
-  model.gem(.18,2.35,0xffb948,6,plasma);
+  model.gem(.25,2.35,0xffeabd,6,plasma);
   edge(model,[[-.42,0,.10,.06],[-.12,0,.31,.13],[.54,0,.17,.085],[1.62,0,.003,.003]],gilt);
   ribs(2,a=>model.vane([[-1.17,.64,.013,.014],[-.83,.57,.12,.075],
-    [-.56,.32,.15,.08],[.15,.12,.05,.026]],a,0xe74625,metal));
+    [-.56,.32,.15,.08],[.15,.12,.05,.026]],a,0xa73024,metal));
 }
 function siegeLance(model) {
   model.turned([[-1.30,0],[-1.22,.18],[-.62,.27],[-.39,.41],[.08,.39],
@@ -237,7 +241,7 @@ function piercingNeedle(model) {
 }
 function votiveSword(model) {
   edge(model,[[-.43,0,.14,.065],[-.22,0,.24,.086],[.06,0,.19,.068],
-    [1.08,0,.14,.052],[1.67,0,.002,.002]],0xffdda2);
+    [1.08,0,.14,.052],[1.67,0,.002,.002]],0xffebc5,light);
   edge(model,[[-.41,0,.06,.090],[.02,0,.073,.082],[.91,0,.044,.071],[1.42,0,.002,.034]],garnet,darkRunic);
   model.turned([[-1.12,0],[-1.03,.12],[-.92,.064],[-.52,.057],[-.43,.12]],brass,metal,8);
   for (const side of [-1,1])
@@ -294,7 +298,7 @@ function frostBlade(model) {
   edge(model,[[-.45,0,.075,.05],[-.16,0,.39,.135],[.15,.018,.32,.11],
     [.79,.045,.15,.07],[1.43,.06,.004,.004]],0xc7f6ff,crystalGlow);
   model.turned([[-.99,.065],[-.90,.09],[-.41,.075],[-.35,.16]],midnight,metal,8);
-  model.part(new T.TorusGeometry(.185,.039,6,20).rotateX(Math.PI/2).translate(0,0,-1.14),silver,metal);
+  model.part(new T.TorusGeometry(.185,.039,6,20).rotateX(Math.PI/2).translate(0,0,-1.14),0xccdbff,light);
 }
 function forkedKunai(model) {
   model.gem(.18,2.35,0x7163cf,5,holoTech);
@@ -333,7 +337,21 @@ function sayaWave(model) {
 // offset on +Z, and grain shape. The solid body and its energy lip use independent finishes.
 const {ice, sparks, petals, stars, lightning: arcs, feathers, crescent, notes, flame} = particleFamilies;
 const iceWake = {edgeColor:0xb39bff, spiral:1.3, secondaryFamily:stars, coreWhite:.24};
+function singleBuster(model) {
+  // Rounded caps match the swept body. The single shot keeps the long bore
+  // and rear extent of the paired gun while gaining a 24 cm contact diameter.
+  const radius=.12/.29, profile=[];
+  for (const end of [-1,1]) {
+    const center=end<0 ? -3.8+radius : 1.9-radius;
+    for (let i=0;i<=8;i++) {
+      const angle=(end<0 ? i/8-1 : i/8)*Math.PI/2;
+      profile.push([center+radius*Math.sin(angle),radius*Math.cos(angle)]);
+    }
+  }
+  model.turned(profile,0xe0fff1,light);
+}
 const art = {
+  singleBuster:[singleBuster,[0x63ed9e,5,.16,.24,-3.48,sparks,{edgeColor:0x158566,coreWhite:.16}]],
   originium:[null,[0xa6a0bd,4,.12,.115,-.74,sparks,{edgeColor:0x79738c,coreWhite:.08}]],
   originiumVolley:[null,[0xa682b6,5,.25,.20,-1.25,sparks,{edgeColor:0x453056,coreWhite:.12}]],
   originiumLance:[null,[0xad79dc,7,.38,.26,-1.8,sparks,{edgeColor:0x483257,coreWhite:.14}]],
@@ -359,7 +377,7 @@ const art = {
     [0xafffff,10,.66,1.05,-2.8,sparks,{edgeColor:0x39b9ff,coreWhite:.55}]],
   zoomBeam:[model=>model.turned([[-3.8,.035],[-1.1,.34],[.6,.51],[2.2,.04]],0xf1ffff,plasma),[0x7be9ff,9,.39,.65,-2,sparks]],
   railFlechette: [railFlechette, [0xb9a6ff, 9, .40, .48, -1, sparks]],
-  prism:       [null, [0x9effff, 6, 1.05, .39, 0, ice, iceWake]],
+  prism:       [null, [0x9effff, 5, .46, .22, -.76, ice, iceWake]],
   crown:       [null, [0x9effff, 9, 1.28, .49, 0, ice, iceWake]],
   crystalLance:[null, [0xa8ffff, 9, .82, .43, -.72, ice, iceWake]],
   storm:       [stormSpine, [0xe1ffff, 6, .70, .42, -.65, arcs, {edgeColor:0x44cfff,spiral:.65}]],
@@ -373,16 +391,16 @@ const art = {
     {edgeColor:0xe34218, coreWhite:.22, spiral:1.65, secondaryFamily:sparks}]],
   dragonSnipe: [piercingNeedle, [0xffedbf, 9, .19, .30, -1.19, sparks]],
   roseNeedle:  [roseNeedle, [0xff83a4, 8, .45, .44, -1.30, petals,{edgeColor:0xffda9d,spiral:1.65}]],
-  rose:        [roseBud, [0xff699d, 7, 1.08, .47, -.51, petals,{edgeColor:0xffdaa2,spiral:1.10}]],
+  rose:        [roseBud, [0xff699d, 6, .62, .31, -.75, petals,{edgeColor:0xffdaa2,spiral:1.10}]],
   roseBloom:   [crystalRose, [0xff75b0, 10, 1.42, .58, -.56, petals,{edgeColor:0xffcb82,spiral:1.55}]],
   roseRocket:  [roseRocket, [0xff986d, 9, 1, .55, -1.06, flame,{edgeColor:0xf43c78,secondaryFamily:petals}]],
   missile:     [vernierMissile, [0x93ffdc, 9, .76, .46, -1.21, flame,{edgeColor:0xff8fa9,secondaryFamily:petals}]],
   vulcan:      [vulcanRound, [0xffcd75, 5, .60, .34, -.98, sparks]],
-  votive:      [votiveSword, [0xffdb8f, 7, .89, .47, -.70, feathers,
+  votive:      [votiveSword, [0xffdb8f, 6, .54, .32, -.92, feathers,
     {edgeColor:0xcc2252, coreWhite:.18, secondaryFamily:stars}]],
   judgment:    [judgmentSword, [0xffe6aa, 11, 1.55, .62, -.81, feathers,
     {edgeColor:0xbe1647, coreWhite:.22, secondaryFamily:stars, spiral:1.45}]],
-  frost:       [frostBlade, [0xc6fbff, 6, .68, .30, -.83, ice, {edgeColor:0x86bcf3}]],
+  frost:       [frostBlade, [0xc6fbff, 5, .40, .23, -.97, ice, {edgeColor:0x586fb1}]],
   frostKunai:  [forkedKunai, [0x95fbff, 8, .86, .35, -.70, ice,
     {edgeColor:0x6b52b6, coreWhite:.22, secondaryFamily:stars}]],
   frostChain:  [coffinLance, [0xc2fbff, 11, 1.22, .48, -.74, ice,
@@ -445,6 +463,43 @@ function alignTip(kind,group){
   }
 }
 function energyEdge(tint) { return energyEdgeMaterial(tint); }
+// Half-width in backing pixels, history in combat ticks. Only spent path
+// behind the physical heel is inked; independent barrels keep separate paths.
+const wakes={
+  chordPrism:{width:3.4,ticks:5.5,ink:0x1e3053,color:0x6af6ff},
+  roseRocket:{width:3.6,ticks:6,ink:0x50142e,color:0xff894a},
+  storm:{width:3.9,ticks:6.5,ink:0x16164a,color:0x59cfff},
+  dragon:{width:3.7,ticks:6,ink:0x501c28,color:0xffad36},
+  votive:{width:3.6,ticks:6.5,ink:0x481427,color:0xffcc63},
+  judgment:{width:3.5,ticks:6,ink:0x46152c,color:0xffb63b},
+  cafeNote:{width:4.2,ticks:8,ink:0x432047,color:0xfc8fc1},
+  minorChord:{width:3,ticks:5.5,ink:0x3b254e,color:0xe0a2f7},
+  pulse_needle:{width:4,ticks:7.5,ink:0x10234e,color:0x57e7ff},
+  sayaWave:{width:4.2,ticks:5,ink:0x17223d,color:0x9ad6fb},
+  moonClaw:{width:3.9,ticks:6,ink:0x241240,color:0xcc86f0},
+  moonPair:{width:3.6,ticks:5,ink:0x301c51,color:0x8a9fff},
+  frost:{width:3.65,ticks:6.5,ink:0x141c54,color:0x9dc9ff},
+  harmonica:{width:3.9,ticks:8.5,ink:0x052d46,color:0x24f7c8},
+  frostOrbit:{width:4.2,ticks:8,ink:0x131b55,color:0x39cafe},
+  butterflyBuster:{width:3.4,ticks:6,ink:0x114537,color:0x29e8a6},
+  originium:{width:3.5,ticks:6,ink:0x321444,color:0xc667ec},
+  originiumVolley:{width:3.7,ticks:6.5,ink:0x3d193f,color:0xb888dc},
+  originiumLance:{width:3.9,ticks:7,ink:0x421843,color:0xee79bd},
+  pulseNeedle:{width:3.3,ticks:5.5,ink:0x103e63,color:0x2ee4ef},
+  prism:{width:3.7,ticks:6.5,ink:0x172e68,color:0x29cddc},
+  crystalLance:{width:3.6,ticks:7,ink:0x303465,color:0x73cafa},
+  missile:{width:3.8,ticks:7,ink:0x542846,color:0xff9472},
+  astral:{width:3.4,ticks:5.5,ink:0x59314c,color:0xf5c368},
+  frostKunai:{width:3.65,ticks:6.5,ink:0x252659,color:0x838eff},
+  railFlechette:{width:3.7,ticks:6,ink:0x252c66,color:0x97adff},
+  vsbr:{width:3.7,ticks:6,ink:0x17356a,color:0x52c9ff},
+  zoomBeam:{width:4.1,ticks:6.5,ink:0x15345a,color:0x69e3ff},
+  katana:{width:3.3,ticks:5.25,ink:0x34225c,color:0xa07cfa},
+  dragonSnipe:{width:4.1,ticks:7.5,ink:0x542829,color:0xffa83b},
+  satellite:{width:3.8,ticks:6.5,ink:0x163e50,color:0x4bd9e9},
+  overhead:{width:3.7,ticks:6,ink:0x55315b,color:0xeac68a},
+  vulcan:{width:2.8,ticks:3.8,ink:0x592239,color:0xf38338},
+};
 export function projectileModel(group,s,tint) {
   const m=s.m;
   if(s.type==="funnel") {
@@ -458,13 +513,19 @@ export function projectileModel(group,s,tint) {
   if (kind.startsWith("originium")) addOriginium(group,kind,s);
   else if(build) {
     const layer=bladeEdges[kind];
-    const surface=(layer || solid.has(kind)) ? bodyMaterial(tint,kind==="votive" || kind==="judgment") : energyEdge(tint);
-    group.add(new T.Mesh(baked(minor ? minorNotes : build),surface));
+    let surface;
+    if(kind==="singleBuster" || (kind==="butterflyBuster" && (m.pairedBuster || m.variant==="harmonica" || m.variant==="harmonicaRush"))) surface=flightInkMaterial(tint);
+    else if(kind==="sayaWave") surface=energyEdgeMaterial(tint,{opacity:1,speed:.78,contour:true});
+    else surface=(layer || solid.has(kind)) ? bodyMaterial(tint,kind==="votive" || kind==="judgment",
+      ["vulcan","pulseNeedle","frost","frostKunai","moonClaw","moonPair","railFlechette","storm","dragon","dragonSnipe","katana"].includes(kind)) : energyEdge(tint);
+    const mainNeedle=kind==="pulseNeedle" && m.move_id==="main_shot";
+    const body=mainNeedle ? (m.projectile_visual_style==="noel_rifle" ? rifleNeedle : fingerNeedle) : build;
+    group.add(new T.Mesh(baked(minor ? minorNotes : body),surface));
     if (m.variant==="twinRail") group.children[0].scale.set(1.9,1.9,1.65);
     if (kind==="frostChain") group.add(iceCrystal(kind));
     if (layer) {
       const [edgeBuild,opacity,speed]=layer;
-      group.add(new T.Mesh(baked(minor ? minorRim : edgeBuild),energyEdgeMaterial(tint,{opacity,speed})));
+      group.add(new T.Mesh(baked(minor ? minorRim : edgeBuild),energyEdgeMaterial(tint,{opacity,speed,contour:["vsbr","storm","cafeNote"].includes(kind)})));
     }
   } else if(palette[5]===ice) {
     group.add(iceCrystal(kind));
@@ -472,7 +533,7 @@ export function projectileModel(group,s,tint) {
   group.userData.solidParts=group.children.filter((part,i)=>part!==group.userData.sayaInk && !(kind==="katana" && i===1));
   if(kind==="astral") group.userData.solidParts=[group.children[0]];
   alignTip(kind,group);
-  group.userData.particles=shotParticles(s,tint,palette);
+  group.userData.particles=shotParticles(s,tint,palette,wakes[m.variant==="harmonicaRush"?"harmonica":m.variant] ?? wakes[m.projectile_visual_style] ?? wakes[kind]);
   group.add(group.userData.particles);
   if (kind==="cafeNote") group.add(staffWake(group.userData.particles));
 }

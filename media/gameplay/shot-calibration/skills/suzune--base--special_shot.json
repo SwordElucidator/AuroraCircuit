@@ -1,0 +1,205 @@
+{
+  "c": {
+    "id": "suzune",
+    "form": "base",
+    "path": "special_shot",
+    "slot": "special_shot",
+    "follow": false,
+    "expected": "cafeStage",
+    "utility": false,
+    "range": 25,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 16,
+      "moves": [
+        "cafeStage"
+      ],
+      "types": {
+        "cafeStage/cafeStage": {
+          "first": 16,
+          "radius": 6.5
+        }
+      },
+      "damage": 148,
+      "stepped": false,
+      "events": [
+        {
+          "t": 16,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "cafeStage"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "cafeStage"
+        },
+        {
+          "t": 76,
+          "type": "hit",
+          "slot": 1,
+          "move": "cafeStage",
+          "damage": 43
+        },
+        {
+          "t": 112,
+          "type": "hit",
+          "slot": 1,
+          "move": "cafeStage",
+          "damage": 39
+        },
+        {
+          "t": 148,
+          "type": "hit",
+          "slot": 1,
+          "move": "cafeStage",
+          "damage": 35
+        },
+        {
+          "t": 184,
+          "type": "hit",
+          "slot": 1,
+          "move": "cafeStage",
+          "damage": 31
+        }
+      ],
+      "flight": 16,
+      "verdict": 76
+    },
+    "shield": {
+      "labels": [
+        "verdict"
+      ],
+      "done": true,
+      "t": 185,
+      "release": 16,
+      "moves": [
+        "cafeStage"
+      ],
+      "types": {
+        "cafeStage/cafeStage": {
+          "first": 16,
+          "radius": 6.5
+        }
+      },
+      "damage": 148,
+      "stepped": false,
+      "events": [
+        {
+          "t": 16,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "cafeStage"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "cafeStage"
+        },
+        {
+          "t": 76,
+          "type": "hit",
+          "slot": 1,
+          "move": "cafeStage",
+          "damage": 43
+        },
+        {
+          "t": 112,
+          "type": "hit",
+          "slot": 1,
+          "move": "cafeStage",
+          "damage": 39
+        },
+        {
+          "t": 148,
+          "type": "hit",
+          "slot": 1,
+          "move": "cafeStage",
+          "damage": 35
+        },
+        {
+          "t": 184,
+          "type": "hit",
+          "slot": 1,
+          "move": "cafeStage",
+          "damage": 31
+        }
+      ],
+      "flight": 16,
+      "verdict": null
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 16,
+      "moves": [
+        "cafeStage"
+      ],
+      "types": {
+        "cafeStage/cafeStage": {
+          "first": 16,
+          "radius": 6.5
+        }
+      },
+      "damage": 148,
+      "stepped": true,
+      "events": [
+        {
+          "t": 16,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "cafeStage"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "cafeStage"
+        },
+        {
+          "t": 17,
+          "type": "step",
+          "slot": 1
+        },
+        {
+          "t": 76,
+          "type": "hit",
+          "slot": 1,
+          "move": "cafeStage",
+          "damage": 43
+        },
+        {
+          "t": 112,
+          "type": "hit",
+          "slot": 1,
+          "move": "cafeStage",
+          "damage": 39
+        },
+        {
+          "t": 148,
+          "type": "hit",
+          "slot": 1,
+          "move": "cafeStage",
+          "damage": 35
+        },
+        {
+          "t": 184,
+          "type": "hit",
+          "slot": 1,
+          "move": "cafeStage",
+          "damage": 31
+        }
+      ],
+      "flight": 16,
+      "verdict": 17
+    }
+  }
+}

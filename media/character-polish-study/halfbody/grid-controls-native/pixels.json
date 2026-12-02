@@ -1,0 +1,662 @@
+{
+  "high-1-four": {
+    "identical": true,
+    "size": [
+      1920,
+      1080
+    ],
+    "seats": [
+      {
+        "actor": "suzune",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "dual_k",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "melody",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "yura",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      }
+    ]
+  },
+  "high-1-battle": {
+    "identical": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "seats": [
+      {
+        "actor": "suzune",
+        "pixelsOver8": 1305,
+        "max": 160,
+        "mean": 0.0939
+      },
+      {
+        "actor": "dual_k",
+        "pixelsOver8": 2589,
+        "max": 169,
+        "mean": 0.1669
+      },
+      {
+        "actor": "melody",
+        "pixelsOver8": 2959,
+        "max": 126,
+        "mean": 0.2011
+      },
+      {
+        "actor": "yura",
+        "pixelsOver8": 1351,
+        "max": 174,
+        "mean": 0.1036
+      }
+    ]
+  },
+  "high-2-four": {
+    "identical": true,
+    "size": [
+      1920,
+      1080
+    ],
+    "seats": [
+      {
+        "actor": "iron",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "chloe",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "ak_amiya",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "meridian",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      }
+    ]
+  },
+  "high-2-battle": {
+    "identical": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "seats": [
+      {
+        "actor": "iron",
+        "pixelsOver8": 227,
+        "max": 90,
+        "mean": 0.0124
+      },
+      {
+        "actor": "chloe",
+        "pixelsOver8": 2187,
+        "max": 141,
+        "mean": 0.1578
+      },
+      {
+        "actor": "ak_amiya",
+        "pixelsOver8": 1648,
+        "max": 119,
+        "mean": 0.0911
+      },
+      {
+        "actor": "meridian",
+        "pixelsOver8": 2745,
+        "max": 144,
+        "mean": 0.2039
+      }
+    ]
+  },
+  "high-3-four": {
+    "identical": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "seats": [
+      {
+        "actor": "rin",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "noel",
+        "pixelsOver8": 0,
+        "max": 1,
+        "mean": 0.0004
+      },
+      {
+        "actor": "sylvie",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "eleanor",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      }
+    ]
+  },
+  "high-3-battle": {
+    "identical": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "seats": [
+      {
+        "actor": "rin",
+        "pixelsOver8": 2219,
+        "max": 142,
+        "mean": 0.1322
+      },
+      {
+        "actor": "noel",
+        "pixelsOver8": 1335,
+        "max": 110,
+        "mean": 0.1061
+      },
+      {
+        "actor": "sylvie",
+        "pixelsOver8": 2359,
+        "max": 106,
+        "mean": 0.1362
+      },
+      {
+        "actor": "eleanor",
+        "pixelsOver8": 1675,
+        "max": 135,
+        "mean": 0.1065
+      }
+    ]
+  },
+  "high-4-four": {
+    "identical": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "seats": [
+      {
+        "actor": "caster_a",
+        "pixelsOver8": 0,
+        "max": 1,
+        "mean": 0.0
+      },
+      {
+        "actor": "knight_x",
+        "pixelsOver8": 0,
+        "max": 1,
+        "mean": 0.0001
+      },
+      {
+        "actor": "mecha_s",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "polearm_z",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      }
+    ]
+  },
+  "high-4-battle": {
+    "identical": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "seats": [
+      {
+        "actor": "caster_a",
+        "pixelsOver8": 4898,
+        "max": 142,
+        "mean": 0.2865
+      },
+      {
+        "actor": "knight_x",
+        "pixelsOver8": 2832,
+        "max": 129,
+        "mean": 0.2322
+      },
+      {
+        "actor": "mecha_s",
+        "pixelsOver8": 2450,
+        "max": 149,
+        "mean": 0.1619
+      },
+      {
+        "actor": "polearm_z",
+        "pixelsOver8": 3941,
+        "max": 128,
+        "mean": 0.2562
+      }
+    ]
+  },
+  "high-5-four": {
+    "identical": true,
+    "size": [
+      1920,
+      1080
+    ],
+    "seats": [
+      {
+        "actor": "pyro_f",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "yura",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "chloe",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "caster_a",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      }
+    ]
+  },
+  "high-5-battle": {
+    "identical": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "seats": [
+      {
+        "actor": "pyro_f",
+        "pixelsOver8": 2115,
+        "max": 122,
+        "mean": 0.1483
+      },
+      {
+        "actor": "yura",
+        "pixelsOver8": 1511,
+        "max": 174,
+        "mean": 0.1078
+      },
+      {
+        "actor": "chloe",
+        "pixelsOver8": 2254,
+        "max": 147,
+        "mean": 0.1475
+      },
+      {
+        "actor": "caster_a",
+        "pixelsOver8": 5413,
+        "max": 135,
+        "mean": 0.3428
+      }
+    ]
+  },
+  "standard-1-four": {
+    "identical": true,
+    "size": [
+      1632,
+      918
+    ],
+    "seats": [
+      {
+        "actor": "suzune",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "dual_k",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "melody",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "yura",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      }
+    ]
+  },
+  "standard-1-battle": {
+    "identical": false,
+    "size": [
+      1632,
+      918
+    ],
+    "seats": [
+      {
+        "actor": "suzune",
+        "pixelsOver8": 734,
+        "max": 151,
+        "mean": 0.0756
+      },
+      {
+        "actor": "dual_k",
+        "pixelsOver8": 2077,
+        "max": 169,
+        "mean": 0.2477
+      },
+      {
+        "actor": "melody",
+        "pixelsOver8": 1850,
+        "max": 121,
+        "mean": 0.1661
+      },
+      {
+        "actor": "yura",
+        "pixelsOver8": 954,
+        "max": 180,
+        "mean": 0.1094
+      }
+    ]
+  },
+  "standard-2-four": {
+    "identical": true,
+    "size": [
+      1632,
+      918
+    ],
+    "seats": [
+      {
+        "actor": "iron",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "chloe",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "ak_amiya",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "meridian",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      }
+    ]
+  },
+  "standard-2-battle": {
+    "identical": false,
+    "size": [
+      1632,
+      918
+    ],
+    "seats": [
+      {
+        "actor": "iron",
+        "pixelsOver8": 121,
+        "max": 67,
+        "mean": 0.0095
+      },
+      {
+        "actor": "chloe",
+        "pixelsOver8": 1459,
+        "max": 117,
+        "mean": 0.1244
+      },
+      {
+        "actor": "ak_amiya",
+        "pixelsOver8": 617,
+        "max": 108,
+        "mean": 0.0489
+      },
+      {
+        "actor": "meridian",
+        "pixelsOver8": 1621,
+        "max": 135,
+        "mean": 0.1573
+      }
+    ]
+  },
+  "standard-3-four": {
+    "identical": true,
+    "size": [
+      1632,
+      918
+    ],
+    "seats": [
+      {
+        "actor": "rin",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "noel",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "sylvie",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "eleanor",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      }
+    ]
+  },
+  "standard-3-battle": {
+    "identical": false,
+    "size": [
+      1632,
+      918
+    ],
+    "seats": [
+      {
+        "actor": "rin",
+        "pixelsOver8": 1113,
+        "max": 126,
+        "mean": 0.0994
+      },
+      {
+        "actor": "noel",
+        "pixelsOver8": 634,
+        "max": 112,
+        "mean": 0.0618
+      },
+      {
+        "actor": "sylvie",
+        "pixelsOver8": 1035,
+        "max": 102,
+        "mean": 0.0929
+      },
+      {
+        "actor": "eleanor",
+        "pixelsOver8": 1127,
+        "max": 131,
+        "mean": 0.0874
+      }
+    ]
+  },
+  "standard-4-four": {
+    "identical": false,
+    "size": [
+      1632,
+      918
+    ],
+    "seats": [
+      {
+        "actor": "caster_a",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "knight_x",
+        "pixelsOver8": 0,
+        "max": 3,
+        "mean": 0.0002
+      },
+      {
+        "actor": "mecha_s",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "polearm_z",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      }
+    ]
+  },
+  "standard-4-battle": {
+    "identical": false,
+    "size": [
+      1632,
+      918
+    ],
+    "seats": [
+      {
+        "actor": "caster_a",
+        "pixelsOver8": 2787,
+        "max": 110,
+        "mean": 0.208
+      },
+      {
+        "actor": "knight_x",
+        "pixelsOver8": 1967,
+        "max": 134,
+        "mean": 0.1874
+      },
+      {
+        "actor": "mecha_s",
+        "pixelsOver8": 1089,
+        "max": 129,
+        "mean": 0.0994
+      },
+      {
+        "actor": "polearm_z",
+        "pixelsOver8": 1653,
+        "max": 118,
+        "mean": 0.1274
+      }
+    ]
+  },
+  "standard-5-four": {
+    "identical": false,
+    "size": [
+      1632,
+      918
+    ],
+    "seats": [
+      {
+        "actor": "pyro_f",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "yura",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "chloe",
+        "pixelsOver8": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      {
+        "actor": "caster_a",
+        "pixelsOver8": 0,
+        "max": 1,
+        "mean": 0.0
+      }
+    ]
+  },
+  "standard-5-battle": {
+    "identical": false,
+    "size": [
+      1632,
+      918
+    ],
+    "seats": [
+      {
+        "actor": "pyro_f",
+        "pixelsOver8": 1046,
+        "max": 115,
+        "mean": 0.1003
+      },
+      {
+        "actor": "yura",
+        "pixelsOver8": 1031,
+        "max": 168,
+        "mean": 0.1101
+      },
+      {
+        "actor": "chloe",
+        "pixelsOver8": 1531,
+        "max": 129,
+        "mean": 0.1322
+      },
+      {
+        "actor": "caster_a",
+        "pixelsOver8": 2941,
+        "max": 126,
+        "mean": 0.2413
+      }
+    ]
+  }
+}

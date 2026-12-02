@@ -181,9 +181,9 @@ test("mixed room formats replay the same axes and button edges for both players"
   const x = Math.cos(0.73);
   host.send({type:"input",input:{x,z:-x,held:{left:true}}});
   await guest.take("frames",m => m.frames.some(f=>f[0].x===x));
-  const edges = {x:0.25,z:-1,held:{main_shot:true,down:true},press:["special_melee","sub_shot","sub_shot"],
-    directionTaps:[{id:"pad2",x:0,z:1}],releaseShot:true,
-    specialMeleeAxis:{x:-0.25,z:0.75},subAxis:{x:0.5,z:0}};
+  const edges = {x:0.25,z:-1,held:{main_shot:true,down:true},press:["special_melee","sub_shot","sub_shot","special_shot"],
+    directionTaps:[{id:"pad2",x:0,z:1}],releaseShot:true,primaryTaps:3,
+    specialMeleeAxis:{x:-0.25,z:0.75},specialShotAxis:{x:0,z:-1},subAxis:{x:0.5,z:0}};
   guest.send(packInput(edges));
   const hasEdges = msg => msg.frames.some(f=>f[1].releaseShot);
   const [oldPacket,newPacket] = await Promise.all([host.take("frames",hasEdges),guest.take("frames",hasEdges)]);

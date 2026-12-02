@@ -1,0 +1,586 @@
+{
+ "rin / before": {
+  "sortie": {
+   "actorViewport": [
+    0,
+    0,
+    1676,
+    894
+   ],
+   "battleTarget": null,
+   "width": 1676,
+   "height": 894,
+   "plateDraws": 0,
+   "calls": 3,
+   "tris": 600138,
+   "lens": [
+    31,
+    0.22794662750104866,
+    0,
+    -0.9736736285896307,
+    0,
+    -0.05313072165658771,
+    0.9985100960621666,
+    -0.012438427479913229,
+    0,
+    0.9722229484162305,
+    0.05456728014041801,
+    0.22760700892311891,
+    0,
+    -15.955988024609612,
+    1.7087441498988483,
+    -7.7362752380728566,
+    1
+   ],
+   "kind": "sortie",
+   "actorDraws": [
+    [
+     1799994,
+     0
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/rin/models/standard/rin.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/rin/models/standard/rin.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0
+  },
+  "battle": {
+   "actorViewport": [
+    0,
+    0,
+    1676,
+    894
+   ],
+   "battleTarget": null,
+   "width": 1676,
+   "height": 894,
+   "plateDraws": 0,
+   "calls": 11,
+   "tris": 100382,
+   "lens": [
+    46,
+    -0.42579703632987953,
+    -1.3877787807814457e-17,
+    0.9048187022009941,
+    0,
+    0.2278833677968644,
+    0.9677649083440213,
+    0.10723923190440676,
+    0,
+    -0.8756517884035013,
+    0.25185528022633974,
+    -0.41207142983694167,
+    0,
+    -21.980264179623216,
+    3.501809510994959,
+    -10.343653731587395,
+    1
+   ],
+   "kind": "battle",
+   "actorDraws": [
+    [
+     240000,
+     1799994
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/rin/models/standard/rin.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/rin/models/standard/rin.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0
+  },
+  "ex": {
+   "actorViewport": [
+    0,
+    0,
+    1676,
+    894
+   ],
+   "battleTarget": null,
+   "width": 1676,
+   "height": 894,
+   "plateDraws": 0,
+   "calls": 6,
+   "tris": 47734,
+   "lens": [
+    31,
+    0.42646539721623855,
+    0,
+    -0.9045038778121384,
+    0,
+    -0.06934318841984989,
+    0.9970569591142968,
+    -0.032694686135833054,
+    0,
+    0.9018418859184603,
+    0.0766643351353903,
+    0.42521029211589345,
+    0,
+    -16.093802565137015,
+    1.732255002836434,
+    -7.5767165452192655,
+    1
+   ],
+   "kind": "burst",
+   "actorDraws": [
+    [
+     240000,
+     1799994
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/rin/models/standard/rin.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/rin/models/standard/rin.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0
+  }
+ },
+ "rin / after": {
+  "sortie": {
+   "actorViewport": [
+    0,
+    0,
+    2449,
+    1306
+   ],
+   "crop": "",
+   "battleTarget": null,
+   "width": 2449,
+   "height": 1306,
+   "plateDraws": 4,
+   "calls": 8,
+   "tris": 35104,
+   "lens": [
+    31,
+    0.22794662750104866,
+    0,
+    -0.9736736285896307,
+    0,
+    -0.05313072165658771,
+    0.9985100960621666,
+    -0.012438427479913229,
+    0,
+    0.9722229484162305,
+    0.05456728014041801,
+    0.22760700892311891,
+    0,
+    -15.955988024609612,
+    1.7087441498988483,
+    -7.7362752380728566,
+    1
+   ],
+   "kind": "sortie",
+   "actorDraws": [
+    [
+     156000,
+     2159994
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/rin/models/standard/rin.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/rin/models/standard/rin.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  },
+  "battle": {
+   "actorViewport": [
+    0,
+    0,
+    1676,
+    894
+   ],
+   "crop": "inset(31.5467% 31.5639% 0% 0%)",
+   "battleTarget": null,
+   "width": 2449,
+   "height": 1306,
+   "plateDraws": 0,
+   "calls": 11,
+   "tris": 100382,
+   "lens": [
+    46,
+    -0.42579703632987953,
+    -1.3877787807814457e-17,
+    0.9048187022009941,
+    0,
+    0.2278833677968644,
+    0.9677649083440213,
+    0.10723923190440676,
+    0,
+    -0.8756517884035013,
+    0.25185528022633974,
+    -0.41207142983694167,
+    0,
+    -21.980264179623216,
+    3.501809510994959,
+    -10.343653731587395,
+    1
+   ],
+   "kind": "battle",
+   "actorDraws": [
+    [
+     240000,
+     1799994
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/rin/models/standard/rin.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/rin/models/standard/rin.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  },
+  "ex": {
+   "actorViewport": [
+    0,
+    0,
+    2265,
+    1208
+   ],
+   "crop": "inset(7.50383% 7.51327% 0% 0%)",
+   "battleTarget": null,
+   "width": 2449,
+   "height": 1306,
+   "plateDraws": 4,
+   "calls": 8,
+   "tris": 35104,
+   "lens": [
+    31,
+    0.42646539721623855,
+    0,
+    -0.9045038778121384,
+    0,
+    -0.06934318841984989,
+    0.9970569591142968,
+    -0.032694686135833054,
+    0,
+    0.9018418859184603,
+    0.0766643351353903,
+    0.42521029211589345,
+    0,
+    -16.093802565137015,
+    1.732255002836434,
+    -7.5767165452192655,
+    1
+   ],
+   "kind": "burst",
+   "actorDraws": [
+    [
+     156000,
+     2159994
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/rin/models/standard/rin.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/rin/models/standard/rin.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  }
+ },
+ "yura / before": {
+  "sortie": {
+   "actorViewport": [
+    0,
+    0,
+    1676,
+    894
+   ],
+   "battleTarget": null,
+   "width": 1676,
+   "height": 894,
+   "plateDraws": 0,
+   "calls": 3,
+   "tris": 600136,
+   "lens": [
+    31,
+    0.6433151613755266,
+    0,
+    -0.7656014649570495,
+    0,
+    -0.02400230362603516,
+    0.999508439364113,
+    -0.02016851656812523,
+    0,
+    0.7652251254140991,
+    0.03135091130916488,
+    0.6429989329657252,
+    0,
+    -16.003175430368426,
+    1.694009812460064,
+    -7.207309649215198,
+    1
+   ],
+   "kind": "sortie",
+   "actorDraws": [
+    [
+     1799988,
+     0
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/yura/models/standard/yura.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/yura/models/standard/yura.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0
+  },
+  "battle": {
+   "actorViewport": [
+    0,
+    0,
+    1676,
+    894
+   ],
+   "battleTarget": null,
+   "width": 1676,
+   "height": 894,
+   "plateDraws": 0,
+   "calls": 9,
+   "tris": 98874,
+   "lens": [
+    46,
+    -0.42579703632987953,
+    -1.3877787807814457e-17,
+    0.9048187022009941,
+    0,
+    0.2278833677968644,
+    0.9677649083440213,
+    0.10723923190440676,
+    0,
+    -0.8756517884035013,
+    0.25185528022633974,
+    -0.41207142983694167,
+    0,
+    -21.980264179623216,
+    3.501809510994959,
+    -10.343653731587395,
+    1
+   ],
+   "kind": "battle",
+   "actorDraws": [
+    [
+     239976,
+     1799988
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/yura/models/standard/yura.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/yura/models/standard/yura.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0
+  },
+  "ex": {
+   "actorViewport": [
+    0,
+    0,
+    1676,
+    894
+   ],
+   "battleTarget": null,
+   "width": 1676,
+   "height": 894,
+   "plateDraws": 0,
+   "calls": 6,
+   "tris": 45833,
+   "lens": [
+    31,
+    0.5590003719289067,
+    -3.469446951953614e-18,
+    -0.8291674041973334,
+    0,
+    -0.047533113507385275,
+    0.9983554944870773,
+    -0.03204543255687808,
+    0,
+    0.8278038338299951,
+    0.0573263170582534,
+    0.5580810927355437,
+    0,
+    -16.15821781225685,
+    1.6835771823543104,
+    -7.453095298463607,
+    1
+   ],
+   "kind": "burst",
+   "actorDraws": [
+    [
+     239976,
+     1799988
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/yura/models/standard/yura.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/yura/models/standard/yura.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0
+  }
+ },
+ "yura / after": {
+  "sortie": {
+   "actorViewport": [
+    0,
+    0,
+    2449,
+    1306
+   ],
+   "crop": "",
+   "battleTarget": null,
+   "width": 2449,
+   "height": 1306,
+   "plateDraws": 4,
+   "calls": 8,
+   "tris": 31387,
+   "lens": [
+    31,
+    0.6433151613755266,
+    0,
+    -0.7656014649570495,
+    0,
+    -0.02400230362603516,
+    0.999508439364113,
+    -0.02016851656812523,
+    0,
+    0.7652251254140991,
+    0.03135091130916488,
+    0.6429989329657252,
+    0,
+    -16.003175430368426,
+    1.694009812460064,
+    -7.207309649215198,
+    1
+   ],
+   "kind": "sortie",
+   "actorDraws": [
+    [
+     156000,
+     2159955
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/yura/models/standard/yura.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/yura/models/standard/yura.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  },
+  "battle": {
+   "actorViewport": [
+    0,
+    0,
+    1676,
+    894
+   ],
+   "crop": "inset(31.5467% 31.5639% 0% 0%)",
+   "battleTarget": null,
+   "width": 2449,
+   "height": 1306,
+   "plateDraws": 0,
+   "calls": 9,
+   "tris": 98874,
+   "lens": [
+    46,
+    -0.42579703632987953,
+    -1.3877787807814457e-17,
+    0.9048187022009941,
+    0,
+    0.2278833677968644,
+    0.9677649083440213,
+    0.10723923190440676,
+    0,
+    -0.8756517884035013,
+    0.25185528022633974,
+    -0.41207142983694167,
+    0,
+    -21.980264179623216,
+    3.501809510994959,
+    -10.343653731587395,
+    1
+   ],
+   "kind": "battle",
+   "actorDraws": [
+    [
+     239976,
+     1799988
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/yura/models/standard/yura.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/yura/models/standard/yura.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  },
+  "ex": {
+   "actorViewport": [
+    0,
+    0,
+    2265,
+    1208
+   ],
+   "crop": "inset(7.50383% 7.51327% 0% 0%)",
+   "battleTarget": null,
+   "width": 2449,
+   "height": 1306,
+   "plateDraws": 4,
+   "calls": 8,
+   "tris": 31387,
+   "lens": [
+    31,
+    0.5590003719289067,
+    -3.469446951953614e-18,
+    -0.8291674041973334,
+    0,
+    -0.047533113507385275,
+    0.9983554944870773,
+    -0.03204543255687808,
+    0,
+    0.8278038338299951,
+    0.0573263170582534,
+    0.5580810927355437,
+    0,
+    -16.15821781225685,
+    1.6835771823543104,
+    -7.453095298463607,
+    1
+   ],
+   "kind": "burst",
+   "actorDraws": [
+    [
+     156000,
+     2159955
+    ]
+   ],
+   "models": [
+    "assets/packages/base/fighters/yura/models/standard/yura.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+    "assets/packages/base/fighters/yura/models/standard/yura.glb",
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb"
+   ],
+   "gl": 0,
+   "fileInode": 153916076
+  }
+ }
+}

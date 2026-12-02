@@ -1,0 +1,268 @@
+{
+  "c": {
+    "id": "eleanor",
+    "form": "base",
+    "path": "special_shot",
+    "slot": "special_shot",
+    "follow": false,
+    "expected": "blackSun",
+    "utility": false,
+    "range": 25,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 27,
+      "moves": [
+        "blackSun"
+      ],
+      "types": {
+        "gravityWell/blackSun": {
+          "first": 27,
+          "radius": 0
+        }
+      },
+      "damage": 120,
+      "stepped": false,
+      "events": [
+        {
+          "t": 27,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "blackSun"
+        },
+        {
+          "t": 27,
+          "type": "fire",
+          "slot": 0,
+          "move": "blackSun"
+        },
+        {
+          "t": 62,
+          "type": "hit",
+          "slot": 1,
+          "move": "blackSun",
+          "damage": 24
+        },
+        {
+          "t": 80,
+          "type": "hit",
+          "slot": 1,
+          "move": "blackSun",
+          "damage": 22
+        },
+        {
+          "t": 98,
+          "type": "hit",
+          "slot": 1,
+          "move": "blackSun",
+          "damage": 20
+        },
+        {
+          "t": 116,
+          "type": "hit",
+          "slot": 1,
+          "move": "blackSun",
+          "damage": 17
+        },
+        {
+          "t": 134,
+          "type": "hit",
+          "slot": 1,
+          "move": "blackSun",
+          "damage": 15
+        },
+        {
+          "t": 152,
+          "type": "hit",
+          "slot": 1,
+          "move": "blackSun",
+          "damage": 12
+        },
+        {
+          "t": 170,
+          "type": "hit",
+          "slot": 1,
+          "move": "blackSun",
+          "damage": 10
+        }
+      ],
+      "flight": 27,
+      "verdict": 62
+    },
+    "shield": {
+      "labels": [
+        "verdict"
+      ],
+      "done": true,
+      "t": 185,
+      "release": 27,
+      "moves": [
+        "blackSun"
+      ],
+      "types": {
+        "gravityWell/blackSun": {
+          "first": 27,
+          "radius": 0
+        }
+      },
+      "damage": 120,
+      "stepped": false,
+      "events": [
+        {
+          "t": 27,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "blackSun"
+        },
+        {
+          "t": 27,
+          "type": "fire",
+          "slot": 0,
+          "move": "blackSun"
+        },
+        {
+          "t": 62,
+          "type": "hit",
+          "slot": 1,
+          "move": "blackSun",
+          "damage": 24
+        },
+        {
+          "t": 80,
+          "type": "hit",
+          "slot": 1,
+          "move": "blackSun",
+          "damage": 22
+        },
+        {
+          "t": 98,
+          "type": "hit",
+          "slot": 1,
+          "move": "blackSun",
+          "damage": 20
+        },
+        {
+          "t": 116,
+          "type": "hit",
+          "slot": 1,
+          "move": "blackSun",
+          "damage": 17
+        },
+        {
+          "t": 134,
+          "type": "hit",
+          "slot": 1,
+          "move": "blackSun",
+          "damage": 15
+        },
+        {
+          "t": 152,
+          "type": "hit",
+          "slot": 1,
+          "move": "blackSun",
+          "damage": 12
+        },
+        {
+          "t": 170,
+          "type": "hit",
+          "slot": 1,
+          "move": "blackSun",
+          "damage": 10
+        }
+      ],
+      "flight": 27,
+      "verdict": null
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 27,
+      "moves": [
+        "blackSun"
+      ],
+      "types": {
+        "gravityWell/blackSun": {
+          "first": 27,
+          "radius": 0
+        }
+      },
+      "damage": 120,
+      "stepped": true,
+      "events": [
+        {
+          "t": 27,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "blackSun"
+        },
+        {
+          "t": 27,
+          "type": "fire",
+          "slot": 0,
+          "move": "blackSun"
+        },
+        {
+          "t": 28,
+          "type": "step",
+          "slot": 1
+        },
+        {
+          "t": 62,
+          "type": "hit",
+          "slot": 1,
+          "move": "blackSun",
+          "damage": 24
+        },
+        {
+          "t": 80,
+          "type": "hit",
+          "slot": 1,
+          "move": "blackSun",
+          "damage": 22
+        },
+        {
+          "t": 98,
+          "type": "hit",
+          "slot": 1,
+          "move": "blackSun",
+          "damage": 20
+        },
+        {
+          "t": 116,
+          "type": "hit",
+          "slot": 1,
+          "move": "blackSun",
+          "damage": 17
+        },
+        {
+          "t": 134,
+          "type": "hit",
+          "slot": 1,
+          "move": "blackSun",
+          "damage": 15
+        },
+        {
+          "t": 152,
+          "type": "hit",
+          "slot": 1,
+          "move": "blackSun",
+          "damage": 12
+        },
+        {
+          "t": 170,
+          "type": "hit",
+          "slot": 1,
+          "move": "blackSun",
+          "damage": 10
+        }
+      ],
+      "flight": 27,
+      "verdict": 62
+    }
+  }
+}

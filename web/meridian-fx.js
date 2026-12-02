@@ -1,20 +1,70 @@
 // The dark body and hot rim use ordinary alpha so the cores read on bright stages.
 import {BufferGeometry,Color,DoubleSide,FrontSide,Float32BufferAttribute,Group,Mesh,MeshBasicMaterial,
-  PlaneGeometry,SphereGeometry,ShaderMaterial,Vector3} from "three";
+  PlaneGeometry,SphereGeometry,ShaderMaterial,Vector2,Vector3,Vector4} from "three";
+
+import {sampleShotPath} from "./shot-particles.js";
 
 const front=new Vector3(0,0,1), hand=new Vector3(), other=new Vector3();
 const clamp=x=>Math.max(0,Math.min(1,x));
 const quad=new PlaneGeometry(2,2);quad.userData.reusable=true;
 const pointCore=new SphereGeometry(1,24,16);pointCore.userData.reusable=true;
+// The sphere and its spent path share one draw. Only the sphere is a solid.
+const tailLength=5;
+const baseCount=pointCore.attributes.position.count;
+const positions=[...pointCore.attributes.position.array], normals=[...pointCore.attributes.normal.array];
+const ribbon=Array(baseCount*2).fill(0),indices=[...pointCore.index.array];
+pointCore.userData.contactVertexCount=indices.length;
+for(let i=0;i<=tailLength;i++){
+  for(const side of [-1,1]){positions.push(0,0,0);normals.push(0,0,1);ribbon.push(i+1,side);}
+  if(i){const j=baseCount+(i-1)*2;indices.push(j,j+1,j+2,j+2,j+1,j+3);}
+}
+pointCore.setAttribute("position",new Float32BufferAttribute(positions,3));
+pointCore.setAttribute("normal",new Float32BufferAttribute(normals,3));
+pointCore.setAttribute("trailEdge",new Float32BufferAttribute(ribbon,2));
+pointCore.deleteAttribute("uv");pointCore.setIndex(indices);
+const pointVertex=`
+ attribute vec2 trailEdge;
+ uniform vec3 trailPath[6],bearing;
+ uniform vec2 viewport;
+ uniform float bodyRadius;
+ varying vec2 p; varying float edgeMark;
+ void main(){
+   edgeMark=0.;
+   if(trailEdge.x>0.){
+     int i=int(trailEdge.x-1.);
+     vec3 tangent=trailPath[int(max(0.,trailEdge.x-2.))]-trailPath[int(min(5.,trailEdge.x))];
+     tangent=length(tangent)>.0001?normalize(tangent):bearing;
+     vec4 q=projectionMatrix*viewMatrix*vec4(trailPath[i]-bodyRadius*tangent,1.);
+     vec4 h=projectionMatrix*viewMatrix*vec4(trailPath[i]+tangent*(.1-bodyRadius),1.);
+     vec2 screen=(h.xy/max(.001,h.w)-q.xy/max(.001,q.w))*viewport;
+     vec2 across=vec2(-screen.y,screen.x)/max(.0001,length(screen));
+     q.xy+=across*(3.5-.61*float(i))*trailEdge.y*2./viewport*q.w;
+     gl_Position=q;p=vec2(trailEdge.y,0.);edgeMark=1.;return;
+   }
+   p=normalize(normalMatrix*normal).xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+ }`;
 function lens(color, mode=0) {
   const mat=new ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,side:DoubleSide,
     uniforms:{ink:{value:new Color(color)},tick:{value:0},strength:{value:1},mode:{value:mode}},
-    vertexShader:mode===1 ? `varying vec2 p;void main(){p=normalize(normalMatrix*normal).xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}` : `varying vec2 p; void main(){p=position.xy;
+    defines:mode===1?{POINT_WAKE:1}:{},
+    vertexShader:mode===1 ? pointVertex : `varying vec2 p; void main(){p=position.xy;
       vec4 o=modelViewMatrix*vec4(0.,0.,0.,1.);
       o.xy+=p*vec2(length(modelViewMatrix[0].xyz),length(modelViewMatrix[1].xyz));
       gl_Position=projectionMatrix*o;}`,
-    fragmentShader:`varying vec2 p; uniform vec3 ink;uniform float tick,strength,mode;
+    fragmentShader:`varying vec2 p;
+      #ifdef POINT_WAKE
+        varying float edgeMark;
+      #endif
+      uniform vec3 ink;uniform float tick,strength,mode;
       void main(){
+        #ifdef POINT_WAKE
+          if(edgeMark>.5){
+            vec3 c=mix(vec3(.85,.98,1.),vec3(.09,.55,1.),smoothstep(.20,.49,abs(p.x)));
+            gl_FragColor=vec4(mix(c,vec3(.008,.016,.085),smoothstep(.46,.72,abs(p.x))),1.);
+            #include <colorspace_fragment>
+            return;
+          }
+        #endif
         float r=length(p),a=atan(p.y,p.x+.00001),t=tick*.075;
         if(mode==1.) {if(r>1.) discard; r*=.31;}
         float ripple=.52+.24*r+.07*sin(a*3.+t);
@@ -31,6 +81,11 @@ function lens(color, mode=0) {
         float alpha=max(lens*.94,max(rim,max(glow,max(dust,max(coil*.86,orbit*.85)))));
         vec3 c=mix(ink*.08,ink,clamp(glow+coil+orbit,0.,1.));
         c=mix(c,vec3(1.,.98,1.),clamp(rim*.94+star+glint+dust*.9,0.,1.));
+        if(mode==1.){
+          // Paint a silver centre and an indigo limb on the sphere itself.
+          c=mix(c,vec3(.69,.91,1.),.74*(1.-smoothstep(.11,.21,r)));
+          c=mix(c,vec3(.055,.10,.27),.86*smoothstep(.275,.307,r));
+        }
         if(mode>1.5){float band=abs(r-.75-.018*sin(a*7.+t));
           float marks=smoothstep(.85,.98,cos(24.*a+t))*smoothstep(.67,.76,r)*(1.-smoothstep(.79,.83,r));
           alpha=exp(-band*65.)*.67+marks*.8;c=mix(ink,vec3(.94,1.,1.),marks);}
@@ -38,7 +93,16 @@ function lens(color, mode=0) {
         #include <colorspace_fragment>
       }`});
   if(mode===1){mat.side=FrontSide;mat.transparent=false;mat.depthWrite=true;}
-  const mesh=new Mesh(mode===1 ? pointCore : quad,mat);mesh.frustumCulled=false;mesh.renderOrder=5;return mesh;
+  const mesh=new Mesh(mode===1 ? pointCore : quad,mat);mesh.frustumCulled=false;mesh.renderOrder=5;
+  if(mode===1){
+    Object.assign(mat.uniforms,{trailPath:{value:Array.from({length:tailLength+1},()=>new Vector3())},
+      bearing:{value:new Vector3(0,0,1)},bodyRadius:{value:1},viewport:{value:new Vector2()}});
+    mesh.userData.lastSample=-1;
+    const vp=new Vector4();mesh.onBeforeRender=renderer=>{
+      renderer.getCurrentViewport(vp);mat.uniforms.viewport.value.set(vp.z,vp.w);
+    };
+  }
+  return mesh;
 }
 function ribbons(paths) {
   const xyz=[];
@@ -67,7 +131,7 @@ function lineMesh(g,color) {
 function inwardFlow(){
   const mat=new ShaderMaterial({transparent:true,depthWrite:false,side:DoubleSide,toneMapped:false,
     uniforms:{tick:{value:0},fade:{value:1}},
-    vertexShader:mode===1 ? `varying vec2 p;void main(){p=normalize(normalMatrix*normal).xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}` : `varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    vertexShader:`varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader:`varying vec2 p;uniform float tick,fade;
       void main(){float r=length(p),a=atan(p.y,p.x+.0001),t=tick*.031;
         float winding=a*4.+7.*r+t;
@@ -105,7 +169,10 @@ export function placeMeridianPayload(obj,s) {
     flow.position.y=s.floorY-s.pos.y+.045;flow.scale.setScalar(Math.max(.02,s.radius));
     flow.material.uniforms.tick.value=s.age;flow.material.uniforms.fade.value=fade;
   }else{
-    obj.scale.setScalar(s.radius);obj.material.uniforms.tick.value=s.age;
+    const u=obj.material.uniforms;
+    sampleShotPath(u.trailPath.value,s,obj.userData.lastSample);obj.userData.lastSample=s.age;
+    u.bodyRadius.value=s.radius;u.bearing.value.copy(s.dir);
+    obj.scale.setScalar(s.radius);u.tick.value=s.age;
   }
 }
 export function spatialCast(cur,a) {

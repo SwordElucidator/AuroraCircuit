@@ -1,0 +1,48 @@
+{
+  "modules": 194,
+  "common": 186,
+  "assetFiles": 702,
+  "assetManifestSHA256": "ad48b89836de9bcd6afa80524e7e950ba04044cc9aeeb81f162a150f973972cf",
+  "modulesByVersion": {
+    "web/chloe-art.js": {
+      "baseline": "eb4589586f9ce88e223b7c96bf38a1655599f7a4b3b8df6c3e11899ad20761a1",
+      "accepted": "87c643e08b4bb59ec1cfa6b7a3e20fd6b633d19ed748ebc8fc71c38d1956ca83",
+      "final": "87c643e08b4bb59ec1cfa6b7a3e20fd6b633d19ed748ebc8fc71c38d1956ca83"
+    },
+    "web/main-lod.js": {
+      "baseline": "0c197c0ece03579a2bcdc4c8fbb86249238f886f22802aa5f98945d11e4b1302",
+      "accepted": "0c197c0ece03579a2bcdc4c8fbb86249238f886f22802aa5f98945d11e4b1302",
+      "final": "5e3e67381f913633f6df906bc4f72838adb0fada99a1dffa155a365a2c85bc8e"
+    },
+    "web/meridian-fx.js": {
+      "baseline": "e6ffd864b534427aebd8e252ec939b8bfb35dd2b67e6bb5b35a43f3aa27c5960",
+      "accepted": "b7eea3c68105c74221522dc864efe32baf2c8358709aed502352e84d7b4fd4fd",
+      "final": "b7eea3c68105c74221522dc864efe32baf2c8358709aed502352e84d7b4fd4fd"
+    },
+    "web/projectile-beam.js": {
+      "baseline": "4e95612ea5a812ed23980555fc912aa88179df9344ccbe7c21525914b3e034c0",
+      "accepted": "dbc985e3cce1ee7dfd306e29b19ba15db79593682b273fd248ca25cd5cb46c07",
+      "final": "dbc985e3cce1ee7dfd306e29b19ba15db79593682b273fd248ca25cd5cb46c07"
+    },
+    "web/projectile-models.js": {
+      "baseline": "a4c9e4f335d99f9449435a2d09dc4efe187532a6ea0312ee0e72e42fc28ddd52",
+      "accepted": "29800a0b7d4ff9d6a2415bb0e66e81509748790064aa9366c148c29ab7498e57",
+      "final": "29800a0b7d4ff9d6a2415bb0e66e81509748790064aa9366c148c29ab7498e57"
+    },
+    "web/shot-particles.js": {
+      "baseline": "663cbf1110f2a6f69279ec24b9e637a58a1e91245b5f3846306294a2e7a2a854",
+      "accepted": "adf775de6d28846e5bac900530dd2202cd7b1026d9beda2e434c9ef2fb5425f2",
+      "final": "38e207acb72a116b5d29674e350d96336b82c4a8b678b78971ed960e9916003d"
+    },
+    "web/split-battle-geometry.js": {
+      "baseline": null,
+      "accepted": null,
+      "final": "3080fda8f93b1cdc43970998b580cce52e59f4f62800e4f1d786ba8ed172e31a"
+    },
+    "web/view.js": {
+      "baseline": "4bc82f6bd5025cdfc7ca0a66c013089598a1e225b9bf87dfe6fe21ab47c14f25",
+      "accepted": "4bc82f6bd5025cdfc7ca0a66c013089598a1e225b9bf87dfe6fe21ab47c14f25",
+      "final": "c45b39cd13bf63e34ee11ee223cc32255cc34f63b72e800693daf98eb81ac343"
+    }
+  }
+}

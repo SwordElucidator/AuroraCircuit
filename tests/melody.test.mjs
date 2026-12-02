@@ -33,7 +33,10 @@ test("Melody brakes for a rear red-lock shot and keeps lateral BD momentum insid
     // Leave room to cancel in the air, before landing recovery takes priority.
     a.pos.y=b.pos.y=3;
     a.ground=b.ground=false;
-    for (let i=0;i<9;i++) w.tick([{...input,held:{boost:true,jump:true}}]);
+    // Give the retreat time to turn beyond the mobile rear diagonal.
+    const lockAngle=()=>a.face.angleTo(b.pos.clone().sub(a.pos).setY(0).normalize())*180/Math.PI;
+    for (let i=0;i<24 && (i<9 || (rear && lockAngle()<155));i++) w.tick([{...input,held:{boost:true,jump:true}}]);
+    assert.equal(lockAngle()>145,rear);
     const from=a.pos.clone();
     let fired=0;
     for (let i=1;i<=a.kit.main_shot.startup_ticks+9;i++) {
@@ -45,7 +48,7 @@ test("Melody brakes for a rear red-lock shot and keeps lateral BD momentum insid
       assert.ok(shot.locked && shot.dir.dot(b.pos.clone().add(v(0,1,0)).sub(muzzle.pos).normalize())>.999);
       break;
     }
-    assert.equal(fired,a.kit.main_shot.startup_ticks+(rear ? 9 : 0));
+    assert.equal(fired,a.kit.main_shot.startup_ticks+(rear ? 5 : 0));
     const drift=Math.hypot(a.pos.x-from.x,a.pos.z-from.z);
     assert.ok(rear ? drift<.001 : drift>1.5);
     if (rear) {

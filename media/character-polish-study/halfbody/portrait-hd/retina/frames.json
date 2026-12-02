@@ -1,0 +1,641 @@
+{
+  "regions": {
+    "crown crest": [
+      1400,
+      259,
+      1517,
+      287
+    ],
+    "centre part": [
+      1465,
+      301,
+      1575,
+      393
+    ],
+    "left temple": [
+      1185,
+      487,
+      1255,
+      555
+    ],
+    "right upper temple": [
+      1770,
+      425,
+      1820,
+      497
+    ],
+    "clip": [
+      1798,
+      550,
+      1840,
+      585
+    ],
+    "white sleeve": [
+      1828,
+      1255,
+      1922,
+      1305
+    ]
+  },
+  "coverage": {
+    "standard-map": {
+      "crown crest": 1.0,
+      "centre part": 0.9908,
+      "left temple": 0.6078,
+      "right upper temple": 0.9481,
+      "clip": 0.0,
+      "white sleeve": 0.0
+    },
+    "standard-oldmap": {
+      "crown crest": 0.0079,
+      "centre part": 0.839,
+      "left temple": 0.4926,
+      "right upper temple": 0.0,
+      "clip": 0.0,
+      "white sleeve": 0.0
+    }
+  },
+  "frames": {
+    "standard": {
+      "sortie": {
+        "viewport": [
+          0,
+          0,
+          2449,
+          1306
+        ],
+        "backing": [
+          2449,
+          1306
+        ],
+        "battleTarget": [
+          1676,
+          894,
+          4
+        ],
+        "plateDraws": 2,
+        "triangles": 53217,
+        "actorDraws": [
+          [
+            215982,
+            2159985
+          ]
+        ],
+        "lensDiff": 0,
+        "gl": 0
+      },
+      "battle": {
+        "viewport": [
+          0,
+          0,
+          1676,
+          894
+        ],
+        "backing": [
+          2449,
+          1306
+        ],
+        "battleTarget": [
+          1676,
+          894,
+          4
+        ],
+        "plateDraws": 0,
+        "triangles": 102318,
+        "actorDraws": [
+          [
+            240000,
+            1799988
+          ]
+        ],
+        "lensDiff": 4.440892098500626e-16,
+        "gl": 0
+      },
+      "ex": {
+        "viewport": [
+          0,
+          0,
+          2449,
+          1306
+        ],
+        "backing": [
+          2449,
+          1306
+        ],
+        "battleTarget": [
+          1676,
+          894,
+          4
+        ],
+        "plateDraws": 2,
+        "triangles": 51937,
+        "actorDraws": [
+          [
+            215982,
+            2159985
+          ]
+        ],
+        "lensDiff": 0,
+        "gl": 0
+      }
+    },
+    "high": {
+      "sortie": {
+        "viewport": [
+          0,
+          0,
+          2738,
+          1460
+        ],
+        "backing": [
+          2738,
+          1460
+        ],
+        "battleTarget": [
+          2098,
+          1119,
+          4
+        ],
+        "plateDraws": 2,
+        "triangles": 75220,
+        "actorDraws": [
+          [
+            299946,
+            7424961
+          ]
+        ],
+        "lensDiff": 0,
+        "gl": 0
+      },
+      "battle": {
+        "viewport": [
+          0,
+          0,
+          2098,
+          1119
+        ],
+        "backing": [
+          2738,
+          1460
+        ],
+        "battleTarget": [
+          2098,
+          1119,
+          4
+        ],
+        "plateDraws": 0,
+        "triangles": 147318,
+        "actorDraws": [
+          [
+            360000,
+            6899994
+          ]
+        ],
+        "lensDiff": 4.440892098500626e-16,
+        "gl": 0
+      },
+      "ex": {
+        "viewport": [
+          0,
+          0,
+          2738,
+          1460
+        ],
+        "backing": [
+          2738,
+          1460
+        ],
+        "battleTarget": [
+          2098,
+          1119,
+          4
+        ],
+        "plateDraws": 2,
+        "triangles": 73940,
+        "actorDraws": [
+          [
+            299946,
+            7424961
+          ]
+        ],
+        "lensDiff": 0,
+        "gl": 0
+      }
+    },
+    "standard-grid": {
+      "sortie": {
+        "viewport": [
+          0,
+          350,
+          656,
+          350
+        ],
+        "backing": [
+          1314,
+          701
+        ],
+        "battleTarget": null,
+        "plateDraws": 0,
+        "triangles": 89256,
+        "actorDraws": [
+          [
+            60237,
+            18405
+          ]
+        ],
+        "lensDiff": 30.8734205316482,
+        "gl": 0
+      },
+      "battle": {
+        "viewport": [
+          656,
+          0,
+          657,
+          350
+        ],
+        "backing": [
+          1314,
+          701
+        ],
+        "battleTarget": null,
+        "plateDraws": 0,
+        "triangles": 192146,
+        "actorDraws": [
+          [
+            18405,
+            0
+          ],
+          [
+            18405,
+            0
+          ],
+          [
+            18405,
+            0
+          ],
+          [
+            18405,
+            0
+          ]
+        ],
+        "lensDiff": 42.93861547205472,
+        "gl": 0
+      },
+      "ex": {
+        "viewport": [
+          0,
+          350,
+          656,
+          350
+        ],
+        "backing": [
+          1314,
+          701
+        ],
+        "battleTarget": null,
+        "plateDraws": 0,
+        "triangles": 87496,
+        "actorDraws": [
+          [
+            60237,
+            18405
+          ]
+        ],
+        "lensDiff": 31.039683491190935,
+        "gl": 0
+      }
+    },
+    "high-grid": {
+      "sortie": {
+        "viewport": [
+          0,
+          385,
+          722,
+          385
+        ],
+        "backing": [
+          1445,
+          771
+        ],
+        "battleTarget": null,
+        "plateDraws": 0,
+        "triangles": 109549,
+        "actorDraws": [
+          [
+            77511,
+            24579
+          ]
+        ],
+        "lensDiff": 30.873432846500343,
+        "gl": 0
+      },
+      "battle": {
+        "viewport": [
+          722,
+          0,
+          723,
+          385
+        ],
+        "backing": [
+          1445,
+          771
+        ],
+        "battleTarget": null,
+        "plateDraws": 0,
+        "triangles": 208806,
+        "actorDraws": [
+          [
+            24579,
+            0
+          ],
+          [
+            24579,
+            0
+          ],
+          [
+            24579,
+            0
+          ],
+          [
+            24579,
+            0
+          ]
+        ],
+        "lensDiff": 42.93861547205472,
+        "gl": 0
+      },
+      "ex": {
+        "viewport": [
+          0,
+          385,
+          722,
+          385
+        ],
+        "backing": [
+          1445,
+          771
+        ],
+        "battleTarget": null,
+        "plateDraws": 0,
+        "triangles": 107789,
+        "actorDraws": [
+          [
+            77511,
+            24579
+          ]
+        ],
+        "lensDiff": 31.039695860734334,
+        "gl": 0
+      }
+    },
+    "standard-base": {
+      "sortie": {
+        "viewport": [
+          0,
+          0,
+          1676,
+          894
+        ],
+        "backing": [
+          1676,
+          894
+        ],
+        "battleTarget": [
+          1676,
+          894,
+          4
+        ],
+        "plateDraws": 2,
+        "triangles": 53217,
+        "actorDraws": [
+          [
+            215982,
+            2159985
+          ]
+        ],
+        "lensDiff": 0,
+        "gl": 0
+      },
+      "battle": {
+        "viewport": [
+          0,
+          0,
+          1676,
+          894
+        ],
+        "backing": [
+          1676,
+          894
+        ],
+        "battleTarget": [
+          1676,
+          894,
+          4
+        ],
+        "plateDraws": 0,
+        "triangles": 102318,
+        "actorDraws": [
+          [
+            240000,
+            1799988
+          ]
+        ],
+        "lensDiff": 4.440892098500626e-16,
+        "gl": 0
+      },
+      "ex": {
+        "viewport": [
+          0,
+          0,
+          1676,
+          894
+        ],
+        "backing": [
+          1676,
+          894
+        ],
+        "battleTarget": [
+          1676,
+          894,
+          4
+        ],
+        "plateDraws": 2,
+        "triangles": 51937,
+        "actorDraws": [
+          [
+            215982,
+            2159985
+          ]
+        ],
+        "lensDiff": 0,
+        "gl": 0
+      }
+    },
+    "standard-oldbase": {
+      "sortie": {
+        "viewport": [
+          0,
+          0,
+          1676,
+          894
+        ],
+        "backing": [
+          1676,
+          894
+        ],
+        "battleTarget": [
+          1676,
+          894,
+          4
+        ],
+        "plateDraws": 2,
+        "triangles": 53217,
+        "actorDraws": [
+          [
+            215982,
+            2159985
+          ]
+        ],
+        "lensDiff": 0,
+        "gl": 0
+      },
+      "battle": {
+        "viewport": [
+          0,
+          0,
+          1676,
+          894
+        ],
+        "backing": [
+          1676,
+          894
+        ],
+        "battleTarget": [
+          1676,
+          894,
+          4
+        ],
+        "plateDraws": 0,
+        "triangles": 102318,
+        "actorDraws": [
+          [
+            240000,
+            1799988
+          ]
+        ],
+        "lensDiff": 4.440892098500626e-16,
+        "gl": 0
+      },
+      "ex": {
+        "viewport": [
+          0,
+          0,
+          1676,
+          894
+        ],
+        "backing": [
+          1676,
+          894
+        ],
+        "battleTarget": [
+          1676,
+          894,
+          4
+        ],
+        "plateDraws": 2,
+        "triangles": 51937,
+        "actorDraws": [
+          [
+            215982,
+            2159985
+          ]
+        ],
+        "lensDiff": 0,
+        "gl": 0
+      }
+    },
+    "standard-old": {
+      "sortie": {
+        "viewport": [
+          0,
+          0,
+          2449,
+          1306
+        ],
+        "backing": [
+          2449,
+          1306
+        ],
+        "battleTarget": [
+          1676,
+          894,
+          4
+        ],
+        "plateDraws": 2,
+        "triangles": 53217,
+        "actorDraws": [
+          [
+            215982,
+            2159985
+          ]
+        ],
+        "lensDiff": 0,
+        "gl": 0
+      },
+      "battle": {
+        "viewport": [
+          0,
+          0,
+          1676,
+          894
+        ],
+        "backing": [
+          2449,
+          1306
+        ],
+        "battleTarget": [
+          1676,
+          894,
+          4
+        ],
+        "plateDraws": 0,
+        "triangles": 102318,
+        "actorDraws": [
+          [
+            240000,
+            1799988
+          ]
+        ],
+        "lensDiff": 4.440892098500626e-16,
+        "gl": 0
+      },
+      "ex": {
+        "viewport": [
+          0,
+          0,
+          2449,
+          1306
+        ],
+        "backing": [
+          2449,
+          1306
+        ],
+        "battleTarget": [
+          1676,
+          894,
+          4
+        ],
+        "plateDraws": 2,
+        "triangles": 51937,
+        "actorDraws": [
+          [
+            215982,
+            2159985
+          ]
+        ],
+        "lensDiff": 0,
+        "gl": 0
+      }
+    }
+  }
+}

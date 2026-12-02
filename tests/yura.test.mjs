@@ -86,8 +86,13 @@ test("U banks to the chosen side, changes height and intercepts a strafing oppon
       }
     }
     assert.equal(corners.length,3);
-    assert.ok(corners[0].z*side>3 && corners[1].z*side< -2 && corners[2].z*side>2);
-    assert.ok(corners[0].y-corners[1].y>1 && corners[2].y-corners[1].y>2);
+    const [evade,bank,approach]=corners;
+    assert.ok(evade.z*side>3 && evade.z*side<3.6);
+    assert.ok(bank.z*side<-.8 && approach.z*side>1);
+    for (const [from,to] of [[evade,bank],[bank,approach]])
+      assert.ok(to.x-from.x>Math.abs(to.z-from.z),"each bank gains more ground than it sweeps sideways");
+    assert.ok(evade.y>bank.y && approach.y>bank.y);
+    assert.ok(Math.max(evade.y,approach.y)-bank.y<1.1);
     assert.ok(Math.abs(b.pos.z)>2);
     assert.deepEqual(hits,["moonPass","moonReturn","moonFinish"]);
     assert.equal(a.ammo.special_melee.n,0);
@@ -147,6 +152,60 @@ test("a tall wall stops the flight and a missed thrust spends its charge",()=>{
   }
   assert.equal(b.hp,b.def.hp_max);
   assert.equal(a.ammo.special_melee.n,0);
+});
+
+test("Moonstep cuts incoming guidance on input and travels left, right, up or down",()=>{
+  for (const [x,z,height] of [[0,1,0],[0,-1,0],[1,0,0],[-1,0,20]]) {
+    const w=scene(16,height),[a,b]=w.f;
+    w.tick([{}, {releaseShot:true}]);
+    until(w,()=>w.weapons.some(s=>s.a===b && s.locked));
+    const incoming=w.weapons.find(s=>s.a===b && s.locked);
+    const start=a.pos.clone(), epoch=a.trackEpoch;
+    w.tick([{x,z,press:["special_shot"]}]);
+    assert.equal(a.trackEpoch,epoch+1);
+    assert.equal(incoming.locked,false);
+    until(w,()=>a.frame===a.move.startup_ticks+a.move.active_ticks-1);
+    assert.equal(a.trackEpoch,epoch+1);
+    assert.equal(a.ammo.special_shot.n,1);
+    if (z) assert.ok(Math.abs(a.pos.z-start.z-z*14)<.001);
+    if (x>0) assert.ok(a.pos.y>start.y+8.5 && a.pos.x===start.x);
+    if (x<0) assert.ok(a.ground && a.pos.y===0 && a.pos.x<start.x-6.9);
+  }
+});
+
+test("the forced descent lands on a raised deck without bouncing or bursting on landing",()=>{
+  const w=scene(20,12),[a]=w.f;
+  w.terrain=new ArenaTerrain().setStage({cover:[[-3,0,15,8,4]]});
+  w.tick([{x:-1,press:["special_shot"]}]);
+  let lands=0,waves=0;
+  for(let i=0;i<40;i++) {
+    w.tick();
+    lands+=w.events.filter(e=>e.type==="land" && e.a===a).length;
+    waves+=w.events.filter(e=>e.type==="wave" && e.a===a).length;
+    assert.ok(a.pos.y>=4);
+    if (lands) assert.equal(a.pos.y,4);
+  }
+  assert.deepEqual([lands,waves],[1,1]);
+});
+test("Moonstep bursts once at the airborne input position and a wall shields a pursuer",()=>{
+  for (const [gap,wall,hit] of [[2,false,true],[3.1,false,false],[2,true,false]]) {
+    const w=scene(gap,6),[a,b]=w.f;
+    if (wall) w.terrain=new ArenaTerrain().setStage({cover:[[1,0,.25,4,12]]});
+    a.vel.set(0,6,8);
+    const origin=a.pos.clone();
+    let waves=0;
+    for(let i=0;i<40;i++) {
+      w.tick([i===0 ? {z:1,press:["special_shot"]} : {}]);
+      for(const e of w.events) if(e.type==="wave"){
+        waves++;
+        assert.ok(e.pos.equals(origin) && !a.pos.equals(origin));
+        assert.equal(e.radius,3);
+        if(hit) assert.ok(b.stun>0);
+      }
+    }
+    assert.equal(waves,1);
+    assert.equal(b.def.hp_max-b.hp,hit?45:0);
+  }
 });
 
 test("the vault gains height and can cancel from its apex into a descending confirmed pass",()=>{

@@ -93,10 +93,13 @@ export class RoomClient {
       if(sample.chordWait!==undefined) input.chordWait=sample.chordWait;
     }
     input.press = (sample.press || []).filter(k => k !== "view");
+    if (sample.lockView) input.lockView = sample.lockView;
     if (sample.subAxis) input.subAxis = sample.subAxis;
+    if (sample.specialShotAxis) input.specialShotAxis = sample.specialShotAxis;
     if (sample.specialMeleeAxis) input.specialMeleeAxis = sample.specialMeleeAxis;
     input.directionTaps = sample.directionTaps || [];
     input.releaseShot = !!sample.releaseShot;
+    if (input.releaseShot && sample.primaryTaps) input.primaryTaps=sample.primaryTaps;
     const now = performance.now();
     if (stable === this.lastState && !input.press.length && !input.releaseShot &&
         !input.directionTaps.length && now-this.lastSent < 750) return;

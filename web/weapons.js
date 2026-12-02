@@ -6,7 +6,7 @@ import { Vector3 } from "three";
 import {bodyEntry, diskTouches, impactSurface, projectileClearance, sphericalTargetEntry} from "./projectile-contact.js";
 import { launchOrbitArm, launchParts, advancePart, launchHorizon, advanceHorizon } from "./chloe-weapons.js";
 import { startBarrage, advanceBarrage, castStarCrown, castField, advanceField, wardCenter, wardBolt, wardBeamDistance } from "./court-magic.js";
-import {beamStep, beamReach, heatCover, onBeam, detachedBeam, slideBeamTail} from "./beam-flight.js";
+import {beamStep, beamReach, heatCover, beamTouchesBody, detachedBeam, slideBeamTail} from "./beam-flight.js";
 import { fingerPort, spectrumPorts } from "./melody.js";
 import { launchDuet, advancePick, advanceNet, advanceDome } from "./suzune-weapons.js";
 import { hoverStep } from "./hover-flight.js";
@@ -14,6 +14,7 @@ import { deploySpiritSword, spiritSwordPoint, confirmSpiritSword } from "./volta
 import { projectileShape,placeColumnContact } from "./bolt-shape.js";
 import { burstDelay, beamSweepProgress } from "./move-style.js";
 import { keepInsideArena } from "./arena-collision.js";
+import { torsoDrop } from "./impact-timing.js";
 import { v, canAimAt, isMelee, clamp, yellowLock, lockBroken } from "./combat.js";
 const up = new Vector3(0, 1, 0),
   rad = Math.PI / 180;
@@ -95,7 +96,8 @@ const MAX_PITCH = 30 * rad;
 function cancelPower(a,m) {
   return a.routedShot && m.move_id!=="main_shot" && m.move_id!=="charge_shot" ? .7 : 1;
 }
-const maxAimPitch = m => m.fullPitchAim || m.prismVolley ? Math.PI/2 : MAX_PITCH;
+const maxAimPitch = m => m.fullPitchAim || m.prismVolley ? Math.PI/2 :
+  m.move_id==="main_shot" && !m.is_ashidome ? 55 * rad : MAX_PITCH;
 const beamPitchFloor = m => m.beam_holds_altitude ? -Math.PI/2 : -maxAimPitch(m);
 const yawOf = (d) => Math.atan2(d.x, d.z);
 const pitchOf = (d) => Math.atan2(d.y, Math.hypot(d.x, d.z));
@@ -125,28 +127,32 @@ function track(dir, target, yawRate, pitchRate, minPitch = -MAX_PITCH, maxPitch 
       ),
   );
 }
+// A cast remembers a position independently of permission to guide its payload.
+// Scripted immediate shots have no windup and take their mark at dispatch.
+function firingMark(a,b,m) {
+  if (!a.lock || b.dead || !b.hp) return null;
+  if (a.move === m) return a.hasAimPoint && a.castOpponent === b ? a.aimPoint : null;
+  const drop = torsoDrop(b);
+  return drop ? b.pos.clone().addScaledVector(up, -drop) : b.pos;
+}
 function aim(a, b, m, pos, funnel = null) {
   // A hovering pod can depress its barrel independently of its flight path.
   const minPitch = funnel || m.variant==="frostFanVault" ? -Math.PI/2 : beamPitchFloor(m);
-  if (funnel && (funnel.targetEpoch !== b.trackEpoch || funnel.protectedCast)) {
-    const dir = funnel.lastAim.clone().sub(pos);
-    return { locked: false, dir: direction(dir, yawOf(dir), clamp(pitchOf(dir), minPitch, maxAimPitch(m))) };
+  let locked, target;
+  if (funnel) {
+    locked = funnel.locked && !funnel.protectedCast && funnel.targetEpoch === b.trackEpoch && canAimAt(a,b,m,pos);
+    target = locked ? eye(b) : funnel.lastAim.clone();
+  } else {
+    const casting = a.move === m;
+    const committed = casting && m.aim_commit_tick != null;
+    const validCast = !casting || (!a.castYellow && a.castEpoch === b.trackEpoch);
+    locked = validCast && (!committed || a.hadAim) && canAimAt(a,b,m);
+    const frozen = committed && m.sniperSight && a.frame>=m.aim_commit_tick && a.hadAim && !a.castYellow;
+    let mark = firingMark(a,b,m);
+    if (frozen) mark = a.aimPoint;
+    else if (locked && !committed) mark = b.pos;
+    target = mark?.clone().add(up);
   }
-  const stale =
-    !funnel &&
-    a.move === m &&
-    a.castEpoch !== b.trackEpoch;
-  const protectedCast = !funnel && a.move === m && a.castYellow;
-  const committed = !funnel && a.move === m && m.aim_commit_tick != null;
-  const locked =
-    !protectedCast && !stale && (!committed || a.hadAim) && canAimAt(a, b, m, funnel ? pos : a.pos);
-  const frozen = m.sniperSight && committed && a.frame>=m.aim_commit_tick && a.hadAim && !protectedCast;
-  const target = frozen ? a.aimPoint.clone().add(up) : locked && !committed
-    ? eye(b)
-    : !funnel && a.move === m && !protectedCast && a.lock && a.hadAim &&
-        (stale || (!b.dead && !lockBroken(b) && !yellowLock(b)))
-      ? a.aimPoint.clone().add(up)
-      : null;
   const dir = target ? target.sub(pos) : a.face.clone();
   return {
     locked,
@@ -168,7 +174,7 @@ export function pulse(world, a, m, pos, damageScale = 1) {
   const slam = m.variant === "dragonVaultSlam";
   const tip = slam && pos.clone().addScaledVector(a.launchDir,m.melee_hitbox_forward_m);
   for (const b of world.enemies(a)) {
-    if (b.pos.distanceTo(pos) > m.shockwave_radius_m + (slam || m.wardPulse || m.variant==="crimsonDive" ? 0 : 1) || !splashVisible(world,pos,b)) continue;
+    if (b.pos.distanceTo(pos) > m.shockwave_radius_m + (slam || m.wardPulse || m.variant==="moonVault" || m.variant==="crimsonDive" ? 0 : 1) || !splashVisible(world,pos,b)) continue;
     const contact = slam && b.pos.distanceTo(tip) <= m.melee_hitbox_radius_m;
     const landed = world.hit(
       a,
@@ -251,6 +257,7 @@ function bolt(w, a, b, m, yaw = 0, index = 0, funnel = null, origin = null, cast
   seatProjectile(w,pos,dir,shape);
   const shot = {
     type: "bolt",
+    primaryContact:!funnel && a.move===m ? a.primaryContact : null,
     a,
     b,
     m,
@@ -505,11 +512,10 @@ function deployFunnels(w,a,b,m) {
   const protectedCast = casting ? a.castYellow : yellowLock(b);
   const locked = !protectedCast && targetEpoch === b.trackEpoch && canAimAt(a,b,m) &&
     (!(m.prismVolley || m.wingArray) || a.opponent===b);
-  // The ports share the pilot's sight. Green lock provides only a mark at input.
-  const marked = casting ? a.castBearing.lengthSq() > 0 : a.lock && !b.dead && !lockBroken(b) && !yellowLock(b);
+  const mark = locked ? b.pos : firingMark(a,b,m);
   const origin = eye(a);
-  const lastAim = locked ? eye(b) : marked
-    ? (casting ? a.aimPoint : b.pos).clone().add(up)
+  const lastAim = mark
+    ? mark.clone().add(up)
     : origin.clone().addScaledVector(a.face,20);
   const wingAxis=m.wingArray && lastAim.clone().sub(origin).setY(0).normalize();
   if (wingAxis && !wingAxis.lengthSq()) wingAxis.copy(a.face);
@@ -551,12 +557,12 @@ function fireSpiritVolley(w,a,b,m,second) {
     for (let i=0;i<4;i++) bolt(w,a,b,m,[-4.5,-.8,.8,4.5][i],i+(second?4:0));
     return;
   }
+  // Only a second volley with a live sight takes a new mark.
+  const cast=second && a.hadAim && !a.castYellow && canAimAt(a,b,m) ? {...m} : m;
   for (let i=0;i<4;i++) {
     const lane=i-1.5, index=second?i+4:i;
     const origin=clearShotPort(w,a,artsPalmPort(w,a,lane*(second?.04:.08)),projectileShape(m,boltRadius(m)).radius);
     const payload=index===7 ? {...m,down_value:100} : m;
-    // Re-sample this opponent for the second volley. Each released shard then flies straight.
-    const cast=second ? {...m} : m;
     bolt(w,a,b,payload,lane*(second?.18:.70),index,null,origin,cast);
   }
 }
@@ -683,7 +689,8 @@ export function dispatch(w, a, b, m) {
     w.emit("fire",a,{move:m,pos:pos.clone(),color:m.visual_color});
     return;
   }
-  if (m.shockwave_at === "active_start") pulse(w, a, m, a.pos);
+  if (m.shockwave_at === "active_start")
+    pulse(w, a, m, m.variant === "moonVault" && a.move === m ? a.moonVaultOrigin ?? a.pos : a.pos);
   if (m.shockwave_at === "ward_release")
     w.weapons.push({type:"wardCharge",a,b,m,pos:a.pos.clone(),age:0,dueFrame:a.frame+m.wardChargeTicks});
   if (m.shockwave_at === "landing" && m.variant !== "dragonVaultSlam") a.pendingLanding = m;
@@ -751,6 +758,19 @@ export function dispatch(w, a, b, m) {
       else if (a.castBearing.lengthSq()) a.launchDir.copy(a.castBearing).negate();
       else a.launchDir.copy(a.face).negate();
     }
+    if (m.variant === "moonVault") {
+      const bearing = a.castBearing.lengthSq() ? a.castBearing : a.face;
+      const forward = inputDir.dot(bearing);
+      const side = inputDir.x*bearing.z - inputDir.z*bearing.x;
+      a.moonVaultPath = "flip";
+      if (Math.abs(forward) >= .35 && Math.abs(forward) >= Math.abs(side)) {
+        a.moonVaultPath = forward > 0 ? "rise" : "dive";
+        if (forward > 0) a.launchDir.set(0,0,0);
+        else a.launchDir.copy(bearing).negate();
+      } else if (Math.abs(side) >= .35) {
+        a.launchDir.set(bearing.z,0,-bearing.x).multiplyScalar(Math.sign(side));
+      }
+    }
     if (m.dash_direction_mode === "back" && m.travel?.arc) {
       const side = inputDir.x*a.launchDir.z - inputDir.z*a.launchDir.x;
       a.travelSide = Math.abs(side) > .25 ? Math.sign(side*m.travel.arc) : 1;
@@ -763,8 +783,9 @@ export function dispatch(w, a, b, m) {
       const dx=b.pos.x-a.pos.x, dz=b.pos.z-a.pos.z;
       const along=dx*a.launchDir.x+dz*a.launchDir.z;
       const across=dx*a.launchDir.z-dz*a.launchDir.x;
-      if (along>0 && along<m.dash_distance_m && Math.abs(across)<1.4)
-        a.passArc=(across>0 ? -1 : 1)*(1.4-Math.abs(across));
+      const clearance=m.variant==="moonVault" ? 1.8 : 1.4;
+      if (along>0 && along<m.dash_distance_m && Math.abs(across)<clearance)
+        a.passArc=(across>0 ? -1 : 1)*(clearance-Math.abs(across));
     }
   }
   if (m.teleport_strike) teleportStrike(w, a, b, m);
@@ -808,7 +829,7 @@ export function dispatch(w, a, b, m) {
       const origin = beamOrigin(w,a,m,i);
       const { dir, locked } = aim(a, b, m, remote || m.variant==="giltRay" || m.variant==="fullSpectrum" ? origin : muzzle(w, a));
       w.weapons.push({
-        type: "beam",coverTicks,
+        type: "beam",coverTicks,primaryContact:a.move===m ? a.primaryContact : null,
         spiralRound:m.spiralVolley && {...m,is_beam:false,projectile_visual_style:"star_bead",
           projectile_speed_mps:m.spiralVolley.speed,projectile_range_m:m.beam_length_m,
           projectile_radius_m:.24,damage:m.spiralVolley.damage,down_value:m.spiralVolley.down,
@@ -840,7 +861,9 @@ export function dispatch(w, a, b, m) {
   for (let i = 0; i < m.burst_count; i++) {
     const lane = m.variant === "microMissileArc" ? (i%2 ? 1 : -1)*(1+Math.floor(i/2))
       : i - (m.burst_count - 1) / 2;
-    const yaw = lane * m.burst_spread_angle_deg;
+    // The Vulcan opens on the reticle even if BD cuts off the rest of its fan.
+    const vulcanLane=i===m.burst_count-1 ? 0 : (i%2 ? -1 : 1)*Math.ceil(i/2);
+    const yaw = (m.paceClass==="vulcan" ? vulcanLane : lane) * m.burst_spread_angle_deg;
     if (i === 0) bolt(w, a, b, m, yaw, i);
     else
       w.weapons.push({
@@ -963,29 +986,33 @@ function followSpectrum(s, t) {
     direction(s.base, yaw, clamp(pitchOf(target), -MAX_PITCH, MAX_PITCH));
   }
 }
-function touchesBeam(s, dir, reach, target) {
+function touchesBeam(s, dir, reach, target, victim) {
   return (reach.shield === null || target.clone().sub(s.pos).dot(dir) < reach.shield) &&
-    onBeam(s.pos,dir,reach.length,target,s.radius+.48);
+    beamTouchesBody(s,dir,reach.length,victim);
 }
 // A narrow sweep can cross an entire hurtbox between two simulation ticks.
 // Test the bearing in the swept arc closest to this target, with its own cover clip.
-function beamContact(w, s, reach, target, sweepStep) {
-  if (touchesBeam(s,s.dir,reach,target)) return s.dir;
+function beamContact(w, s, reach, target, victim, sweepStep) {
+  if (touchesBeam(s,s.dir,reach,target,victim)) return s.dir;
   if (!sweepStep) return null;
   const delta = yawOf(target.clone().sub(s.pos)) - yawOf(s.dir);
   const angle = clamp(Math.atan2(Math.sin(delta),Math.cos(delta)), Math.min(0,-sweepStep), Math.max(0,-sweepStep));
   if (!angle) return null;
   const dir = s.dir.clone().applyAxisAngle(up,angle);
-  return touchesBeam(s,dir,beamReach(w,s,dir,s.length),target) ? dir : null;
+  return touchesBeam(s,dir,beamReach(w,s,dir,s.length),target,victim) ? dir : null;
 }
 function hitBeam(w,s,t,reach,sweepStep) {
   const {a,m,pos}=s;
   for(const b of w.enemies(a)) {
     if(!b.hp || yellowLock(b) || s.volley?.bound.has(b) || t<(s.nextHit.get(b) ?? 0)) continue;
-    const target=eye(b), dir=beamContact(w,s,reach,target,sweepStep);
+    const target=eye(b);
+    const dir=beamContact(w,s,reach,target,b,sweepStep);
     if(!dir || !visibleFrom(w,pos,target)) continue;
+    const entry=bodyEntry(pos,dir,b,s.radius);
+    const point=impactSurface(w.terrain,pos.clone().addScaledVector(dir,entry),dir,s.radius,b);
     const hitMove=s.volley ? m : {...m,damage:m.beam_damage_per_tick};
-    if(!w.hit(a,b,hitMove,"beam",dir,s.damageScale)) continue;
+    if(!w.hit(a,b,hitMove,"beam",dir,s.damageScale,point)) continue;
+    if(s.primaryContact) s.primaryContact.target=b;
     s.nextHit.set(b,t+m.beam_tick_interval);
     s.volley?.bound.add(b);
     if(!s.impacted && m.shockwave_at==="impact") {
@@ -1153,9 +1180,9 @@ function update(w, s) {
     case "funnel": {
       if (t >= m.funnel_lifetime_ticks || a.dead || a.down) return false;
       const orbiting = !m.funnel_free_roam;
-      const following = (!(m.prismVolley || m.wingArray) || (s.locked && a.opponent===b)) && !s.protectedCast && s.targetEpoch === b.trackEpoch && !b.dead && !yellowLock(b) && !lockBroken(b) && a.lock;
-      if (!following) s.locked = false;
-      if (orbiting ? s.locked : following) s.lastAim.copy(b.pos).add(up);
+      s.locked &&= (!(m.prismVolley || m.wingArray) || a.opponent===b) && !s.protectedCast &&
+        s.targetEpoch === b.trackEpoch && !b.dead && !yellowLock(b) && !lockBroken(b) && a.lock;
+      if (s.locked) s.lastAim.copy(b.pos).add(up);
       if (m.wingArray) return advanceCrystalWing(w,s,t);
       const deploy = m.funnel_deploy_ticks ?? 15,
         elapsed = Math.max(0, t - deploy),
@@ -1176,7 +1203,7 @@ function update(w, s) {
           : a.pos.clone().add(offset);
         next.copy(s.origin).lerp(end, (t + 1) / deploy);
       } else if (!m.funnel_free_roam) next.copy(a.pos).add(offset);
-      else if (s.slot % 2 === 0 && following) {
+      else if (s.slot % 2 === 0 && s.locked) {
         const anchor = b.pos
           .clone()
           .add(offset)
@@ -1374,6 +1401,7 @@ function update(w, s) {
       if (victim) {
         const surface=w.firstBoltSurface.clone();
         const hit = w.hit(a,victim,m,"shot",s.dir,s.damageScale,surface);
+        if(hit && s.primaryContact) s.primaryContact.target=victim;
         if(hit && !m.boomerang_return_ticks && !s.waveOrigin) w.emit("projectileImpact",a,{pos:surface,radius:s.radius,color:m.visual_color});
         if (hit && ((s.wingPulseCast && a.wingPulseCast===s.wingPulseCast) || (s.fanCast && a.fanCast===s.fanCast)) && a.move===m)
           a.struckAt.set(victim.slot,a.frame);

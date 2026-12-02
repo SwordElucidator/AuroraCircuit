@@ -1,13 +1,17 @@
 // The opener picks a new intercept at each bank. The last thrust and both returns commit.
 const lilac=[.80,.56,1,1], ice=[.77,.92,1,1];
 const flightLegs = [
-  {start:0, end:7, reach:.10, side:6.4, lift:2.4},
-  {start:7, end:18, reach:.37, side:-5.2, lift:.85},
-  {start:18, end:27, reach:.64, side:4.2, lift:3.1},
+  {start:0, end:7, reach:.055, side:3.3, lift:1.65},
+  {start:7, end:18, reach:.40, side:-1.65, lift:1.05},
+  {start:18, end:27, reach:.70, side:1.25, lift:1.85},
   {start:27, end:41, reach:1, side:0, lift:0},
 ];
 const finalLeg = flightLegs.at(-1);
 export const moonThrustTick = finalLeg.start;
+export const isMoonPass = m => m?.variant==="moonPass" || m?.variant==="moonReturn" || m?.variant==="moonFinish";
+function bankProgress(t, first) {
+  return first ? t*(2-t) : t*t*(3-2*t);
+}
 
 function move(id, [startup,active,recovery], damage, down, props) {
   return {move_id:id,animation_name:id,startup_ticks:startup,active_ticks:active,recovery_ticks:recovery,
@@ -35,11 +39,13 @@ export function yuraDefinition() {
         hitstun_ticks_override:40,melee_followup:"hit",cancel_window_start:9,cancel_window_end:38,
         ammo_max:1,ammo_recover_ticks:155,cooldown_ticks:28,
         note:"四瓣月刃合盾直冲。生效期挡正面子弹和照射；侧后方、格斗和爆风可打断。命中可接格斗。"}),
-      special_shot:move("special_shot",[5,23,17],0,0,{variant:"moonVault",directional_dash:true,
-        dash_direction_mode:"input",dash_distance_m:7,travel:{start:.85,end:.18,height:3.4,roll:true},
-        applies_lock_break:true,lock_break_duration_ticks:0,ammo_max:2,ammo_recover_ticks:145,cooldown_ticks:24,
+      special_shot:move("special_shot",[3,23,17],0,0,{variant:"moonVault",directional_dash:true,
+        dash_direction_mode:"input",dash_distance_m:14,travel:{start:1.3,end:.18,height:5.4,roll:true},
+        startupLockBreak:true,applies_lock_break:true,lock_break_duration_ticks:0,
+        shockwave_at:"active_start",shockwave_radius_m:3,shockwave_damage:45,shockwave_down_value:16,
+        hitstun_ticks_override:22,ammo_max:2,ammo_recover_ticks:145,cooldown_ticks:24,
         cancel_window_start:13,cancel_window_end:33,cancel_routes:["special_melee","main_shot"],
-        note:"朝输入方向腾空画弧，高点可取消接特殊格斗，从上方掠过目标。"}),
+        note:"起手切诱导，起跳处的小爆风可打断近敌。单按向前空翻，上输入垂直跃升，下输入后撤急降，左右输入向对应侧远跳。空中可接特格。"}),
       melee:pass("melee",[8,12,16],56,15,8,.38,{note:"俯身交爪，第一刀掠到对手身后。"}),
       melee_2:pass("melee_2",[8,13,17],64,20,8,-.48,{note:"反肩换手，沿反向弧线掠回。"}),
       melee_3:pass("melee_3",[10,12,23],92,65,8,.33,{note:"双袖向下合剪，完整三连达到强制倒地。"}),
@@ -62,15 +68,15 @@ export function advanceMoonFlight(world, a, b, m, tracking) {
     a.travelSide = stick < -.2 ? -1 : 1;
     a.moonFlight = {origin, mark, guided:tracking, compact:tracking && gap<8,
       width:Math.min(1,Math.max(.56,gap/13)),
-      velocity:a.vel.clone(), lastCorner:origin.clone()};
+      velocity:a.vel.clone(), bank:a.vel.clone(), lastCorner:origin.clone()};
     if (a.moonFlight.compact) {
       age = flightLegs[2].start;
       a.frame += age;
     }
   }
   const flight = a.moonFlight;
-  const leg = flightLegs.find(leg => leg.start === age);
-  if (leg) {
+  const leg = flightLegs.find(leg => age < leg.end) ?? finalLeg;
+  if (age === leg.start) {
     const {origin, mark, velocity} = flight;
     const ticks = leg.end - age;
     const thrust = age === moonThrustTick;
@@ -88,7 +94,7 @@ export function advanceMoonFlight(world, a, b, m, tracking) {
     // leaves the firing line before it turns to strike.
     const compactBank = flight.compact && !thrust;
     const forward = Math.min(m.travel.limit, gap*(compactBank ? .12 : leg.reach));
-    const lateral = (thrust ? .95 : leg.side * flight.width) * a.travelSide;
+    const lateral = (thrust ? .95 : (compactBank ? 3.9 : leg.side)*flight.width) * a.travelSide;
     const x = gap > .01 ? dx/gap : a.launchDir.x, z = gap > .01 ? dz/gap : a.launchDir.z;
     const level = Math.max(-10,Math.min(10,mark.y-origin.y));
     velocity.set(origin.x + x*forward + z*lateral, origin.y + level*leg.reach + leg.lift*flight.width,
@@ -97,6 +103,13 @@ export function advanceMoonFlight(world, a, b, m, tracking) {
     if (thrust && velocity.lengthSq() > .001)
       velocity.setLength(velocity.length()+Math.min(m.travel.exit,m.travel.limit-forward));
     velocity.multiplyScalar(60/ticks).clampLength(0,thrust ? 67 : 84);
+    // Keep forward travel even. Ease only the lateral and vertical motion so
+    // the pilot can leave the firing line immediately, then round each bank.
+    if (!thrust) {
+      const along = velocity.x*x + velocity.z*z;
+      flight.bank.set(velocity.x-x*along,velocity.y,velocity.z-z*along);
+      velocity.sub(flight.bank);
+    }
     if (flight.lastCorner.distanceToSquared(a.pos) > .25) {
       world.emit("moonTurn",a,{move:m,end:flight.lastCorner.clone(),color:m.visual_color});
       flight.lastCorner.copy(a.pos);
@@ -105,6 +118,13 @@ export function advanceMoonFlight(world, a, b, m, tracking) {
       a.face.set(velocity.x,0,velocity.z).normalize();
   }
   a.vel.copy(flight.velocity);
+  if (leg !== finalLeg) {
+    const ticks = leg.end-leg.start, u = (age-leg.start)/ticks;
+    const first = leg.start===0 || flight.compact;
+    // Average slope over this tick integrates to exactly one full bank.
+    const gain = ticks*(bankProgress(u+1/ticks,first)-bankProgress(u,first));
+    a.vel.addScaledVector(flight.bank,gain).clampLength(0,84);
+  }
   // Pull out of the dive on contact so the return starts at the victim's
   // falling height. A missed thrust keeps its full downward momentum.
   if (a.struckAt.has(b.slot) && b.stun && b.hp)

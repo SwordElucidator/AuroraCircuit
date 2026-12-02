@@ -1,0 +1,56 @@
+{
+  "sha256": "17e49a6f20e333f4f72f6d155b09465657a87c12decbb2275f5d5a6463bd3a31",
+  "bytes": 849660090,
+  "fileIdentity": {
+    "inode": 152331926,
+    "mtimeMs": 1796158229610.6257
+  },
+  "runs": [
+    {
+      "subject": "dual_k",
+      "tier": "standard",
+      "assets": [
+        "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb",
+        "assets/packages/base/fighters/rin/models/standard/rin.glb"
+      ],
+      "lost": 0,
+      "sortieLensDraws": 6,
+      "exposureTick": 6.884000005722568,
+      "awakeningLensDraws": 9,
+      "size": [
+        1180,
+        664
+      ],
+      "packed": 251,
+      "glError": 0,
+      "links": 72,
+      "failedUses": [],
+      "shaderErrors": [],
+      "errors": [],
+      "external": []
+    },
+    {
+      "subject": "dual_k",
+      "tier": "high",
+      "assets": [
+        "assets/packages/base/fighters/dual_k/models/high/dual_k.glb",
+        "assets/packages/base/fighters/rin/models/high/rin.glb"
+      ],
+      "lost": 0,
+      "sortieLensDraws": 6,
+      "exposureTick": 6.922000022888497,
+      "awakeningLensDraws": 9,
+      "size": [
+        1180,
+        664
+      ],
+      "packed": 251,
+      "glError": 0,
+      "links": 72,
+      "failedUses": [],
+      "shaderErrors": [],
+      "errors": [],
+      "external": []
+    }
+  ]
+}

@@ -93,11 +93,11 @@ function sampleLighting(renderer, scene, camera) {
   }
 }
 
-export function bodyMaterial(tint, crimsonRunes=false) {
-  const key=crimsonRunes ? "votive/"+tint.getHex() : tint.getHex();
+export function bodyMaterial(tint, crimsonRunes=false, daylight=false) {
+  const key=(crimsonRunes?"votive/":daylight?"day/":"")+tint.getHex();
   if (!bodyMaterials.has(key)) {
     const mat=new T.ShaderMaterial({
-      defines:crimsonRunes ? {CRIMSON_RUNES:1} : {},
+      defines:crimsonRunes ? {CRIMSON_RUNES:1} : daylight ? {DAYLIGHT_INK:1} : {},
       uniforms:{
         tint:{value:tint.clone()}, time:{value:0},
         keyDirection:{value:defaultKey.clone()}, keyTint:{value:new T.Color(0xffffff)}
@@ -173,6 +173,10 @@ export function bodyMaterial(tint, crimsonRunes=false) {
             vec3 prism=mix(vec3(.09,.87,1.),vec3(.60,.17,1.),.5+.5*sin(4.*lit+local.z));
             col=dye*(.35+.37*lit)+prism*(.25+.48*edge+.36*smoothstep(.76,.96,band));
           }
+          #ifdef DAYLIGHT_INK
+            float face=abs(dot(n,v));
+            col=mix(dye*.09+vec3(.004,.009,.024),mix(col,vec3(1.,.97,.88),.40),smoothstep(.29,.62,face));
+          #endif
           gl_FragColor=vec4(col*mix(vec3(1.),keyTint,.14),1.);
           #include <colorspace_fragment>
         }`,
@@ -184,10 +188,46 @@ export function bodyMaterial(tint, crimsonRunes=false) {
   return bodyMaterials.get(key);
 }
 
-export function energyEdgeMaterial(tint, {opacity=.60, speed=1} = {}) {
-  const key = [tint.getHex(), opacity, speed].join("/");
+// Both inks are drawn inside the mesh. As its projected diameter shrinks,
+// filter the colour transition and favour the light centre over a dark speck.
+const flightInks = new Map();
+export function flightInkMaterial(tint) {
+  const key=tint.getHex();
+  if (!flightInks.has(key)) {
+    const mat=new T.ShaderMaterial({
+      uniforms:{ink:{value:tint.clone()}}, side:T.DoubleSide, toneMapped:false,
+      extensions:{derivatives:true},
+      vertexShader:`
+        varying vec3 viewNormal, toEye;
+        void main(){
+          vec4 p=modelViewMatrix*vec4(position,1.);
+          viewNormal=normalMatrix*normal; toEye=-p.xyz;
+          gl_Position=projectionMatrix*p;
+        }`,
+      fragmentShader:`
+        uniform vec3 ink;
+        varying vec3 viewNormal, toEye;
+        void main(){
+          float facing=abs(dot(normalize(viewNormal),normalize(toEye)));
+          float filterWidth=clamp(fwidth(facing),.035,.40);
+          float centre=smoothstep(.36-filterWidth,.53+filterWidth,facing);
+          vec3 edge=mix(vec3(.009,.018,.023),ink*.14,.78);
+          vec3 core=mix(ink,vec3(1.),.82);
+          vec3 col=mix(edge,ink,smoothstep(.09,.34,facing));
+          gl_FragColor=vec4(mix(col,core,max(centre,.68*filterWidth)),1.);
+          #include <colorspace_fragment>
+        }`
+    });
+    mat.userData.reusable=true;
+    flightInks.set(key,mat);
+  }
+  return flightInks.get(key);
+}
+export function energyEdgeMaterial(tint, {opacity=.60, speed=1, contour=false} = {}) {
+  const key = [tint.getHex(), opacity, speed,contour].join("/");
   if (edgeMaterials.has(key)) return edgeMaterials.get(key);
   const mat = new T.ShaderMaterial({
+    defines:contour?{STRUCTURAL_EDGE:1}:{},
     uniforms:{tint:{value:tint.clone()}, opacity:{value:opacity}, speed:{value:speed}, time:{value:0}},
     transparent:true, depthWrite:false, side:T.DoubleSide, forceSinglePass:true, toneMapped:false,
     vertexColors:true,
@@ -209,6 +249,10 @@ export function energyEdgeMaterial(tint, {opacity=.60, speed=1} = {}) {
         float flow=pow(.5+.5*cos(travel*12.-time*6.*speed),4.);
         vec3 base=pigment*tint;
         gl_FragColor=vec4(mix(base,vec3(1.),.14+.48*rim+.23*flow),opacity*(.62+.28*rim+.10*flow));
+        #ifdef STRUCTURAL_EDGE
+          gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.014,.050,.18),smoothstep(.16,.68,rim));
+          gl_FragColor.a=max(gl_FragColor.a,.40+.51*rim);
+        #endif
         #include <colorspace_fragment>
       }`,
   });

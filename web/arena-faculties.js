@@ -1,10 +1,11 @@
+import { squareRimPoint } from "./arena-collision.js";
 // Landmarks for the engineering, field science, astronomy and athletics grounds.
 import * as T from "three";
 import { localFrame } from "./arena-districts.js";
 
 const TAU=Math.PI*2;
 function facing(k,r,a) {
-  const x=r*Math.cos(a),z=r*Math.sin(a);
+  const [x,z]=squareRimPoint(r,a);
   return localFrame(k,x,z,Math.atan2(-x,-z));
 }
 function utilityWing(f,t,w,h,d) {
@@ -32,7 +33,7 @@ function solarPlant(k,r,t) {
   // Individual heliostats cant on a single axle, exposing the segmented mirrors from the court.
   for(const [start,count] of [[.45,7],[1.74,6],[3.28,7],[4.95,6]]) {
     for(let i=0;i<count;i++) {
-      const a=start+i*.105,rr=r+8+(i%2)*6,x=rr*Math.cos(a),z=rr*Math.sin(a);
+      const a=start+i*.105,[x,z]=squareRimPoint(r+8+(i%2)*6,a);
       const yaw=Math.atan2(-x,-z),tilt=-.58+(i%3)*.09;
       k.drum(t.base,x,1.9,z,.27,4.8,.27);
       const rot=new T.Euler().setFromQuaternion(new T.Quaternion().setFromEuler(new T.Euler(tilt,yaw,0,"YXZ")));
@@ -99,12 +100,12 @@ function dishArray(k,x,z,yaw,scale,t) {
 function desert(k,r,t) {
   k.geos.mesa=mesaGeometry();k.geos.reflector=dishGeometry();
   for(const [a,rr,w,h] of [[-.34,22,14,14],[.73,32,20,13],[1.35,29,17,18],[2.59,29,22,12],[3.79,25,15,15],[4.4,32,23,17],[5.37,24,15,10]]) {
-    const x=(r+rr)*Math.cos(a),z=(r+rr)*Math.sin(a);
+    const [x,z]=squareRimPoint(r+rr,a);
     k.put("mesa","#ffffff",x,-1.2,z,w,h,w*.73,0,a);
     k.put("mesa","#ecddc6",x-w*.69,-1,z+w*.50,w*.65,h*.51,w*.65,0,-a);
   }
   for(const [a,scale] of [[.36,1.55],[.57,.92],[2.26,1.12],[3.22,1.12],[5.76,.95]]) {
-    const x=(r+14)*Math.cos(a),z=(r+14)*Math.sin(a);
+    const [x,z]=squareRimPoint(r+14,a);
     dishArray(k,x,z,Math.atan2(-x,-z)+.28,scale,t);
   }
   for(const a of [1.85,3.50,4.98]) {
@@ -129,7 +130,7 @@ function observatory(k,r,t) {
     }
   }
   for(const a of [.20,2.14,3.57,5.04]) {
-    const rr=r+12,x=Math.cos(a)*rr,z=Math.sin(a)*rr,yaw=Math.atan2(-x,-z),f=localFrame(k,x,z,yaw);
+    const [x,z]=squareRimPoint(r+12,a),yaw=Math.atan2(-x,-z),f=localFrame(k,x,z,yaw);
     f.piece("drum",t.base,0,1.1,0,4.3,3.1,4.3);
     for(const side of [-1,1]) f.bar(t.wall,[side*2.9,2,0],[side*2.05,7.0,0],.57);
     k.put("hoop",t.wall,x,10.8,z,5.2,5.2,5.2,.32,yaw,.44);

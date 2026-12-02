@@ -18,21 +18,25 @@ if (!fighters.length || new Set(fighters).size!==fighters.length || fighters.som
 if (!stages.length || new Set(stages).size!==stages.length || stages.some(id=>!Object.hasOwn(rawOfficialData.stages,id)))
   throw Error("Invalid official PvP stages");
 const actions = new Set(Object.keys(names).filter(name => name !== "view"));
+const pressActions = new Set([...actions,"step","shield"]);
 const axes = value => Number.isFinite(value) ? Math.max(-1, Math.min(1, value)) : 0;
 function cleanInput(raw) {
   const held = {};
   for (const name of actions) if (raw.held?.[name] === true) held[name] = true;
-  const press = Array.isArray(raw.press) ? raw.press.slice(0,16).filter(k => actions.has(k)) : [];
+  const press = Array.isArray(raw.press) ? raw.press.slice(0,16).filter(k => pressActions.has(k)) : [];
   const taps = Array.isArray(raw.directionTaps) ? raw.directionTaps.slice(0,8) : [];
   const directionTaps = taps.filter(t => typeof t?.id === "string" && /^(up|down|left|right|pad[0-7])$/.test(t.id))
     .map(t => ({id:t.id, x:axes(t.x), z:axes(t.z)}));
   const chord = (key, axis) => axis && press.includes(key) ? {x:axes(axis.x),z:axes(axis.z)} : undefined;
   const gesture=Number.isInteger(raw.chord) && raw.chord>=1 && raw.chord<=7 && press.includes(chordActions[raw.chord]) ? raw.chord : 0;
-  return {held,press,directionTaps,...(gesture && {chord:gesture,
+  return {held,press,directionTaps,...(raw.lockView && press.includes("lock") && {lockView:{x:axes(raw.lockView.x),z:axes(raw.lockView.z)}}),...(gesture && {chord:gesture,
     chordFrom:[1,2,3,4,5,6].includes(raw.chordFrom) && raw.chordFrom!==gesture && (raw.chordFrom&gesture)===raw.chordFrom ? raw.chordFrom : undefined,
     chordWait:[0,1].includes(raw.chordWait) ? raw.chordWait : undefined}),subAxis:chord("sub_shot",raw.subAxis),
+    specialShotAxis:chord("special_shot",raw.specialShotAxis),
     specialMeleeAxis:chord("special_melee",raw.specialMeleeAxis),
-    releaseShot:raw.releaseShot === true, x:axes(raw.x), z:axes(raw.z)};
+    releaseShot:raw.releaseShot === true,
+    ...(raw.releaseShot===true && [1,2,3].includes(raw.primaryTaps) && {primaryTaps:raw.primaryTaps}),
+    x:axes(raw.x), z:axes(raw.z)};
 }
 function sendText(peer, text) {
   if (peer.ws.readyState !== WebSocket.OPEN) return;
@@ -253,6 +257,8 @@ export function attachRooms(server, records = new MatchRecords(), analytics) {
       } else if (room.phase === "fight" && msg.type === "input" && msg.input && typeof msg.input === "object") {
         const input = cleanInput(msg.input);
         if (!input.press.includes("sub_shot")) input.subAxis = peer.input.subAxis;
+        if (!input.press.includes("lock") && peer.input.lockView) input.lockView=peer.input.lockView;
+        if (!input.press.includes("special_shot")) input.specialShotAxis = peer.input.specialShotAxis;
         if (!input.press.includes("special_melee")) input.specialMeleeAxis = peer.input.specialMeleeAxis;
         // Several packets can arrive in one server frame. Keep every brief button edge once.
         let previous=peer.input.press || [];
@@ -267,8 +273,12 @@ export function attachRooms(server, records = new MatchRecords(), analytics) {
         }
         input.press = [...previous, ...input.press].slice(-16);
         if (!input.press.includes("sub_shot")) delete input.subAxis;
+        if (!input.press.includes("special_shot")) delete input.specialShotAxis;
         if (!input.press.includes("special_melee")) delete input.specialMeleeAxis;
         input.directionTaps = [...(peer.input.directionTaps || []), ...input.directionTaps].slice(-8);
+        if (peer.input.primaryTaps || input.primaryTaps)
+          input.primaryTaps=Math.min(3,(peer.input.primaryTaps ?? Number(!!peer.input.releaseShot))+
+            (input.primaryTaps ?? Number(input.releaseShot)));
         input.releaseShot ||= !!peer.input.releaseShot;
         peer.input = input; peer.lastInput = now;
       }

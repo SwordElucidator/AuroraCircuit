@@ -18,7 +18,7 @@ export function eleanorDefinition() {
         beam_count:1,beam_length_m:60,beam_radius_m:.61,beam_damage_per_tick:145,beam_tick_interval:24,
         beam_blocked_by_terrain:true,beam_tracks_target:false,aim_commit_tick:7,red_lock_range_m:35,
         ammo_max:4,ammo_recover_ticks:135,cooldown_ticks:27,cancel_window_start:19,cancel_window_end:51,
-        note:"掌前法阵在起手第 7 帧定下瞄点，第 21 帧出光。提前横移可避开射线。光束持续 0.4 秒，照射中可移动，命中即强制倒地。"}),
+        note:"掌前法阵在起手第 7 帧定下瞄点，第 17 帧出光。提前横移可避开射线。光束持续 0.4 秒，照射中可移动，命中即强制倒地。"}),
       charge_shot:spell("charge_shot",[20,31,20],19,7,{variant:"starBall",visual_color:violet,
         burst_alt_visual_color:gold,projectile_visual_style:"astral_pearl",projectile_radius_m:.35,
         projectile_range_m:54,homing_turn_rate_rad_per_sec:0,is_ashidome:true,hitstun_ticks_override:10,

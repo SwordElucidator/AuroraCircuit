@@ -2,8 +2,20 @@
 // impact once the visible front reaches them, including on a moving sweep.
 import {damageCover} from "./cover-damage.js";
 import {wardBeamDistance} from "./court-magic.js";
+import {diskTouches} from "./projectile-contact.js";
+import {beamProfile} from "./beam-profile.js";
+import {Vector3} from "three";
 
 export const BIND_RADIUS=.083;
+const shoulderPoint=new Vector3();
+export function beamTouchesBody(s,dir,length,actor,radius=s.radius){
+  if(length<=0)return false;
+  const [mouth,shaft,throat]=beamProfile(s.a?.def?.character_id);
+  if(!throat)return diskTouches(s.pos,dir,radius,0,length,actor);
+  const shoulder=Math.min(length,throat),tip=mouth+(shaft-mouth)*shoulder/throat;
+  if(diskTouches(s.pos,dir,radius*mouth,0,shoulder,actor,radius*tip))return true;
+  return length>shoulder && diskTouches(shoulderPoint.copy(s.pos).addScaledVector(dir,shoulder),dir,radius*shaft,0,length-shoulder,actor);
+}
 
 export function beamStep(m) {
   return (m.beam_extend_mps ?? 138)/60;

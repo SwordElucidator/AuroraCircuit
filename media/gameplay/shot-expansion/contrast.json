@@ -1,0 +1,2026 @@
+[
+  {
+    "key": "harmonica",
+    "id": "sylvie",
+    "slot": "special_shot",
+    "form": "sail",
+    "frame": 25,
+    "startRange": 25,
+    "pixel": [
+      665,
+      249
+    ],
+    "world": [
+      4.041051238861105,
+      1.100256344042736,
+      -38.48076601114863
+    ],
+    "depth": 12.041051238861105,
+    "type": "bolt",
+    "variant": "harmonica",
+    "style": "butterfly_pulse",
+    "radius": 0.0608,
+    "diameter": 0.1216,
+    "gl": 0,
+    "scene": "sand",
+    "before": 192,
+    "after": 382
+  },
+  {
+    "key": "harmonica",
+    "id": "sylvie",
+    "slot": "special_shot",
+    "form": "sail",
+    "frame": 31,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      691,
+      387
+    ],
+    "world": [
+      -0.5303885273490085,
+      9.187368096782004,
+      -26.186611954892783
+    ],
+    "depth": 15.488116283569779,
+    "type": "bolt",
+    "variant": "harmonica",
+    "style": "butterfly_pulse",
+    "radius": 0.0608,
+    "diameter": 0.1216,
+    "gl": 0,
+    "scene": "sky",
+    "before": 251,
+    "after": 427
+  },
+  {
+    "key": "relay",
+    "id": "chloe",
+    "slot": "main_shot",
+    "form": "base",
+    "frame": 31,
+    "startRange": 25,
+    "pixel": [
+      648,
+      251
+    ],
+    "world": [
+      4.31897510390526,
+      1.0202896398337526,
+      -38.83768288133002
+    ],
+    "depth": 12.31897510390526,
+    "type": "limb",
+    "variant": "relay",
+    "style": "",
+    "radius": 0.1584433,
+    "diameter": 0.3168866,
+    "gl": 0,
+    "scene": "sand",
+    "before": 93,
+    "after": 207
+  },
+  {
+    "key": "relay",
+    "id": "chloe",
+    "slot": "main_shot",
+    "form": "base",
+    "frame": 35,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      642,
+      314
+    ],
+    "world": [
+      -2.7583898474675808,
+      13.50703474919087,
+      -33.613902377778594
+    ],
+    "depth": 15.423046211586243,
+    "type": "limb",
+    "variant": "relay",
+    "style": "",
+    "radius": 0.1584433,
+    "diameter": 0.3168866,
+    "gl": 0,
+    "scene": "sky",
+    "before": 24,
+    "after": 47
+  },
+  {
+    "key": "bindArray",
+    "id": "chloe",
+    "slot": "charge_shot",
+    "form": "base",
+    "frame": 34,
+    "startRange": 25,
+    "pixel": [
+      697,
+      257
+    ],
+    "world": [
+      -0.06487865517614377,
+      1.53,
+      -38.086921774429165
+    ],
+    "depth": 7.935121344823856,
+    "type": "limb",
+    "variant": "bindArray",
+    "style": "",
+    "radius": null,
+    "diameter": 0.166,
+    "gl": 0,
+    "scene": "sand",
+    "before": 1102,
+    "after": 2424
+  },
+  {
+    "key": "bindArray",
+    "id": "chloe",
+    "slot": "charge_shot",
+    "form": "base",
+    "frame": 34,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      654,
+      384
+    ],
+    "world": [
+      -5.675861523115545,
+      8.081780721182325,
+      -35.38613083432604
+    ],
+    "depth": 9.064206209861844,
+    "type": "limb",
+    "variant": "bindArray",
+    "style": "",
+    "radius": null,
+    "diameter": 0.166,
+    "gl": 0,
+    "scene": "sky",
+    "before": 487,
+    "after": 1229
+  },
+  {
+    "key": "satellites",
+    "id": "chloe",
+    "slot": "special_shot",
+    "form": "base",
+    "frame": 71,
+    "startRange": 25,
+    "pixel": [
+      727,
+      185
+    ],
+    "world": [
+      18.192177247259565,
+      1.5033637266207058,
+      -35.820860673974494
+    ],
+    "depth": 26.192177247259565,
+    "type": "bolt",
+    "variant": "satellitePulse",
+    "style": "vulcan_round",
+    "radius": 0.1733172,
+    "diameter": 0.3466344,
+    "gl": 0,
+    "scene": "sand",
+    "before": 362,
+    "after": 757
+  },
+  {
+    "key": "satellites",
+    "id": "chloe",
+    "slot": "special_shot",
+    "form": "base",
+    "frame": 77,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      672,
+      206
+    ],
+    "world": [
+      0.25876828594264517,
+      28.98924971144219,
+      -26.37011036951788
+    ],
+    "depth": 32.356078756666896,
+    "type": "bolt",
+    "variant": "satellitePulse",
+    "style": "vulcan_round",
+    "radius": 0.1733172,
+    "diameter": 0.3466344,
+    "gl": 0,
+    "scene": "sky",
+    "before": 81,
+    "after": 122
+  },
+  {
+    "key": "satelliteBinder",
+    "id": "chloe",
+    "slot": "special_shot",
+    "form": "base",
+    "frame": 68,
+    "startRange": 25,
+    "pixel": [
+      670,
+      208
+    ],
+    "world": [
+      14.199577993287384,
+      1,
+      -38.033854407684146
+    ],
+    "depth": 22.199577993287384,
+    "type": "limb",
+    "variant": "satellites",
+    "style": "",
+    "radius": null,
+    "diameter": 0.166,
+    "gl": 0,
+    "scene": "sand",
+    "before": 181,
+    "after": 455
+  },
+  {
+    "key": "satelliteBinder",
+    "id": "chloe",
+    "slot": "special_shot",
+    "form": "base",
+    "frame": 80,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      652,
+      199
+    ],
+    "world": [
+      -1.488860389521565,
+      28.45437268668485,
+      -31.01616572929045
+    ],
+    "depth": 29.459778167744417,
+    "type": "limb",
+    "variant": "satellites",
+    "style": "",
+    "radius": null,
+    "diameter": 0.166,
+    "gl": 0,
+    "scene": "sky",
+    "before": 64,
+    "after": 140
+  },
+  {
+    "key": "frostOrbit",
+    "id": "caster_a",
+    "slot": "sub_shot",
+    "form": "base",
+    "frame": 34,
+    "startRange": 25,
+    "pixel": [
+      640,
+      220
+    ],
+    "world": [
+      8.781178313237511,
+      1.210614509032018,
+      -39
+    ],
+    "depth": 16.78117831323751,
+    "type": "bolt",
+    "variant": "frostOrbit",
+    "style": "ice_orb_glow",
+    "radius": 0.07362318384000001,
+    "diameter": 0.14724636768000002,
+    "gl": 0,
+    "scene": "sand",
+    "before": 381,
+    "after": 448
+  },
+  {
+    "key": "frostOrbit",
+    "id": "caster_a",
+    "slot": "sub_shot",
+    "form": "base",
+    "frame": 33,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      633,
+      306
+    ],
+    "world": [
+      -1.8315733637124838,
+      14.12300163190593,
+      -33.580513447445554
+    ],
+    "depth": 16.310702060951986,
+    "type": "bolt",
+    "variant": "frostOrbit",
+    "style": "ice_orb_glow",
+    "radius": 0.07362318384000001,
+    "diameter": 0.14724636768000002,
+    "gl": 0,
+    "scene": "sky",
+    "before": 357,
+    "after": 460
+  },
+  {
+    "key": "crystalLances",
+    "id": "caster_a",
+    "slot": "charge_shot",
+    "form": "base",
+    "frame": 30,
+    "startRange": 25,
+    "pixel": [
+      651,
+      245
+    ],
+    "world": [
+      4.597245614036897,
+      1.0944694063011748,
+      -38.77799234446484
+    ],
+    "depth": 12.597245614036897,
+    "type": "bolt",
+    "variant": "crystalLances",
+    "style": "crystal_lance",
+    "radius": 0.387504096,
+    "diameter": 0.775008192,
+    "gl": 0,
+    "scene": "sand",
+    "before": 884,
+    "after": 1035
+  },
+  {
+    "key": "crystalLances",
+    "id": "caster_a",
+    "slot": "charge_shot",
+    "form": "base",
+    "frame": 33,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      642,
+      311
+    ],
+    "world": [
+      -2.54938172462351,
+      13.652431390234703,
+      -33.40809790173013
+    ],
+    "depth": 15.704333413310252,
+    "type": "bolt",
+    "variant": "crystalLances",
+    "style": "crystal_lance",
+    "radius": 0.387504096,
+    "diameter": 0.775008192,
+    "gl": 0,
+    "scene": "sky",
+    "before": 319,
+    "after": 471
+  },
+  {
+    "key": "microMissileArc",
+    "id": "mecha_s",
+    "slot": "charge_shot",
+    "form": "armor",
+    "frame": 40,
+    "startRange": 25,
+    "pixel": [
+      657,
+      194
+    ],
+    "world": [
+      4.336827229798796,
+      2.18227772216403,
+      -38.65406205066426
+    ],
+    "depth": 12.336827229798796,
+    "type": "bolt",
+    "variant": "microMissileArc",
+    "style": "rose_missile",
+    "radius": 0.14787,
+    "diameter": 0.29574,
+    "gl": 0,
+    "scene": "sand",
+    "before": 175,
+    "after": 285
+  },
+  {
+    "key": "microMissileArc",
+    "id": "mecha_s",
+    "slot": "charge_shot",
+    "form": "armor",
+    "frame": 44,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      641,
+      377
+    ],
+    "world": [
+      0.557540081094101,
+      10.109934451902154,
+      -30.436369982328873
+    ],
+    "depth": 15.061056400853246,
+    "type": "bolt",
+    "variant": "microMissileArc",
+    "style": "rose_missile",
+    "radius": 0.14787,
+    "diameter": 0.29574,
+    "gl": 0,
+    "scene": "sky",
+    "before": 239,
+    "after": 569
+  },
+  {
+    "key": "finger",
+    "id": "melody",
+    "slot": "main_shot",
+    "form": "base",
+    "frame": 27,
+    "startRange": 25,
+    "pixel": [
+      645,
+      243
+    ],
+    "world": [
+      4.163553340704624,
+      1.2049720211186294,
+      -38.88726538838478
+    ],
+    "depth": 12.163553340704624,
+    "type": "bolt",
+    "style": "pulse_needle",
+    "radius": 0.12383,
+    "diameter": 0.24766,
+    "gl": 0,
+    "scene": "sand",
+    "before": 88,
+    "after": 158
+  },
+  {
+    "key": "finger",
+    "id": "melody",
+    "slot": "main_shot",
+    "form": "base",
+    "frame": 31,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      641,
+      323
+    ],
+    "world": [
+      -1.9958058180781235,
+      12.85936272124103,
+      -32.943599371855434
+    ],
+    "depth": 15.428935605075429,
+    "type": "bolt",
+    "style": "pulse_needle",
+    "radius": 0.12383,
+    "diameter": 0.24766,
+    "gl": 0,
+    "scene": "sky",
+    "before": 97,
+    "after": 152
+  },
+  {
+    "key": "twinRail",
+    "id": "melody",
+    "slot": "sub_shot",
+    "form": "base",
+    "frame": 22,
+    "startRange": 25,
+    "pixel": [
+      658,
+      256
+    ],
+    "world": [
+      4.0347027698774935,
+      0.9534670600893056,
+      -38.61739582740097
+    ],
+    "depth": 12.034702769877494,
+    "type": "bolt",
+    "variant": "twinRail",
+    "style": "rail_flechette",
+    "radius": 0.21242,
+    "diameter": 0.42484,
+    "gl": 0,
+    "scene": "sand",
+    "before": 495,
+    "after": 947
+  },
+  {
+    "key": "twinRail",
+    "id": "melody",
+    "slot": "sub_shot",
+    "form": "base",
+    "frame": 25,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      639,
+      386
+    ],
+    "world": [
+      2.5582060710139967,
+      9.244946776714093,
+      -28.649748300391245
+    ],
+    "depth": 15.787944374822061,
+    "type": "bolt",
+    "variant": "twinRail",
+    "style": "rail_flechette",
+    "radius": 0.21242,
+    "diameter": 0.42484,
+    "gl": 0,
+    "scene": "sky",
+    "before": 83,
+    "after": 196
+  },
+  {
+    "key": "saya",
+    "id": "rin",
+    "slot": "main_shot",
+    "form": "base",
+    "frame": 31,
+    "startRange": 25,
+    "pixel": [
+      645,
+      246
+    ],
+    "world": [
+      4.488966420244295,
+      1.0953234111532841,
+      -38.88460850228807
+    ],
+    "depth": 12.488966420244296,
+    "type": "bolt",
+    "style": "saya_wave",
+    "radius": 0.814000572,
+    "diameter": 1.628001144,
+    "gl": 0,
+    "scene": "sand",
+    "before": 23,
+    "after": 86
+  },
+  {
+    "key": "saya",
+    "id": "rin",
+    "slot": "main_shot",
+    "form": "base",
+    "frame": 35,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      641,
+      323
+    ],
+    "world": [
+      -1.9419429008743239,
+      12.613028820989571,
+      -32.88590940521607
+    ],
+    "depth": 15.264805686084422,
+    "type": "bolt",
+    "style": "saya_wave",
+    "radius": 0.814000572,
+    "diameter": 1.628001144,
+    "gl": 0,
+    "scene": "sky",
+    "before": 6,
+    "after": 98
+  },
+  {
+    "key": "moonClaw",
+    "id": "yura",
+    "slot": "main_shot",
+    "form": "base",
+    "frame": 28,
+    "startRange": 25,
+    "pixel": [
+      645,
+      246
+    ],
+    "world": [
+      4.505631894385347,
+      1.095196434446406,
+      -38.884762210933275
+    ],
+    "depth": 12.505631894385347,
+    "type": "bolt",
+    "style": "lunar_claw",
+    "radius": 0.5319929649999999,
+    "diameter": 1.0639859299999999,
+    "gl": 0,
+    "scene": "sand",
+    "before": 152,
+    "after": 334
+  },
+  {
+    "key": "moonClaw",
+    "id": "yura",
+    "slot": "main_shot",
+    "form": "base",
+    "frame": 32,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      641,
+      326
+    ],
+    "world": [
+      -1.8520902599779367,
+      12.790511763918852,
+      -32.80005631943828
+    ],
+    "depth": 15.481311064384522,
+    "type": "bolt",
+    "style": "lunar_claw",
+    "radius": 0.5319929649999999,
+    "diameter": 1.0639859299999999,
+    "gl": 0,
+    "scene": "sky",
+    "before": 20,
+    "after": 140
+  },
+  {
+    "key": "lunarPair",
+    "id": "yura",
+    "slot": "charge_shot",
+    "form": "base",
+    "frame": 30,
+    "startRange": 25,
+    "pixel": [
+      646,
+      248
+    ],
+    "world": [
+      4.105660515000087,
+      1.0982438754115067,
+      -38.881073203449205
+    ],
+    "depth": 12.105660515000087,
+    "type": "bolt",
+    "style": "lunar_pair",
+    "radius": 0.6306906360000001,
+    "diameter": 1.2613812720000002,
+    "gl": 0,
+    "scene": "sand",
+    "before": 325,
+    "after": 1552
+  },
+  {
+    "key": "lunarPair",
+    "id": "yura",
+    "slot": "charge_shot",
+    "form": "base",
+    "frame": 36,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      640,
+      388
+    ],
+    "world": [
+      2.341536481774578,
+      9.235857803158122,
+      -28.768612505012257
+    ],
+    "depth": 15.651375865806017,
+    "type": "bolt",
+    "style": "lunar_pair",
+    "radius": 0.6306906360000001,
+    "diameter": 1.2613812720000002,
+    "gl": 0,
+    "scene": "sky",
+    "before": 60,
+    "after": 234
+  },
+  {
+    "key": "frost",
+    "id": "pyro_f",
+    "slot": "main_shot",
+    "form": "base",
+    "frame": 32,
+    "startRange": 25,
+    "pixel": [
+      647,
+      248
+    ],
+    "world": [
+      4.105371426033812,
+      1.0982454743990824,
+      -38.86387180104535
+    ],
+    "depth": 12.105371426033813,
+    "type": "bolt",
+    "style": "frost_shard_bolt",
+    "radius": 0.138867295,
+    "diameter": 0.27773459,
+    "gl": 0,
+    "scene": "sand",
+    "before": 68,
+    "after": 244
+  },
+  {
+    "key": "frost",
+    "id": "pyro_f",
+    "slot": "main_shot",
+    "form": "base",
+    "frame": 37,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      641,
+      331
+    ],
+    "world": [
+      -1.9263251607396012,
+      12.653986423204007,
+      -32.86111650498207
+    ],
+    "depth": 15.314695053352043,
+    "type": "bolt",
+    "style": "frost_shard_bolt",
+    "radius": 0.138867295,
+    "diameter": 0.27773459,
+    "gl": 0,
+    "scene": "sky",
+    "before": 11,
+    "after": 199
+  },
+  {
+    "key": "twinKunai",
+    "id": "pyro_f",
+    "slot": "special_shot",
+    "form": "base",
+    "frame": 32,
+    "startRange": 25,
+    "pixel": [
+      650,
+      247
+    ],
+    "world": [
+      4.335523630599651,
+      1.0964818097903128,
+      -38.79701772088419
+    ],
+    "depth": 12.335523630599651,
+    "type": "bolt",
+    "variant": "twinKunai",
+    "style": "frost_kunai",
+    "radius": 0.220894608,
+    "diameter": 0.441789216,
+    "gl": 0,
+    "scene": "sand",
+    "before": 190,
+    "after": 462
+  },
+  {
+    "key": "twinKunai",
+    "id": "pyro_f",
+    "slot": "special_shot",
+    "form": "base",
+    "frame": 37,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      640,
+      392
+    ],
+    "world": [
+      1.9157272622461345,
+      8.885857803158126,
+      -29.206380525771525
+    ],
+    "depth": 15.02607978478233,
+    "type": "bolt",
+    "variant": "twinKunai",
+    "style": "frost_kunai",
+    "radius": 0.220894608,
+    "diameter": 0.441789216,
+    "gl": 0,
+    "scene": "sky",
+    "before": 94,
+    "after": 168
+  },
+  {
+    "key": "storm",
+    "id": "dual_k",
+    "slot": "main_shot",
+    "form": "base",
+    "frame": 27,
+    "startRange": 25,
+    "pixel": [
+      646,
+      248
+    ],
+    "world": [
+      4.155656937423248,
+      1.0978629452908697,
+      -38.88153432938477
+    ],
+    "depth": 12.155656937423249,
+    "type": "bolt",
+    "style": "twin_blade_lightning",
+    "radius": 0.13124999999999998,
+    "diameter": 0.26249999999999996,
+    "gl": 0,
+    "scene": "sand",
+    "before": 41,
+    "after": 153
+  },
+  {
+    "key": "storm",
+    "id": "dual_k",
+    "slot": "main_shot",
+    "form": "base",
+    "frame": 31,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      641,
+      329
+    ],
+    "world": [
+      -2.0248838001632903,
+      12.449198412131759,
+      -32.96515840747235
+    ],
+    "depth": 15.064954567653603,
+    "type": "bolt",
+    "style": "twin_blade_lightning",
+    "radius": 0.13124999999999998,
+    "diameter": 0.26249999999999996,
+    "gl": 0,
+    "scene": "sky",
+    "before": 11,
+    "after": 122
+  },
+  {
+    "key": "katana",
+    "id": "dual_k",
+    "slot": "sub_shot",
+    "form": "base",
+    "frame": 24,
+    "startRange": 25,
+    "pixel": [
+      653,
+      288
+    ],
+    "world": [
+      -0.6444916108631253,
+      1.134433844408719,
+      -38.802803739148004
+    ],
+    "depth": 7.355508389136874,
+    "type": "bolt",
+    "style": "twin_blade_katana",
+    "radius": 0.16742543999999998,
+    "diameter": 0.33485087999999996,
+    "gl": 0,
+    "scene": "sand",
+    "before": 532,
+    "after": 595
+  },
+  {
+    "key": "katana",
+    "id": "dual_k",
+    "slot": "sub_shot",
+    "form": "base",
+    "frame": 28,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      641,
+      422
+    ],
+    "world": [
+      -1.6330026380695286,
+      6.060857803158129,
+      -32.569977611537944
+    ],
+    "depth": 10.000706546516392,
+    "type": "bolt",
+    "style": "twin_blade_katana",
+    "radius": 0.16742543999999998,
+    "diameter": 0.33485087999999996,
+    "gl": 0,
+    "scene": "sky",
+    "before": 104,
+    "after": 188
+  },
+  {
+    "key": "dragon",
+    "id": "polearm_z",
+    "slot": "main_shot",
+    "form": "base",
+    "frame": 29,
+    "startRange": 25,
+    "pixel": [
+      645,
+      246
+    ],
+    "world": [
+      4.488966420244295,
+      1.0953234111532855,
+      -38.88460850228811
+    ],
+    "depth": 12.488966420244296,
+    "type": "bolt",
+    "style": "dragon_lance_bolt",
+    "radius": 0.2289,
+    "diameter": 0.4578,
+    "gl": 0,
+    "scene": "sand",
+    "before": 81,
+    "after": 173
+  },
+  {
+    "key": "dragon",
+    "id": "polearm_z",
+    "slot": "main_shot",
+    "form": "base",
+    "frame": 33,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      641,
+      328
+    ],
+    "world": [
+      -1.9419429008743372,
+      12.613028820989571,
+      -32.88590940521607
+    ],
+    "depth": 15.264805686084417,
+    "type": "bolt",
+    "style": "dragon_lance_bolt",
+    "radius": 0.2289,
+    "diameter": 0.4578,
+    "gl": 0,
+    "scene": "sky",
+    "before": 15,
+    "after": 100
+  },
+  {
+    "key": "guardSnipe",
+    "id": "polearm_z",
+    "slot": "sub_shot",
+    "form": "base",
+    "frame": 34,
+    "startRange": 25,
+    "pixel": [
+      640,
+      247
+    ],
+    "world": [
+      4.271987314272762,
+      1.0968414086293943,
+      -39
+    ],
+    "depth": 12.271987314272762,
+    "type": "bolt",
+    "variant": "guardSnipe",
+    "style": "dragon_snipe",
+    "radius": 0.10384,
+    "diameter": 0.20768,
+    "gl": 0,
+    "scene": "sand",
+    "before": 186,
+    "after": 383
+  },
+  {
+    "key": "guardSnipe",
+    "id": "polearm_z",
+    "slot": "sub_shot",
+    "form": "base",
+    "frame": 37,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      640,
+      386
+    ],
+    "world": [
+      2.6917237645138337,
+      9.51893830317066,
+      -28.42308891685694
+    ],
+    "depth": 16.156090225730477,
+    "type": "bolt",
+    "variant": "guardSnipe",
+    "style": "dragon_snipe",
+    "radius": 0.10384,
+    "diameter": 0.20768,
+    "gl": 0,
+    "scene": "sky",
+    "before": 99,
+    "after": 255
+  },
+  {
+    "key": "votive",
+    "id": "knight_x",
+    "slot": "main_shot",
+    "form": "base",
+    "frame": 30,
+    "startRange": 25,
+    "pixel": [
+      646,
+      248
+    ],
+    "world": [
+      4.205653359846401,
+      1.0974820151702327,
+      -38.88199545532024
+    ],
+    "depth": 12.205653359846401,
+    "type": "bolt",
+    "style": "holy_sword_bolt",
+    "radius": 0.17371081,
+    "diameter": 0.34742162,
+    "gl": 0,
+    "scene": "sand",
+    "before": 31,
+    "after": 87
+  },
+  {
+    "key": "votive",
+    "id": "knight_x",
+    "slot": "main_shot",
+    "form": "base",
+    "frame": 35,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      641,
+      329
+    ],
+    "world": [
+      -1.9142959344446664,
+      12.667638957275502,
+      -32.85949307113056
+    ],
+    "depth": 15.331422725561389,
+    "type": "bolt",
+    "style": "holy_sword_bolt",
+    "radius": 0.17371081,
+    "diameter": 0.34742162,
+    "gl": 0,
+    "scene": "sky",
+    "before": 2,
+    "after": 86
+  },
+  {
+    "key": "judgment",
+    "id": "knight_x",
+    "slot": "charge_shot",
+    "form": "base",
+    "frame": 39,
+    "startRange": 25,
+    "pixel": [
+      645,
+      245
+    ],
+    "world": [
+      4.605624739231661,
+      1.0944345742051327,
+      -38.885684462804285
+    ],
+    "depth": 12.605624739231661,
+    "type": "bolt",
+    "style": "holy_judgment_bolt",
+    "radius": 0.77451,
+    "diameter": 1.54902,
+    "gl": 0,
+    "scene": "sand",
+    "before": 766,
+    "after": 820
+  },
+  {
+    "key": "judgment",
+    "id": "knight_x",
+    "slot": "charge_shot",
+    "form": "base",
+    "frame": 45,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      640,
+      393
+    ],
+    "world": [
+      2.2979114665261986,
+      9.185857803158125,
+      -28.848089295515873
+    ],
+    "depth": 15.562220764358473,
+    "type": "bolt",
+    "style": "holy_judgment_bolt",
+    "radius": 0.77451,
+    "diameter": 1.54902,
+    "gl": 0,
+    "scene": "sky",
+    "before": 73,
+    "after": 125
+  },
+  {
+    "key": "quaver",
+    "id": "suzune",
+    "slot": "main_shot",
+    "form": "base",
+    "frame": 26,
+    "startRange": 25,
+    "pixel": [
+      641,
+      250
+    ],
+    "world": [
+      4.012965295614016,
+      1.0862169327544935,
+      -38.969570494321935
+    ],
+    "depth": 12.012965295614016,
+    "type": "bolt",
+    "style": "cafe_note",
+    "radius": 0.46512220800000004,
+    "diameter": 0.9302444160000001,
+    "gl": 0,
+    "scene": "sand",
+    "before": 185,
+    "after": 284
+  },
+  {
+    "key": "quaver",
+    "id": "suzune",
+    "slot": "main_shot",
+    "form": "base",
+    "frame": 30,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      640,
+      326
+    ],
+    "world": [
+      -2.0609201878181542,
+      12.63179504861406,
+      -33.092804642409305
+    ],
+    "depth": 15.155726846527845,
+    "type": "bolt",
+    "style": "cafe_note",
+    "radius": 0.46512220800000004,
+    "diameter": 0.9302444160000001,
+    "gl": 0,
+    "scene": "sky",
+    "before": 17,
+    "after": 167
+  },
+  {
+    "key": "minorChord",
+    "id": "suzune",
+    "slot": "charge_shot",
+    "form": "base",
+    "frame": 36,
+    "startRange": 25,
+    "pixel": [
+      641,
+      247
+    ],
+    "world": [
+      4.346290368886258,
+      1.0840040900169572,
+      -38.970351497641126
+    ],
+    "depth": 12.346290368886258,
+    "type": "bolt",
+    "variant": "minorChord",
+    "style": "cafe_note",
+    "radius": 0.791819116,
+    "diameter": 1.583638232,
+    "gl": 0,
+    "scene": "sand",
+    "before": 580,
+    "after": 1178
+  },
+  {
+    "key": "minorChord",
+    "id": "suzune",
+    "slot": "charge_shot",
+    "form": "base",
+    "frame": 42,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      640,
+      393
+    ],
+    "world": [
+      1.8516382745726763,
+      8.963666428568173,
+      -29.255946901032203
+    ],
+    "depth": 15.047803830118829,
+    "type": "bolt",
+    "variant": "minorChord",
+    "style": "cafe_note",
+    "radius": 0.791819116,
+    "diameter": 1.583638232,
+    "gl": 0,
+    "scene": "sky",
+    "before": 125,
+    "after": 189
+  },
+  {
+    "key": "meridianPoint",
+    "id": "meridian",
+    "slot": "main_shot",
+    "form": "base",
+    "frame": 27,
+    "startRange": 25,
+    "pixel": [
+      645,
+      246
+    ],
+    "world": [
+      4.505631894385347,
+      1.095196434446406,
+      -38.884762210933275
+    ],
+    "depth": 12.505631894385347,
+    "type": "bolt",
+    "variant": "meridianPoint",
+    "style": "meridian_point",
+    "radius": 0.34,
+    "diameter": 0.68,
+    "gl": 0,
+    "scene": "sand",
+    "before": 480,
+    "after": 521
+  },
+  {
+    "key": "meridianPoint",
+    "id": "meridian",
+    "slot": "main_shot",
+    "form": "base",
+    "frame": 31,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      641,
+      325
+    ],
+    "world": [
+      -1.8520902599779376,
+      12.790511763918852,
+      -32.80005631943828
+    ],
+    "depth": 15.481311064384522,
+    "type": "bolt",
+    "variant": "meridianPoint",
+    "style": "meridian_point",
+    "radius": 0.34,
+    "diameter": 0.68,
+    "gl": 0,
+    "scene": "sky",
+    "before": 52,
+    "after": 163
+  },
+  {
+    "key": "giltRay",
+    "id": "eleanor",
+    "slot": "main_shot",
+    "form": "base",
+    "frame": 25,
+    "startRange": 25,
+    "pixel": [
+      635,
+      242
+    ],
+    "world": [
+      5.1175881048447955,
+      1.090533849769804,
+      -39.10959360761608
+    ],
+    "depth": 13.117588104844796,
+    "type": "beam",
+    "variant": "giltRay",
+    "style": "",
+    "radius": 0.61,
+    "diameter": 1.22,
+    "gl": 0,
+    "scene": "sand",
+    "before": 961,
+    "after": 2951
+  },
+  {
+    "key": "giltRay",
+    "id": "eleanor",
+    "slot": "main_shot",
+    "form": "base",
+    "frame": 26,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      639,
+      323
+    ],
+    "world": [
+      -1.7703741507428106,
+      12.716241978569979,
+      -32.95659369589044
+    ],
+    "depth": 15.390711890695854,
+    "type": "beam",
+    "variant": "giltRay",
+    "style": "",
+    "radius": 0.61,
+    "diameter": 1.22,
+    "gl": 0,
+    "scene": "sky",
+    "before": 998,
+    "after": 1715
+  },
+  {
+    "key": "starBall",
+    "id": "eleanor",
+    "slot": "charge_shot",
+    "form": "base",
+    "frame": 55,
+    "startRange": 25,
+    "pixel": [
+      640,
+      249
+    ],
+    "world": [
+      4.005328365892292,
+      1.0988702900284308,
+      -39
+    ],
+    "depth": 12.005328365892293,
+    "type": "bolt",
+    "variant": "starBall",
+    "style": "astral_pearl",
+    "radius": 0.189,
+    "diameter": 0.378,
+    "gl": 0,
+    "scene": "sand",
+    "before": 2703,
+    "after": 2981
+  },
+  {
+    "key": "starBall",
+    "id": "eleanor",
+    "slot": "charge_shot",
+    "form": "base",
+    "frame": 67,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      625,
+      400
+    ],
+    "world": [
+      2.457565240597137,
+      9.331069616433275,
+      -30.56463437391896
+    ],
+    "depth": 15.090766085332321,
+    "type": "bolt",
+    "variant": "starBall",
+    "style": "astral_pearl",
+    "radius": 0.189,
+    "diameter": 0.378,
+    "gl": 0,
+    "scene": "sky",
+    "before": 747,
+    "after": 1288
+  },
+  {
+    "key": "vsbrPair",
+    "id": "noel",
+    "slot": "sub_shot",
+    "form": "base",
+    "frame": 22,
+    "startRange": 25,
+    "pixel": [
+      653,
+      245
+    ],
+    "world": [
+      5.463687937078772,
+      0.9811444518888273,
+      -38.7077390042768
+    ],
+    "depth": 13.463687937078772,
+    "type": "bolt",
+    "variant": "vsbrPair",
+    "style": "vsbr_lance",
+    "radius": 0.21280000000000002,
+    "diameter": 0.42560000000000003,
+    "gl": 0,
+    "scene": "sand",
+    "before": 947,
+    "after": 1039
+  },
+  {
+    "key": "vsbrPair",
+    "id": "noel",
+    "slot": "sub_shot",
+    "form": "base",
+    "frame": 23,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      650,
+      248
+    ],
+    "world": [
+      1.938640762561431,
+      13.754495108884651,
+      -28.828924907738624
+    ],
+    "depth": 16.13338040895768,
+    "type": "bolt",
+    "variant": "vsbrPair",
+    "style": "vsbr_lance",
+    "radius": 0.21280000000000002,
+    "diameter": 0.42560000000000003,
+    "gl": 0,
+    "scene": "sky",
+    "before": 905,
+    "after": 1030
+  },
+  {
+    "key": "artsCrossfire",
+    "id": "ak_amiya",
+    "slot": "special_shot",
+    "form": "base",
+    "frame": 28,
+    "startRange": 25,
+    "pixel": [
+      692,
+      243
+    ],
+    "world": [
+      4.332435788005567,
+      1.160154728849022,
+      -39.29018950584251
+    ],
+    "depth": 12.332435788005567,
+    "type": "bolt",
+    "variant": "artsCrossfire",
+    "style": "originium_volley",
+    "radius": 0.238305182,
+    "diameter": 0.476610364,
+    "gl": 0,
+    "scene": "sand",
+    "before": 906,
+    "after": 1095
+  },
+  {
+    "key": "artsCrossfire",
+    "id": "ak_amiya",
+    "slot": "special_shot",
+    "form": "base",
+    "frame": 33,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      656,
+      385
+    ],
+    "world": [
+      1.064166365256968,
+      9.312684320690256,
+      -28.394129246979876
+    ],
+    "depth": 15.366086599126346,
+    "type": "bolt",
+    "variant": "artsCrossfire",
+    "style": "originium_volley",
+    "radius": 0.238305182,
+    "diameter": 0.476610364,
+    "gl": 0,
+    "scene": "sky",
+    "before": 587,
+    "after": 770
+  },
+  {
+    "key": "overheadPulse",
+    "id": "chloe",
+    "slot": "special_shot",
+    "form": "base",
+    "frame": 70,
+    "startRange": 25,
+    "pixel": [
+      623,
+      100
+    ],
+    "world": [
+      13.131431011017336,
+      4.095009234284478,
+      -39.580314231428346
+    ],
+    "depth": 23.0540291986254,
+    "type": "bolt",
+    "variant": "overheadPulse",
+    "style": "vulcan_round",
+    "radius": 0.151998,
+    "diameter": 0.303996,
+    "gl": 0,
+    "scene": "sand",
+    "before": 145,
+    "after": 190
+  },
+  {
+    "key": "overheadPulse",
+    "id": "chloe",
+    "slot": "special_shot",
+    "form": "base",
+    "frame": 78,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      634,
+      170
+    ],
+    "world": [
+      2.337673568567654,
+      32.536138062233576,
+      -29.576098728286485
+    ],
+    "depth": 34.91399268948611,
+    "type": "bolt",
+    "variant": "overheadPulse",
+    "style": "vulcan_round",
+    "radius": 0.151998,
+    "diameter": 0.303996,
+    "gl": 0,
+    "scene": "sky",
+    "before": 93,
+    "after": 174
+  },
+  {
+    "key": "prismFunnel",
+    "id": "caster_a",
+    "slot": "sub_shot",
+    "form": "base",
+    "frame": 39,
+    "startRange": 25,
+    "pixel": [
+      660,
+      204
+    ],
+    "world": [
+      8.035134809993059,
+      1.6647085602838994,
+      -38.50581876669995
+    ],
+    "depth": 16.03513480999306,
+    "type": "bolt",
+    "style": "crystal_lance",
+    "radius": 0.306774076,
+    "diameter": 0.613548152,
+    "gl": 0,
+    "scene": "sand",
+    "before": 291,
+    "after": 411
+  },
+  {
+    "key": "prismFunnel",
+    "id": "caster_a",
+    "slot": "sub_shot",
+    "form": "base",
+    "frame": 36,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      649,
+      296
+    ],
+    "world": [
+      -3.1201561540866116,
+      14.904907803324592,
+      -33.321685624822784
+    ],
+    "depth": 16.56922167630338,
+    "type": "bolt",
+    "style": "crystal_lance",
+    "radius": 0.306774076,
+    "diameter": 0.613548152,
+    "gl": 0,
+    "scene": "sky",
+    "before": 545,
+    "after": 800
+  },
+  {
+    "key": "roseRocket",
+    "id": "mecha_s",
+    "slot": "special_shot",
+    "form": "base",
+    "frame": 51,
+    "startRange": 25,
+    "pixel": [
+      649,
+      240
+    ],
+    "world": [
+      4.463597708906625,
+      1.2224672132141725,
+      -38.80857472351339
+    ],
+    "depth": 12.463597708906626,
+    "type": "bolt",
+    "style": "rose_rocket",
+    "radius": 0.29900000000000004,
+    "diameter": 0.5980000000000001,
+    "gl": 0,
+    "scene": "sand",
+    "before": 254,
+    "after": 278
+  },
+  {
+    "key": "roseRocket",
+    "id": "mecha_s",
+    "slot": "special_shot",
+    "form": "base",
+    "frame": 57,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      640,
+      400
+    ],
+    "world": [
+      2.1220154117145538,
+      9.024712759512353,
+      -29.005471419716805
+    ],
+    "depth": 15.29895476706405,
+    "type": "bolt",
+    "style": "rose_rocket",
+    "radius": 0.29900000000000004,
+    "diameter": 0.5980000000000001,
+    "gl": 0,
+    "scene": "sky",
+    "before": 33,
+    "after": 82
+  },
+  {
+    "key": "fullSpectrum",
+    "id": "melody",
+    "slot": "special_shot",
+    "form": "base",
+    "frame": 41,
+    "startRange": 25,
+    "pixel": [
+      640,
+      238
+    ],
+    "world": [
+      5.423405426102355,
+      1.1412402340985115,
+      -39
+    ],
+    "depth": 13.423405426102356,
+    "type": "beam",
+    "variant": "fullSpectrum",
+    "style": "",
+    "radius": 0.17,
+    "diameter": 0.34,
+    "gl": 0,
+    "scene": "sand",
+    "before": 16,
+    "after": 2542
+  },
+  {
+    "key": "fullSpectrum",
+    "id": "melody",
+    "slot": "special_shot",
+    "form": "base",
+    "frame": 43,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      640,
+      388
+    ],
+    "world": [
+      2.3096052937703133,
+      9.46051809908792,
+      -28.801104022493597
+    ],
+    "depth": 15.81537519965945,
+    "type": "beam",
+    "variant": "fullSpectrum",
+    "style": "",
+    "radius": 0.17,
+    "diameter": 0.34,
+    "gl": 0,
+    "scene": "sky",
+    "before": 336,
+    "after": 1134
+  },
+  {
+    "key": "prismChord",
+    "id": "melody",
+    "slot": "charge_shot",
+    "form": "base",
+    "frame": 33,
+    "startRange": 25,
+    "pixel": [
+      645,
+      240
+    ],
+    "world": [
+      4.763453733591068,
+      1.1953928284289799,
+      -38.892533944364025
+    ],
+    "depth": 12.763453733591067,
+    "type": "bolt",
+    "variant": "prismChord",
+    "style": "chord_prism",
+    "radius": 0.36236999999999997,
+    "diameter": 0.7247399999999999,
+    "gl": 0,
+    "scene": "sand",
+    "before": 450,
+    "after": 555
+  },
+  {
+    "key": "prismChord",
+    "id": "melody",
+    "slot": "charge_shot",
+    "form": "base",
+    "frame": 37,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      640,
+      390
+    ],
+    "world": [
+      1.796049936544661,
+      9.057900767861803,
+      -29.314042259775036
+    ],
+    "depth": 15.083349874340833,
+    "type": "bolt",
+    "variant": "prismChord",
+    "style": "chord_prism",
+    "radius": 0.36236999999999997,
+    "diameter": 0.7247399999999999,
+    "gl": 0,
+    "scene": "sky",
+    "before": 66,
+    "after": 174
+  },
+  {
+    "key": "orbitBlades",
+    "id": "dual_k",
+    "slot": "sub_shot",
+    "form": "base",
+    "frame": 27,
+    "startRange": 25,
+    "pixel": [
+      730,
+      289
+    ],
+    "world": [
+      -0.7075621817119363,
+      1.1342454650752045,
+      -37.62055225141461
+    ],
+    "depth": 7.292437818288064,
+    "type": "bolt",
+    "variant": "orbitBlades",
+    "style": "twin_blade_katana",
+    "radius": 0.16742543999999998,
+    "diameter": 0.33485087999999996,
+    "gl": 0,
+    "scene": "sand",
+    "before": 218,
+    "after": 326
+  },
+  {
+    "key": "orbitBlades",
+    "id": "dual_k",
+    "slot": "sub_shot",
+    "form": "base",
+    "frame": 33,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      656,
+      419
+    ],
+    "world": [
+      -2.1286744015683015,
+      6.285857803158128,
+      -31.630071490757246
+    ],
+    "depth": 10.357168710851553,
+    "type": "bolt",
+    "variant": "orbitBlades",
+    "style": "twin_blade_katana",
+    "radius": 0.16742543999999998,
+    "diameter": 0.33485087999999996,
+    "gl": 0,
+    "scene": "sky",
+    "before": 62,
+    "after": 131
+  },
+  {
+    "key": "wardReturn",
+    "id": "eleanor",
+    "slot": "sub_shot",
+    "form": "base",
+    "frame": 53,
+    "startRange": 25,
+    "pixel": [
+      641,
+      348
+    ],
+    "world": [
+      -3.727404077332696,
+      0.9742953860591043,
+      -38.98586246233253
+    ],
+    "depth": 4.272595922667303,
+    "type": "bolt",
+    "style": "pulse_needle",
+    "radius": 0.12383,
+    "diameter": 0.24766,
+    "gl": 0,
+    "scene": "sand",
+    "before": 7658,
+    "after": 7925
+  },
+  {
+    "key": "wardReturn",
+    "id": "eleanor",
+    "slot": "sub_shot",
+    "form": "base",
+    "frame": 80,
+    "startRange": 25,
+    "pixel": [
+      644,
+      282
+    ],
+    "world": [
+      6.099342821540288,
+      19.90822150373714,
+      -24.83790048683133
+    ],
+    "depth": 20.04366260810559,
+    "type": "bolt",
+    "style": "pulse_needle",
+    "radius": 0.12383,
+    "diameter": 0.24766,
+    "gl": 0,
+    "scene": "sky",
+    "before": 74,
+    "after": 120
+  },
+  {
+    "key": "zoomLauncher",
+    "id": "noel",
+    "slot": "charge_shot",
+    "form": "base",
+    "frame": 24,
+    "startRange": 25,
+    "pixel": [
+      656,
+      254
+    ],
+    "world": [
+      4.064138857427671,
+      0.9788569561222964,
+      -38.672282819895585
+    ],
+    "depth": 12.064138857427672,
+    "type": "bolt",
+    "variant": "zoomLauncher",
+    "style": "vsbr_heavy",
+    "radius": 0.2958,
+    "diameter": 0.5916,
+    "gl": 0,
+    "scene": "sand",
+    "before": 905,
+    "after": 1038
+  },
+  {
+    "key": "zoomLauncher",
+    "id": "noel",
+    "slot": "charge_shot",
+    "form": "base",
+    "frame": 26,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      648,
+      257
+    ],
+    "world": [
+      1.5142496620706334,
+      12.926270616552854,
+      -29.226093084898185
+    ],
+    "depth": 15.269571868414943,
+    "type": "bolt",
+    "variant": "zoomLauncher",
+    "style": "vsbr_heavy",
+    "radius": 0.2958,
+    "diameter": 0.5916,
+    "gl": 0,
+    "scene": "sky",
+    "before": 410,
+    "after": 576
+  },
+  {
+    "key": "spiritBurst",
+    "id": "ak_amiya",
+    "slot": "special_shot",
+    "form": "base",
+    "frame": 34,
+    "startRange": 25,
+    "pixel": [
+      657,
+      243
+    ],
+    "world": [
+      4.536845441518535,
+      1.1595257482749959,
+      -38.640525026073796
+    ],
+    "depth": 12.536845441518535,
+    "type": "bolt",
+    "variant": "spiritBurst",
+    "style": "originium_volley",
+    "radius": 0.238305182,
+    "diameter": 0.476610364,
+    "gl": 0,
+    "scene": "sand",
+    "before": 837,
+    "after": 1076
+  },
+  {
+    "key": "spiritBurst",
+    "id": "ak_amiya",
+    "slot": "special_shot",
+    "form": "base",
+    "frame": 39,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      643,
+      388
+    ],
+    "world": [
+      2.066895974296852,
+      9.313095490367962,
+      -28.708505708319116
+    ],
+    "depth": 15.63325402971616,
+    "type": "bolt",
+    "variant": "spiritBurst",
+    "style": "originium_volley",
+    "radius": 0.238305182,
+    "diameter": 0.476610364,
+    "gl": 0,
+    "scene": "sky",
+    "before": 314,
+    "after": 465
+  },
+  {
+    "key": "emotionFlare",
+    "id": "ak_amiya",
+    "slot": "charge_shot",
+    "form": "base",
+    "frame": 26,
+    "startRange": 25,
+    "pixel": [
+      675,
+      237
+    ],
+    "world": [
+      4.023729286518795,
+      1.3443081829331414,
+      -38.283442890814236
+    ],
+    "depth": 12.023729286518794,
+    "type": "bolt",
+    "variant": "emotionFlare",
+    "style": "originium_volley",
+    "radius": 0.181864481,
+    "diameter": 0.363728962,
+    "gl": 0,
+    "scene": "sand",
+    "before": 1004,
+    "after": 1135
+  },
+  {
+    "key": "emotionFlare",
+    "id": "ak_amiya",
+    "slot": "charge_shot",
+    "form": "base",
+    "frame": 31,
+    "startRange": 24.999999999999996,
+    "pixel": [
+      650,
+      389
+    ],
+    "world": [
+      1.3178271164651445,
+      8.979350987356913,
+      -28.789352490122564
+    ],
+    "depth": 15.03311849515296,
+    "type": "bolt",
+    "variant": "emotionFlare",
+    "style": "originium_volley",
+    "radius": 0.181864481,
+    "diameter": 0.363728962,
+    "gl": 0,
+    "scene": "sky",
+    "before": 335,
+    "after": 474
+  }
+]

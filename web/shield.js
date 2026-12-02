@@ -16,6 +16,7 @@ export function startShield(a) {
   a.mobility = "shield";
   a.motionFrame = 0;
   a.shieldHitFrame = -Infinity;
+  a.meleeGuardAt=undefined;
   a.vel.set(0,0,0);
   a.impulse.set(0,0,0);
   a.queue.clear();
@@ -37,20 +38,34 @@ export function blockWithShield(w, a, b, move, delivery, incoming) {
   // attacker's position for attached melee and the travel direction for remote hits.
   const dir = (!attached && incoming) || b.pos.clone().sub(a.pos);
   if (!shieldFaces(b, dir)) return false;
-  shieldImpact(w,b);
+  shieldImpact(w,b,undefined,!!attached);
   if (attached && move.swordBeat===1) {
     a.frame=move.startup_ticks+move.active_ticks;
     a.vel.set(0,0,0);
     return true;
   }
   if (attached && !a.escapeGuard && a.pos.distanceToSquared(b.pos) < 5.2 ** 2) {
-    a.stun = Math.max(a.stun, 16);
-    w.interrupt(a, 0, b.face, "light");
+    // The slowest +12 counter lands at +29. Keep even passive defenses
+    // disabled for that whole tick in either seat order.
+    a.stun = Math.max(a.stun, 24);
+    w.interrupt(a, 0, b.face, "light","contact");
+    a.bufferedBranch=null;
+    a.stop=Math.max(a.stop,6);
+    b.stop=Math.max(b.stop,4);
+    a.vel.x=b.face.x*10;a.vel.z=b.face.z*10;
+    b.meleeGuardAt=w.frame;
   }
   return true;
 }
 
-export function shieldImpact(w,b,contactPoint) {
+export function openShieldCounter(w,b) {
+  const age=w.frame-b.meleeGuardAt;
+  if(b.mobility!=="shield" || b.stop || b.stun || b.down || !b.hp ||
+      !(age>=5 && age<=12) || !b.queue.has("melee"))return;
+  b.mobility="free"; b.motionFrame=0; b.meleeGuardAt=undefined;
+}
+export function shieldImpact(w,b,contactPoint,melee=false) {
+  b.meleeGuardAt=undefined;
   const lastHit = b.shieldHitFrame;
   b.shieldHitFrame = w.frame;
   if (lastHit === -Infinity) {
@@ -61,6 +76,6 @@ export function shieldImpact(w,b,contactPoint) {
   if (w.frame - lastHit >= 4) {
     const pos=contactPoint?.clone() ?? b.pos.clone().addScaledVector(b.face,.75);
     if(!contactPoint) pos.y+=1.1;
-    w.emit("shieldBlock", b, {pos, color:[.36,.88,1,1]});
+    w.emit("shieldBlock", b, {pos,melee,color:[.36,.88,1,1]});
   }
 }

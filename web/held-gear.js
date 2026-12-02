@@ -117,7 +117,7 @@ function seleneShaft(axis,actor,gear,root,index) {
   const m=actor.move, frame=actor.frame;
   if (!m?.meleeBranch) {
     staffCut(axis,m,frame);
-    if (actor.hadAim && actor.lock && (m?.move_id==="main_shot" || m?.move_id==="charge_shot")) {
+    if (actor.hasAimPoint && actor.lock && (m?.move_id==="main_shot" || m?.move_id==="charge_shot")) {
       shaftFinish.copy(actor.aimPoint).add(up);
       root.worldToLocal(shaftFinish).sub(gear.position).normalize();
       const phase=actionPhase(m,frame);
@@ -553,7 +553,7 @@ export function placeGear(cur, a, prone = 0) {
         const kick=Math.max(0,1-Math.abs(a.frame-m.startup_ticks-2)/4);
         gear.launcher.position.z-=kick*.135;
         const mark=a.aimPoint;
-        gear.launcher.rotation.x=a.hadAim ? -Math.atan2(mark.y-a.pos.y-.43,Math.hypot(mark.x-a.pos.x,mark.z-a.pos.z)) : 0;
+        gear.launcher.rotation.x=a.lock && a.hasAimPoint ? -Math.atan2(mark.y-a.pos.y-.43,Math.hypot(mark.x-a.pos.x,mark.z-a.pos.z)) : 0;
         cur.root.worldToLocal(cur.rig.limbs[5].tip.getWorldPosition(gear.shield.position));
         gear.shield.position.add(restAxis.set(.07,.00,.085));
         gear.shield.rotation.set(-.11,.23,-.08);
@@ -717,7 +717,7 @@ export function placeGear(cur, a, prone = 0) {
       const sight = m?.variant==="roseSnipe" ? actionPhase(m,a.frame).weight : 0;
       if (sight) {
         const mark=a.aimPoint;
-        const pitch=a.hadAim ? T.MathUtils.clamp(Math.atan2(mark.y-a.pos.y,Math.hypot(mark.x-a.pos.x,mark.z-a.pos.z)),-Math.PI/6,Math.PI/6) : 0;
+        const pitch=a.lock && a.hasAimPoint ? T.MathUtils.clamp(Math.atan2(mark.y-a.pos.y,Math.hypot(mark.x-a.pos.x,mark.z-a.pos.z)),-Math.PI/6,Math.PI/6) : 0;
         tip.lerp(restAxis.set(0,Math.sin(pitch),Math.cos(pitch)),sight).normalize();
       }
       if (m?.whipSweepDeg || m?.lilyBeat==="lasso" || m?.lilyBeat==="crack") {

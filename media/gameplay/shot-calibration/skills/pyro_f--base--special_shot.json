@@ -1,0 +1,205 @@
+{
+  "c": {
+    "id": "pyro_f",
+    "form": "base",
+    "path": "special_shot",
+    "slot": "special_shot",
+    "follow": false,
+    "expected": "frostTempest",
+    "utility": false,
+    "range": 25,
+    "end": 188
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 188,
+      "release": 24,
+      "moves": [
+        "frostTempest"
+      ],
+      "types": {
+        "frostTempest/frostTempest": {
+          "first": 24,
+          "radius": 1.566
+        }
+      },
+      "damage": 234,
+      "stepped": false,
+      "events": [
+        {
+          "t": 24,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "frostTempest"
+        },
+        {
+          "t": 24,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostTempest"
+        },
+        {
+          "t": 92,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostTempest",
+          "damage": 30
+        },
+        {
+          "t": 100,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostTempest",
+          "damage": 29
+        },
+        {
+          "t": 108,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostTempest",
+          "damage": 28
+        },
+        {
+          "t": 116,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostTempest",
+          "damage": 27
+        },
+        {
+          "t": 124,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostTempest",
+          "damage": 26
+        },
+        {
+          "t": 131,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostTempest",
+          "damage": 94
+        }
+      ],
+      "flight": 49,
+      "verdict": 92
+    },
+    "shield": {
+      "labels": [
+        "verdict"
+      ],
+      "done": true,
+      "t": 188,
+      "release": 24,
+      "moves": [
+        "frostTempest"
+      ],
+      "types": {
+        "frostTempest/frostTempest": {
+          "first": 24,
+          "radius": 1.566
+        }
+      },
+      "damage": 234,
+      "stepped": false,
+      "events": [
+        {
+          "t": 24,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "frostTempest"
+        },
+        {
+          "t": 24,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostTempest"
+        },
+        {
+          "t": 92,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostTempest",
+          "damage": 30
+        },
+        {
+          "t": 100,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostTempest",
+          "damage": 29
+        },
+        {
+          "t": 108,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostTempest",
+          "damage": 28
+        },
+        {
+          "t": 116,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostTempest",
+          "damage": 27
+        },
+        {
+          "t": 124,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostTempest",
+          "damage": 26
+        },
+        {
+          "t": 131,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostTempest",
+          "damage": 94
+        }
+      ],
+      "flight": 49,
+      "verdict": null
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 188,
+      "release": 24,
+      "moves": [
+        "frostTempest"
+      ],
+      "types": {
+        "frostTempest/frostTempest": {
+          "first": 24,
+          "radius": 1.566
+        }
+      },
+      "damage": 0,
+      "stepped": true,
+      "events": [
+        {
+          "t": 24,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "frostTempest"
+        },
+        {
+          "t": 24,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostTempest"
+        },
+        {
+          "t": 25,
+          "type": "step",
+          "slot": 1
+        }
+      ],
+      "flight": 49,
+      "verdict": 89
+    }
+  }
+}

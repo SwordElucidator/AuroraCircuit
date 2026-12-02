@@ -1,0 +1,158 @@
+[
+  {
+    "key": "harmonica",
+    "background": "sand",
+    "frame": 25,
+    "center": [
+      665,
+      249
+    ],
+    "diameter": 0.1216,
+    "accepted": 382,
+    "optimized": 382,
+    "weaponDeltaChangedPixels": 0
+  },
+  {
+    "key": "harmonica",
+    "background": "sky",
+    "frame": 31,
+    "center": [
+      691,
+      387
+    ],
+    "diameter": 0.1216,
+    "accepted": 427,
+    "optimized": 427,
+    "weaponDeltaChangedPixels": 0
+  },
+  {
+    "key": "bindArray",
+    "background": "sand",
+    "frame": 34,
+    "center": [
+      697,
+      257
+    ],
+    "diameter": 0.166,
+    "accepted": 2424,
+    "optimized": 2424,
+    "weaponDeltaChangedPixels": 0
+  },
+  {
+    "key": "bindArray",
+    "background": "sky",
+    "frame": 34,
+    "center": [
+      654,
+      384
+    ],
+    "diameter": 0.166,
+    "accepted": 1229,
+    "optimized": 1229,
+    "weaponDeltaChangedPixels": 0
+  },
+  {
+    "key": "satellites",
+    "background": "sand",
+    "frame": 71,
+    "center": [
+      727,
+      185
+    ],
+    "diameter": 0.3466344,
+    "accepted": 757,
+    "optimized": 757,
+    "weaponDeltaChangedPixels": 0
+  },
+  {
+    "key": "satellites",
+    "background": "sky",
+    "frame": 77,
+    "center": [
+      672,
+      206
+    ],
+    "diameter": 0.3466344,
+    "accepted": 122,
+    "optimized": 122,
+    "weaponDeltaChangedPixels": 0
+  },
+  {
+    "key": "frostOrbit",
+    "background": "sand",
+    "frame": 34,
+    "center": [
+      640,
+      220
+    ],
+    "diameter": 0.14724636768000002,
+    "accepted": 448,
+    "optimized": 448,
+    "weaponDeltaChangedPixels": 0
+  },
+  {
+    "key": "frostOrbit",
+    "background": "sky",
+    "frame": 33,
+    "center": [
+      633,
+      306
+    ],
+    "diameter": 0.14724636768000002,
+    "accepted": 460,
+    "optimized": 460,
+    "weaponDeltaChangedPixels": 0
+  },
+  {
+    "key": "guardSnipe",
+    "background": "sand",
+    "frame": 34,
+    "center": [
+      640,
+      247
+    ],
+    "diameter": 0.20768,
+    "accepted": 383,
+    "optimized": 383,
+    "weaponDeltaChangedPixels": 0
+  },
+  {
+    "key": "guardSnipe",
+    "background": "sky",
+    "frame": 37,
+    "center": [
+      640,
+      386
+    ],
+    "diameter": 0.20768,
+    "accepted": 255,
+    "optimized": 255,
+    "weaponDeltaChangedPixels": 0
+  },
+  {
+    "key": "microMissileArc",
+    "background": "sand",
+    "frame": 40,
+    "center": [
+      657,
+      194
+    ],
+    "diameter": 0.29574,
+    "accepted": 285,
+    "optimized": 285,
+    "weaponDeltaChangedPixels": 0
+  },
+  {
+    "key": "microMissileArc",
+    "background": "sky",
+    "frame": 44,
+    "center": [
+      641,
+      377
+    ],
+    "diameter": 0.29574,
+    "accepted": 569,
+    "optimized": 569,
+    "weaponDeltaChangedPixels": 0
+  }
+]

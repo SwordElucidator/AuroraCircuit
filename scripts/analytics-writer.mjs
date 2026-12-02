@@ -30,6 +30,7 @@ export class AnalyticsWriter {
     });
   }
   ingest(event) { return this.post("ingest",[event]); }
+  hasVisit(id,visitor) { return this.post("hasVisit",[id,visitor]); }
   enterQueue(visitor,count,fighter) {
     if (!validAnalyticsId(visitor)) return;
     const id=randomUUID();

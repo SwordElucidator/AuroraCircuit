@@ -1,0 +1,38 @@
+{
+  "c": {
+    "id": "polearm_z",
+    "form": "base",
+    "path": "charge_shot.branch",
+    "slot": "charge_shot",
+    "input": "back",
+    "follow": false,
+    "expected": "pressure",
+    "utility": true,
+    "range": 25,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 17,
+      "moves": [
+        "pressure"
+      ],
+      "types": {},
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 17,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "pressure"
+        }
+      ],
+      "flight": 20,
+      "verdict": 20
+    }
+  }
+}

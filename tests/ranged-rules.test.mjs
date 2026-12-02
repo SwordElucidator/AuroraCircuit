@@ -233,6 +233,39 @@ test("BD from a fired main permits a three-shot confirm against a defender mashi
   assert.ok(b.down && !dodged);
 });
 
+test("standard rifles confirm three shots through two BD cancels in either seat",()=>{
+  const rifles=Object.keys(data.roster).filter(id=>data.roster[id].moves.main_shot.paceClass==="rifle");
+  for(const id of rifles) for(const seat of [0,1]) {
+    // Retreat from close range so even Rin's shorter blade waves stay in range.
+    const routes=[["forward",15],["back",9],["side",9],["side",15],["side",id==="rin" ? 17 : 26]];
+    for(const [route,range] of routes)checkConfirm(id,seat,route,range);
+  }
+  function checkConfirm(id,seat,route,range) {
+    const ids=["dual_k","dual_k"]; ids[seat]=id;
+    const w=new Match(data,ids,{radius:120,P1Spawn:[0,0,0],EnemySpawn:[range,0,0]});
+    const a=w.f[seat],b=w.f[1-seat],label=[id,seat,route,range].join(" ");
+    let releases=0,dashes=0,hits=0,lastRelease=-Infinity;
+    for(let tick=1;tick<=160 && !b.down;tick++){
+      let attack={};
+      if(a.moveSpent && a.move?.move_id==="main_shot" && releases<3 && tick>=lastRelease+4) {
+        const forward=seat ? -1 : 1;
+        const axis=route==="side" ? {z:dashes%2 ? -1 : 1} : {x:route==="forward" ? forward : -forward};
+        attack={press:["boost"],...axis};
+      } else if(!a.move && releases<3 && a.available("main_shot") && (a.mobility!=="bd" || a.motionFrame>=5))
+        attack={releaseShot:true};
+      const evade=hits ? {press:["step"],z:1} : {};
+      w.tick(seat ? [evade,attack] : [attack,evade]);
+      for(const e of w.events){
+        if(e.type==="moveRelease" && e.a===a){releases++;lastRelease=tick;}
+        if(e.type==="dash" && e.a===a)dashes++;
+        if(e.type==="hit" && e.a===b)hits++;
+        assert.ok(e.type!=="step" || e.a!==b,label+" escaped on tick "+tick);
+      }
+    }
+    assert.deepEqual([releases,dashes,hits,!!b.down],[3,2,3,true],label);
+  }
+});
+
 test("after 120 recovered frames the next hit starts a fresh combo on the ground and in the air",()=>{
   for(const y of [0,50]) {
     const w=duel("dual_k"),[a,b]=w.f, m=a.kit.main_shot;

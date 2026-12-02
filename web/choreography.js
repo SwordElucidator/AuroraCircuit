@@ -1,3 +1,4 @@
+import {portraitAct} from "./portrait-cast.js";
 import { sacredBladeBearing } from "./sylvie.js";
 // Poses describe segment directions in fighter space (+Z forward, +X anatomical left).
 // Turning a segment from its actual bind vector avoids assuming shared bone-roll angles.
@@ -13,6 +14,7 @@ import { playGuitarPose } from "./cafe-guitar.js";
 import { aimFinger } from "./melody-art.js";
 import { wingCrossRoll } from "./melody.js";
 import { braceCannons } from "./rose-mecha.js";
+import { getUpProgress, knockdownTilt } from "./impact-timing.js";
 const dirs = {
   low: [0.42, -1, 0.17],
   loose: [0.12, -0.8, 0.5],
@@ -619,7 +621,7 @@ function solvePose(cur, a, beams) {
   const jet = a.stun || a.down ? 0 : a.thrust;
   const leap = a.mobility === "inertiaJump"
     ? ease((a.motionFrame + 1) / 6) * (1 - ease((a.motionFrame - 16) / 22))
-    : 0;
+    : a.mobility === "ukemi" ? .8*Math.sin(Math.PI*clamp01(a.motionFrame/4)) : 0;
   const landAge = a.landingLength - a.land;
   const compressionTime = Math.min(4, a.landingLength * 0.36);
   const braceLoad = a.hot ? .38 : a.landingLength >= 30 ? .20 : 0;
@@ -650,9 +652,8 @@ function solvePose(cur, a, beams) {
     Math.min(1.3, a.hitWeight * (heavy ? 1.16 : 1));
   const hitPitch = recoil * a.hitFore,
     hitRoll = recoil * a.hitSide;
-  const fall = a.down ? ease((107 - a.down) / 16) : 0,
-    rise = a.down ? ease(1 - a.down / 21) : 0;
-  const stagger = fall * (1 - rise),
+  const rise = getUpProgress(a.down);
+  const stagger = knockdownTilt(a.down, rise),
     getUp = Math.sin(Math.PI * rise);
   const settled =
     a.down && a.ground && a.downLandedAt !== null
@@ -783,7 +784,7 @@ function solvePose(cur, a, beams) {
     if (beams.length) ray.copy(beams[0].dir);
     else {
       ray.copy(a.face);
-      if (a.hadAim) {
+      if (a.lock && a.hasAimPoint) {
         goal.copy(a.aimPoint).sub(a.pos);
         if (m.fullPitchAim) {
           ray.copy(goal).addScaledVector(a.face,-.62);
@@ -1443,7 +1444,7 @@ function extendArtsHand(cur,a) {
   cur.root.getWorldQuaternion(castRotation);
   castDirection.copy(a.face);
   if (m.chimeraCast && a.chimeraRay) castDirection.copy(a.chimeraRay.dir);
-  else if (a.hadAim) {
+  else if (a.lock && a.hasAimPoint) {
     castDirection.copy(a.aimPoint).sub(a.pos);
     castDirection.y-=.32;
     castDirection.y=Math.max(-.577*Math.hypot(castDirection.x,castDirection.z),
@@ -1489,6 +1490,16 @@ function poseAmiya(cur,a,beat) {
   rig.limbs[1].tip.rotateZ(settle*hello*(.10+.12*Math.sin(time*.35)));
 }
 
+const soloHeadTurns={yura:[-.083,.034],ak_amiya:[.092,-.047],mecha_s_mecha:[-.14,.034]};
+function poseAwakeningHead(rig,beat){
+  if(beat?.kind!=="burst")return;
+  const act=portraitAct[rig.id],solo=soloHeadTurns[rig.id];
+  if(!act && !solo)return;
+  const settle=ease((beat.age-1)/10);
+  rig.head.rotateY((act?act[3]:solo[0])*settle);
+  rig.head.rotateX((act?act[4]:solo[1])*settle);
+}
+
 // Reconstruct the outgoing pose at its exact simulation tick once per cancel.
 // The blend depends on the combat clock, including on a display that skips frames.
 export function poseFighter(cur, a, beams = [], beat = null) {
@@ -1512,6 +1523,7 @@ export function poseFighter(cur, a, beams = [], beat = null) {
     if (rig.id === "melody") aimFinger(cur,from,point);
     if (rig.id === "ak_amiya") extendArtsHand(cur,from);
     if (rig.id === "rin") poseSaya(cur,from);
+    poseAwakeningHead(rig,beat);
     if (rig.id === "mecha_s_human") braceLilyGun(cur,from);
     if (rig.id === "mecha_s_mecha") braceCannons(cur,from,from.beams,point);
     if (rig.id === "polearm_z") {
@@ -1545,7 +1557,15 @@ export function poseFighter(cur, a, beams = [], beat = null) {
   }
   if (rig.id === "suzune") playGuitarPose(cur,a,point);
   if (rig.id === "melody") aimFinger(cur,a,point);
-  if (rig.id === "rin") poseSaya(cur,a);
+  if (rig.id === "rin") {
+    poseSaya(cur,a);
+    if (beat?.kind==="burst") {
+      const focus=ease((beat.age-3)/7);
+      rig.head.rotateY(.075*focus);
+      rig.head.rotateX(.042*focus);
+    }
+  }
+  poseAwakeningHead(rig,beat);
   if (rig.id === "mecha_s_human") braceLilyGun(cur,a);
   if (rig.id === "mecha_s_mecha") braceCannons(cur,a,beams,point);
   if (transition && rig.id === "dual_k" && !a.move?.travel?.roll) trackLock(rig,a,1,0,true);

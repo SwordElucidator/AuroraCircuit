@@ -1,0 +1,1814 @@
+[
+  {
+    "version": "before",
+    "id": "melody",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "getup-boost",
+        "frames": 14
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "melody",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "polearm_z",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "polearm_z",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "caster_a",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "caster_a",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "pyro_f",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "pyro_f",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "mecha_s",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "getup-boost",
+        "frames": 14
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "mecha_s",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "mecha_s",
+    "form": "armor",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "getup-boost",
+        "frames": 14
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "mecha_s",
+    "form": "armor",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "knight_x",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "knight_x",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "rin",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "rin",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "noel",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "noel",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "noel",
+    "form": "mepe",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "noel",
+    "form": "mepe",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "dual_k",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "dual_k",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "chloe",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "getup-boost",
+        "frames": 14
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "chloe",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "eleanor",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "eleanor",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "suzune",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "suzune",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "yura",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "yura",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "sylvie",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "sylvie",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "sylvie",
+    "form": "sail",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "sylvie",
+    "form": "sail",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "meridian",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "getup-boost",
+        "frames": 14
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "meridian",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "meridian",
+    "form": "sync",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "getup-boost",
+        "frames": 14
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "meridian",
+    "form": "sync",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "ak_amiya",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "ak_amiya",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "ak_amiya",
+    "form": "chant",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "before",
+    "id": "ak_amiya",
+    "form": "chant",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "melody",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "getup-boost",
+        "frames": 14
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "melody",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "polearm_z",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "polearm_z",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "caster_a",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "caster_a",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "pyro_f",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "pyro_f",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "mecha_s",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "getup-boost",
+        "frames": 14
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "mecha_s",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "mecha_s",
+    "form": "armor",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "getup-boost",
+        "frames": 14
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "mecha_s",
+    "form": "armor",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "knight_x",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "knight_x",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "rin",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "rin",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "noel",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "noel",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "noel",
+    "form": "mepe",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "noel",
+    "form": "mepe",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "dual_k",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "dual_k",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "chloe",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "getup-boost",
+        "frames": 14
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "chloe",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "eleanor",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "eleanor",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "suzune",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "suzune",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "yura",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "yura",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "sylvie",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "sylvie",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "sylvie",
+    "form": "sail",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "sylvie",
+    "form": "sail",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "meridian",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "getup-boost",
+        "frames": 14
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "meridian",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "meridian",
+    "form": "sync",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "getup-boost",
+        "frames": 14
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "meridian",
+    "form": "sync",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "ak_amiya",
+    "form": "base",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "ak_amiya",
+    "form": "base",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "ak_amiya",
+    "form": "chant",
+    "awake": false,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "id": "ak_amiya",
+    "form": "chant",
+    "awake": true,
+    "simulated": 29,
+    "films": [
+      {
+        "scene": "block-step",
+        "frames": 19
+      },
+      {
+        "scene": "meleeSwitch-step",
+        "frames": 17
+      },
+      {
+        "scene": "tech-jump-8",
+        "frames": 33
+      }
+    ]
+  }
+]

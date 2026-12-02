@@ -1,17 +1,16 @@
-// Reindex still-portrait draw ranges in first-use order. Every GPU attribute is
+// Reindex portrait draw ranges in first-use order. Every GPU attribute is
 // copied as its original integer/float bits, including normalized byte weights.
 import {BufferAttribute,BufferGeometry,InterleavedBuffer,InterleavedBufferAttribute} from 'three';
-export function portraitPages(original,limit=62000){
+export function portraitPages(original,limit=62000,ranges=original.userData.portraitParts,includeMorphs=false){
  const pages=[];
  const map=new Int32Array(original.attributes.position.count).fill(-1);
- for(const [group,[start,count]] of original.userData.portraitParts.entries()){
+ for(const [group,[start,count]] of ranges.entries()){
   if(!count)continue;
   const source=[],values=[];
   function finish(){
    if(!source.length)return;
    const geometry=new BufferGeometry(),streams=new Map();
-   for(const [key,attribute] of Object.entries(original.attributes)){
-    if(attribute.isInstancedBufferAttribute)continue;
+   function copy(attribute){
     const inter=attribute.isInterleavedBufferAttribute,parent=inter?attribute.data:attribute;
     const stride=inter?parent.stride:attribute.itemSize;
     let stream=streams.get(parent);
@@ -21,7 +20,16 @@ export function portraitPages(original,limit=62000){
      stream=inter?new InterleavedBuffer(out,stride):new BufferAttribute(out,stride,attribute.normalized);
      streams.set(parent,stream);
     }
-    geometry.setAttribute(key,inter?new InterleavedBufferAttribute(stream,attribute.itemSize,attribute.offset,attribute.normalized):stream);
+    return inter?new InterleavedBufferAttribute(stream,attribute.itemSize,attribute.offset,attribute.normalized):stream;
+   }
+   for(const [key,attribute] of Object.entries(original.attributes)){
+    if(!attribute.isInstancedBufferAttribute)geometry.setAttribute(key,copy(attribute));
+   }
+   if(includeMorphs && includeMorphs[group]){
+    geometry.morphTargetsRelative=original.morphTargetsRelative;
+    for(const [key,targets] of Object.entries(original.morphAttributes)){
+     geometry.morphAttributes[key]=targets.map(copy);
+    }
    }
    geometry.setIndex(new BufferAttribute(Uint16Array.from(values),1));
    pages.push({group,geometry});

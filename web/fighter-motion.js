@@ -35,6 +35,7 @@ const poseKeys = [
   "hitWeight",
   "reactionDuration",
   "hadAim",
+  "hasAimPoint",
   "lock",
   "travelSide",
   "staffPlant",

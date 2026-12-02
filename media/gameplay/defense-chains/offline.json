@@ -1,0 +1,365 @@
+{
+  "stats": {
+    "screen": "fight",
+    "location": "白帆海洋实习场",
+    "clock": "2:57",
+    "packed": 242,
+    "canvas": 1100,
+    "hud": "时间\n2:57\n蓝队\n6000\n红队\n6000\nP1 · 蓝队 星律\n1532\nHP\n倒地\n244\n4%\n主射\n指尖脉冲\n7\nCS\n三棱和弦\n∞\n副射\n双轨截击\n2\n特射\n全谱齐射\n1\n格斗\n相位双刃\n∞\n特格\n矢量横滚\n2\nCPU 对手 1 · 27 m\n队友 CPU\nE / L3\n凛\n1595 HP\nEX\n倒地\n友↗\n副敌↗\n星律\n1680 HP\n锁定\n希尔薇\n2170 HP\n敌机"
+  },
+  "network": [],
+  "errors": [],
+  "engine": {
+    "roofChains": [
+      {
+        "dashes": [
+          1,
+          13
+        ],
+        "steps": [
+          12,
+          125
+        ],
+        "ignition": 34,
+        "locked": true,
+        "cut": true,
+        "jump": 20,
+        "landing": 94,
+        "lag": 30,
+        "fuel": 24,
+        "roof": 2.3,
+        "refill": 124
+      },
+      {
+        "dashes": [
+          1,
+          13
+        ],
+        "steps": [
+          12,
+          123
+        ],
+        "ignition": 32,
+        "locked": true,
+        "cut": true,
+        "jump": 20,
+        "landing": 94,
+        "lag": 28,
+        "fuel": 30,
+        "roof": 2.3,
+        "refill": 122
+      }
+    ],
+    "thresholds": [
+      {
+        "gas": 33,
+        "accepted": false,
+        "remaining": 31,
+        "red": false,
+        "held": 31
+      },
+      {
+        "gas": 34,
+        "accepted": true,
+        "remaining": 0,
+        "red": true,
+        "held": 0
+      },
+      {
+        "gas": 35,
+        "accepted": true,
+        "remaining": 1,
+        "red": false,
+        "held": 0
+      }
+    ],
+    "shortBD": 4.6830981651682295,
+    "rinStep": 12,
+    "descendingDrop": 0.39691496205778876,
+    "green": {
+      "damage": 70,
+      "guide": false,
+      "cross": null
+    },
+    "yellow": {
+      "damage": 0,
+      "guide": false,
+      "cross": {
+        "height": 0.19857506293086113,
+        "down": 35
+      }
+    },
+    "legacyIssues": [],
+    "bundleSha256": "a8dda02efd7c79204a85a73d6d08fc7b8ad2bc683f328659a8f9a56c856e78d9"
+  },
+  "roster": [
+    "melody",
+    "melody",
+    "rin",
+    "sylvie"
+  ],
+  "checked": [
+    {
+      "id": "caster_a",
+      "form": "base",
+      "awake": false,
+      "cases": 29
+    },
+    {
+      "id": "caster_a",
+      "form": "base",
+      "awake": true,
+      "cases": 29
+    },
+    {
+      "id": "dual_k",
+      "form": "base",
+      "awake": false,
+      "cases": 29
+    },
+    {
+      "id": "dual_k",
+      "form": "base",
+      "awake": true,
+      "cases": 29
+    },
+    {
+      "id": "polearm_z",
+      "form": "base",
+      "awake": false,
+      "cases": 29
+    },
+    {
+      "id": "polearm_z",
+      "form": "base",
+      "awake": true,
+      "cases": 29
+    },
+    {
+      "id": "mecha_s",
+      "form": "base",
+      "awake": false,
+      "cases": 29
+    },
+    {
+      "id": "mecha_s",
+      "form": "base",
+      "awake": true,
+      "cases": 29
+    },
+    {
+      "id": "mecha_s",
+      "form": "armor",
+      "awake": false,
+      "cases": 29
+    },
+    {
+      "id": "mecha_s",
+      "form": "armor",
+      "awake": true,
+      "cases": 29
+    },
+    {
+      "id": "knight_x",
+      "form": "base",
+      "awake": false,
+      "cases": 29
+    },
+    {
+      "id": "knight_x",
+      "form": "base",
+      "awake": true,
+      "cases": 29
+    },
+    {
+      "id": "pyro_f",
+      "form": "base",
+      "awake": false,
+      "cases": 29
+    },
+    {
+      "id": "pyro_f",
+      "form": "base",
+      "awake": true,
+      "cases": 29
+    },
+    {
+      "id": "chloe",
+      "form": "base",
+      "awake": false,
+      "cases": 29
+    },
+    {
+      "id": "chloe",
+      "form": "base",
+      "awake": true,
+      "cases": 29
+    },
+    {
+      "id": "eleanor",
+      "form": "base",
+      "awake": false,
+      "cases": 29
+    },
+    {
+      "id": "eleanor",
+      "form": "base",
+      "awake": true,
+      "cases": 29
+    },
+    {
+      "id": "melody",
+      "form": "base",
+      "awake": false,
+      "cases": 29
+    },
+    {
+      "id": "melody",
+      "form": "base",
+      "awake": true,
+      "cases": 29
+    },
+    {
+      "id": "rin",
+      "form": "base",
+      "awake": false,
+      "cases": 29
+    },
+    {
+      "id": "rin",
+      "form": "base",
+      "awake": true,
+      "cases": 29
+    },
+    {
+      "id": "suzune",
+      "form": "base",
+      "awake": false,
+      "cases": 29
+    },
+    {
+      "id": "suzune",
+      "form": "base",
+      "awake": true,
+      "cases": 29
+    },
+    {
+      "id": "yura",
+      "form": "base",
+      "awake": false,
+      "cases": 29
+    },
+    {
+      "id": "yura",
+      "form": "base",
+      "awake": true,
+      "cases": 29
+    },
+    {
+      "id": "noel",
+      "form": "base",
+      "awake": false,
+      "cases": 29
+    },
+    {
+      "id": "noel",
+      "form": "base",
+      "awake": true,
+      "cases": 29
+    },
+    {
+      "id": "noel",
+      "form": "mepe",
+      "awake": false,
+      "cases": 29
+    },
+    {
+      "id": "noel",
+      "form": "mepe",
+      "awake": true,
+      "cases": 29
+    },
+    {
+      "id": "sylvie",
+      "form": "base",
+      "awake": false,
+      "cases": 29
+    },
+    {
+      "id": "sylvie",
+      "form": "base",
+      "awake": true,
+      "cases": 29
+    },
+    {
+      "id": "sylvie",
+      "form": "sail",
+      "awake": false,
+      "cases": 29
+    },
+    {
+      "id": "sylvie",
+      "form": "sail",
+      "awake": true,
+      "cases": 29
+    },
+    {
+      "id": "meridian",
+      "form": "base",
+      "awake": false,
+      "cases": 29
+    },
+    {
+      "id": "meridian",
+      "form": "base",
+      "awake": true,
+      "cases": 29
+    },
+    {
+      "id": "meridian",
+      "form": "sync",
+      "awake": false,
+      "cases": 29
+    },
+    {
+      "id": "meridian",
+      "form": "sync",
+      "awake": true,
+      "cases": 29
+    },
+    {
+      "id": "ak_amiya",
+      "form": "base",
+      "awake": false,
+      "cases": 29
+    },
+    {
+      "id": "ak_amiya",
+      "form": "base",
+      "awake": true,
+      "cases": 29
+    },
+    {
+      "id": "ak_amiya",
+      "form": "chant",
+      "awake": false,
+      "cases": 29
+    },
+    {
+      "id": "ak_amiya",
+      "form": "chant",
+      "awake": true,
+      "cases": 29
+    }
+  ],
+  "lowApproachCases": 84,
+  "hitstop": {
+    "slot": 3,
+    "mode": "step",
+    "pivot": true,
+    "forward": 21.165
+  },
+  "file": "Aurora Circuit.html",
+  "fileBytes": 847211172,
+  "fileSha256": "a24c863e47f9decca01a5a0c42ad54e2f24ed33fc16f6c576b0a0739abff9613"
+}

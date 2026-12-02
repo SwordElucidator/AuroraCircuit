@@ -1,3 +1,4 @@
+import { squareRimPoint } from "./arena-collision.js";
 // One simulation clock per arena. Composed shader hooks share its uniform,
 // so wind, lighting and the tide pause and replay with the match.
 import * as T from "three";
@@ -48,7 +49,10 @@ const airStyles={
 // opaque depth and fade looking down its axis. Multiple emitters share a draw.
 export function addAirVolumes(view,id,r,time){
   const beams=[],fog=[];
-  const polar=(radius,a,h)=>[radius*Math.cos(a),h,radius*Math.sin(a)];
+  const polar=(radius,a,h)=>{
+    const [x,z]=squareRimPoint(radius,a);
+    return [x,h,z];
+  };
   function beam(at,to,start,end,spin=0){beams.push([at,to,start,end,spin]);}
   if(id==="tidal_lock")beam([r+11,18.15,-14],[r-14,13,-37],.54,3.5,.105);
   const sunlight=id==="verdant_vault" || id==="solar_kiln";

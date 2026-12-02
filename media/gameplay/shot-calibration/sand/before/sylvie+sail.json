@@ -1,0 +1,58 @@
+{
+  "start": {
+    "range": 25,
+    "hp": 1680
+  },
+  "flight": {
+    "t": 23,
+    "hp": 1680,
+    "initialHP": 1680,
+    "records": [
+      {
+        "type": "moveRelease",
+        "t": 8,
+        "slot": 0
+      }
+    ],
+    "plane": 10.908615182846646,
+    "pixel": [
+      651,
+      257
+    ],
+    "diameter": 0.11019999999999999,
+    "release": 8,
+    "confirm": 0,
+    "lockSize": "100% auto",
+    "guard": false,
+    "flash": false,
+    "reticleVisible": true,
+    "range": 25,
+    "gl": 0
+  },
+  "farFlight": {
+    "t": 37,
+    "hp": 1680,
+    "initialHP": 1680,
+    "records": [
+      {
+        "type": "moveRelease",
+        "t": 8,
+        "slot": 0
+      }
+    ],
+    "plane": 19.77393427037142,
+    "pixel": [
+      643,
+      215
+    ],
+    "diameter": 0.11019999999999999,
+    "release": 8,
+    "confirm": 0,
+    "lockSize": "100% auto",
+    "guard": false,
+    "flash": false,
+    "reticleVisible": true,
+    "range": 25,
+    "gl": 0
+  }
+}

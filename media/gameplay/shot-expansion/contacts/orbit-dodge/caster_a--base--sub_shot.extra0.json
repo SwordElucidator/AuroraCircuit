@@ -1,0 +1,200 @@
+{
+  "c": {
+    "id": "caster_a",
+    "form": "base",
+    "path": "sub_shot.extra0",
+    "slot": "sub_shot",
+    "input": "back",
+    "follow": false,
+    "expected": "frostOrbit",
+    "utility": false,
+    "range": 25,
+    "stepFrames": [
+      31,
+      75,
+      119,
+      163,
+      207
+    ],
+    "end": 400
+  },
+  "results": {
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 400,
+      "release": 7,
+      "moves": [
+        "frostOrbit"
+      ],
+      "types": {
+        "funnel/frostOrbit": {
+          "first": 7,
+          "radius": null
+        },
+        "bolt/frostOrbit": {
+          "first": 15,
+          "radius": 0.07362318384000001
+        }
+      },
+      "damage": 0,
+      "remaining": 0,
+      "stepped": true,
+      "events": [
+        {
+          "t": 7,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 15,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 20,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 25,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 30,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 31,
+          "type": "step",
+          "slot": 1
+        },
+        {
+          "t": 59,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 64,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 69,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 74,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 75,
+          "type": "step",
+          "slot": 1
+        },
+        {
+          "t": 103,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 108,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 113,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 118,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 119,
+          "type": "step",
+          "slot": 1
+        },
+        {
+          "t": 147,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 152,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 157,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 162,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 163,
+          "type": "step",
+          "slot": 1
+        },
+        {
+          "t": 191,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 196,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 201,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 206,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 207,
+          "type": "step",
+          "slot": 1
+        }
+      ],
+      "flight": 25,
+      "verdict": 41
+    }
+  }
+}

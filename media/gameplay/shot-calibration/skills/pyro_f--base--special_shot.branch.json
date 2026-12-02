@@ -1,0 +1,162 @@
+{
+  "c": {
+    "id": "pyro_f",
+    "form": "base",
+    "path": "special_shot.branch",
+    "slot": "special_shot",
+    "input": "side",
+    "follow": false,
+    "expected": "twinKunai",
+    "utility": false,
+    "range": 25,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 17,
+      "moves": [
+        "twinKunai"
+      ],
+      "types": {
+        "bolt/twinKunai": {
+          "first": 17,
+          "radius": 0.220894608
+        }
+      },
+      "damage": 180,
+      "stepped": false,
+      "events": [
+        {
+          "t": 17,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "twinKunai"
+        },
+        {
+          "t": 17,
+          "type": "fire",
+          "slot": 0,
+          "move": "twinKunai"
+        },
+        {
+          "t": 21,
+          "type": "fire",
+          "slot": 0,
+          "move": "twinKunai"
+        },
+        {
+          "t": 49,
+          "type": "hit",
+          "slot": 1,
+          "move": "twinKunai",
+          "damage": 78
+        },
+        {
+          "t": 54,
+          "type": "hit",
+          "slot": 1,
+          "move": "twinKunai",
+          "damage": 102
+        }
+      ],
+      "flight": 28,
+      "verdict": 49
+    },
+    "shield": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 17,
+      "moves": [
+        "twinKunai"
+      ],
+      "types": {
+        "bolt/twinKunai": {
+          "first": 17,
+          "radius": 0.220894608
+        }
+      },
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 17,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "twinKunai"
+        },
+        {
+          "t": 17,
+          "type": "fire",
+          "slot": 0,
+          "move": "twinKunai"
+        },
+        {
+          "t": 21,
+          "type": "fire",
+          "slot": 0,
+          "move": "twinKunai"
+        },
+        {
+          "t": 48,
+          "type": "shieldBlock",
+          "slot": 1
+        },
+        {
+          "t": 53,
+          "type": "shieldBlock",
+          "slot": 1
+        }
+      ],
+      "flight": 28,
+      "verdict": 48
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 17,
+      "moves": [
+        "twinKunai"
+      ],
+      "types": {
+        "bolt/twinKunai": {
+          "first": 17,
+          "radius": 0.220894608
+        }
+      },
+      "damage": 0,
+      "stepped": true,
+      "events": [
+        {
+          "t": 17,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "twinKunai"
+        },
+        {
+          "t": 17,
+          "type": "fire",
+          "slot": 0,
+          "move": "twinKunai"
+        },
+        {
+          "t": 18,
+          "type": "step",
+          "slot": 1
+        },
+        {
+          "t": 21,
+          "type": "fire",
+          "slot": 0,
+          "move": "twinKunai"
+        }
+      ],
+      "flight": 28,
+      "verdict": 46
+    }
+  }
+}

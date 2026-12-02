@@ -3,7 +3,7 @@ import { Vector3, Line3, Ray } from "three";
 import { chloeSwordLength, cleaverAngle, jetNames, relayPair, wholeLeg } from "./chloe.js";
 export { horizonYaw } from "./chloe.js";
 import { yellowLock, lockBroken } from "./combat.js";
-import {BIND_RADIUS, beamStep, beamReach, heatCover, onBeam, detachedBeam, slideBeamTail} from "./beam-flight.js";
+import {BIND_RADIUS, beamStep, beamReach, heatCover, beamTouchesBody, detachedBeam, slideBeamTail} from "./beam-flight.js";
 import {bodyEntry, impactSurface, projectileClearance} from "./projectile-contact.js";
 import { hoverStep } from "./hover-flight.js";
 const up = new Vector3(0,1,0);
@@ -94,7 +94,7 @@ export function launchParts(w,a,b,m,getAim) {
     if(!(mask & (1<<i))) continue;
     const pos=clippedPoint(w,origin,socket(a,i));
     const dir=relay ? getAim(a,b,m,pos).dir : bearing.clone();
-    const s={type:"limb", a,b,m,pos,dir,locked,lastAim:lastAim.clone(),volley,coverTicks:volley.coverTicks,
+    const s={type:"limb", primaryContact:relay && a.move===m ? a.primaryContact : null, a,b,m,pos,dir,locked,lastAim:lastAim.clone(),volley,coverTicks:volley.coverTicks,
       mask:!split && i>=2 ? wholeLeg(i) : 1<<i, bearing:bearing.clone(),
       targetEpoch:b.trackEpoch, index:i, age:0, fired:0,
       phase:relay ? "strike" : split ? "orbit" : "sight"};
@@ -217,7 +217,7 @@ function bindTargets(w,s,move,length) {
   for(const enemy of w.enemies(s.a)) {
     if(enemy.dead || yellowLock(enemy) || s.volley.bound.has(enemy)) continue;
     const target=chest(enemy);
-    if(!onBeam(s.pos,s.dir,length,target,BIND_RADIUS+.48) || !unobstructed(w,s.pos,target)) continue;
+    if(!beamTouchesBody(s,s.dir,length,enemy,BIND_RADIUS) || !unobstructed(w,s.pos,target)) continue;
     if(w.hit(s.a,enemy,move,"beam",s.dir)) s.volley.bound.add(enemy);
   }
 }
@@ -283,7 +283,7 @@ function advanceOrbitArm(w,s) {
   const {a,m}=s;
   const frame=a.frame-m.startup_ticks;
   if(frame>=m.active_ticks-1) {
-    a.partsAway &= ~s.mask;
+    a.relayApproaching &= ~s.mask; a.partsAway &= ~s.mask;
     return false;
   }
   if(frame===s.sampleFrame) return true;
@@ -311,7 +311,7 @@ function advanceOrbitArm(w,s) {
 }
 export function advancePart(w,s,fireBolt) {
   const {a,b,m,pos,dir,index}=s;
-  if (a.dead || !a.hp) { a.partsAway &= ~s.mask; return false; }
+  if (a.dead || !a.hp) { a.relayApproaching &= ~s.mask; a.partsAway &= ~s.mask; return false; }
   if (a.move?.variant === "bindArray" && a.frame < a.move.startup_ticks) {
     s.phase="return";
     s.beamLength=0;
@@ -334,12 +334,16 @@ export function advancePart(w,s,fireBolt) {
     s.drift.multiplyScalar(.875);
   }
   if(s.phase==="return") {
-    const dock=clippedPoint(w,chest(a),socket(a,index)), speed=1.22;
+    const dock=clippedPoint(w,chest(a),socket(a,index));
+    const calledBack=m.variant==="relay" && (a.queue.has("main_shot") && a.queue.get("main_shot")===a.relayReservedAt ||
+      a.move?.variant==="relay" && !a.moveSpent && a.relayApproaching);
+    if(calledBack && pos.distanceToSquared(dock)<=(6*5.4)**2 && unobstructed(w,pos,dock))a.relayApproaching|=s.mask;
+    const speed=calledBack ? 5.4 : 1.22;
     // Follow the surface on the way home too. If pilot and part end up on
     // opposite sides of sealed geometry, eventually restore the occupied slot.
     s.recallFrames=(s.recallFrames??0)+1;
     if((pos.distanceTo(dock)<=speed && unobstructed(w,pos,dock)) || s.recallFrames>=150) {
-      a.partsAway &= ~s.mask;
+      a.relayApproaching &= ~s.mask; a.partsAway &= ~s.mask;
       return false;
     }
     flyTo(w,s,dock,speed);
@@ -376,8 +380,10 @@ export function advancePart(w,s,fireBolt) {
       contact=enemy; surface=touch; nearest=entry;
     }
     pos.copy(start).addScaledVector(dir,Math.min(clear,nearest));
-    if(contact && w.hit(a,contact,m,"shot",dir,1,surface))
+    if(contact && w.hit(a,contact,m,"shot",dir,1,surface)) {
+      if(s.primaryContact) s.primaryContact.target=contact;
       w.emit("projectileImpact",a,{pos:surface,radius:s.radius,color:m.visual_color});
+    }
     if(!contact) damageCover(w,a,wall.box ?? (blocked && obstruction.box),m.damage);
     if(contact || blocked || wall.box || clear<distance || s.age>=66) s.phase="return";
     return true;
@@ -387,13 +393,14 @@ export function advancePart(w,s,fireBolt) {
   return true;
 }
 export function launchHorizon(w,a,b,m,aim) {
-  const pos=chest(a), base=a.face.clone().setY(0).normalize();
+  const pos=chest(a), {dir}=aim(a,b,m,pos);
+  const base=dir.clone().setY(0).normalize();
+  if(!base.lengthSq()) base.copy(a.face);
   const side=new Vector3(base.z,0,-base.x);
   if(m.variant==="horizonVertical") side.copy(up).negate();
   else {
     // Commit the horizontal sweep's shallow aim correction at release.
-    const {dir,locked}=aim(a,b,m,pos);
-    const pitch=locked ? Math.max(-Math.PI/15,Math.min(Math.PI/15,Math.asin(dir.y))) : 0;
+    const pitch=Math.max(-Math.PI/15,Math.min(Math.PI/15,Math.asin(dir.y)));
     base.multiplyScalar(Math.cos(pitch)).addScaledVector(up,Math.sin(pitch));
     if(m.reverseSweep) side.negate();
   }

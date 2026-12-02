@@ -50,7 +50,7 @@ test("Eleanor's moving heavy ray knocks down on first contact and ends on boost 
   assert.equal(w.f[1].def.hp_max-w.f[1].hp,145);
 });
 test("ordinary lateral movement can clear the heavy ray once its muzzle commits",()=>{
-  for (const shooter of [0,1]) for (const side of [-1,1]) for (const start of [1,15,30]) {
+  for (const shooter of [0,1]) for (const side of [-1,1]) for (const start of [1,11,26]) {
     const w=duel(20),a=w.f[shooter],b=w.f[1-shooter];
     let mark;
     for (let t=1;t<=55;t++) {
@@ -59,15 +59,15 @@ test("ordinary lateral movement can clear the heavy ray once its muzzle commits"
       input[1-shooter]={z:t>=start ? side : 0};
       w.tick(input);
       if (t===7) mark=a.aimPoint.clone();
-      if (t===21) {
+      if (t===17) {
         const beam=w.weapons.find(s=>s.type==="beam");
         assert.ok(beam);
         const aimedAt=mark.clone().add(v(0,1,0)).sub(beam.pos).normalize();
         assert.ok(aimedAt.dot(beam.dir)>.99999);
-        if(start<21) assert.ok(b.pos.distanceTo(mark)>.2);
+        if(start<17) assert.ok(b.pos.distanceTo(mark)>.2);
       }
     }
-    assert.equal(b.def.hp_max-b.hp,start===30 ? 145 : 0);
+    assert.equal(b.def.hp_max-b.hp,start===26 ? 145 : 0);
   }
 });
 test("charged barrage releases three staggered fans of thirteen with a fixed bearing and no CS cooldown",()=>{

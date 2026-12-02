@@ -211,7 +211,7 @@ const shapes={
   prism:new RingGeometry(.91,1,6).rotateX(-Math.PI/2),
   dome:new SphereGeometry(1,20,8,0,Math.PI*2,0,Math.PI/2),
   column:new CylinderGeometry(.12,.35,1,12,1,true).translate(0,.5,0),
-  rays:radialShards(12,false), star:radialShards(10,true),
+  rays:radialShards(12,false), star:radialShards(10,true), cross:radialShards(4,true),
   cinders:cinderGeometry(),
 };
 for (const g of Object.values(shapes)) g.userData.reusable=true;
@@ -229,6 +229,12 @@ export const eventBurstStyles={
     layer("ring",1.12,.58,{color:0xffc777,tilt:.42}),
   ]},
   cancelSnap:{duration:.19,start:.66,layers:[layer("diffraction",1.35,1,{color:0xffffff}),layer("front",1.58,1,{color:0x7aefff,tilt:1.16,roll:.26})]},
+  bladeClash:{duration:.18,start:.72,layers:[
+    layer("cross",1.85,1,{color:0xffba3c,roll:.76}),
+    layer("cross",1.03,.96,{color:0xffedac,roll:-.55}),
+    layer("cinders",1.48,.94,{color:0xffb256}),
+  ]},
+  shieldMelee:{duration:.24,start:.48,layers:[layer("front",1.15,.76,{color:0x65e4ff}),layer("ring",.92,.9,{color:0xb7faff}),layer("ring",.66,.58,{color:0x70bfff})]},
   deflect:{duration:.22,start:.73,layers:[layer("fan",1.42,1,{color:0xeaffff,roll:.21}),layer("cinders",1.58,1,{color:0x5ae3ff,tilt:.9}),layer("cinders",1.78,1,{color:0xffcc72})]},
   sonicRing:{duration:.21,layers:[layer("ring",.83,.36,{color:0xa9eaff,tilt:1.4}),layer("ring",.61,.19,{color:0xe1ffff,tilt:1.4})]},
   awaken:{duration:.48,layers:halo},
@@ -346,7 +352,7 @@ export function buildEventBurst(e, style=eventBurstStyles[e.type]) {
   if (e.type==="ultimate" && e.move?.variant==="meridianNull") return null;
   if (e.a?.def?.character_id==="melody" && (e.type==="awaken" || e.type==="ultimate" ||
       (e.type==="moveRelease" && e.move?.variant==="fullSpectrum"))) style=spectrumBurst;
-  if (e.type==="wave" && e.move?.wardPulse) style=lunarPulseBurst;
+  if (e.type==="wave" && (e.move?.wardPulse || e.move?.variant==="moonVault")) style=lunarPulseBurst;
   if (e.type==="wave" && e.move?.cloak_ticks) style=veilEntry;
   if (e.type==="veilExit") style=veilExit;
   if (e.type==="form" && e.a?.def?.character_id==="mecha_s") style=armorDeploy;
@@ -366,7 +372,7 @@ export function buildEventBurst(e, style=eventBurstStyles[e.type]) {
   }
   if(e.type==="awaken" && style!==eventBurstStyles.awaken)style={...style,layers:[...style.layers,halo[3]]};
   if(e.type==="overheat" && e.a?.cloak) return null;
-  if(e.type==="land" && e.a?.down)style={duration:.34,layers:[layer("ring",1.25,.67),layer("mist",1,.42),layer("cinders",.78,.68)]};
+  if(e.type==="land" && e.a?.down)style={duration:.38,layers:[layer("ring",1.5,.74),layer("mist",1.3,.52),layer("cinders",1.12,.83)]};
   else if(e.type==="land" && e.heavy)style=heavyTouchdown;
   if(e.type==="hit" && e.kind==="armor")style=armorClang;
   if (!style) return null;
@@ -377,7 +383,7 @@ export function buildEventBurst(e, style=eventBurstStyles[e.type]) {
   mesh.position.copy(e.type==="warp" && e.end ? e.end : e.pos);
   mesh.position.y+=ground || style===departure || e.type==="frostDecoyBreak" ? .06 : 1;
   const facing=e.type==="warp" && e.end ? direction.subVectors(e.end,e.pos) : e.direction ?? e.a?.face;
-  if (facing && (e.type==="warp" || e.type==="active") && facing.lengthSq()>1e-8)
+  if (facing && (["warp","active","bladeClash","shieldMelee"].includes(e.type)) && facing.lengthSq()>1e-8)
     mesh.quaternion.setFromUnitVectors(forward,direction.copy(facing).normalize());
   else if (facing) mesh.rotation.y=Math.atan2(facing.x,facing.z);
   for (const [i,s] of style.layers.entries()) {

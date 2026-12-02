@@ -2,6 +2,7 @@
 export const chordKeys=["main_shot","melee","jump"];
 export const chordActions=["","main_shot","melee","sub_shot","jump","special_shot","special_melee","awaken"];
 export const chordWindow=2;
+export const boostTapWindow=21;
 export const chordLabels={sub_shot:"A+B",special_shot:"A+C",special_melee:"B+C",awaken:"A+B+C"};
 export const consumesMain = input => input?.chord>1 && !input.held?.main_shot &&
   input.press?.some(key=>key==="sub_shot" || key==="special_shot" || key==="awaken");
@@ -13,10 +14,20 @@ export class ChordButtons {
     this.at=[-Infinity,-Infinity,-Infinity];
     this.pair=0;
     this.prefix=0;
+    this.lastSoloJump=-Infinity;
+    this.dashTap=false;
   }
   sample(mask,frame,axis,out) {
     const changed=this.down^mask, fresh=changed&mask, lifted=changed&this.down;
-    if ((lifted&1) && !(this.used&1)) out.releaseShot=true;
+    if (lifted&4) {
+      this.lastSoloJump=(this.used&4) || this.dashTap ? -Infinity : this.at[2];
+      this.dashTap=false;
+    }
+    if (fresh&4) this.dashTap=mask===4 && frame-this.lastSoloJump<=boostTapWindow;
+    if ((lifted&1) && !(this.used&1)) {
+      out.releaseShot=true;
+      out.primaryTaps=(out.primaryTaps ?? 0)+1;
+    }
     if (lifted & out.previous) out.previous=0;
     if (lifted & this.prefix) this.prefix=0;
     if (lifted&this.pair) this.pair=0;
@@ -30,6 +41,9 @@ export class ChordButtons {
       if (fresh&bit) this.at[i]=frame;
       if ((mask&bit) && frame-this.at[i]<=chordWindow) recent|=bit;
     }
+    // Holding the second jump sustains BD. Later A, B or A+B belong to the
+    // new attack. A fresh C pressed with an attack still forms its chord.
+    if (this.dashTap && frame>this.at[2]) recent &= ~4;
     let chord=recent & ~this.used;
     if (recent===7 && this.pair && (fresh & ~this.pair)) chord=7;
     if (chordLabels[chordActions[chord]]) {
@@ -65,7 +79,7 @@ export class ChordButtons {
 // A single or a two-button prefix starts on its own input tick. During the
 // overlap window only that seat's unspent startup or take-off can be replaced.
 // Hits, spent attacks and other players' clocks never participate in the swap.
-const locomotionScalars=["ground","mobility","motionFrame","steerRate","bdAttackReadyAt","bdStepReadyAt","coastBrakeScale","hot","thrust","bank"];
+const locomotionScalars=["ground","mobility","motionFrame","steerRate","bdAttackReadyAt","bdStepReadyAt","coastBrakeScale","inertiaLanding","airDash","hot","thrust","bank"];
 const vectors=["pos","vel","impulse","face"];
 export function prepareChord(a,c,world) {
   const now=world.inputFrame, mask=c.chord, action=chordActions[mask];
@@ -102,6 +116,9 @@ export function prepareChord(a,c,world) {
         if (prefix.dashParent && !a.move) a.move=prefix.dashParent;
         if (a.queue.get("boost")===prefix.frame) a.queue.delete("boost");
         a.lastJump=prefix.lastJump;
+        a.jumpControlsBD=prefix.jumpControlsBD;
+        a.jumpTapSpend=prefix.jumpTapSpend;
+        a.dashPrepaid=prefix.dashPrepaid;
       }
       a.chordPrefix=null;
     } else if (now>=prefix.until || valid) {
@@ -112,6 +129,7 @@ export function prepareChord(a,c,world) {
   if (!valid || mask===1 || mask===7 || interrupted || c.chordWait===0) return;
   const next={mask,frame:world.frame,until:now+Math.min(chordWindow,c.chordWait ?? chordWindow),
     hp:a.hp,reaction:a.reactionAt,lastJump:a.lastJump,jumpSpent:0,wake:a.wake,
+    jumpControlsBD:a.jumpControlsBD,jumpTapSpend:a.jumpTapSpend,dashPrepaid:a.dashPrepaid,
     previousBranch:a.bufferedBranch};
   for (const k of locomotionScalars) next[k]=a[k];
   for (const k of vectors) next[k]=a[k].clone();

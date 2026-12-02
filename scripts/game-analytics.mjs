@@ -25,6 +25,7 @@ export class GameAnalytics {
       CREATE INDEX IF NOT EXISTS games_at ON games(at);
       CREATE INDEX IF NOT EXISTS tickets_at ON tickets(at);`);
     this.visit = this.db.prepare("INSERT OR IGNORE INTO visits VALUES(?,?,?)");
+    this.visitReceipt = this.db.prepare("SELECT 1 FROM visits WHERE id=? AND visitor=?");
     this.saveGame = this.db.prepare(`INSERT INTO games VALUES(?,?,?,?,?,?,?,?,?,?,?)
       ON CONFLICT(id) DO UPDATE SET seconds=max(games.seconds,excluded.seconds),status=excluded.status,winner=excluded.winner
       WHERE games.mode=excluded.mode AND games.visitors=excluded.visitors AND games.fighters=excluded.fighters
@@ -43,6 +44,7 @@ export class GameAnalytics {
     for (const table of ['visits','games','tickets'])
       this.db.prepare("DELETE FROM "+table+" WHERE at < ?").run(this.clock()-90*day);
   }
+  hasVisit(id,visitor) { return Boolean(this.visitReceipt.get(id,visitor)); }
   ingest(e) {
     if (!e || !validAnalyticsId(e.id) || !validAnalyticsId(e.visitor)) return false;
     if (e.type === "visit") { this.visit.run(e.id,e.visitor,this.clock()); return true; }
@@ -93,19 +95,28 @@ export class GameAnalytics {
 // Only fixed game dimensions reach storage. A global budget bounds writes without keeping IP addresses.
 export function analyticsEndpoint(store,clock=Date.now) {
   let budget=600, last=clock(), inflight=0;
-  return async (req,res)=>{
+  return async (req,res,{allowReceipt=false}={})=>{
     res.setHeader("Cache-Control","no-store");
-    if (req.method!=="POST") { res.writeHead(405,{Allow:"POST"}).end(); return; }
+    const read = allowReceipt && req.method === "GET";
+    if (!read && req.method!=="POST") { res.writeHead(405,{Allow:allowReceipt ? "GET, POST" : "POST"}).end(); return; }
     const origin=req.headers.origin;
-    if (!origin || !(origin==="https://"+req.headers.host || origin==="http://"+req.headers.host)) { res.writeHead(403).end(); return; }
+    if ((!origin && !read) || (origin && origin!=="https://"+req.headers.host && origin!=="http://"+req.headers.host)) { res.writeHead(403).end(); return; }
     if (privacySignal(req)) { res.writeHead(204).end(); return; }
-    if (req.headers['content-type']?.split(';')[0]!=='application/json') { res.writeHead(415).end(); return; }
+    if (!read && req.headers['content-type']?.split(';')[0]!=='application/json') { res.writeHead(415).end(); return; }
     const now=clock();
     budget=Math.min(600,budget+Math.max(0,now-last)*.02); last=now;
     if (budget<1 || inflight>=32) { res.writeHead(429).end(); return; }
     if (Number(req.headers['content-length'])>2048) { res.writeHead(413).end(); return; }
     budget--; inflight++;
     try {
+      if (read) {
+        const id=req.headers["x-visit-id"], visitor=req.headers["x-visitor-id"];
+        if (!validAnalyticsId(id) || !validAnalyticsId(visitor)) { res.writeHead(400).end(); return; }
+        const found=await store?.hasVisit(id,visitor);
+        if (found!==true) { res.writeHead(found===false ? 404 : 503).end(); return; }
+        res.writeHead(200,{"Content-Type":"application/json"}).end('{"received":true}');
+        return;
+      }
       const bytes=[]; let size=0;
       for await (const chunk of req) {
         size+=chunk.length;

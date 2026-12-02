@@ -1,3 +1,4 @@
+import {registerWallBatch} from "./camera-walls.js";
 import {registerCoverSlot} from "./cover-art.js";
 // The native multisampled colour buffer stays bound for the main view. Only emitters
 // and cheap opaque depth proxies visit the single-sample, byte-sized bloom pyramid.
@@ -144,27 +145,32 @@ export function installEmissiveGlow(view) {
     b.getCenter(tmp.position);b.getSize(tmp.scale);tmp.updateMatrix();occluders.push(tmp.matrix.clone());
   }
   occluders.push(...view.environment.userData.bridgeOccluders);
+  const occluderWalls=[...view.cameraWalls,...view.environment.userData.bridgeWalls];
   view.environment.traverse(batch=>{
     if(!batch.isInstancedMesh)return;
     for(let i=0;i<batch.count;i++){
-      const coverIndex=batch.userData.coverIndices?.get(i);
+      const coverIndex=batch.userData.coverIndices?.get(i), wall=batch.userData.cameraWalls?.[i];
       batch.getMatrixAt(i,matrix);matrix.decompose(tmp.position,tmp.quaternion,tmp.scale);
       if(batch.userData.shape==="lamp" || (view.districtId==="prism_relay" && batch.userData.shape==="facet")){
         batch.getColorAt(i,tint);
-        lamps.push({coverIndex,at:tmp.position.clone(),radius:Math.min(1.4,Math.max(.22,tmp.scale.length()*.20)),tint:tint.clone()});
-      }else if(coverIndex===undefined && ["box","facade","casing","panel"].includes(batch.userData.shape) && Math.min(tmp.scale.x,tmp.scale.y,tmp.scale.z)>1.1)occluders.push(matrix.clone());
+        lamps.push({coverIndex,wall,at:tmp.position.clone(),radius:Math.min(1.4,Math.max(.22,tmp.scale.length()*.20)),tint:tint.clone()});
+      }else if(coverIndex===undefined && ["box","facade","casing","panel"].includes(batch.userData.shape) && Math.min(tmp.scale.x,tmp.scale.y,tmp.scale.z)>1.1){
+        occluders.push(matrix.clone());occluderWalls.push(wall);
+      }
     }
   });
   const blockers=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshBasicMaterial({colorWrite:false}),occluders.length);
   occluders.forEach((m,i)=>blockers.setMatrixAt(i,m));blockers.frustumCulled=false;blockers.renderOrder=-1;emit.add(blockers);
+  registerWallBatch(blockers,occluderWalls);
   view.solids.forEach((box,i)=>registerCoverSlot(view,box.coverIndex,blockers,i));
   const silhouettes=new T.InstancedMesh(new T.SphereGeometry(1,10,8),blockers.material,view.models.length*2);
   silhouettes.frustumCulled=false;silhouettes.renderOrder=-1;emit.add(silhouettes);
   const capacity=lamps.length+256;
-  const material=moteMaterial();
-  const dots=new T.InstancedMesh(quad,material,capacity);
+  const material=moteMaterial(), moteGeometry=new T.PlaneGeometry(2,2);
+  const dots=new T.InstancedMesh(moteGeometry,material,capacity);
+  registerWallBatch(dots,lamps.map(lamp=>lamp.wall));
   dots.frustumCulled=false;dots.instanceMatrix.setUsage(T.DynamicDrawUsage);emit.add(dots);
-  const nativeDots=new T.InstancedMesh(quad,material,capacity);
+  const nativeDots=new T.InstancedMesh(moteGeometry,material,capacity);
   nativeDots.instanceMatrix=dots.instanceMatrix;nativeDots.frustumCulled=false;nativeDots.visible=false;
   nativeDots.renderOrder=7;view.scene.add(nativeDots);
   let count=0,lastPose=-1;
@@ -225,9 +231,12 @@ export function installEmissiveGlow(view) {
         if(s.type==="beam" && s.dir){
           const n=Math.min(18,Math.max(2,Math.ceil(s.length/.65)));
           const angel=s.a?.def?.character_id==="mecha_s";
+          // Match narrow emitters to their shafts and share glow across converging rays.
+          const halo=Math.min(.72,s.radius*1.8);
+          const power=.53/Math.sqrt(Math.max(1,s.m.beam_count ?? 1));
           for(let i=0;i<n;i++) {
-            const along=s.length*i/n, width=angel ? .105+.36*Math.min(1,along/1.35) : .72;
-            dot(point.copy(s.pos).addScaledVector(s.dir,along),width,obj.userData.beam?.material.uniforms.dye.value??blue,.53);
+            const along=s.length*i/n, width=angel ? .105+.36*Math.min(1,along/1.35) : halo;
+            dot(point.copy(s.pos).addScaledVector(s.dir,along),width,obj.userData.beam?.material.uniforms.dye.value??blue,power);
           }
         }else if(s.type==="bolt" && s.m?.visual_color){
           const width=Math.min(.38,Math.max(.09,(s.radius??.2)*1.25));
@@ -276,7 +285,7 @@ export function installEmissiveGlow(view) {
       if(h>0 && sun.y>.08){
         point.copy(cam.position).addScaledVector(sun,h/sun.y);point.y=-.86;
         const dist=Math.hypot(point.x,point.z),radius=scene.userData.waterRadius;
-        if(dist>radius+12 && dist<215){
+        if(Math.max(Math.abs(point.x),Math.abs(point.z))>radius+12 && dist<215){
           const wave=.59*Math.sin(.48*point.x+.94*point.z+t*1.1)+.42*Math.sin(.12*point.x+1.62*point.z-t);
           if(wave>.28)dot(point,.22+.16*wave,gold,.22*wave*Math.min(1,(215-dist)/48));
         }
@@ -328,5 +337,5 @@ export function installEmissiveGlow(view) {
   };
   const prepare=view.scene.onBeforeRender;
   view.scene.onBeforeRender=function(...args){prepare.apply(this,args);this.userData.renderGlowSources(...args);};
-  return ()=>{nativeDots.removeFromParent();nativeDots.dispose();overlay.removeFromParent();for(const t of [seed,small,tiny,blur,add,material,quad,blockers.geometry,blockers.material,blockers,silhouettes.geometry,silhouettes,dots])t.dispose();};
+  return ()=>{nativeDots.removeFromParent();nativeDots.dispose();overlay.removeFromParent();for(const t of [seed,small,tiny,blur,add,material,quad,moteGeometry,blockers.geometry,blockers.material,blockers,silhouettes.geometry,silhouettes,dots])t.dispose();};
 }

@@ -1,0 +1,128 @@
+[
+  {
+    "pilot": "sylvie",
+    "primitives": [
+      {
+        "source": 1304785,
+        "used": 39396,
+        "indexBits": 16
+      }
+    ],
+    "vertices": 1304785,
+    "packed": 39396
+  },
+  {
+    "pilot": "chloe",
+    "primitives": [
+      {
+        "source": 1143135,
+        "used": 36673,
+        "indexBits": 16
+      },
+      {
+        "source": 42222,
+        "used": 1353,
+        "indexBits": 16
+      },
+      {
+        "source": 41463,
+        "used": 1365,
+        "indexBits": 16
+      },
+      {
+        "source": 11831,
+        "used": 330,
+        "indexBits": 16
+      },
+      {
+        "source": 11973,
+        "used": 353,
+        "indexBits": 16
+      },
+      {
+        "source": 3063,
+        "used": 84,
+        "indexBits": 16
+      },
+      {
+        "source": 3116,
+        "used": 87,
+        "indexBits": 16
+      }
+    ],
+    "vertices": 1256803,
+    "packed": 40245
+  },
+  {
+    "pilot": "caster_a",
+    "primitives": [
+      {
+        "source": 1324789,
+        "used": 45403,
+        "indexBits": 16
+      }
+    ],
+    "vertices": 1324789,
+    "packed": 45403
+  },
+  {
+    "pilot": "mecha_s",
+    "primitives": [
+      {
+        "source": 1283480,
+        "used": 34953,
+        "indexBits": 16
+      }
+    ],
+    "vertices": 1283480,
+    "packed": 34953
+  },
+  {
+    "pilot": "meridian",
+    "primitives": [
+      {
+        "source": 823923,
+        "used": 30246,
+        "indexBits": 16
+      }
+    ],
+    "vertices": 823923,
+    "packed": 30246
+  },
+  {
+    "pilot": "yura",
+    "primitives": [
+      {
+        "source": 1313365,
+        "used": 39727,
+        "indexBits": 16
+      }
+    ],
+    "vertices": 1313365,
+    "packed": 39727
+  },
+  {
+    "pilot": "polearm_z",
+    "primitives": [
+      {
+        "source": 1267004,
+        "used": 34209,
+        "indexBits": 16
+      }
+    ],
+    "vertices": 1267004,
+    "packed": 34209
+  },
+  {
+    "pilot": "suzune",
+    "primitives": [
+      {
+        "source": 1320405,
+        "used": 41338,
+        "indexBits": 16
+      }
+    ],
+    "vertices": 1320405,
+    "packed": 41338
+  }
+]

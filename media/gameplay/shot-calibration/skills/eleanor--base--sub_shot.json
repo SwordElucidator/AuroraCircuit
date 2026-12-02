@@ -1,0 +1,42 @@
+{
+  "c": {
+    "id": "eleanor",
+    "form": "base",
+    "path": "sub_shot",
+    "slot": "sub_shot",
+    "follow": false,
+    "expected": "courtWard",
+    "utility": true,
+    "range": 25,
+    "end": 212
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 212,
+      "release": 8,
+      "moves": [
+        "courtWard"
+      ],
+      "types": {
+        "ward/courtWard": {
+          "first": 8,
+          "radius": null
+        }
+      },
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 8,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "courtWard"
+        }
+      ],
+      "flight": 11,
+      "verdict": 11
+    }
+  }
+}

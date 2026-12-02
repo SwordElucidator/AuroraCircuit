@@ -1,0 +1,611 @@
+{
+  "c": {
+    "id": "caster_a",
+    "form": "base",
+    "path": "sub_shot.extra0",
+    "slot": "sub_shot",
+    "input": "back",
+    "follow": false,
+    "expected": "frostOrbit",
+    "utility": false,
+    "range": 25,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 7,
+      "moves": [
+        "frostOrbit"
+      ],
+      "types": {
+        "funnel/frostOrbit": {
+          "first": 7,
+          "radius": null
+        },
+        "bolt/frostOrbit": {
+          "first": 15,
+          "radius": 0.07362318384000001
+        }
+      },
+      "damage": 156,
+      "stepped": false,
+      "events": [
+        {
+          "t": 7,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 15,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 20,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 25,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 30,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 44,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 22
+        },
+        {
+          "t": 52,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 21
+        },
+        {
+          "t": 58,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 19
+        },
+        {
+          "t": 59,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 60,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 17
+        },
+        {
+          "t": 64,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 69,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 74,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 92,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 15
+        },
+        {
+          "t": 98,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 14
+        },
+        {
+          "t": 100,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 12
+        },
+        {
+          "t": 103,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 105,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 10
+        },
+        {
+          "t": 108,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 113,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 118,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 137,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 8
+        },
+        {
+          "t": 139,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 7
+        },
+        {
+          "t": 145,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 5
+        },
+        {
+          "t": 147,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 152,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 153,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 3
+        },
+        {
+          "t": 157,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 162,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 179,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 3
+        }
+      ],
+      "flight": 25,
+      "verdict": 44
+    },
+    "shield": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 7,
+      "moves": [
+        "frostOrbit"
+      ],
+      "types": {
+        "funnel/frostOrbit": {
+          "first": 7,
+          "radius": null
+        },
+        "bolt/frostOrbit": {
+          "first": 15,
+          "radius": 0.07362318384000001
+        }
+      },
+      "damage": 108,
+      "stepped": false,
+      "events": [
+        {
+          "t": 7,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 15,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 20,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 25,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 30,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 43,
+          "type": "shieldBlock",
+          "slot": 1
+        },
+        {
+          "t": 51,
+          "type": "shieldBlock",
+          "slot": 1
+        },
+        {
+          "t": 57,
+          "type": "shieldBlock",
+          "slot": 1
+        },
+        {
+          "t": 59,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 64,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 69,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 74,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 90,
+          "type": "shieldBlock",
+          "slot": 1
+        },
+        {
+          "t": 96,
+          "type": "shieldBlock",
+          "slot": 1
+        },
+        {
+          "t": 103,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 103,
+          "type": "shieldBlock",
+          "slot": 1
+        },
+        {
+          "t": 108,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 113,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 118,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 136,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 22
+        },
+        {
+          "t": 137,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 21
+        },
+        {
+          "t": 144,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 19
+        },
+        {
+          "t": 147,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 151,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 17
+        },
+        {
+          "t": 152,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 157,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 162,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 177,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 15
+        },
+        {
+          "t": 184,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 14
+        }
+      ],
+      "flight": 25,
+      "verdict": 43
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 7,
+      "moves": [
+        "frostOrbit"
+      ],
+      "types": {
+        "funnel/frostOrbit": {
+          "first": 7,
+          "radius": null
+        },
+        "bolt/frostOrbit": {
+          "first": 59,
+          "radius": 0.07362318384000001
+        }
+      },
+      "damage": 145,
+      "stepped": true,
+      "events": [
+        {
+          "t": 7,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 8,
+          "type": "step",
+          "slot": 1
+        },
+        {
+          "t": 59,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 64,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 69,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 74,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 91,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 22
+        },
+        {
+          "t": 97,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 21
+        },
+        {
+          "t": 99,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 19
+        },
+        {
+          "t": 103,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 105,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 17
+        },
+        {
+          "t": 108,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 113,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 118,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 136,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 15
+        },
+        {
+          "t": 138,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 14
+        },
+        {
+          "t": 145,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 12
+        },
+        {
+          "t": 147,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 152,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 153,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 10
+        },
+        {
+          "t": 157,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 162,
+          "type": "fire",
+          "slot": 0,
+          "move": "frostOrbit"
+        },
+        {
+          "t": 178,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 8
+        },
+        {
+          "t": 185,
+          "type": "hit",
+          "slot": 1,
+          "move": "frostOrbit",
+          "damage": 7
+        }
+      ],
+      "flight": 72,
+      "verdict": 88
+    }
+  }
+}

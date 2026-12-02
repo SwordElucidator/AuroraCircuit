@@ -2,6 +2,10 @@
 
 基于 Three.js 的第三人称锁定动作游戏，支持单人对战、本地分屏和线上 1v1／2v2。默认内容包括 16 名角色与 9 张战场，界面支持中文、英语、日语和韩语。
 
+## 12 月 2 日对战更新
+
+[战斗手感、镜头、特写画质与全图扩容大更新](CHANGELOG.md#20261202--战斗手感镜头特写画质与全图扩容大更新)
+
 ## 12 月 1 日对战更新
 
 九张战场都留出了更宽的交战路线，80 座建筑中有 62 座可以击毁。照射光束从枪口向前延伸，大肥鱼出招前有了更清楚的预警。起身后的黄锁保护延长到 72 帧，设置里可以启用 EXVS 经典组合键。[进入游戏](https://acgame.mbti.studio/) · [2026.12.01 更新公告](CHANGELOG.md) · [玩家建议机制更新实机演示（4K60，82 秒）](https://assets-acgame.mbti.studio/releases/57d87ed40808489c/assets/media/bilibili-mechanics-4k60.mp4)
@@ -78,6 +82,10 @@ npm start
 | 切换锁定目标 / 觉醒 | L / P | 小键盘 4 / 小键盘小数点 |
 | 暂停 | Esc | 手柄 Start |
 
+红锁时出招，沿招式允许的取消路线接射击或格斗，即使中途退到绿锁距离，后续攻击仍能追踪原目标。绿锁起手也会沿路线继承绿锁。蓄力射击取消，以及用 Step 或 BD 中断连段后重新出招，都会按当前目标和距离重新判定。
+
+2v2 近战命中后，可以按 L 观察另一名敌人，再按格斗继续打原来的对手。连段结束后，下一次独立出招会攻向当前锁定的敌人。
+
 ## 角色与地图内容包
 
 在 Codex 中调用 `$exvsx-create`，或打开[创作 skill](skills/exvsx-create/SKILL.md)。它可以新建内容包，也能向已有包追加条目。[角色流程](skills/exvsx-create/references/fighter.md)覆盖立绘与模型、技能演示、COST 对标和声线试听；[地图流程](skills/exvsx-create/references/stage.md)覆盖地形试玩、Suno 配乐和现成音频导入。官方角色的模型与引擎工作另见[角色工程 skill](skills/exvsx-fighter/SKILL.md)。
@@ -138,7 +146,7 @@ fighters/
 | --- | --- |
 | `id`、`name`、`callSign`、`brief` | 目录代号、选图名称、战场呼号和地形简述。 |
 | `theme`、`palette` | 选择基础包八种场景风格之一，提供六个 `#rrggbb` 颜色。风格提供建筑、光照和环境声。 |
-| `radius`、`P1Spawn`、`EnemySpawn` | 使用米为单位的圆形边界，半径为 24 到 128。出生点写作 `[x,0,z]`，为四人赛两侧的队友出生位置留出空地。 |
+| `radius`、`P1Spawn`、`EnemySpawn` | 战场为正方形，`radius` 是中心到一条边的距离，范围为 24 到 128 米。出生点写作 `[x,0,z]`，为四人赛两侧的队友出生位置留出空地。 |
 | `cover` | 最多 96 个掩体，每个写作 `[x,z,宽,深,高]`。末尾可加 `station`、`screen`、`terrace` 或 `garden`。 |
 | `breakableCover` | 可选。每项写作 `[cover 下标, 耐久]`，下标从 0 起，每座掩体均可指定一次。耐久为 1–10000 的整数。未列出的掩体永久有效。 |
 | `crossings` | 最多 16 个高架通道，每个写作 `[x,z,宽,深,桥下净高,桥面厚度]`。两组地形都可填空数组。渲染、人物移动与射线碰撞使用同一组尺寸。 |
@@ -164,4 +172,4 @@ node scripts/game-report.mjs --from 2026-12-01 --to 2026-12-07 --format json
 - **访问与时长**按浏览器去重，单人和本地分屏分别统计 1v1／2v2。单机计前台实际对战时间，暂停、选人、加载、结算界面均不计时。分屏只计一台设备。突然关页时可能少计最后 30 秒或更多未送达的进度。
 - **联机**由房间服统计，区分自动匹配和好友房。只有进入队列才算排队，所有玩家加载完成才算开战。成功匹配的等候时间从入队算到最后一次组队成功。取消、加载失败、掉线判负、平局单列。好友房中途离开没有胜方。
 - **对局分析**可看地图、CPU 难度、角色席次、双方阵容与胜负，以及本报表内各浏览器在各模式的局数和时长。未参与统计的联机席位留空，同一房间只计一场。访客编号仅用于当次报表。日期均按上海时间，局数与时长归入开战日。
-- **下次发布**时，前端和房间服须同时包含统计改动。把同源 `POST /api/game-analytics` 转发到房间服，保留原始 Host 和 Origin，关闭此路径的代理访问日志。与现有房间服脚本一起部署 `scripts/game-analytics.mjs`、`scripts/analytics-writer.mjs` 和 `scripts/game-report.mjs`。数据写入 `MATCH_DATA_DIR/analytics.sqlite`，独立于战绩库。报表支持 `--db` 指定路径，在服务器上也可用只读方式导出聚合报表。采集端点只接收事件，统计面板用于本机或运维隧道。
+- **下次发布**时，前端和房间服须同时包含统计改动。把同源 `/api/analytics` 与兼容入口 `/api/game-analytics` 转发到房间服，保留原始 Host 和 Origin，关闭此路径的代理访问日志。与现有房间服脚本一起部署 `scripts/game-analytics.mjs`、`scripts/analytics-writer.mjs` 和 `scripts/game-report.mjs`。数据写入 `MATCH_DATA_DIR/analytics.sqlite`，独立于战绩库。报表支持 `--db` 指定路径，在服务器上也可用只读方式导出聚合报表。两个入口都支持 POST。用 GET 访问 `/api/analytics` 并在 `X-Visit-Id`、`X-Visitor-Id` 请求头中提供本次访问的两个随机标识，可以确认该事件已落库。统计面板用于本机或运维隧道。

@@ -1,0 +1,420 @@
+{
+  "c": {
+    "id": "melody",
+    "form": "base",
+    "path": "sub_shot",
+    "slot": "sub_shot",
+    "follow": false,
+    "expected": "twinRail",
+    "utility": false,
+    "range": 25,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 16,
+      "moves": [
+        "twinRail"
+      ],
+      "types": {
+        "bolt/twinRail": {
+          "first": 16,
+          "radius": 0.21242
+        }
+      },
+      "damage": 145,
+      "stepped": false,
+      "events": [
+        {
+          "t": 16,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 16,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 16,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 19,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 19,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 23,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 23,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 27,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 27,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 30,
+          "type": "hit",
+          "slot": 1,
+          "move": "twinRail",
+          "damage": 76
+        },
+        {
+          "t": 30,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 30,
+          "type": "hit",
+          "slot": 1,
+          "move": "twinRail",
+          "damage": 69
+        },
+        {
+          "t": 30,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        }
+      ],
+      "flight": 16,
+      "verdict": 30
+    },
+    "shield": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 16,
+      "moves": [
+        "twinRail"
+      ],
+      "types": {
+        "bolt/twinRail": {
+          "first": 16,
+          "radius": 0.21242
+        }
+      },
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 16,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 16,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 16,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 19,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 19,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 23,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 23,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 27,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 27,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 29,
+          "type": "shieldBlock",
+          "slot": 1
+        },
+        {
+          "t": 29,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 29,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        }
+      ],
+      "flight": 16,
+      "verdict": 29
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 16,
+      "moves": [
+        "twinRail"
+      ],
+      "types": {
+        "bolt/twinRail": {
+          "first": 16,
+          "radius": 0.21242
+        }
+      },
+      "damage": 0,
+      "stepped": true,
+      "events": [
+        {
+          "t": 16,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 16,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 16,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 17,
+          "type": "step",
+          "slot": 1
+        },
+        {
+          "t": 19,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 19,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 23,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 23,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 27,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 27,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 31,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 31,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 35,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 35,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 39,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 39,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 43,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 43,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 47,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 47,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 51,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 51,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 55,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 55,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 59,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        },
+        {
+          "t": 59,
+          "type": "tracer",
+          "slot": 0,
+          "move": "twinRail"
+        }
+      ],
+      "flight": 16,
+      "verdict": 28
+    }
+  }
+}

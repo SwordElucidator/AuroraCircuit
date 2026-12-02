@@ -92,7 +92,7 @@ export function rinDefinition() {
       special_melee:move("special_melee",[5,32,22],128,27,{variant:"vaultCut",melee_followup:"hit",
         travel:{approach:true,limit:12,exit:-.95,start:.18,end:.68,riseTicks:17,height:5.8},red_lock_range_m:16,
         melee_hitbox_forward_m:.95,melee_hitbox_radius_m:.98,hitstun_ticks_override:32,
-        hitstop_ticks_override:7,ammo_max:1,ammo_recover_ticks:175,cooldown_ticks:45,
+        hitstop_ticks_override:7,ammo_max:1,ammo_recover_ticks:60,cooldown_ticks:45,
         cancel_window_start:22,cancel_window_end:52,visual_color:gold,
         note:"蹬地举刀跃起近六米，向前最多十二米，越过顶点后向下劈落。起跳时定下路线，空中也可发动。命中可预输入格斗、擦身步或横雷，挥空有落地收招。"}),
     }

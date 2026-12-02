@@ -1,0 +1,463 @@
+{
+  "release": "6d1c9e099673d1f26c537f34d036f19a24e857041ad67a287509a69996421e89",
+  "testsPassed": 1127,
+  "calibration": {
+    "css": [
+      1507,
+      804
+    ],
+    "dpr": 2,
+    "display": [
+      3014,
+      1608
+    ],
+    "edgeMedianPixels": {
+      "standard-oldbase": 3.0,
+      "standard-old": 2.21,
+      "standard": 2.173
+    },
+    "edgeColumns": [
+      1300,
+      1440
+    ]
+  },
+  "gpu": {
+    "before": {
+      "high-auto": {
+        "sortie": {
+          "n": 136,
+          "p95": 11.504624,
+          "peak": 13.117291,
+          "over6": 136,
+          "median": 9.1735615
+        },
+        "burst": {
+          "n": 60,
+          "p95": 1.970833,
+          "peak": 2.030124,
+          "over6": 0,
+          "median": 1.1044995000000002
+        },
+        "battle": {
+          "n": 64,
+          "p95": 5.26475,
+          "peak": 5.903499,
+          "over6": 0,
+          "median": 2.5708330000000004
+        },
+        "cold": {
+          "briefingChase": null,
+          "sortie": 121.985999,
+          "firstChase": 27.413791,
+          "firstEX": 1.213416,
+          "maximum": 121.985999
+        }
+      },
+      "standard-auto": {
+        "sortie": {
+          "n": 136,
+          "p95": 6.772541,
+          "peak": 8.086708,
+          "over6": 10,
+          "median": 3.8105409999999997
+        },
+        "burst": {
+          "n": 60,
+          "p95": 2.659874,
+          "peak": 3.510875,
+          "over6": 0,
+          "median": 0.8847705
+        },
+        "battle": {
+          "n": 64,
+          "p95": 3.685666,
+          "peak": 4.363125,
+          "over6": 0,
+          "median": 1.9050414999999998
+        },
+        "cold": {
+          "briefingChase": null,
+          "sortie": 24.05425,
+          "firstChase": 10.512333,
+          "firstEX": 0.727416,
+          "maximum": 24.05425
+        }
+      }
+    },
+    "release": {
+      "high-auto": {
+        "sortie": {
+          "n": 136,
+          "p95": 7.237208,
+          "peak": 10.2705,
+          "over6": 9,
+          "median": 2.6667915
+        },
+        "burst": {
+          "n": 60,
+          "p95": 6.571041,
+          "peak": 8.713874,
+          "over6": 4,
+          "median": 2.522812
+        },
+        "battle": {
+          "n": 64,
+          "p95": 13.086208,
+          "peak": 13.769874,
+          "over6": 35,
+          "median": 6.7382495
+        },
+        "cold": {
+          "briefingChase": 91.527834,
+          "sortie": 9.549791,
+          "firstChase": 4.3925,
+          "firstEX": 3.607249,
+          "maximum": 9.549791
+        }
+      },
+      "high-grid": {
+        "sortie": {
+          "n": 136,
+          "p95": 5.082749,
+          "peak": 6.252749,
+          "over6": 1,
+          "median": 2.161625
+        },
+        "burst": {
+          "n": 60,
+          "p95": 4.705958,
+          "peak": 5.8595,
+          "over6": 0,
+          "median": 1.778041
+        },
+        "battle": {
+          "n": 64,
+          "p95": 5.525999,
+          "peak": 5.959916,
+          "over6": 0,
+          "median": 2.5076869999999998
+        },
+        "cold": {
+          "briefingChase": null,
+          "sortie": 114.249459,
+          "firstChase": 4.167875,
+          "firstEX": 1.390708,
+          "maximum": 114.249459
+        }
+      },
+      "standard-auto": {
+        "sortie": {
+          "n": 136,
+          "p95": 3.674124,
+          "peak": 4.839624,
+          "over6": 0,
+          "median": 1.8816039999999998
+        },
+        "burst": {
+          "n": 60,
+          "p95": 4.337499,
+          "peak": 5.666499,
+          "over6": 0,
+          "median": 1.527625
+        },
+        "battle": {
+          "n": 64,
+          "p95": 5.405583,
+          "peak": 6.447125,
+          "over6": 2,
+          "median": 3.5483955
+        },
+        "cold": {
+          "briefingChase": 72.132708,
+          "sortie": 6.971916,
+          "firstChase": 5.160124,
+          "firstEX": 1.311375,
+          "maximum": 6.971916
+        }
+      },
+      "standard-grid": {
+        "sortie": {
+          "n": 136,
+          "p95": 4.488625,
+          "peak": 6.419874,
+          "over6": 2,
+          "median": 2.0783745
+        },
+        "burst": {
+          "n": 60,
+          "p95": 3.44025,
+          "peak": 3.496249,
+          "over6": 0,
+          "median": 1.3885830000000001
+        },
+        "battle": {
+          "n": 64,
+          "p95": 3.932374,
+          "peak": 5.091249,
+          "over6": 0,
+          "median": 1.904687
+        },
+        "cold": {
+          "briefingChase": null,
+          "sortie": 20.017458,
+          "firstChase": 2.826833,
+          "firstEX": 1.225958,
+          "maximum": 20.017458
+        }
+      }
+    },
+    "repeat": {
+      "high-auto": {
+        "sortie": {
+          "n": 136,
+          "p95": 4.043916,
+          "peak": 4.853124,
+          "over6": 0,
+          "median": 2.153041
+        },
+        "burst": {
+          "n": 60,
+          "p95": 3.685458,
+          "peak": 4.394291,
+          "over6": 0,
+          "median": 1.9136454999999999
+        },
+        "battle": {
+          "n": 64,
+          "p95": 6.7055,
+          "peak": 7.595624,
+          "over6": 11,
+          "median": 4.6376035
+        },
+        "cold": {
+          "briefingChase": 250.233999,
+          "sortie": 4.955791,
+          "firstChase": 4.4915,
+          "firstEX": 2.9795,
+          "maximum": 6.984499
+        }
+      },
+      "standard-auto": {
+        "sortie": {
+          "n": 136,
+          "p95": 3.667125,
+          "peak": 4.474958,
+          "over6": 0,
+          "median": 1.764999
+        },
+        "burst": {
+          "n": 60,
+          "p95": 2.335958,
+          "peak": 3.111749,
+          "over6": 0,
+          "median": 1.673854
+        },
+        "battle": {
+          "n": 64,
+          "p95": 4.370708,
+          "peak": 6.586958,
+          "over6": 1,
+          "median": 2.4593115
+        },
+        "cold": {
+          "briefingChase": 35.467417,
+          "sortie": 5.929,
+          "firstChase": 4.976375,
+          "firstEX": 1.154166,
+          "maximum": 5.929
+        }
+      }
+    },
+    "solo-a": {
+      "high-auto": {
+        "sortie": {
+          "n": 136,
+          "p95": 4.204749,
+          "peak": 7.50075,
+          "over6": 2,
+          "median": 2.4347075
+        },
+        "burst": {
+          "n": 60,
+          "p95": 3.709958,
+          "peak": 4.615291,
+          "over6": 0,
+          "median": 1.796145
+        },
+        "battle": {
+          "n": 64,
+          "p95": 6.013249,
+          "peak": 6.534583,
+          "over6": 4,
+          "median": 4.429812
+        },
+        "cold": {
+          "briefingChase": 211.382749,
+          "sortie": 4.3565,
+          "firstChase": 3.199125,
+          "firstEX": 1.501166,
+          "maximum": 6.368374
+        }
+      },
+      "standard-auto": {
+        "sortie": {
+          "n": 136,
+          "p95": 3.929625,
+          "peak": 4.598083,
+          "over6": 0,
+          "median": 2.1037074999999996
+        },
+        "burst": {
+          "n": 60,
+          "p95": 3.132625,
+          "peak": 4.149124,
+          "over6": 0,
+          "median": 1.6545204999999998
+        },
+        "battle": {
+          "n": 64,
+          "p95": 4.753416,
+          "peak": 5.312999,
+          "over6": 0,
+          "median": 2.419562
+        },
+        "cold": {
+          "briefingChase": 35.220291,
+          "sortie": 8.460875,
+          "firstChase": 1.8595,
+          "firstEX": 1.609041,
+          "maximum": 8.460875
+        }
+      }
+    },
+    "solo-b": {
+      "high-auto": {
+        "sortie": {
+          "n": 136,
+          "p95": 4.193374,
+          "peak": 5.515458,
+          "over6": 0,
+          "median": 2.30077
+        },
+        "burst": {
+          "n": 60,
+          "p95": 4.216041,
+          "peak": 4.978458,
+          "over6": 0,
+          "median": 2.1082915
+        },
+        "battle": {
+          "n": 64,
+          "p95": 6.121874,
+          "peak": 7.287333,
+          "over6": 4,
+          "median": 4.316687
+        },
+        "cold": {
+          "briefingChase": 204.057707,
+          "sortie": 8.742874,
+          "firstChase": 3.847791,
+          "firstEX": 3.599499,
+          "maximum": 8.742874
+        }
+      },
+      "standard-auto": {
+        "sortie": {
+          "n": 136,
+          "p95": 4.140625,
+          "peak": 4.809666,
+          "over6": 0,
+          "median": 2.075333
+        },
+        "burst": {
+          "n": 60,
+          "p95": 3.811416,
+          "peak": 5.10725,
+          "over6": 0,
+          "median": 1.719229
+        },
+        "battle": {
+          "n": 64,
+          "p95": 4.957375,
+          "peak": 5.71125,
+          "over6": 0,
+          "median": 2.844437
+        },
+        "cold": {
+          "briefingChase": 43.27529,
+          "sortie": 6.950874,
+          "firstChase": 2.5235,
+          "firstEX": 1.561624,
+          "maximum": 6.950874
+        }
+      }
+    },
+    "1080p": {
+      "high-single": {
+        "p95": 2.7215,
+        "peak": 3.546874,
+        "over6": 0,
+        "n": 60
+      },
+      "standard-single": {
+        "p95": 2.208,
+        "peak": 3.258625,
+        "over6": 0,
+        "n": 60
+      },
+      "high-four": {
+        "p95": 3.891624,
+        "peak": 4.705499,
+        "over6": 0,
+        "n": 60
+      },
+      "standard-four": {
+        "p95": 3.999792,
+        "peak": 5.430333,
+        "over6": 0,
+        "n": 60
+      }
+    }
+  },
+  "modelHashes": {
+    "high": "fea8133de6f9e4ee09f17f58c1bc00e2f45effe0cf1322b3ce7dd33aeac0f077",
+    "standard": "ba11a011b26246d41b2bb2e4a567a8178fc4aefdb092ecd10e04e0bfc9e2f468"
+  },
+  "otherModelCount": 31,
+  "offlineMenuFrames": {
+    "standard": {
+      "sortie": [
+        2449,
+        1306
+      ],
+      "awakening": [
+        2008,
+        1071
+      ]
+    },
+    "high": {
+      "sortie": [
+        2738,
+        1460
+      ],
+      "awakening": [
+        2245,
+        1197
+      ]
+    }
+  },
+  "paint": {
+    "dimensions": [
+      1536,
+      1152
+    ],
+    "old": [
+      1024,
+      1024
+    ],
+    "rgba8MipMiB": [
+      5.333,
+      9.0
+    ]
+  }
+}

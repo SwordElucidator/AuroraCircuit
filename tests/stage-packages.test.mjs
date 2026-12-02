@@ -42,6 +42,14 @@ test("imported layouts drive collision, default soundtrack, custom media and cle
   assert.equal(battleSong(dock.id).track,undefined);
   assert.equal(packagePath("assets/arena-previews/"+dock.id+".webp"),"assets/arena-previews/"+dock.id+".webp");
 });
+test("a map pack can place spawns and cover in square corners, up to the nearest edge",()=>{
+  const {folder,...stage}=coast;
+  const corner={...stage,radius:60,P1Spawn:[-52,0,-52],EnemySpawn:[52,0,52],
+    cover:[[54,-54,12,12,3]],crossings:[],breakableCover:[]};
+  assert.doesNotThrow(()=>checkStage(corner,coast.id));
+  assert.throws(()=>checkStage({...corner,cover:[[54.1,-54,12,12,3]]},coast.id));
+  assert.throws(()=>checkStage({...corner,EnemySpawn:[52,0,61]},coast.id));
+});
 test("ZIP rejects missing files and invalid geometry before any part of a pack is installed",async()=>{
   const {folder,...def}=coast;
   for (const values of [{theme:"unknown"},{radius:Infinity},{cover:[[0,0,-1,2,2]]},{crossings:[[0,0,4,4,4,0]]},

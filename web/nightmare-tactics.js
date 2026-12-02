@@ -375,7 +375,7 @@ export class NightmareTactics {
         const value=dir=>{
           const reach=Math.min(8,clip(w,from,dir,8));
           const end=from.clone().addScaledVector(dir,reach);
-          return reach+Math.min(0,bound-Math.hypot(end.x,end.z)-5)*3+
+          return reach+Math.min(0,bound-Math.max(Math.abs(end.x),Math.abs(end.z))-5)*3+
             (!visibleFrom(w,chest(hunter),end)?10:0)-Math.max(0,end.distanceTo(mate.pos)-26)*.35;
         };
         if(value(opposite)>value(escape)+1.2)escape.copy(opposite);

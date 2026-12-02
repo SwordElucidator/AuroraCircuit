@@ -153,7 +153,7 @@ export function aimFinger(cur,a,point) {
   if (!strength) return;
   handGoal.fromArray(fingerPort);
   direction.set(0,0,1);
-  if (a.lock && a.hadAim) {
+  if (a.lock && a.hasAimPoint) {
     direction.copy(a.aimPoint); direction.y+=1;
     cur.root.worldToLocal(direction).sub(handGoal).normalize();
   }

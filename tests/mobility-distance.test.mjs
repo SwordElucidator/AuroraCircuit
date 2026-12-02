@@ -39,7 +39,7 @@ test("ground Step plants within its character's stride, with the full opening pu
 test("12-frame BD stops on neutral while a held dash keeps its cruise and fuel curve", () => {
   for (const [id, tapStop, heldStop, f24, f36, cruise, fuel] of [
     ["melody",4.68,4.98,6.51,9.97,17.18,188],
-    ["rin",4.89,5.20,6.80,10.41,17.92,182],
+    ["rin",4.76,5.07,6.80,10.41,17.92,182],
     ["chloe",4.47,4.76,6.22,9.53,16.44,179],
   ]) {
     for (const holdKey of [false,true]) {
@@ -127,13 +127,15 @@ for (const openingDash of [false,true]) {
           }
         }
       }
+      const expected = openingDash ? {
+        melody:[[1,18,40],[14,36,58]], rin:[[1,19,42],[15,38,61]], chloe:[[1,20,44],[16,40,64]],
+      } : {
+        melody:[[12,34],[8,30,52]], rin:[[13,36],[9,32,55]], chloe:[[14,38],[10,34,58]],
+      };
+      assert.deepEqual([dashes,releases],expected[id],id);
       if (openingDash) {
-        assert.deepEqual(dashes, id==="rin" ? [1,25,54] : [1,24,52], id);
-        assert.deepEqual(releases, id==="rin" ? [21,50,88] : [20,48,85], id);
         assert.ok(speeds[0]>10 && speeds[1]>10, id+" moving opener");
       } else {
-        assert.deepEqual(dashes, id==="rin" ? [19,48] : [18,46], id);
-        assert.deepEqual(releases, id==="rin" ? [15,44,73] : [14,42,70], id);
         assert.ok(speeds[1]>10 && speeds[2]>10, id+" moving cancels");
       }
     }

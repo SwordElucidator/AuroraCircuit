@@ -1,0 +1,115 @@
+{
+  "high-single": {
+    "size": [
+      1920,
+      1080
+    ],
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "runs": [
+      5.212875,
+      5.445499
+    ],
+    "pooledP95": 5.445,
+    "max": 6.427,
+    "samples": 150,
+    "over6": 2,
+    "baselineP95": 3.084,
+    "draws": {
+      "all": 24,
+      "portraitPlate": 2
+    }
+  },
+  "high-four": {
+    "size": [
+      1408,
+      792
+    ],
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "runs": [
+      6.024875,
+      6.488625
+    ],
+    "pooledP95": 6.296,
+    "max": 7.0,
+    "samples": 150,
+    "over6": 15,
+    "baselineP95": 6.613,
+    "draws": {
+      "all": 54,
+      "portraitPlate": 0
+    }
+  },
+  "standard-single": {
+    "size": [
+      1632,
+      918
+    ],
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "runs": [
+      3.858583,
+      4.141749
+    ],
+    "pooledP95": 4.132,
+    "max": 6.732,
+    "samples": 150,
+    "over6": 1,
+    "baselineP95": 4.21,
+    "draws": {
+      "all": 24,
+      "portraitPlate": 2
+    }
+  },
+  "standard-four": {
+    "size": [
+      1280,
+      720
+    ],
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "runs": [
+      5.568458,
+      5.873375
+    ],
+    "pooledP95": 5.695,
+    "max": 7.756,
+    "samples": 150,
+    "over6": 4,
+    "baselineP95": 5.007,
+    "draws": {
+      "all": 54,
+      "portraitPlate": 0
+    }
+  },
+  "paired-high": {
+    "offMedian": 2.0,
+    "onMedian": 2.085,
+    "pairedMedianDelta": -0.225,
+    "pairedP10": -2.537,
+    "pairedP90": 2.45,
+    "n": 60
+  },
+  "paired-standard": {
+    "offMedian": 2.207,
+    "onMedian": 2.037,
+    "pairedMedianDelta": -0.191,
+    "pairedP10": -1.921,
+    "pairedP90": 2.613,
+    "n": 60
+  },
+  "suite": {
+    "tests": 1121,
+    "passed": 1121,
+    "failed": 0
+  },
+  "headQuery-high": {
+    "n": 60,
+    "deltaP10": -3.426,
+    "deltaMedian": -0.877,
+    "deltaP90": 4.85
+  },
+  "headQuery-standard": {
+    "n": 60,
+    "deltaP10": -4.433,
+    "deltaMedian": -0.499,
+    "deltaP90": 4.374
+  }
+}

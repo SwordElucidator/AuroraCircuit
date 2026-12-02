@@ -1,3 +1,4 @@
+import {bindTouchStick} from "./touch-stick.js";
 import {ANNOUNCEMENTS, LATEST_ANNOUNCEMENT, hasUnreadAnnouncement, shouldAutoOpenAnnouncement, markAnnouncementSeen} from "./announcements.js";
 import {createGameAnalytics} from "./game-analytics.js";
 import {chordKeys,chordLabels} from "./combo-chords.js";
@@ -15,6 +16,7 @@ import {packageLabel,addPackageFilters,showPackageManager} from "./package-menu.
 import { assetUrl, setImportedAssets, enableAssetCache, preloadAssets } from "./assets.js";
 import { makeHomePosters } from "./home-posters.js";
 import { Match, prepare, redReticle, yellowLock } from "./combat.js";
+import {canAirRecover} from "./impact-timing.js";
 import { frostSprinting } from "./locomotion.js";
 import { SORTIE_READY_TICKS } from "./combat-pacing.js";
 import { RoomClient, lobbyContents, fetchOfficialCatalog, matchProfile, recordLabel } from "./online.js";
@@ -963,7 +965,7 @@ function maps() {
       row.append(tag);
       const terrain=document.createElement("span");terrain.className="stage-terrain";
       terrain.innerHTML="<b></b><b></b>";
-      terrain.firstChild.textContent="Ø "+arena.radius*2+" m";
+      terrain.firstChild.textContent=arena.radius*2+" × "+arena.radius*2+" m";
       terrain.lastChild.textContent=t("{0} 掩体", arena.cover?.length||0);
       row.querySelector(".col").append(terrain);
       row.addEventListener("focus", () => {
@@ -971,7 +973,7 @@ function maps() {
         $("caption").className = "profile hide-small arena-caption";
         $("caption").innerHTML = "<small></small><strong></strong>";
         $("caption").querySelector("small").textContent =
-          t("{0}　/　直径 {1} m　/　♫ {2}", arena.callSign, arena.radius * 2, t(songInfo(battleSong(s, cfg.battleBgm).track).title));
+          t("{0}　/　{1} × {1} m　/　♫ {2}", arena.callSign, arena.radius * 2, t(songInfo(battleSong(s, cfg.battleBgm).track).title));
         $("caption").querySelector("strong").textContent = t(arena.name);
         $("art").append($("caption"));
       });
@@ -1247,7 +1249,7 @@ function settings(from) {
   renderBindings();
   panel.insertAdjacentHTML(
     "beforeend",
-    `<p class="details">${t("锁定时，跑步和飞行随移动方向转身，攻击时回身瞄准。背向目标出招需要转身，移动中回身主射最多多用 9 帧。同方向连点两次发动 Step，跳跃键连点两次发动 BD。Step 起步时切一次诱导，下一帧起可按方向接 BD，两段分别耗气。普通 BD 靠位移躲弹。向锁定目标的反方向喷射会减速并多耗气。12 帧内依次按后、前可举盾，按住前消耗推进来维持，留意侧后方。BD 按住第二下可续推，松开再点接惯性跳。按住主射 1 秒蓄满 CS，受击或倒地时也能蓄力，恢复行动后松开发射。手柄左摇杆可移动，Options / Menu 暂停。双人局开局时，一只手柄控制 P2，两只依次控制 P1、P2。四人局两只手柄控制 P3、P4。")}</p>`,
+    `<p class="details">${t("锁定时，跑步和飞行随移动方向转身，攻击时回身瞄准。背向目标出招需要转身，移动中回身主射最多多用 5 帧。同方向连点两次发动 Step，跳跃键连点两次发动 BD。Step 起步时切一次诱导，下一帧起可按方向接 BD，两段分别耗气。普通 BD 靠位移躲弹。向锁定目标的反方向喷射会减速并多耗气。12 帧内依次按后、前可举盾，按住前消耗推进来维持，留意侧后方。BD 按住第二下可续推，松开再点接惯性跳。按住主射 1 秒蓄满 CS，受击或倒地时也能蓄力，恢复行动后松开发射。手柄左摇杆可移动，Options / Menu 暂停。双人局开局时，一只手柄控制 P2，两只依次控制 P1、P2。四人局两只手柄控制 P3、P4。")}</p><p class="details">${t("普通挑空出现「可受身」时，按跳跃并拨方向可在空中调整落位。强制倒地可在起身前预输入 Step、举盾或 BD。")}</p>`,
   );
 }
 function editPadBinding(key, binds, done) {
@@ -1490,12 +1492,15 @@ async function launch() {
     watching = world.f.map(a => a.slot);
     audio.setLocalSlots(seats);
     $("notice").textContent = "";
-    view.sortieAt=world.frame;
     acc = 0;
     battleLabels();
     setupHud();
     // Upload the actual first pose and all viewport targets under the briefing.
     $("battle").hidden = false;
+    // Warm the live chase LODs and their actual MSAA target before the player
+    // sees the sortie. The simulation clock stays on its initial frame.
+    if(view.canShowRetinaPortrait(seats))view.draw(world,0,seats,0,watching);
+    view.sortieAt=world.frame;
     render(0);
     progress.complete();
     await paintBriefing();
@@ -1821,6 +1826,7 @@ function render(dt) {
                 bd: frostSprinting(a) ? t("霜流潜行") : "BD",
                 coast: t("BD 滑行"),
                 inertiaJump: t("惯性跳"),
+                ukemi: t("受身"),
                 shield: t("盾防"),
                 shieldRecovery: t("收盾"),
               }[a.mobility] || "";
@@ -1834,7 +1840,7 @@ function render(dt) {
       health.boostEl.style.transform = boostStr;
     }
     const state = a.dead ? respawnCountdown(a) : a.cloak ? t("隐身 {0}s", (a.cloak/60).toFixed(1)) : a.wake ? t("起身保护")
-      : a.down ? t("倒地") : a.stun ? t("硬直") : motion;
+      : a.down ? t("倒地") : canAirRecover(a) ? t("可受身") : a.stun ? t("硬直") : motion;
     const downMeter = a.dv && !a.dead ? t("倒地值 {0}", a.dv) : "";
     const finisherState = t(a.move?.ultimateName) || (a.available("ultimate") ? t("觉醒技就绪") : "");
     const formState = a.form ? t("机甲 {0}s", Math.ceil(a.form/60)) : "";
@@ -1896,6 +1902,8 @@ function render(dt) {
       ret.hidden = retHidden;
     }
     if (!retHidden) {
+      // Most chase-camera shots approach the target from below the lock.
+      ret.classList.toggle("caption-above",target.y<.55);
       const rx = ((target.x * 0.5 + 0.5) * 100).toFixed(3) + "%";
       const ry = ((-target.y * 0.5 + 0.5) * 100).toFixed(3) + "%";
       if (seatDom.lastRetLeft !== rx) { seatDom.lastRetLeft = rx; ret.style.left = rx; }
@@ -1924,7 +1932,7 @@ function render(dt) {
       seatDom.lastRetColor = retColor;
       ret.style.color = retColor;
     }
-    const reaction = b.cloak ? t("隐身") : b.wake ? t("起身保护") : b.down ? t("倒地") : b.stun ? t("受击") : b.mobility === "shield" ? t("盾防") : moodLabel(b,t);
+    const reaction = b.cloak ? t("隐身") : b.wake ? t("起身保护") : b.down ? t("倒地") : b.clashStepUntil>=world.frame && (b.stun || b.stop) ? t("拼刀") : b.stun ? t("受击") : b.mobility === "shield" ? t("盾防") : moodLabel(b,t);
     const stunned = !!b.stun;
     if (seatDom.lastRetStunned !== stunned) {
       seatDom.lastRetStunned = stunned;
@@ -1941,6 +1949,13 @@ function render(dt) {
     if (seatDom.lastRetConfirm !== confStr) {
       seatDom.lastRetConfirm = confStr;
       ret.style.setProperty("--confirm", confStr);
+    }
+    const age=frame-telemetry.mainShotFrame(a.slot,b.slot);
+    const pulse=age>=0 && retHit!=="guard" && !view.reducedMotion.matches ? Math.max(0,1-age/9) : 0;
+    const lockSize=(100-27*pulse).toFixed(1)+"%";
+    if(seatDom.lastLockSize!==lockSize){
+      seatDom.lastLockSize=lockSize;
+      ret.style.backgroundSize=lockSize;
     }
     const retTxt = (ids.length === 4 ? playerName(b.slot)+" · " : "") + (reaction ? reaction + " · " : "") + Math.round(d) + " m";
     if (seatDom.lastRetText !== retTxt) {
@@ -2135,36 +2150,25 @@ document.querySelector(".wordmark").onclick = (e) => {
   if (screen !== "loading") home();
 };
 const touch = $("touch");
-touch.innerHTML = "<div></div><div></div>";
-for (const [i, group] of [
-  ["up", "left", "down", "right"],
-  [
-    "main_shot",
-    "sub_shot",
-    "special_shot",
-    "melee",
-    "special_melee",
-    "awaken",
-    "jump",
-    "boost",
-    "lock",
-  ],
-].entries())
-  for (const k of group) {
-    const b = document.createElement("button");
-    const direction=["up","left","down","right"].includes(k);
-    b.innerHTML=hudGlyph(direction ? "arrow" : k);
-    b.className = k;
-    b.dataset.i18nLabel = names[k];
-    b.setAttribute("aria-label", t(names[k]));
-    b.onpointerdown = (e) => {
-      e.preventDefault();
-      b.setPointerCapture(e.pointerId);
-      input.touchDown(k);
-    };
-    b.onlostpointercapture = () => input.touchUp(k);
-    touch.children[i].append(b);
-  }
+touch.innerHTML = '<div class="touch-stick" role="group" data-i18n-label="移动摇杆"><i></i></div><div class="touch-actions"></div>';
+const stickElement = touch.firstElementChild;
+stickElement.setAttribute("aria-label",t("移动摇杆"));
+bindTouchStick(stickElement,input);
+const touchLabels = {step:"虹步",shield:"举盾"};
+for (const key of ["main_shot","sub_shot","special_shot","melee","special_melee","awaken","jump","boost","lock","step","shield"]) {
+  const button = document.createElement("button");
+  button.innerHTML = hudGlyph(key);
+  button.className = key;
+  button.dataset.i18nLabel = touchLabels[key] ?? names[key];
+  button.setAttribute("aria-label",t(button.dataset.i18nLabel));
+  button.onpointerdown = e => {
+    e.preventDefault();
+    button.setPointerCapture(e.pointerId);
+    input.touchDown(key,e.pointerId);
+  };
+  button.onpointerup = button.onpointercancel = button.onlostpointercapture = e => input.touchUp(key,e.pointerId);
+  touch.lastElementChild.append(button);
+}
 let padLast = {};
 function loop(now) {
   const dt = Math.max(0, Math.min(0.1, (now - previous) / 1000));

@@ -1,0 +1,1236 @@
+{
+  "before": {
+    "sha256": "0064fc87bd7f765bf4d3fea6337bebb56d93f928352dd07ed463eb225ce7a0aa",
+    "pairs": {
+      "ak_amiya-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "ak_amiya-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        }
+      },
+      "caster_a-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "caster_a-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "chloe-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "chloe-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "dual_k-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        }
+      },
+      "dual_k-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "eleanor-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "eleanor-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        }
+      },
+      "iron-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "iron-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "knight_x-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "knight_x-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "mecha_s-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "mecha_s-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        }
+      },
+      "melody-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "melody-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "meridian-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "meridian-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "noel-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        }
+      },
+      "noel-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "polearm_z-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "polearm_z-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "pyro_f-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "pyro_f-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "rin-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "rin-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "suzune-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "suzune-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "sylvie-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "sylvie-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "yura-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        }
+      },
+      "yura-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      }
+    }
+  },
+  "after": {
+    "sha256": "17e49a6f20e333f4f72f6d155b09465657a87c12decbb2275f5d5a6463bd3a31",
+    "pairs": {
+      "ak_amiya-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "ak_amiya-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "caster_a-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "caster_a-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "chloe-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "chloe-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "dual_k-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "dual_k-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "eleanor-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "eleanor-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "iron-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "iron-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "knight_x-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "knight_x-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "mecha_s-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "mecha_s-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "melody-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 1,
+          "pixelsOver8": 0
+        }
+      },
+      "melody-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "meridian-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "meridian-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "noel-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "noel-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "polearm_z-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "polearm_z-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "pyro_f-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "pyro_f-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "rin-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "rin-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "suzune-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "suzune-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "sylvie-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "sylvie-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "yura-high": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      },
+      "yura-standard": {
+        "front": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "quarter": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-live": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        },
+        "ex-half": {
+          "sourceVsFileMaxChannelDifference": 0,
+          "pixelsOver8": 0
+        }
+      }
+    }
+  }
+}

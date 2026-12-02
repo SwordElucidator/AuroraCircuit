@@ -1,3 +1,4 @@
+import {TouchStick} from "./touch-stick.js";
 import {ChordButtons,chordKeys,chordWindow} from "./combo-chords.js";
 import { t } from "./i18n.js";
 import {padBindings, padDefaults} from "./pad-bindings.js";
@@ -104,11 +105,14 @@ export class Controls {
     this.keys = new Set(firing);
     this.taps = [];
     this.chordDirections = new Map();
-    this.releases = new Set();
+    this.lockHeld = [];
+    this.releases = new Map();
     this.touch = new Set();
+    this.touchOwners = new Map();
+    this.touchStick = new TouchStick();
+    this.resetStickView?.();
     this.touchPress = [];
-    this.touchReleased = false;
-    this.sectors = Array(4).fill(null);
+    this.touchReleased = 0;
     this.padDirection = Array(4).fill(null);
     this.viewHeld = [];
     this.sampleFrame=0;
@@ -119,20 +123,25 @@ export class Controls {
       return {buttons,changes:[],pad};
     });
   }
-  touchDown(action) {
+  touchDown(action, pointer = action) {
+    if (this.touchOwners.has(pointer)) return;
+    this.touchOwners.set(pointer,action);
     if (this.touch.has(action)) return;
     this.touch.add(action);
     this.touchPress.push(action);
-    if (action==="sub_shot" || action==="special_melee") {
+    if (action==="sub_shot" || action==="special_shot" || action==="special_melee") {
       const down=k=>this.touch.has(k) || this.keys.has(this.settings.binds[0][k]);
-      const x=Number(down("right"))-Number(down("left"));
-      const z=Number(down("up"))-Number(down("down"));
+      const x=Number(down("right"))-Number(down("left"))+this.touchStick.x;
+      const z=Number(down("up"))-Number(down("down"))+this.touchStick.z;
       const n=Math.hypot(x,z);
       if(n) this.chordDirections.set("touch:"+action,[x/n,z/n]);
     }
   }
-  touchUp(action) {
-    if(this.touch.delete(action) && action==="main_shot") this.touchReleased=true;
+  touchUp(action, pointer = action) {
+    if (this.touchOwners.get(pointer)!==action) return;
+    this.touchOwners.delete(pointer);
+    if ([...this.touchOwners.values()].includes(action)) return;
+    if(this.touch.delete(action) && action==="main_shot") this.touchReleased++;
   }
   keyboardChord(slot) {
     const b=this.settings.binds[slot];
@@ -151,7 +160,7 @@ export class Controls {
   down(k) {
     if (!k || this.keys.has(k)) return;
     for (const [slot,b] of this.settings.binds.entries()) {
-      if (k !== b.sub_shot && k !== b.special_melee) continue;
+      if (k !== b.sub_shot && k !== b.special_shot && k !== b.special_melee) continue;
       const x = Number(this.keys.has(b.right)) - Number(this.keys.has(b.left));
       const z = Number(this.keys.has(b.up)) - Number(this.keys.has(b.down));
       const length = Math.hypot(x,z);
@@ -167,14 +176,18 @@ export class Controls {
     this.recordChordKeys(k);
   }
   up(k) {
-    if (this.keys.delete(k)) { this.releases.add(k); this.recordChordKeys(k); }
+    if (this.keys.delete(k)) {
+      this.releases.set(k,(this.releases.get(k) ?? 0)+1);
+      this.recordChordKeys(k);
+    }
   }
   endFrame() {
     this.sampleFrame++;
     for (const seat of this.chordSeats) seat.changes.length=0;
     this.taps.length = 0;
     this.touchPress.length=0;
-    this.touchReleased=false;
+    this.touchStick.taps.length=0;
+    this.touchReleased=0;
     this.chordDirections.clear();
     this.releases.clear();
   }
@@ -198,37 +211,30 @@ export class Controls {
       const on = (i) => !!pad.buttons[i]?.pressed;
       const buttons = this.settings.padBinds?.[slot] ?? padDefaults;
       for (const action of padActions) held[action] ||= on(buttons[action]);
-      const px =
-        (Math.abs(pad.axes[0]) > 0.17 ? pad.axes[0] : 0) +
-        Number(on(buttons.right)) -
-        Number(on(buttons.left));
-      const pz =
-        -(Math.abs(pad.axes[1]) > 0.17 ? pad.axes[1] : 0) +
-        Number(on(buttons.up)) -
-        Number(on(buttons.down));
+      const px = (pad.axes[0] || 0) + Number(on(buttons.right)) - Number(on(buttons.left));
+      const pz = -(pad.axes[1] || 0) + Number(on(buttons.up)) - Number(on(buttons.down));
       padMask=Number(on(buttons.main_shot)) | Number(on(buttons.melee))*2 | Number(on(buttons.jump))*4;
-      padX=px; padZ=pz;
-      x += px;
-      z += pz;
-      if (Math.hypot(px, pz) > 0.55)
-        stick = (Math.round((Math.atan2(pz, px) * 4) / Math.PI) + 8) % 8;
+      const radius=Math.hypot(px,pz);
+      if (radius >= .35) {
+        padX=px/radius; padZ=pz/radius;
+        x+=padX; z+=padZ;
+      }
+      if (radius > .55) {
+        const angle=Math.atan2(pz,px), previous=this.padDirection[slot];
+        const diff=angle-previous*Math.PI/4;
+        stick=previous!==null && Math.abs(Math.atan2(Math.sin(diff),Math.cos(diff)))<=34.5*Math.PI/180
+          ? previous : (Math.round(angle*4/Math.PI)+8)%8;
+      }
       if (stick === 2) held.up = true;
     }
-    if (Math.hypot(x, z) < 0.35) {
-      this.sectors[slot] = null;
-      x = z = 0;
-    } else {
-      const angle = Math.atan2(z, x),
-        prev = this.sectors[slot],
-        delta = angle - (prev ?? 0);
-      if (
-        prev === null ||
-        Math.abs(Math.atan2(Math.sin(delta), Math.cos(delta))) >
-          (34.5 * Math.PI) / 180
-      )
-        this.sectors[slot] = (Math.round(angle / (Math.PI / 4)) * Math.PI) / 4;
-      x = Math.cos(this.sectors[slot]);
-      z = Math.sin(this.sectors[slot]);
+    const magnitude=Math.hypot(x,z);
+    if (magnitude >= .35) { x/=magnitude; z/=magnitude; }
+    else { x=0; z=0; }
+    if (slot===0) {
+      x+=this.touchStick.x; z+=this.touchStick.z;
+      const limit=Math.max(1,Math.hypot(x,z));
+      x/=limit; z/=limit;
+      held.up ||= this.touchStick.sector===2 || this.touch.has("shield");
     }
     const forward = camera
       .getWorldDirection(camera.position.clone())
@@ -249,9 +255,9 @@ export class Controls {
     const directionTaps = [...press,...touchPress]
       .filter((k) => directions[k])
       .map((k) => tap(k, ...directions[k]));
+    if (slot===0) for (const edge of this.touchStick.taps) directionTaps.push(tap(edge.id,edge.x,edge.z));
     if (stick !== null && stick !== this.padDirection[slot]) {
-      const angle = (stick * Math.PI) / 4;
-      directionTaps.push(tap("pad" + stick, Math.cos(angle), Math.sin(angle)));
+      directionTaps.push(tap("pad" + stick, padX, padZ));
     }
     this.padDirection[slot] = stick;
     const switchView = press.includes("view") || (held.view && !this.viewHeld[slot]);
@@ -266,11 +272,12 @@ export class Controls {
     };
     const sample={
       switchView,directionTaps,
-      subAxis:chordAxis("sub_shot"),specialMeleeAxis:chordAxis("special_melee"),
+      subAxis:chordAxis("sub_shot"),specialShotAxis:chordAxis("special_shot"),specialMeleeAxis:chordAxis("special_melee"),
       held,press,releaseShot:this.releases.has(binds.main_shot),
       x: x * -forward.z + z * forward.x,
       z: x * forward.x + z * forward.z,
     };
+    let primaryTaps=this.releases.get(binds.main_shot) ?? 0;
     if (this.settings.comboChords!==false) {
       const seat=this.chordSeats[slot], buttons=seat.buttons;
       const out={press:[],pending:new Map(),releaseShot:false,previous:buttons.prefix};
@@ -289,21 +296,38 @@ export class Controls {
       buttons.sample(mask,frame,{x:sample.x,z:sample.z},out);
       sample.press=[...press.filter(k=>!chordKeys.includes(k)),...out.press.filter(Boolean)];
       sample.releaseShot=out.releaseShot;
+      primaryTaps=out.primaryTaps ?? 0;
       if(out.chord) {
         sample.chord=out.chord;
         if(out.from) sample.chordFrom=out.from;
         if(out.remaining<chordWindow) sample.chordWait=out.remaining;
       }
       if(out.chord===3) sample.subAxis=out.axis;
+      if(out.chord===5) sample.specialShotAxis=out.axis;
       if(out.chord===6) sample.specialMeleeAxis=out.axis;
       for(let i=0;i<3;i++) if(buttons.used&(1<<i)) held[chordKeys[i]]=slot===0 && this.touch.has(chordKeys[i]);
+    } else {
+      const seat=this.chordSeats[slot];
+      if ((seat.pad&1) && !(padMask&1) && !held.main_shot) {
+        sample.releaseShot=true;
+        primaryTaps=Math.max(1,primaryTaps);
+      }
+      seat.pad=padMask;
     }
     if(touchPress.length) sample.press=[...sample.press,...touchPress];
     if (slot===0 && (this.touch.has("main_shot") || this.touchReleased)) {
       const physicalMain=(this.keyboardChord(slot)|padMask)&1;
       const muted=this.settings.comboChords!==false && (this.chordSeats[slot].buttons.used&1);
-      sample.releaseShot=(sample.releaseShot && !this.touch.has("main_shot")) ||
-        (this.touchReleased && (!physicalMain || !!muted));
+      primaryTaps=(this.touch.has("main_shot") ? 0 : primaryTaps)+
+        ((!physicalMain || muted) ? this.touchReleased : 0);
+      sample.releaseShot=primaryTaps>0;
+    }
+    if (sample.releaseShot) sample.primaryTaps=Math.min(3,primaryTaps);
+    const lockEdge = sample.press.includes("lock") || (held.lock && !this.lockHeld[slot]);
+    this.lockHeld[slot] = !!held.lock;
+    if (lockEdge) {
+      if (!sample.press.includes("lock")) sample.press.push("lock");
+      sample.lockView = {x:forward.x,z:forward.z};
     }
     return sample;
   }

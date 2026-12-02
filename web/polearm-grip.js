@@ -90,7 +90,7 @@ export function posePolearm(cur, a, beams, point) {
     : 0;
   const action = carryOver + (1 - carryOver) * phase.weight;
   const weight = action + (1-action)*ready;
-  const pitch = a.hadAim
+  const pitch = a.lock && a.hasAimPoint
     ? Math.atan2(
         a.aimPoint.y - a.pos.y,
         Math.max(

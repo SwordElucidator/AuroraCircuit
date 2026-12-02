@@ -1,0 +1,1031 @@
+{
+  "c": {
+    "id": "dual_k",
+    "form": "base",
+    "path": "special_shot",
+    "slot": "special_shot",
+    "follow": false,
+    "expected": "special_shot",
+    "utility": false,
+    "range": 25,
+    "end": 188
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 188,
+      "release": 24,
+      "moves": [
+        "special_shot",
+        "nightfallCut"
+      ],
+      "types": {
+        "bolt/spiritThrust": {
+          "first": 24,
+          "radius": 0.28112
+        },
+        "bolt/": {
+          "first": 29,
+          "radius": 1.4336922159999999
+        }
+      },
+      "damage": 260,
+      "stepped": false,
+      "events": [
+        {
+          "t": 24,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "special_shot"
+        },
+        {
+          "t": 24,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 25,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 27,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 29,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 29,
+          "type": "fire",
+          "slot": 0,
+          "move": "special_shot"
+        },
+        {
+          "t": 31,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 33,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 35,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 37,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 39,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 41,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 43,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 45,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 47,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 49,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 51,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 53,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 55,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 57,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 59,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 61,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 63,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 65,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 67,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 69,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 69,
+          "type": "hit",
+          "slot": 1,
+          "move": "special_shot",
+          "damage": 84
+        },
+        {
+          "t": 70,
+          "type": "hit",
+          "slot": 1,
+          "move": "spiritThrust",
+          "damage": 45
+        },
+        {
+          "t": 71,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "nightfallCut"
+        },
+        {
+          "t": 71,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 73,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 75,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 77,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 79,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 81,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 83,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 85,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 87,
+          "type": "hit",
+          "slot": 1,
+          "move": "nightfallCut",
+          "damage": 131
+        },
+        {
+          "t": 87,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 89,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        }
+      ],
+      "flight": 25,
+      "verdict": 69
+    },
+    "shield": {
+      "labels": [],
+      "done": true,
+      "t": 188,
+      "release": 24,
+      "moves": [
+        "special_shot",
+        "nightfallCut"
+      ],
+      "types": {
+        "bolt/spiritThrust": {
+          "first": 24,
+          "radius": 0.28112
+        },
+        "bolt/": {
+          "first": 29,
+          "radius": 1.4336922159999999
+        }
+      },
+      "damage": 191,
+      "stepped": false,
+      "events": [
+        {
+          "t": 24,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "special_shot"
+        },
+        {
+          "t": 24,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 25,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 27,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 29,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 29,
+          "type": "fire",
+          "slot": 0,
+          "move": "special_shot"
+        },
+        {
+          "t": 31,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 33,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 35,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 37,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 39,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 41,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 43,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 45,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 47,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 49,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 51,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 53,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 55,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 57,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 59,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 61,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 63,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 65,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 67,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 68,
+          "type": "shieldBlock",
+          "slot": 1
+        },
+        {
+          "t": 69,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 70,
+          "type": "hit",
+          "slot": 1,
+          "move": "spiritThrust",
+          "damage": 48
+        },
+        {
+          "t": 71,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "nightfallCut"
+        },
+        {
+          "t": 71,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 73,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 75,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 77,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 79,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 81,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 83,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 85,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 87,
+          "type": "hit",
+          "slot": 1,
+          "move": "nightfallCut",
+          "damage": 143
+        },
+        {
+          "t": 87,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 89,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        }
+      ],
+      "flight": 25,
+      "verdict": 68
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 188,
+      "release": 24,
+      "moves": [
+        "special_shot"
+      ],
+      "types": {
+        "bolt/spiritThrust": {
+          "first": 24,
+          "radius": 0.28112
+        },
+        "bolt/": {
+          "first": 29,
+          "radius": 1.4336922159999999
+        }
+      },
+      "damage": 0,
+      "stepped": true,
+      "events": [
+        {
+          "t": 24,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "special_shot"
+        },
+        {
+          "t": 24,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 25,
+          "type": "step",
+          "slot": 1
+        },
+        {
+          "t": 25,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 27,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 29,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 29,
+          "type": "fire",
+          "slot": 0,
+          "move": "special_shot"
+        },
+        {
+          "t": 31,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 33,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 35,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 37,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 39,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 41,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 43,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 45,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 47,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 49,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 51,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 53,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 55,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 57,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 59,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 61,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 63,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 65,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 67,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 69,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 71,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 73,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 75,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 77,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 79,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 81,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 83,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 85,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 87,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 89,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 91,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 93,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 95,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 97,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 99,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 101,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 103,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 105,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 107,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 109,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 111,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 113,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 115,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 117,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 119,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 121,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 123,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 125,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 127,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 129,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 131,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 133,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 135,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 137,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 139,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 141,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 143,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 145,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 147,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 149,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 151,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 153,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 155,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 157,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 159,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 161,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 163,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 165,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        },
+        {
+          "t": 167,
+          "type": "tracer",
+          "slot": 0,
+          "move": "spiritThrust"
+        }
+      ],
+      "flight": 25,
+      "verdict": 49
+    }
+  }
+}

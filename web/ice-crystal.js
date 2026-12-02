@@ -94,7 +94,7 @@ function decoyGeometry() {
   return g;
 }
 const shapes = {
-  prism: crystalGeometry(.265,1.56),
+  prism: crystalGeometry(.30,1.56),
   crown: cluster("crown"),
   funnel: cluster("funnel"),
   crystalLance: cluster("crystalLance"),
@@ -119,9 +119,9 @@ export function bindCrystalSky(material,scene) {
   u.hasSky.value=u.skyMap.value ? 1 : 0;
 }
 
-function crystalMaterial(aurora,decoy=false) {
+function crystalMaterial(aurora,decoy=false,projectile=false) {
   const material = new T.ShaderMaterial({
-    defines:aurora ? {SELENE_AURORA:1} : decoy ? {FROST_DECOY:1} : {},
+    defines:aurora ? {SELENE_AURORA:1,...(projectile?{FLIGHT_FACETS:1}:{})} : decoy ? {FROST_DECOY:1} : {},
     transparent:true, depthWrite:false, lights:true,
     uniforms:T.UniformsUtils.merge([T.UniformsLib.lights,{
       skyMap:{value:null}, skyYaw:{value:0}, hasSky:{value:0}, time:{value:0},
@@ -208,6 +208,10 @@ function crystalMaterial(aurora,decoy=false) {
           dye=mix(dye,vec3(.31,.98,.91)*(.92+.39*glint+.11*curtain),emission);
           alpha=mix(alpha,1.,emission);
         #endif
+        #ifdef FLIGHT_FACETS
+          dye=mix(vec3(.012,.029,.13),mix(dye,vec3(.67,1.,1.),.28),smoothstep(.20,.60,nv));
+          alpha=max(.90,alpha);
+        #endif
         gl_FragColor=vec4(dye,clamp(alpha,0.,.9));
         #include <colorspace_fragment>
       }`,
@@ -224,9 +228,10 @@ function crystalMaterial(aurora,decoy=false) {
   return material;
 }
 const frostMaterial = crystalMaterial(false), decoyMaterial = crystalMaterial(false,true), auroraMaterial = crystalMaterial(true);
+const flightCrystalMaterial=crystalMaterial(true,false,true);
 export function iceCrystal(kind) {
   const material=kind==="frostDecoy" ? decoyMaterial :
-    kind==="frost" || kind==="frostChain" ? frostMaterial : auroraMaterial;
+    kind==="frost" || kind==="frostChain" ? frostMaterial : kind==="funnel" ? auroraMaterial : flightCrystalMaterial;
   return new T.Mesh(shapes[kind],material);
 }
 

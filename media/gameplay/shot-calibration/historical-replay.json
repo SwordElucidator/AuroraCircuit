@@ -1,0 +1,181 @@
+{
+  "trials": [
+    {
+      "screen": "fight",
+      "wasChant": true,
+      "hits": 1,
+      "programs": 61
+    }
+  ],
+  "gpu": {
+    "links": 61,
+    "uses": 8875,
+    "retired": 0,
+    "contexts": [
+      "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    ],
+    "errors": [
+      {
+        "code": 1282,
+        "phase": "sortie",
+        "stack": "Error\n    at WebGL2RenderingContext.<anonymous> (<anonymous>:19:92)\n    at proto.<computed> [as getError] (<anonymous>:15:47)\n    at window.chantTrial (http://127.0.0.1:4174/web/main.js:2262:38)\n    at async <anonymous>:381:23"
+      },
+      {
+        "code": 1282,
+        "phase": "sortie",
+        "stack": "Error\n    at WebGL2RenderingContext.<anonymous> (<anonymous>:19:92)\n    at proto.<computed> [as getError] (<anonymous>:15:47)\n    at window.chantTrial (http://127.0.0.1:4174/web/main.js:2262:38)\n    at async <anonymous>:381:23"
+      },
+      {
+        "code": 1282,
+        "phase": "sortie",
+        "stack": "Error\n    at WebGL2RenderingContext.<anonymous> (<anonymous>:19:92)\n    at proto.<computed> [as getError] (<anonymous>:15:47)\n    at window.chantTrial (http://127.0.0.1:4174/web/main.js:2262:38)\n    at async <anonymous>:381:23"
+      },
+      {
+        "code": 1282,
+        "phase": "sortie",
+        "stack": "Error\n    at WebGL2RenderingContext.<anonymous> (<anonymous>:19:92)\n    at proto.<computed> [as getError] (<anonymous>:15:47)\n    at window.chantTrial (http://127.0.0.1:4174/web/main.js:2262:38)\n    at async <anonymous>:381:23"
+      },
+      {
+        "code": 1282,
+        "phase": "sortie",
+        "stack": "Error\n    at WebGL2RenderingContext.<anonymous> (<anonymous>:19:92)\n    at proto.<computed> [as getError] (<anonymous>:15:47)\n    at window.chantTrial (http://127.0.0.1:4174/web/main.js:2262:38)\n    at async <anonymous>:381:23"
+      },
+      {
+        "code": 1282,
+        "phase": "sortie",
+        "stack": "Error\n    at WebGL2RenderingContext.<anonymous> (<anonymous>:19:92)\n    at proto.<computed> [as getError] (<anonymous>:15:47)\n    at window.chantTrial (http://127.0.0.1:4174/web/main.js:2262:38)\n    at async <anonymous>:381:23"
+      },
+      {
+        "code": 1282,
+        "phase": "sortie",
+        "stack": "Error\n    at WebGL2RenderingContext.<anonymous> (<anonymous>:19:92)\n    at proto.<computed> [as getError] (<anonymous>:15:47)\n    at window.chantTrial (http://127.0.0.1:4174/web/main.js:2262:38)\n    at async <anonymous>:381:23"
+      },
+      {
+        "code": 1282,
+        "phase": "sortie",
+        "stack": "Error\n    at WebGL2RenderingContext.<anonymous> (<anonymous>:19:92)\n    at proto.<computed> [as getError] (<anonymous>:15:47)\n    at window.chantTrial (http://127.0.0.1:4174/web/main.js:2262:38)\n    at async <anonymous>:381:23"
+      },
+      {
+        "code": 1282,
+        "phase": "sortie",
+        "stack": "Error\n    at WebGL2RenderingContext.<anonymous> (<anonymous>:19:92)\n    at proto.<computed> [as getError] (<anonymous>:15:47)\n    at window.chantTrial (http://127.0.0.1:4174/web/main.js:2262:38)\n    at async <anonymous>:381:23"
+      },
+      {
+        "code": 1282,
+        "phase": "sortie",
+        "stack": "Error\n    at WebGL2RenderingContext.<anonymous> (<anonymous>:19:92)\n    at proto.<computed> [as getError] (<anonymous>:15:47)\n    at window.chantTrial (http://127.0.0.1:4174/web/main.js:2262:38)\n    at async <anonymous>:381:23"
+      },
+      {
+        "code": 1282,
+        "phase": "sortie",
+        "stack": "Error\n    at WebGL2RenderingContext.<anonymous> (<anonymous>:19:92)\n    at proto.<computed> [as getError] (<anonymous>:15:47)\n    at window.chantTrial (http://127.0.0.1:4174/web/main.js:2262:38)\n    at async <anonymous>:381:23"
+      },
+      {
+        "code": 1282,
+        "phase": "sortie",
+        "stack": "Error\n    at WebGL2RenderingContext.<anonymous> (<anonymous>:19:92)\n    at proto.<computed> [as getError] (<anonymous>:15:47)\n    at window.chantTrial (http://127.0.0.1:4174/web/main.js:2262:38)\n    at async <anonymous>:381:23"
+      }
+    ],
+    "failedUses": [
+      {
+        "id": 23,
+        "linked": false,
+        "phase": "briefing",
+        "shaders": [
+          {
+            "compiled": true,
+            "log": "",
+            "kind": "vertex",
+            "defines": [
+              "#define SHADER_NAME ",
+              "#define FIGHTER_ATLAS 1",
+              "#define ATELIER_FACE 1",
+              "#define FIGHTER_DETAIL 2"
+            ],
+            "declarations": []
+          },
+          {
+            "compiled": false,
+            "log": "ERROR: 0:1265: 'flesh' : redefinition\n",
+            "kind": "fragment",
+            "defines": [
+              "#define SHADER_NAME ",
+              "#define FIGHTER_ATLAS 1",
+              "#define ATELIER_FACE 1",
+              "#define FIGHTER_DETAIL 2"
+            ],
+            "declarations": [
+              {
+                "line": 1223,
+                "source": "float flesh=smoothstep(.055,.21,paint.r-paint.b)*smoothstep(.28,.66,paint.r);"
+              },
+              {
+                "line": 1265,
+                "source": "float flesh=smoothstep(.025,.14,paint.r-paint.b)*smoothstep(.25,.55,peak);"
+              }
+            ]
+          }
+        ],
+        "log": "Fragment shader is not compiled.\n",
+        "previousProgram": 18,
+        "textureUnit": 0,
+        "textureBound": true,
+        "stack": "Error\n    at WebGL2RenderingContext.<anonymous> (<anonymous>:46:75)\n    at proto.<computed> [as useProgram] (<anonymous>:15:47)\n    at Object.useProgram (http://127.0.0.1:4174/node_modules/three/build/three.module.js:23227:7)\n    at setProgram (http://127.0.0.1:4174/node_modules/three/build/three.module.js:30296:15)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:4174/node_modules/three/build/three.module.js:29179:20)\n    at renderObject (http://127.0.0.1:4174/node_modules/three/build/three.module.js:29977:11)\n    at renderObjects (http://127.0.0.1:4174/node_modules/three/build/three.module.js:29946:6)\n    at renderScene (http://127.0.0.1:4174/node_modules/three/build/three.module.js:29807:36)\n    at WebGLRenderer.render (http://127.0.0.1:4174/node_modules/three/build/three.module.js:29625:5)\n    at View.renderSeat (http://127.0.0.1:4174/web/view.js:1468:25)",
+        "code": 1282
+      },
+      {
+        "id": 23,
+        "linked": false,
+        "phase": "briefing",
+        "shaders": [
+          {
+            "compiled": true,
+            "log": "",
+            "kind": "vertex",
+            "defines": [
+              "#define SHADER_NAME ",
+              "#define FIGHTER_ATLAS 1",
+              "#define ATELIER_FACE 1",
+              "#define FIGHTER_DETAIL 2"
+            ],
+            "declarations": []
+          },
+          {
+            "compiled": false,
+            "log": "ERROR: 0:1265: 'flesh' : redefinition\n",
+            "kind": "fragment",
+            "defines": [
+              "#define SHADER_NAME ",
+              "#define FIGHTER_ATLAS 1",
+              "#define ATELIER_FACE 1",
+              "#define FIGHTER_DETAIL 2"
+            ],
+            "declarations": [
+              {
+                "line": 1223,
+                "source": "float flesh=smoothstep(.055,.21,paint.r-paint.b)*smoothstep(.28,.66,paint.r);"
+              },
+              {
+                "line": 1265,
+                "source": "float flesh=smoothstep(.025,.14,paint.r-paint.b)*smoothstep(.25,.55,peak);"
+              }
+            ]
+          }
+        ],
+        "log": "Fragment shader is not compiled.\n",
+        "previousProgram": 18,
+        "textureUnit": 0,
+        "textureBound": true,
+        "stack": "Error\n    at WebGL2RenderingContext.<anonymous> (<anonymous>:46:75)\n    at proto.<computed> [as useProgram] (<anonymous>:15:47)\n    at Object.useProgram (http://127.0.0.1:4174/node_modules/three/build/three.module.js:23227:7)\n    at setProgram (http://127.0.0.1:4174/node_modules/three/build/three.module.js:30296:15)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:4174/node_modules/three/build/three.module.js:29179:20)\n    at renderObject (http://127.0.0.1:4174/node_modules/three/build/three.module.js:29977:11)\n    at renderObjects (http://127.0.0.1:4174/node_modules/three/build/three.module.js:29946:6)\n    at renderScene (http://127.0.0.1:4174/node_modules/three/build/three.module.js:29807:36)\n    at WebGLRenderer.render (http://127.0.0.1:4174/node_modules/three/build/three.module.js:29625:5)\n    at View.renderSeat (http://127.0.0.1:4174/web/view.js:1468:25)",
+        "code": 1282
+      }
+    ],
+    "phase": "retire"
+  },
+  "messages": [
+    "THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1265: 'flesh' : redefinition\n\n  1260:   lit+=grazing*grazing*openEdge*(.019+.047*paint)*edgeTint*(.54+.46*keySide);\n  1261:   \n  1262:   float ink = (1. - smoothstep(.025, .14, facing)) * (1. - smoothstep(7., 22., vViewPosition.z));\n  1263:   #ifdef FIGHTER_ATLAS\n  1264:     float faceCentre=vHeadRegion.x*(1.-smoothstep(.21,.40,abs(vHeadRegion.z-.5)));\n> 1265:     float flesh=smoothstep(.025,.14,paint.r-paint.b)*smoothstep(.25,.55,peak);\n  1266:     ink *= (1.-max(faceCentre,flesh))*(1.-smoothstep(.16,.62,vCavity));\n  1267:   #endif\n  1268:   float pale=smoothstep(.40,.83,peak);\n  1269:   vec3 pigment=mix(vec3(.79,.68,.85),vec3(.66,.52,.78),pale);\n  1270:   lit*=mix(vec3(1.),pigment,ink);\n  1271:   lit+=ink*(1.-pale)*keySide*edgeTint*.020;",
+    "THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1265: 'flesh' : redefinition\n\n  1260:   lit+=grazing*grazing*openEdge*(.019+.047*paint)*edgeTint*(.54+.46*keySide);\n  1261:   \n  1262:   float ink = (1. - smoothstep(.025, .14, facing)) * (1. - smoothstep(7., 22., vViewPosition.z));\n  1263:   #ifdef FIGHTER_ATLAS\n  1264:     float faceCentre=vHeadRegion.x*(1.-smoothstep(.21,.40,abs(vHeadRegion.z-.5)));\n> 1265:     float flesh=smoothstep(.025,.14,paint.r-paint.b)*smoothstep(.25,.55,peak);\n  1266:     ink *= (1.-max(faceCentre,flesh))*(1.-smoothstep(.16,.62,vCavity));\n  1267:   #endif\n  1268:   float pale=smoothstep(.40,.83,peak);\n  1269:   vec3 pigment=mix(vec3(.79,.68,.85),vec3(.66,.52,.78),pale);\n  1270:   lit*=mix(vec3(1.),pigment,ink);\n  1271:   lit+=ink*(1.-pale)*keySide*edgeTint*.020;",
+    "THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1265: 'flesh' : redefinition\n\n  1260:   lit+=grazing*grazing*openEdge*(.019+.047*paint)*edgeTint*(.54+.46*keySide);\n  1261:   \n  1262:   float ink = (1. - smoothstep(.025, .14, facing)) * (1. - smoothstep(7., 22., vViewPosition.z));\n  1263:   #ifdef FIGHTER_ATLAS\n  1264:     float faceCentre=vHeadRegion.x*(1.-smoothstep(.21,.40,abs(vHeadRegion.z-.5)));\n> 1265:     float flesh=smoothstep(.025,.14,paint.r-paint.b)*smoothstep(.25,.55,peak);\n  1266:     ink *= (1.-max(faceCentre,flesh))*(1.-smoothstep(.16,.62,vCavity));\n  1267:   #endif\n  1268:   float pale=smoothstep(.40,.83,peak);\n  1269:   vec3 pigment=mix(vec3(.79,.68,.85),vec3(.66,.52,.78),pale);\n  1270:   lit*=mix(vec3(1.),pigment,ink);\n  1271:   lit+=ink*(1.-pale)*keySide*edgeTint*.020;",
+    "WebGL: INVALID_OPERATION: useProgram: program not valid"
+  ]
+}

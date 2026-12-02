@@ -24,6 +24,7 @@ const variants=[
   ...["",...projectileStyles].filter(s=>s!=="originium_spear").map(projectile_visual_style=>({projectile_visual_style})),
   {arc_visual:true},{arc_visual:true,spiritSword:true},{variant:"overheadPulse"},{variant:"satellitePulse"},
   {variant:"minorChord",projectile_visual_style:"cafe_note"},{variant:"twinRail",projectile_visual_style:"rail_flechette"},
+  {variant:"butterflyBuster",projectile_visual_style:"butterfly_pulse"},
   {variant:"spiritThrust"},{variant:"runicSwordSalvo"},{projectile_visual_style:"star_bead"},{variant:"meridianPoint"},
 ];
 function clip(tri,x,sign){

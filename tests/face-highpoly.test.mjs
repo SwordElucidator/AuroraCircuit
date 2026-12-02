@@ -61,9 +61,13 @@ test("the mirrored face threshold has distinct brow, nose and cheek contours at 
   assert.ok(lids.some((v,i)=>i%4===3 && v===255) && lids.some((v,i)=>i%4===3 && v===0));
   assert.ok(width>=64 && height>=64);
   for(const x of [3,31,62,95,120])for(const y of [15,42,80]){
-    const target=faceThreshold(4*(x+.5)/width-2,3*(y+.5)/height-1.75);
+    const target=faceThreshold(4*(x+.5)/width-2,3*(y+.5)/height-1.75,true);
     assert.ok(Math.abs(data[4*(width*y+x)+1]/255-target)<=.5/255);
   }
+  for(let y=0;y<height;y++){
+    for(let x=1;x<width;x++)assert.ok(data[4*(width*y+x)+1]>=data[4*(width*y+x-1)+1]);
+  }
+  assert.ok(faceThreshold(-.06,-.47,true)>faceThreshold(-.06,.22,true)+.03);
   assert.ok(faceThreshold(-.06,-.47)>faceThreshold(-.06,.22)+.20);
   assert.ok(faceThreshold(-1,-.47)<65/180 && faceThreshold(1,-.47)>65/180);
   assert.match(facialShadow,/sign\(azimuth\)\*face\.x/);
@@ -91,6 +95,37 @@ test("expressions follow the actor clock, prefer hurt then blink, and deform ide
     poseHurtFace([native,compact],1,{[state]:1});
     assert.equal(native.morphTargetInfluences[native.morphTargetDictionary[state]],0);
   }
+});
+
+test("portrait nose relief is local, symmetric, and calibrated for each face",()=>{
+  function relief(id,x,y){
+    const {width,height,data}=fringeTexture(id).image;
+    const col=Math.floor((x+2)*width/4), row=Math.floor((y+1.75)*height/6);
+    return data[4*(width*row+col)+2];
+  }
+  for(const id of Object.keys(faceLandmarks)){
+    assert.ok(relief(id,0,-.55)>32,id);
+    assert.equal(relief(id,1,0),0,id);
+    assert.equal(relief(id,0,-1.05),0,id);
+    assert.equal(relief(id,-.22,-.54),relief(id,.22,-.54),id);
+  }
+  assert.ok(relief("dual_k",0,-.55)>2*relief("noel",0,-.55));
+  assert.equal(relief("unknown",0,-.55),0);
+});
+
+test("Rin settles into her drawn expression during the fifteen-frame burst shot",()=>{
+  const pilot={slot:0,time:4,def:{character_id:"rin"}};
+  const shot=age=>expressionPose(pilot,{kind:"burst",age});
+  assert.equal(shot(0).fierce,0);
+  assert.ok(shot(4).fierce>0 && shot(4).fierce<shot(8).fierce);
+  assert.ok(shot(14).fierce>.3 && shot(14).fierce<shot(8).fierce);
+  assert.equal(shot(4).blink,0);
+  assert.equal(expressionPose(pilot,{kind:"victory",age:8}).fierce,0);
+  const noel={...pilot,def:{character_id:"noel"}};
+  const peak=expressionPose(noel,{kind:"burst",age:8}), finish=expressionPose(noel,{kind:"burst",age:14});
+  assert.ok(peak.fierce>0 && peak.fierce<shot(8).fierce);
+  assert.ok(finish.smile>peak.smile && finish.fierce<peak.fierce);
+  assert.equal(expressionPose({...pilot,def:{character_id:"unlisted"}},{kind:"burst",age:8}).fierce,0);
 });
 
 test("native high meshes have 4K colour and protected positions survive both main LODs and the four-seat mesh",async()=>{

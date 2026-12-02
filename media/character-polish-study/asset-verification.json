@@ -1,0 +1,354 @@
+{
+  "ak_amiya": {
+    "high": {
+      "image": [
+        4096,
+        4096
+      ],
+      "texture_bytes_before": 8290063,
+      "texture_bytes_after": 8281056,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 2131668
+    },
+    "standard": {
+      "image": [
+        4096,
+        4096
+      ],
+      "texture_bytes_before": 8290063,
+      "texture_bytes_after": 8286615,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 1358852
+    }
+  },
+  "caster_a": {
+    "high": {
+      "image": [
+        4096,
+        4096
+      ],
+      "texture_bytes_before": 7446308,
+      "texture_bytes_after": 7450832,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    },
+    "standard": {
+      "image": [
+        2048,
+        2048
+      ],
+      "texture_bytes_before": 1706722,
+      "texture_bytes_after": 1708548,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    }
+  },
+  "chloe": {
+    "high": {
+      "image": [
+        4096,
+        4096
+      ],
+      "texture_bytes_before": 5644400,
+      "texture_bytes_after": 5656067,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    },
+    "standard": {
+      "image": [
+        2048,
+        2048
+      ],
+      "texture_bytes_before": 1459453,
+      "texture_bytes_after": 1472135,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    }
+  },
+  "dual_k": {
+    "high": {
+      "image": [
+        4096,
+        4096
+      ],
+      "texture_bytes_before": 6575427,
+      "texture_bytes_after": 6581196,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    },
+    "standard": {
+      "image": [
+        2048,
+        2048
+      ],
+      "texture_bytes_before": 1244276,
+      "texture_bytes_after": 1247839,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    }
+  },
+  "eleanor": {
+    "high": {
+      "image": [
+        4096,
+        4096
+      ],
+      "texture_bytes_before": 10182100,
+      "texture_bytes_after": 10189974,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    },
+    "standard": {
+      "image": [
+        2048,
+        2048
+      ],
+      "texture_bytes_before": 2109230,
+      "texture_bytes_after": 2113447,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    }
+  },
+  "knight_x": {
+    "high": {
+      "image": [
+        4096,
+        4096
+      ],
+      "texture_bytes_before": 8054799,
+      "texture_bytes_after": 8060704,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    },
+    "standard": {
+      "image": [
+        2048,
+        2048
+      ],
+      "texture_bytes_before": 1827385,
+      "texture_bytes_after": 1829631,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    }
+  },
+  "mecha_s_human": {
+    "high": {
+      "image": [
+        4096,
+        4096
+      ],
+      "texture_bytes_before": 7658352,
+      "texture_bytes_after": 7662113,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    },
+    "standard": {
+      "image": [
+        2048,
+        2048
+      ],
+      "texture_bytes_before": 1697023,
+      "texture_bytes_after": 1699281,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    }
+  },
+  "melody": {
+    "high": {
+      "image": [
+        4096,
+        4096
+      ],
+      "texture_bytes_before": 9813107,
+      "texture_bytes_after": 9815307,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    },
+    "standard": {
+      "image": [
+        2048,
+        2048
+      ],
+      "texture_bytes_before": 2098597,
+      "texture_bytes_after": 2099927,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    }
+  },
+  "meridian": {
+    "high": {
+      "image": [
+        4096,
+        4096
+      ],
+      "texture_bytes_before": 4557220,
+      "texture_bytes_after": 4568623,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    },
+    "standard": {
+      "image": [
+        2048,
+        2048
+      ],
+      "texture_bytes_before": 1331645,
+      "texture_bytes_after": 1337147,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    }
+  },
+  "noel": {
+    "high": {
+      "image": [
+        4096,
+        4096
+      ],
+      "texture_bytes_before": 3825793,
+      "texture_bytes_after": 3830826,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    },
+    "standard": {
+      "image": [
+        2048,
+        2048
+      ],
+      "texture_bytes_before": 1040859,
+      "texture_bytes_after": 1042123,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    }
+  },
+  "polearm_z": {
+    "high": {
+      "image": [
+        4096,
+        4096
+      ],
+      "texture_bytes_before": 7197232,
+      "texture_bytes_after": 7200185,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    },
+    "standard": {
+      "image": [
+        2048,
+        2048
+      ],
+      "texture_bytes_before": 1553743,
+      "texture_bytes_after": 1555317,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    }
+  },
+  "pyro_f": {
+    "high": {
+      "image": [
+        4096,
+        4096
+      ],
+      "texture_bytes_before": 7036024,
+      "texture_bytes_after": 7041374,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    },
+    "standard": {
+      "image": [
+        2048,
+        2048
+      ],
+      "texture_bytes_before": 1525948,
+      "texture_bytes_after": 1528975,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    }
+  },
+  "rin": {
+    "high": {
+      "image": [
+        4096,
+        4096
+      ],
+      "texture_bytes_before": 6409025,
+      "texture_bytes_after": 6359995,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    },
+    "standard": {
+      "image": [
+        2048,
+        2048
+      ],
+      "texture_bytes_before": 1302751,
+      "texture_bytes_after": 1302043,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    }
+  },
+  "suzune": {
+    "high": {
+      "image": [
+        4096,
+        4096
+      ],
+      "texture_bytes_before": 8624725,
+      "texture_bytes_after": 8632702,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    },
+    "standard": {
+      "image": [
+        2048,
+        2048
+      ],
+      "texture_bytes_before": 1772955,
+      "texture_bytes_after": 1775641,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    }
+  },
+  "sylvie": {
+    "high": {
+      "image": [
+        4096,
+        4096
+      ],
+      "texture_bytes_before": 8551032,
+      "texture_bytes_after": 8553094,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    },
+    "standard": {
+      "image": [
+        2048,
+        2048
+      ],
+      "texture_bytes_before": 1813891,
+      "texture_bytes_after": 1815063,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    }
+  },
+  "yura": {
+    "high": {
+      "image": [
+        4096,
+        4096
+      ],
+      "texture_bytes_before": 6711675,
+      "texture_bytes_after": 6733142,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    },
+    "standard": {
+      "image": [
+        2048,
+        2048
+      ],
+      "texture_bytes_before": 1519842,
+      "texture_bytes_after": 1527950,
+      "geometry_and_skin": "byte-identical",
+      "additional_vertex_stream_bytes": 0
+    }
+  }
+}

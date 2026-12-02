@@ -17,6 +17,11 @@ quartz.userData.reusable=true;
 quartz.onBeforeCompile=shader=>{
   shader.fragmentShader=shader.fragmentShader.replace("#include <emissivemap_fragment>",
     "#include <emissivemap_fragment>\n totalEmissiveRadiance += vColor.rgb * smoothstep(.18,.72,max(vColor.r,vColor.b));");
+  shader.fragmentShader=shader.fragmentShader.replace("#include <opaque_fragment>",`
+    float facetFacing=abs(dot(normal,normalize(vViewPosition)));
+    outgoingLight=mix(vec3(.043,.008,.08),outgoingLight,smoothstep(.12,.48,facetFacing));
+    outgoingLight+=vec3(.58,.32,.72)*smoothstep(.64,.93,facetFacing);
+    #include <opaque_fragment>`);
 };
 const filamentMaterial=new MeshBasicMaterial({color:0xd56560,toneMapped:false});
 filamentMaterial.userData.reusable=true;
@@ -54,7 +59,7 @@ function cutStone(rings,paint) {
   return g;
 }
 
-function needleGeometry(length,width,ember=false) {
+function needleGeometry(length,width,ember=false,needle=false) {
   // A sheared break at the heel, a thin quartz inclusion, then a long cleaved point.
   const cross=[[1,0],[.48,.66],[-.39,.83],[-1,.12],[-.58,-.59],[.44,-.74]];
   const rings=[[-.48,.48,-.16],[-.32,.93,-.07],[-.285,.96,-.06],[-.11,1,0],[.52,.018,.40]]
@@ -62,7 +67,10 @@ function needleGeometry(length,width,ember=false) {
       width*(r*x+skew),width*(r*y+.11*skew),
       length*(z+(row<3 ? .085*y+.025*x : 0))
     ]));
-  return cutStone(rings,(row,face)=>row===2 && face<3 ? (ember ? 0xffac86 : 0xe5ffff)
+  // Alternating heel facets stay visible from the shooter's chase camera.
+  // The long charcoal facets still mark the two edges of the narrow shard.
+  return cutStone(rings,(row,face)=>needle && row===1 && face%2===0 ? 0xf4e4ff :
+    row===2 && face<3 ? (ember ? 0xffac86 : 0xe5ffff)
     : !ember && row===4 && face%2===0 ? (face===2 ? 0xdac8e6 : 0x9c95b1) : ember && face===1 ? 0x91434f : charcoal[face]);
 }
 
@@ -83,7 +91,7 @@ function geometry(kind) {
     const g=kind==="block" || kind==="fanBlock" ? blockGeometry(kind==="fanBlock") :
       kind==="fanTip" ? needleGeometry(2.8,.50,true) :
       kind==="originiumLance" ? needleGeometry(5.9,.76) :
-      kind==="originiumVolley" ? needleGeometry(3.6,.57) : needleGeometry(2.45,.32);
+      kind==="originiumVolley" ? needleGeometry(3.6,.57) : needleGeometry(2.45,.32,false,true);
     cache.set(kind,g);
   }
   return cache.get(kind);

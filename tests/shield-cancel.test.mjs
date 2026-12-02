@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { PerspectiveCamera } from "three";
-import { Match, prepare, v } from "../web/combat.js";
+import { Match, prepare, redReticle, v } from "../web/combat.js";
 import { Controls, defaults } from "../web/input.js";
 import { Cpu } from "../web/ai.js";
 import { dispatch } from "../web/weapons.js";
@@ -152,14 +152,14 @@ test("CPU can guard an approaching round when boost is too low for Step",()=>{
   assert.equal(a.mobility,"shield");
 });
 
-test("a routed shot preserves its original target and valid red lock outside range until evasion or yellow lock",()=>{
-  for (const outcome of ["red","green","step","yellow","afterBD"]) {
-    const w=fight(["melody","dual_k","caster_a","caster_a"],outcome==="green" ? 85 : 16);
+test("a routed shot inherits range and target, reacquires after a prior Step and loses guidance to a later Step",()=>{
+  for (const outcome of ["red","green","greenToRed","stepBefore","stepAfter","yellow","afterBD"]) {
+    const w=fight(["melody","dual_k","caster_a","caster_a"],outcome.startsWith("green") ? 85 : 16);
     const [a,b,,other]=w.f;
     w.tick([{releaseShot:true}]);
     until(w,()=>a.weaponCancelRoutes()?.includes("sub_shot"));
-    b.pos.set(65,0,0);
-    if (outcome==="step") w.tick([{},press("step")]);
+    b.pos.set(outcome==="greenToRed" ? 10 : 65,0,0);
+    if (outcome==="stepBefore") w.tick([{},press("step")]);
     if (outcome==="yellow") b.spawnGuard=60;
     if (outcome==="afterBD") {
       w.tick([press("boost")]);
@@ -170,13 +170,73 @@ test("a routed shot preserves its original target and valid red lock outside ran
     assert.equal(a.opponent,other);
     const target=outcome==="afterBD" ? other : b;
     assert.equal(a.castOpponent,target);
+    if (outcome==="stepAfter") w.tick([{},press("step")]);
     if (outcome==="afterBD") target.pos.x=65;
     until(w,()=>w.weapons.some(s=>s.m===a.kit.sub_shot));
     for (const bolt of w.weapons.filter(s=>s.m===a.kit.sub_shot)) {
       assert.equal(bolt.b,target);
-      assert.equal(bolt.locked,outcome==="red",outcome);
+      assert.equal(bolt.locked,outcome==="red" || outcome==="stepBefore",outcome);
     }
   }
+});
+
+test("a red cancel chain keeps its guidance through a second link while the range reticle is green",()=>{
+  const w=fight(["knight_x","dual_k"],34.95), [a,b]=w.f;
+  assert.ok(redReticle(a,b));
+  w.tick([{x:-1,releaseShot:true}]);
+  until(w,()=>a.weaponCancelRoutes()?.includes("sub_shot"),{x:-1});
+  assert.equal(redReticle(a,b),false);
+  w.tick([press("sub_shot")]);
+  assert.ok(a.castRed);
+  assert.equal(redReticle(a,b),false);
+  until(w,()=>a.weaponCancelRoutes()?.includes("main_shot"));
+  const firstShots=new Set(w.weapons);
+  w.tick([{releaseShot:true}]);
+  assert.equal(a.move,a.kit.main_shot);
+  assert.equal(redReticle(a,b),false);
+  const secondShot=()=>w.weapons.find(s=>!firstShots.has(s) && s.m===a.kit.main_shot);
+  until(w,secondShot);
+  assert.ok(secondShot().locked);
+  assert.equal(secondShot().b,b);
+});
+
+test("a charged release during an attack uses the newly selected enemy and its current range",()=>{
+  for (const range of [15,80]) {
+    const w=fight(["melody","dual_k","caster_a","rin"],16), [a,,,other]=w.f;
+    other.pos.set(0,0,range);
+    advance(w,60,{held:{main_shot:true}});
+    w.tick([{held:{main_shot:true},press:["sub_shot"]}]);
+    assert.equal(a.move,a.kit.sub_shot);
+    assert.ok(a.castRed);
+    w.tick([{press:["lock"]}]);
+    assert.equal(a.move,a.kit.charge_shot);
+    assert.equal(a.castOpponent,other);
+    assert.equal(a.castRed,range===15);
+    assert.equal(a.routedShot,false);
+  }
+});
+
+test("a red shot cancelled into melee tracks its moving victim beyond blade lock after a search switch",()=>{
+  const w=fight(["rin","dual_k","melody","caster_a"],12), [a,b,,other]=w.f;
+  a.awaken();
+  w.tick([{releaseShot:true}]);
+  until(w,()=>a.weaponCancelRoutes()?.includes("melee"));
+  a.pos.x=-55;
+  w.tick([{press:["lock","melee"]}]);
+  assert.equal(a.opponent,other);
+  assert.equal(a.castOpponent,b);
+  assert.equal(a.move,a.kit.melee);
+  assert.ok(a.castRed);
+  assert.equal(a.routedShot,false);
+  b.pos.z+=8;
+  w.tick();
+  assert.equal(a.aimPoint.z,b.pos.z);
+  assert.equal(a.hitCount,0);
+  w.tick([press("step")]);
+  until(w,()=>!a.move && a.mobility==="free");
+  w.tick([press("melee")]);
+  assert.equal(a.castOpponent,other);
+  assert.equal(a.castRed,false);
 });
 
 test("a direct cancel snapshots damage across BD, awakening waives it, and down value is unchanged",()=>{

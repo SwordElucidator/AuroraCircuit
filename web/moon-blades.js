@@ -30,14 +30,14 @@ export function crescentGeometry(width=1) {
   return geometry;
 }
 // The energy lip follows the cutting edge; the narrower strip leaves the crystal visible.
-function projectilePetal(model, scale, tilt, offset, lip) {
+function projectilePetal(model, scale, tilt, offset, lip, bodyColor=0xc5aaff) {
   const geo=crescentGeometry(lip ? .13 : 1).scale(scale,scale,scale)
     .rotateZ(tilt).translate(0,offset,0);
-  model.part(geo,lip ? 0xf6f2ff : 0xc5aaff,lip ? plasma : crystalGlow);
+  model.part(geo,lip ? 0xf6f2ff : bodyColor,lip ? plasma : crystalGlow);
 }
 export function moonClaw(model) {
-  projectilePetal(model,1.5,0,0,false);
-  model.gem(.21,.79,0xe6d5ff,5,plasma).translate(0,.07,.45);
+  projectilePetal(model,1.5,0,0,false,0x7961b5);
+  model.gem(.21,.79,0xfff2ff,5,plasma).translate(0,.07,.45);
 }
 export function moonClawLip(model) { projectilePetal(model,1.52,0,.012,true); }
 export function moonPair(model) {

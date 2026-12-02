@@ -153,6 +153,8 @@ const symbols = {
   sailWhip: '<path fill="none" stroke="currentColor" stroke-width="2" d="M3 18C3 9 11 4 19 5c4 1 3 5-1 6-4 2-8 0-10 5"/><path d="m2 17 4 1-2 5-3-1z"/>',
   jump: '<path d="m12 3 9 10-3 2-5-6v12h-3V9l-5 6-3-2z"/>',
   lock: '<path fill="none" stroke="currentColor" stroke-width="2.4" d="M2 9V3h6m8 0h6v6m0 7v5h-6M8 21H2v-5"/><circle cx="12" cy="12" r="3"/>',
+  step: '<path d="m2 7 7 5-7 5 3-5zm8-2 8 7-8 7 4-7zm8 0 5 7-5 7 2-7z"/>',
+  shield: '<path fill-rule="evenodd" d="m12 2 9 3v6q0 7-9 12-9-5-9-12V5zm0 3-6 2v4q0 5 6 9z"/>',
   arrow: '<path d="m12 4 9 12H3z"/>',
   main_shot: '<path d="M7 17 16 4l5-2-1 6-9 13zM3 15l2-3 6 5-2 3z"/>',
   charge_shot: '<path fill-rule="evenodd" d="m12 1 10 11-10 11L2 12zm0 4-6 7 6 7 6-7z"/><path d="m13 7-5 6h3l-1 4 6-7h-4z"/>',

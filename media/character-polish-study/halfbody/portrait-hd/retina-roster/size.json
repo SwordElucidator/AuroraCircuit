@@ -1,0 +1,38 @@
+{
+  "sourceCount": 28,
+  "changedOwn": 28,
+  "embeddedModelDeltaBytes": 24097476,
+  "perModelBytes": {
+    "assets/packages/base/fighters/knight_x/models/standard/knight_x.glb": 725448,
+    "assets/packages/base/fighters/knight_x/models/high/knight_x.glb": 795640,
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb": 730872,
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb": 741060,
+    "assets/packages/base/fighters/noel/models/standard/noel.glb": 467648,
+    "assets/packages/base/fighters/noel/models/high/noel.glb": 467748,
+    "assets/packages/base/fighters/chloe/models/standard/chloe.glb": 730832,
+    "assets/packages/base/fighters/chloe/models/high/chloe.glb": 795176,
+    "assets/packages/base/fighters/melody/models/standard/melody.glb": 871052,
+    "assets/packages/base/fighters/melody/models/high/melody.glb": 947400,
+    "assets/packages/base/fighters/pyro_f/models/standard/pyro_f.glb": 808780,
+    "assets/packages/base/fighters/pyro_f/models/high/pyro_f.glb": 878948,
+    "assets/packages/base/fighters/mecha_s/models/standard/mecha_s_human.glb": 834652,
+    "assets/packages/base/fighters/mecha_s/models/high/mecha_s_human.glb": 905948,
+    "assets/packages/base/fighters/sylvie/models/standard/sylvie.glb": 686968,
+    "assets/packages/base/fighters/sylvie/models/high/sylvie.glb": 757052,
+    "assets/packages/base/fighters/rin/models/standard/rin.glb": 1250992,
+    "assets/packages/base/fighters/rin/models/high/rin.glb": 1313080,
+    "assets/packages/base/fighters/meridian/models/standard/meridian.glb": 885220,
+    "assets/packages/base/fighters/meridian/models/high/meridian.glb": 946492,
+    "assets/packages/base/fighters/caster_a/models/standard/caster_a.glb": 697164,
+    "assets/packages/base/fighters/caster_a/models/high/caster_a.glb": 769132,
+    "assets/packages/base/fighters/polearm_z/models/standard/polearm_z.glb": 571260,
+    "assets/packages/base/fighters/polearm_z/models/high/polearm_z.glb": 641152,
+    "assets/packages/base/fighters/yura/models/standard/yura.glb": 1311052,
+    "assets/packages/base/fighters/yura/models/high/yura.glb": 1383408,
+    "assets/packages/base/fighters/eleanor/models/standard/eleanor.glb": 1056692,
+    "assets/packages/base/fighters/eleanor/models/high/eleanor.glb": 1126608
+  },
+  "unrelatedPackedChanges": [
+    "assets/packages/base/fighters/rin/moves.json"
+  ]
+}

@@ -183,9 +183,9 @@ export function prepareMeleeBranches(kit, rig) {
   kit.melee.branches = branches;
 }
 
-export function meleeBearing(a, out) {
-  if (a.lock && a.opponent) {
-    const dx = a.opponent.pos.x-a.pos.x, dz = a.opponent.pos.z-a.pos.z;
+export function meleeBearing(a, out, target = a.opponent) {
+  if (a.lock && target) {
+    const dx = target.pos.x-a.pos.x, dz = target.pos.z-a.pos.z;
     const length = Math.hypot(dx,dz);
     if (length > .001) return out.set(dx/length,0,dz/length);
   }

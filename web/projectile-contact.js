@@ -50,15 +50,20 @@ export function bodyEntry(origin,dir,actor,s,limit=Infinity,touch) {
 
 // Distance from the fighter capsule's vertical spine to a finite, oriented
 // disk. The squared distance is convex along the spine, even for tilted shots.
-export function diskTouches(center,dir,radius,back,front,actor) {
+export function diskTouches(center,dir,radius,back,front,actor,tipRadius=radius) {
   const x=actor.pos.x-center.x,z=actor.pos.z-center.z;
   function distanceSq(y) {
     const along=x*dir.x+y*dir.y+z*dir.z;
     const radial=Math.sqrt(Math.max(0,x*x+y*y+z*z-along*along));
-    return Math.max(0,radial-radius)**2 + Math.max(0,-back-along,along-front)**2;
+    if(tipRadius===radius)return Math.max(0,radial-radius)**2 + Math.max(0,-back-along,along-front)**2;
+    const span=back+front,dr=tipRadius-radius,h=along+back;
+    if(h>=0 && h<=span && radial<=radius+dr*h/span)return 0;
+    const u=Math.min(1,Math.max(0,(h*span+(radial-radius)*dr)/(span*span+dr*dr)));
+    return Math.min((h-u*span)**2+(radial-radius-u*dr)**2,
+      h*h+Math.max(0,radial-radius)**2,(span-h)**2+Math.max(0,radial-tipRadius)**2);
   }
   let lo=actor.pos.y+FIGHTER_RADIUS-center.y, hi=lo+FIGHTER_HEIGHT-2*FIGHTER_RADIUS;
-  if(Math.hypot(x,z)>radius+Math.max(back,front)+FIGHTER_RADIUS) return false;
+  if(Math.hypot(x,z)>Math.max(radius,tipRadius)+Math.max(back,front)+FIGHTER_RADIUS) return false;
   for(let i=0;i<16;i++) {
     const third=(hi-lo)/3;
     if(distanceSq(lo+third)<=distanceSq(hi-third)) hi-=third;

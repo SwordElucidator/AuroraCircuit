@@ -602,11 +602,11 @@ body[data-screen=finish] #finish-overlay {
   #footHint { display:none; }
   .row,.minor,.back,.binding,select,#settingsShortcut { min-height:44px; }
   #touch { display:flex; position:absolute; inset:auto max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left)); justify-content:space-between; align-items:end; pointer-events:none; }
-  #touch > div { display:grid; grid-template-columns:repeat(3,44px); gap:3px; }
+  #touch .touch-actions { display:grid; grid-template-columns:repeat(4,44px); gap:3px; }
+  #touch .touch-stick { width:108px; aspect-ratio:1; position:relative; display:grid; place-items:center; pointer-events:auto; touch-action:none; user-select:none; border:1px solid #bad9df94; border-radius:50%; background:radial-gradient(circle,#284653 0 20%,#102333d9 21% 54%,#537989 55% 56%,#102333ba 57%); }
+  .touch-stick i { width:33%; aspect-ratio:1; border-radius:50%; background:#91c8d9; border:2px solid #d8f5fc; pointer-events:none; }
   #touch button { display:grid; place-items:center; min-height:44px; pointer-events:auto; touch-action:none; user-select:none; background:#102333ba; border:1px solid #bad9df94; border-radius:7px; color:white; font:700 12px var(--sans); }
   #touch button:active { background:#476879; }
-  #touch .up { grid-column:2; }
-  #touch .left { grid-column:1; }
   #touch .hud-glyph { width:21px; height:21px; }
   .meter { bottom:calc(148px + env(safe-area-inset-bottom)); }
 }
@@ -734,9 +734,6 @@ body[data-screen=finish] #finish-overlay {
   .meter { top:calc(75px + env(safe-area-inset-top)); bottom:auto; }
   .combat-state { top:100%; bottom:auto; margin-top:2px; font-size:12px; }
 }
-#touch .left svg { transform:rotate(-90deg); }
-#touch .right svg { transform:rotate(90deg); }
-#touch .down svg { transform:rotate(180deg); }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
 }
@@ -923,24 +920,24 @@ body[data-screen=opponent] #fighter-art::after {
 .battle-pane[data-team="1"] { --energy:#ffa1cb; }
 .attack-radar { position:absolute; inset:0; pointer-events:none; z-index:1; }
 .radar-edge {
-  --turn:0deg; position:absolute; width:min(24%,148px); height:16px;
+  --turn:0deg; --edge-depth:clamp(16px,3.4cqh,27px);
+  position:absolute; width:min(34cqw,38cqh,290px); height:var(--edge-depth);
   transform:translate(-50%,-50%) rotate(var(--turn));
-  color:#ffd869; filter:drop-shadow(0 1px 1px #301b24);
+  color:#ffdc67; filter:drop-shadow(0 1px 1px #20111c) drop-shadow(0 -1px 1px #20111c);
 }
-.radar-edge.front { left:50%; top:9px; }
-.layout-1 .radar-edge { width:min(25%,176px); }
-.layout-1 .radar-edge.front { top:calc(64px + min(1vw,24px) + env(safe-area-inset-top)); }
-.radar-edge.right { --turn:90deg; left:calc(100% - 9px); top:50%; }
-.radar-edge.rear { --turn:180deg; left:50%; top:calc(100% - 9px); }
-.radar-edge.left { --turn:-90deg; left:9px; top:50%; }
+.radar-edge.front { left:50%; top:calc(var(--edge-depth) / 2 + 2px); }
+.layout-1 .radar-edge.front { top:calc(70px + min(1vw,24px) + env(safe-area-inset-top)); }
+.radar-edge.right { --turn:90deg; right:calc(var(--edge-depth) / 2 + 2px); top:50%; transform:translate(50%,-50%) rotate(var(--turn)); }
+.radar-edge.rear { --turn:180deg; left:50%; bottom:2px; transform:translateX(-50%) rotate(var(--turn)); }
+.radar-edge.left { --turn:-90deg; left:calc(var(--edge-depth) / 2 + 2px); top:50%; }
 .radar-edge::before,.radar-edge::after {
-  content:""; position:absolute; inset:0 18% 45%; background:currentColor;
-  clip-path:polygon(0 0,37% 0,50% 43%,63% 0,100% 0,95% 30%,65% 30%,50% 85%,35% 30%,5% 30%);
+  content:""; position:absolute; inset:0 10% 29%; background:currentColor;
+  clip-path:polygon(0 0,37% 0,50% 38%,63% 0,100% 0,95% 39%,65% 39%,50% 100%,35% 39%,5% 39%);
 }
 .radar-edge::after { display:none; }
-.radar-edge.attacking { color:#ff4954; filter:drop-shadow(0 1px 1px #401321) drop-shadow(0 0 3px #ff4049); }
-.radar-edge.attacking::before { inset:0 0 26%; }
-.radar-edge.attacking::after { display:block; inset:45% 24% 0; background:#ffb5a7; }
+.radar-edge.attacking { color:#ff454e; filter:drop-shadow(0 1px 1px #290916) drop-shadow(0 0 3px #9e1025); }
+.radar-edge.attacking::before { inset:0 0 32%; }
+.radar-edge.attacking::after { display:block; inset:49% 22% 0; background:#fff0dc; }
 .layout-2 .battle-pane + .battle-pane,.layout-4 .battle-pane[data-seat="1"],.layout-4 .battle-pane[data-seat="3"] { border-left:2px solid #132139; }
 .layout-4 .battle-pane:nth-last-child(-n+2) { border-top:2px solid #132139; }
 #hud .clock { z-index:2; }
@@ -1247,8 +1244,9 @@ body[data-screen=fight] #battle:has(#hud:is(.layout-2,.layout-4)) #viewport { po
   #hud .combo-read { top:75px; left:6px; right:auto; max-width:60%; }
 }
 @media(pointer:coarse) and (orientation:landscape) {
-  body[data-screen=fight] #battle:has(#hud) { --touch-space:calc(54px + env(safe-area-inset-bottom)); }
-  #touch > div { display:flex; gap:3px; }
+  body[data-screen=fight] #battle:has(#hud) { --touch-space:calc(102px + env(safe-area-inset-bottom)); }
+  #touch .touch-actions { grid-template-columns:repeat(6,44px); }
+  #touch .touch-stick { width:90px; }
   #touch button { width:44px; height:44px; }
   #hud.layout-4 ~ #touch > div:last-child { margin-right:0; }
   #hud .battle-pane .side { max-width:46%; }
@@ -1711,6 +1709,7 @@ body:is([data-screen=fighter],[data-screen=opponent]) #page > h2 {justify-self:s
   top:calc(100% + 1px); background:#0d192cd9;
   border:1px solid color-mix(in srgb,currentColor 38%,transparent);
 }
+.reticle.caption-above[data-lock] span { top:auto; bottom:calc(100% + 2px); }
 
 /* Versus 2v2 / 1v1 open-silhouette VS crest + diagonal aurora divider */
 .versus-pair { position:relative; }

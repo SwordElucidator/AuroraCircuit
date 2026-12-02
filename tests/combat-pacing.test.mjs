@@ -18,13 +18,14 @@ test("all 16 forms meet primary and neutral melee timing floors and preparation 
     const {main_shot:main, melee, melee_2, melee_3} = kit;
     assert.equal(again.roster[def.character_id],def);
     if (def.character_id==="sylvie") {
-      assert.deepEqual([main.startup_ticks,main.active_ticks,main.recovery_ticks,main.cooldown_ticks],[10,4,23,15]);
+      assert.deepEqual([main.startup_ticks,main.active_ticks,main.recovery_ticks,main.cooldown_ticks],[9,4,24,15]);
       assert.deepEqual([melee.startup_ticks,melee_2.startup_ticks,melee_3.startup_ticks],[14,11,14]);
       continue;
     }
     if (main.paceClass==="vulcan") assert.equal(main.startup_ticks,11);
-    else if (main.paceClass==="shortBeam") assert.equal(main.startup_ticks,21);
-    else assert.ok(main.startup_ticks>=13 && main.startup_ticks<=16);
+    else if (main.paceClass==="shortBeam") assert.equal(main.startup_ticks,17);
+    else if (main.paceClass==="rifle") assert.ok(main.startup_ticks>=7 && main.startup_ticks<=10);
+    else assert.ok(main.startup_ticks>=9 && main.startup_ticks<=10);
     assert.ok(main.cooldown_ticks >= 14 && main.cooldown_ticks <= 16);
     const total=main.startup_ticks+main.active_ticks+main.recovery_ticks;
     if (main.paceClass==="shortBeam") assert.equal(total,56);
@@ -102,10 +103,10 @@ test("a longer beam tell permits a late step and a rifle still gains flight time
     }
     return [release,hit];
   }
-  assert.deepEqual(primary("dual_k",3),[13,15]);
-  assert.deepEqual(primary("dual_k",20),[13,46]);
-  assert.deepEqual(primary("eleanor",20),[21,30]);
-  assert.deepEqual(primary("eleanor",20,16),[21,undefined]);
+  assert.deepEqual(primary("dual_k",3),[7,9]);
+  assert.deepEqual(primary("dual_k",20),[7,40]);
+  assert.deepEqual(primary("eleanor",20),[17,26]);
+  assert.deepEqual(primary("eleanor",20,16),[17,undefined]);
 });
 
 test("the neutral saber shows its tell at four metres, gives a step to either side and keeps its reach", () => {
@@ -142,7 +143,7 @@ test("Rin's opener closes earlier while its cutting side and the defender's Step
 test("a defender trying Step each tick regains control after contact, shot and bind recovery in either seat", () => {
   for (const [id,input,hitTick,stun,firstStep] of [
     ["melody",{press:["melee"]},17,40,[62,63]],
-    ["melody",{releaseShot:true},18,29,[51,51]],
+    ["melody",{releaseShot:true},12,42,[58,58]],
     ["rin",{press:["sub_shot"]},21,70,[95,95]],
   ]) for (const seat of [0,1]) {
     const ids=["dual_k","dual_k"]; ids[seat]=id;
@@ -241,12 +242,13 @@ test("unrouted inputs wait through natural recovery while a legal link can skip 
   }
   const w=duel(), [a]=w.f, main=a.kit.main_shot;
   w.tick([{releaseShot:true}]);
-  assert.equal(main.startup_ticks,14);
-  assert.equal(main.active_ticks+main.recovery_ticks,33);
+  const total=main.startup_ticks+main.active_ticks+main.recovery_ticks;
+  assert.equal(main.startup_ticks,8);
+  assert.equal(total,47);
   assert.ok(!main.cancel_routes.includes("melee"));
-  for (let frame=2;frame<=main.startup_ticks+33;frame++) {
+  for (let frame=2;frame<=total;frame++) {
     w.tick([{press:["melee"]}]);
-    assert.equal(a.move,frame<main.startup_ticks+33 ? main : null);
+    assert.equal(a.move,frame<total ? main : null);
   }
   w.tick();
   assert.equal(a.move,a.kit.melee);

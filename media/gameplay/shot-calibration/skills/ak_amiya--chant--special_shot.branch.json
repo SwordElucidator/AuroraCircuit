@@ -1,0 +1,284 @@
+{
+  "c": {
+    "id": "ak_amiya",
+    "form": "chant",
+    "path": "special_shot.branch",
+    "slot": "special_shot",
+    "input": "side",
+    "follow": false,
+    "expected": "artsCrossfire",
+    "utility": false,
+    "range": 25,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 14,
+      "moves": [
+        "artsCrossfire"
+      ],
+      "types": {
+        "bolt/artsCrossfire": {
+          "first": 14,
+          "radius": 0.238305182
+        }
+      },
+      "damage": 175,
+      "stepped": false,
+      "events": [
+        {
+          "t": 14,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 14,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 14,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 14,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 14,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 26,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 26,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 26,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 26,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 43,
+          "type": "hit",
+          "slot": 1,
+          "move": "artsCrossfire",
+          "damage": 47
+        },
+        {
+          "t": 43,
+          "type": "hit",
+          "slot": 1,
+          "move": "artsCrossfire",
+          "damage": 45
+        },
+        {
+          "t": 56,
+          "type": "hit",
+          "slot": 1,
+          "move": "artsCrossfire",
+          "damage": 43
+        },
+        {
+          "t": 56,
+          "type": "hit",
+          "slot": 1,
+          "move": "artsCrossfire",
+          "damage": 40
+        }
+      ],
+      "flight": 24,
+      "verdict": 43
+    },
+    "shield": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 14,
+      "moves": [
+        "artsCrossfire"
+      ],
+      "types": {
+        "bolt/artsCrossfire": {
+          "first": 14,
+          "radius": 0.238305182
+        }
+      },
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 14,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 14,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 14,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 14,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 14,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 26,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 26,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 26,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 26,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 42,
+          "type": "shieldBlock",
+          "slot": 1
+        },
+        {
+          "t": 55,
+          "type": "shieldBlock",
+          "slot": 1
+        }
+      ],
+      "flight": 24,
+      "verdict": 42
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 14,
+      "moves": [
+        "artsCrossfire"
+      ],
+      "types": {
+        "bolt/artsCrossfire": {
+          "first": 14,
+          "radius": 0.238305182
+        }
+      },
+      "damage": 0,
+      "stepped": true,
+      "events": [
+        {
+          "t": 14,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 14,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 14,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 14,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 14,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 15,
+          "type": "step",
+          "slot": 1
+        },
+        {
+          "t": 26,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 26,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 26,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        },
+        {
+          "t": 26,
+          "type": "fire",
+          "slot": 0,
+          "move": "artsCrossfire"
+        }
+      ],
+      "flight": 24,
+      "verdict": 40
+    }
+  }
+}

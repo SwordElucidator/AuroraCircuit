@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {PerspectiveCamera} from "three";
 import {Controls,preferences,save} from "../web/input.js";
 import {packInput,unpackInput} from "../web/room-wire.js";
+import {batches} from "../scripts/measure-roster-handling.mjs";
 import {projectileDuel} from "../scripts/measure-projectiles.mjs";
 
 const keys={A:"main_shot",B:"melee",C:"jump"};
@@ -35,6 +36,40 @@ function controls(pads,device,slot,enabled=true) {
 function schedules(length) {
   return length===2 ? [[0,0],[0,1],[0,2]] : [[0,0,0],[0,0,1],[0,1,1],[0,0,2],[0,1,2],[0,2,2]];
 }
+for (const device of ["keyboard","pad"]) for (const dash of ["boost","double jump"])
+  test(device+" "+dash+": Noel buffers one light tap per BD and downs a defender trying to Step",t=>{
+  const {key,frame}=controls(devices(t),device,0);
+  const w=projectileDuel("noel",15),[a,b]=w.f;
+  const rounds=a.ammo.main_shot.n,shots=[],dashes=[],hits=[];
+  let nextDash=Infinity, nextTap=1;
+  for(let tick=1;tick<=80 && !b.down;tick++) {
+    if(dash==="boost"){
+      if(tick===nextDash) key("boost",true);
+      if(tick===nextDash+1) key("boost",false);
+    } else {
+      if(tick===nextDash || tick===nextDash+2) key("C",true);
+      if(tick===nextDash+1 || tick===nextDash+9) key("C",false);
+    }
+    if(tick===nextTap) key("A",true);
+    if(tick===nextTap+2) key("A",false);
+    w.tick([unpackInput(packInput(frame())),hits.length ? {press:["step"],z:1} : {}]);
+    for(const e of w.events) {
+      if(e.a===a && e.type==="moveRelease") {
+        assert.equal(e.move.move_id,"main_shot");
+        shots.push(tick);
+        if(shots.length<3){nextDash=tick+1;nextTap=tick+(dash==="boost" ? 2 : 4);}
+      }
+      if(e.a===a && e.type==="dash") dashes.push(tick);
+      if(e.a===b && e.type==="hit") hits.push(e.kind);
+      assert.ok(e.a!==b || e.type!=="step");
+    }
+  }
+  assert.deepEqual(shots,[10,32,54]);
+  assert.deepEqual(dashes,[14,36]);
+  assert.deepEqual(hits,["light","light","knockdown"]);
+  assert.equal(a.ammo.main_shot.n,rounds-3);
+});
+
 for(const device of ["keyboard","pad"]) test(device+": every order and 0/1/2-frame overlap resolves on all four seats",t=>{
   const pads=devices(t);
   for(let slot=0;slot<4;slot++) for(const [gesture,action] of Object.entries(moves))
@@ -80,6 +115,25 @@ test("back A+B and side B+C keep the direction at the chord edge, including a la
     w.tick([s]);
     assert.equal(a.move?.variant,variant);
     assert.equal(a.ground,true); assert.equal(a.boost,a.def.boost_max);
+  }
+});
+
+test("Yura keeps a tapped vault direction through K, touch, and an A+C room frame", t=>{
+  const pads=devices(t);
+  for (const shortcut of ["K","touch","AC"]) {
+    const {key,frame,c}=controls(pads,"keyboard",0);
+    const w=projectileDuel("yura",15),[a]=w.f;
+    key("up",true);
+    if (shortcut==="AC") { key("A",true); key("C",true); }
+    else if (shortcut==="touch") c.touchDown("special_shot");
+    else key("special_shot",true);
+    key("up",false);
+    const input=unpackInput(packInput(frame()));
+    assert.equal(input.specialShotAxis.z,1,shortcut);
+    w.tick([input]);
+    for(let i=0;i<27;i++) w.tick();
+    assert.ok(a.pos.y>8 && Math.abs(a.pos.z)<.01,shortcut);
+    assert.equal(a.ammo.special_shot.n,1);
   }
 });
 
@@ -275,4 +329,45 @@ test("the online 60 Hz clock keeps the same overlap at 120 Hz polling",t=>{
   key("A",true);sample(15);sample(15);sample(16);sample(16);key("C",true);
   const s=sample(17);assert.deepEqual(s.press,["special_shot"]);assert.equal(s.chordWait,0);
   assert.ok(!s.releaseShot);assert.equal(packInput(sample(17)),0);
+});
+
+for(const device of ["keyboard","pad"]) test(device+": a held second jump leaves fresh A+B and B available during BD",t=>{
+  const pads=devices(t);
+  for(const [buttons,action] of [["AB","sub_shot"],["B","melee"]]) for(const offset of [1,2]) {
+    const {key,frame}=controls(pads,device,0);
+    key("C",true);frame();key("C",false);frame();key("C",true);frame();
+    for(let i=1;i<offset;i++) frame();
+    for(const k of buttons) key(k,true);
+    assert.deepEqual(frame().press,[action]);
+    for(const k of buttons) key(k,false);
+    assert.equal(frame().releaseShot,false);
+  }
+});
+
+for(const device of ["keyboard","pad"]) test(device+": two lateral retaps reverse Step before one main, sub or special input on every official fighter",t=>{
+  const pads=devices(t);
+  for(const id of batches.flat()) for(const [gesture,expected] of [["A","main_shot"],["AB","sub_shot"],["AC","special_shot"]]) {
+    // Isolate the input from authored on-hit finishers such as the twin blades.
+    const {key,frame}=controls(pads,device,0),w=projectileDuel(id,75),[a]=w.f;
+    if(a.arts) a.arts.emotion=3;
+    const steps=[],releases=[];
+    let fire=Infinity;
+    for(let f=1;f<=90;f++) {
+      if(device==="pad") pads[0].axes[0]=[1,3].includes(f)?-1:[11,13].includes(f)?1:0;
+      else {
+        if([1,2,3,4].includes(f)) key("left",f%2===1);
+        if([11,12,13,14].includes(f)) key("right",f%2===1);
+      }
+      if(f===fire || f===fire+1) for(const button of gesture) key(button,f===fire);
+      w.tick([unpackInput(packInput(frame()))]);
+      for(const e of w.events) if(e.a===a) {
+        if(e.type==="step") {steps.push(a.impulse.clone());if(steps.length===2) fire=f+1;}
+        if(e.type==="moveRelease") releases.push(e.move.move_id);
+        assert.ok(!["dash","shield","awaken"].includes(e.type),id+" "+gesture);
+      }
+    }
+    assert.equal(steps.length,2,id);
+    assert.ok(steps[0].dot(steps[1])<0,id);
+    assert.deepEqual(releases,[expected],id);
+  }
 });

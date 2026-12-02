@@ -1,0 +1,181 @@
+{
+  "c": {
+    "id": "caster_a",
+    "form": "base",
+    "path": "special_shot",
+    "slot": "special_shot",
+    "follow": false,
+    "expected": "special_shot",
+    "utility": false,
+    "range": 25,
+    "end": 236
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 236,
+      "release": 26,
+      "moves": [
+        "special_shot"
+      ],
+      "types": {
+        "bolt/star_bead": {
+          "first": 26,
+          "radius": 0.24
+        },
+        "beam/": {
+          "first": 26,
+          "radius": 0.7
+        }
+      },
+      "damage": 183,
+      "stepped": false,
+      "events": [
+        {
+          "t": 26,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "special_shot"
+        },
+        {
+          "t": 37,
+          "type": "hit",
+          "slot": 1,
+          "move": "special_shot",
+          "damage": 25
+        },
+        {
+          "t": 43,
+          "type": "hit",
+          "slot": 1,
+          "move": "special_shot",
+          "damage": 24
+        },
+        {
+          "t": 49,
+          "type": "hit",
+          "slot": 1,
+          "move": "special_shot",
+          "damage": 23
+        },
+        {
+          "t": 55,
+          "type": "hit",
+          "slot": 1,
+          "move": "special_shot",
+          "damage": 22
+        },
+        {
+          "t": 61,
+          "type": "hit",
+          "slot": 1,
+          "move": "special_shot",
+          "damage": 20
+        },
+        {
+          "t": 67,
+          "type": "hit",
+          "slot": 1,
+          "move": "special_shot",
+          "damage": 19
+        },
+        {
+          "t": 73,
+          "type": "hit",
+          "slot": 1,
+          "move": "special_shot",
+          "damage": 18
+        },
+        {
+          "t": 79,
+          "type": "hit",
+          "slot": 1,
+          "move": "special_shot",
+          "damage": 17
+        },
+        {
+          "t": 85,
+          "type": "hit",
+          "slot": 1,
+          "move": "special_shot",
+          "damage": 15
+        }
+      ],
+      "flight": 30,
+      "verdict": 37
+    },
+    "shield": {
+      "labels": [],
+      "done": true,
+      "t": 236,
+      "release": 26,
+      "moves": [
+        "special_shot"
+      ],
+      "types": {
+        "bolt/star_bead": {
+          "first": 26,
+          "radius": 0.24
+        },
+        "beam/": {
+          "first": 26,
+          "radius": 0.7
+        }
+      },
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 26,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "special_shot"
+        },
+        {
+          "t": 37,
+          "type": "shieldBlock",
+          "slot": 1
+        }
+      ],
+      "flight": 30,
+      "verdict": 37
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 236,
+      "release": 26,
+      "moves": [
+        "special_shot"
+      ],
+      "types": {
+        "bolt/star_bead": {
+          "first": 26,
+          "radius": 0.24
+        },
+        "beam/": {
+          "first": 26,
+          "radius": 0.7
+        }
+      },
+      "damage": 0,
+      "stepped": true,
+      "events": [
+        {
+          "t": 26,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "special_shot"
+        },
+        {
+          "t": 27,
+          "type": "step",
+          "slot": 1
+        }
+      ],
+      "flight": 30,
+      "verdict": 36
+    }
+  }
+}

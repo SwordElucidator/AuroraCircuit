@@ -1,0 +1,22 @@
+{
+  "trials": [
+    {
+      "screen": "loading",
+      "reason": "进入战场\n载入中\nP1\n阿米娅\n2500 COST\nCPU\n星律\n2500 COST\nVS\nSAIL LAB\n白帆海洋实习场\n阶段 3/3　着色器与音轨预热\n阵容文件　56.5 MB\n77%\n 极光回路\n战场载入失败\n\nCombat shader link failed Fragment shader is not compiled. ERROR: 0:1265: 'flesh' : redefinition\n\n重试\n›\n返回选图\n›"
+    }
+  ],
+  "gpu": {
+    "links": 56,
+    "uses": 0,
+    "retired": 54,
+    "contexts": [
+      "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    ],
+    "errors": [],
+    "failedUses": [],
+    "phase": "briefing"
+  },
+  "messages": [
+    "Error: Combat shader link failed\nFragment shader is not compiled.\n\nERROR: 0:1265: 'flesh' : redefinition\n\n    at compileCombatScene (http://127.0.0.1:4174/web/combat-warmup.js:35:15)\n    at View.load (http://127.0.0.1:4174/web/view.js:565:16)\n    at async launch (http://127.0.0.1:4174/web/main.js:1481:5)\n    at async window.chantTrial (http://127.0.0.1:4174/web/main.js:2254:89)\n    at async <anonymous>:381:23"
+  ]
+}

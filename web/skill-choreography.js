@@ -82,7 +82,8 @@ export function vaultGripWeight(a) {
   return 1-smooth((a.frame-a.move.startup_ticks-2)/3);
 }
 export function scoreFor(rig, m) {
-  if (m.meleeBranch) return directionalScores[rig][m.meleeBranch];
+  const direction=m.meleeBranch && directionalScores[rig]?.[m.meleeBranch];
+  if (direction) return direction;
   return branchPhrases[m.variant] || skillBook[rig][m.meleePose || m.move_id];
 }
 export const skillBook = {
@@ -93,6 +94,7 @@ export const skillBook = {
     special_shot:phrase("fold cast fan","guard lead open",brace,recoil,1,1.08),
     melee:phrase("cover check guard","guard stab chamber",lunge,thrust,-1,.94),
     melee_2:phrase("chamber stab fold","guard cover fold",lunge,recoil,1,1),
+    melee_3:phrase("chamber stab open","cover guard back",brace,recoil,1,1.12),
     special_melee:phrase("draw stab open","cover back balance",brace,thrust,1,1.14),
   },
   sylvie:{
@@ -681,7 +683,7 @@ export function sequenceAt(score, m, frame, phase, airborne, rig, travelSide = 1
     stroke.airKnee+=.83*arc; stroke.bank+=travelSide*.38*arc;
     stroke.pitch+=w*(.40-.82*arc); stroke.footLift+=travelSide*.49*arc;
   }
-  if (m.meleeBranch) {
+  if (m.meleeBranch && score.motif) {
     directStroke(stroke, score, m, frame, phase, airborne);
     if (m.butterflyThrust) {
       const spring=smooth((age+2)/4), held=1-smooth((age-m.active_ticks+2)/7);

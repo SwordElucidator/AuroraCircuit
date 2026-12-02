@@ -1,3 +1,4 @@
+import { squareRim, squareRimPoint } from "./arena-collision.js";
 import {CanvasTexture, MeshBasicMaterial, SRGBColorSpace} from "three";
 // Paint metre-scale patterns into the existing mipmapped deck atlas. Broad
 // material changes read from above, fine joints disappear naturally with distance.
@@ -181,16 +182,16 @@ export function finishCover(k,id,[x,z,w,d,h,kind],index){
 export function rimProps(k,id,r){
   if(id==='tidal_lock')for(let i=0;i<18;i++){
     const a=i*.45+.28,dist=r+4.7+2*Math.sin(i*2.3);
-    const [x,z]=polar(dist,a);
+    const [x,z]=squareRimPoint(dist,a);
     k.put('facet',i%2?'#819286':'#aa9d89',x,-.42,z,.75+(i%3)*.24,.61,1.2,0,a);
     for(let j=0;j<3;j++)k.put('cone','#719e86',x+.24*j,-.03,z-.2*j,.085,.48+.2*j,.10,.12,a,.15*j);
   }
   if(id==='solar_kiln')for(let i=0;i<26;i++){
-    const a=i*2.39996,R=r+47+(i%3)*17;
+    const a=i*2.39996,R=squareRim(r+47+(i%3)*17,a);
     k.put('facet',i%2?'#a57578':'#b18079',R*Math.cos(a),-5.7,R*Math.sin(a),13+i%5,5.5+i%4,10+i%6,0,a);
   }
   if(id==='solar_kiln')for(let i=0;i<13;i++){
-    const a=-1.15+i*.19, b=a+.19, [x,z]=polar(r+9,a),[X,Z]=polar(r+9,b);
+    const a=-1.15+i*.19, b=a+.19, [x,z]=squareRimPoint(r+9,a),[X,Z]=squareRimPoint(r+9,b);
     k.box('#8c695e',x,2.05,z,.46,4.1,.46);
     for(const y of [2.9,3.48])k.spar('#c18c61',x,y,z,X,y,Z,.30);
   }

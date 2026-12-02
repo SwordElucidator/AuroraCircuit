@@ -171,7 +171,7 @@ def retouch(original, depth, name):
 
 
 @njit
-def transfer(triangles, xy, depth, uv, field, guide, original, atlas, priority, occupied, source_atlas, replace):
+def transfer(triangles, xy, depth, uv, field, guide, original, atlas, priority, occupied, source_atlas, replace, subpixel=False, depth_limit=.19):
     h,w=priority.shape
     for i,j,k in triangles:
         a,b,c=uv[i],uv[j],uv[k]
@@ -203,9 +203,9 @@ def transfer(triangles, xy, depth, uv, field, guide, original, atlas, priority, 
                 sx,sy=int(px+.5),int(py+.5)
                 z=t*depth[i]+u*depth[j]+v*depth[k]
                 gap=abs(field[sy,sx]-z)
-                if gap>.19:
+                if gap>depth_limit:
                     continue
-                fade=min(1.,(px-1)/20,(py-1)/20,(SIZE-2-px)/20,(SIZE-2-py)/20,(.19-gap)/.12)
+                fade=min(1.,(px-1)/20,(py-1)/20,(SIZE-2-px)/20,(SIZE-2-py)/20,(depth_limit-gap)/.12)
                 # Most texels keep their own sub-pixel detail. At confirmed holes in
                 # the cheek/nose, replace the damaged pigment itself.
                 diff=0.
@@ -220,6 +220,15 @@ def transfer(triangles, xy, depth, uv, field, guide, original, atlas, priority, 
                     fixed=float(guide[sy,sx,ch])-float(original[sy,sx,ch])
                     local=source_atlas[y,x,ch]
                     correction=fixed+replacement*(float(original[sy,sx,ch])-local)
+                    if subpixel:
+                        ix,iy=int(px),int(py)
+                        fx,fy=px-ix,py-iy
+                        correction=0.
+                        for yy,wy in ((iy,1.-fy),(iy+1,fy)):
+                            for xx,wx in ((ix,1.-fx),(ix+1,fx)):
+                                sample=float(original[yy,xx,ch])
+                                delta=float(guide[yy,xx,ch])-sample
+                                correction+=wy*wx*(delta+replace[yy,xx]/255.*(sample-local))
                     atlas[y,x,ch]=round(min(255.,max(0.,local+fade*correction)))
 
 

@@ -34,6 +34,7 @@ function category(m) {
 // Movement, hitboxes and weapon animation events are authored together for
 // these techniques. Keep their tested travel and follow-through clocks.
 const techniqueFrames={
+  meridianPoint:[7,36],
   vaultCut:[6,27], flameRush:[17,27], reverseIai:[9,23], meteorKick:[20,35],
   frostSlideCut:[6,26], frostFanVault:[5,24], dragonVaultSlam:[8,37],
   wingCrossBlitz:[10,28], powerSlideStrum:[9,28], starLungeRiposte:[10,28],
@@ -111,20 +112,29 @@ function retime(m,ultimateOpener,timing,openerLead) {
     if (m[key]>0) m[key]+=4;
   switch(type) {
     case "rifle":
-      m.startup_ticks=clamp(s+7,13,16); m.active_ticks=4; m.recovery_ticks=27+Math.min(4,Math.floor(r/6));
+      // BD changes the next round's flight time, especially when retreating.
+      // Allow a three-shot confirm through two on-time cancels.
+      m.hitstun_ticks_override=Math.max(m.hitstun_ticks_override || 0,41);
+      // Move six ticks from the draw into the follow-through. A BD can cut
+      // that follow-through, while standing fire keeps its full firing cycle.
+      m.startup_ticks=clamp(s+1,7,10); m.active_ticks=4; m.recovery_ticks=33+Math.min(4,Math.floor(r/6));
       // The physical spear must finish extending through the projectile's flight.
       if(m.projectile_visual_style==="dragon_lance_bolt"){m.active_ticks=12;m.recovery_ticks-=8;}
       m.cooldown_ticks=15; break;
     case "burst":
-      m.startup_ticks=14; m.active_ticks=Math.max(5,burstDelay(m,m.burst_count-1)+2);
-      m.recovery_ticks=26; m.cooldown_ticks=15; break;
+      m.hitstun_ticks_override=Math.max(m.hitstun_ticks_override || 0,41);
+      m.startup_ticks=10; m.active_ticks=Math.max(5,burstDelay(m,m.burst_count-1)+2);
+      m.recovery_ticks=30; m.cooldown_ticks=15; break;
     case "vulcan":
+      m.hitstun_ticks_override=Math.max(m.hitstun_ticks_override || 0,41);
       m.startup_ticks=11; m.active_ticks=burstDelay(m,m.burst_count-1)+1;
       m.recovery_ticks=20; m.cooldown_ticks=15; break;
     case "limbRelay":
-      m.startup_ticks=14; m.active_ticks=5; m.recovery_ticks=28; m.cooldown_ticks=15; break;
+      // At the edge of red lock the third pair must dock and cross the retreat gap.
+      m.hitstun_ticks_override=Math.max(m.hitstun_ticks_override || 0,46);
+      m.startup_ticks=10; m.active_ticks=5; m.recovery_ticks=32; m.cooldown_ticks=15; break;
     case "shortBeam":
-      m.startup_ticks=21; m.active_ticks=a; m.recovery_ticks=11; m.cooldown_ticks=15; break;
+      m.startup_ticks=17; m.active_ticks=a; m.recovery_ticks=15; m.cooldown_ticks=15; break;
     case "melee":
       m.startup_ticks=m.move_id==="melee" ? clamp(s+4,17,18)-openerLead : clamp(s+3,12,17);
       m.recovery_ticks=clamp(r+3,20,34); break;

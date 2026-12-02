@@ -125,6 +125,10 @@ class KnockoutShot extends FinishShot {
       pose.ground = t === 0 && a.ground;
       pose.down = 102 - Math.min(this.ticks, breakTick);
       pose.downLandedAt = null;
+      // Match a fresh knockdown. A lethal hit below the down threshold can
+      // leave standing hitstun on the victim for the entire frozen match.
+      pose.stun = 0;
+      pose.reactionDuration = 1;
       pose.hitKind = "knockdown";
       pose.reactionAt = a.time;
     }

@@ -51,6 +51,16 @@ test("victim chain uses actual HP loss and previous correction, distinct simulta
  assert.equal(t.visible("contact",2).who,attacker.def.display_name);assert.equal(t.visible("contact",2).label,"FIRST STRIKE");assert.equal(t.visible("burst",2).label,"EX BURST!");
  assert.equal(t.visible("contact",75).label,"SHIELD GUARD!");hit(1,3,100);assert.equal(t.reads.get(0).damage,3);
 });
+test("main shot reticle pulses belong to the shooter and the exact target in a team fight",()=>{
+ const hud=battleTelemetry(),[first,victim,ally,other]=match(["dual_k","rin","melody","caster_a"]).f;
+ const hit={type:"hit",delivery:"shot",move:{move_id:"main_shot"},damage:12,comboHits:1};
+ hud.observe({...hit,a:victim,attacker:first},18);
+ hud.observe({...hit,delivery:"beam",a:victim,attacker:ally},19);
+ hud.observe({...hit,type:"shieldBlock",a:other,attacker:first},20);
+ assert.equal(hud.mainShotFrame(first.slot,victim.slot),18);
+ assert.equal(hud.mainShotFrame(ally.slot,victim.slot),19);
+ assert.equal(hud.mainShotFrame(first.slot,other.slot),-Infinity);
+});
 test("team damage trail holds, decays and accepts another knockout before it settles",()=>{
  const s={hp:6000,from:6000,at:0};assert.equal(costTrail(s,4000,100),6000);assert.equal(costTrail(s,4000,112),6000);
  const half=costTrail(s,4000,130);assert.equal(half,4500);assert.equal(costTrail(s,2000,130),half);

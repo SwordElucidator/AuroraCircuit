@@ -38,7 +38,7 @@
         1
       ],
       "projectile_visual_style": "pulse_needle",
-      "projectile_speed_mps": 34,
+      "projectile_speed_mps": 35,
       "projectile_radius_m": 0.29,
       "projectile_range_m": 58,
       "homing_turn_rate_rad_per_sec": 1.22,

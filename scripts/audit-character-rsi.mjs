@@ -125,6 +125,7 @@ async function inventory() {
     byBuilder = new Map(),
     rows = {};
   const overrides = {
+    singleBuster: {variant:"butterflyBuster",projectile_visual_style:"butterfly_pulse"},
     moon: { arc_visual: true },
     nightMoon: { arc_visual:true, spiritSword:true },
     satellite: { variant: "satellitePulse" },

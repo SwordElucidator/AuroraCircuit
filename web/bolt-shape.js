@@ -19,6 +19,7 @@ export const styles={
 };
 
 export function projectileKind(m) {
+  if (m.variant==="butterflyBuster" && !m.pairedBuster) return "singleBuster";
   const kind=styles[m.projectile_visual_style] ?? "pulse";
   if (m.arc_visual && kind!=="phantomWave") return m.spiritSword ? "nightMoon" : "moon";
   if (m.variant==="overheadPulse") return "overhead";

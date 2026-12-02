@@ -139,8 +139,8 @@ async function run() {
         const stop=Date.now()+180000;
         let commands=0;
         while(Date.now()<stop && await p.locator("body").getAttribute("data-screen")!=="end"){
-          const meter=await p.locator("#aw0").textContent({timeout:1000});
-          if(/FULL|HALF|s$/.test(meter))await p.keyboard.press("KeyP",{delay:30});
+          const phase=await p.locator(".energy-read.awakening").first().getAttribute("data-phase",{timeout:1000});
+          if(["full","half","active"].includes(phase))await p.keyboard.press("KeyP",{delay:30});
           else if(name==="Sylvie" && commands++%3===0)
             await p.keyboard.press("KeyJ",{delay:35});
           await p.waitForTimeout(95);

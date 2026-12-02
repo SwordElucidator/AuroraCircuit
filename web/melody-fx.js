@@ -11,8 +11,8 @@ export function pulseCore(model) {
   model.turned([[-.78,.06],[-.54,.24],[-.32,.20],[-.17,.09]],aqua,holoTech,5);
 }
 
-export function pulseNeedle(model) {
-  model.gem(.30,2.78,0xc2fffa,6,crystalGlow);
+export function pulseNeedle(model,coreRadius=.30) {
+  model.gem(coreRadius,2.78,0xc2fffa,6,crystalGlow);
   for (let i=0;i<4;i++) {
     model.vane([[-1.19,.40,.014,.018],[-.81,.32,.10,.055],
       [-.23,.16,.074,.043],[.70,.075,.011,.012]],i*tau/4,aqua,holoTech);

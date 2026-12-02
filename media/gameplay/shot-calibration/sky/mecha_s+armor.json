@@ -1,0 +1,118 @@
+{
+  "start": {
+    "range": 25,
+    "hp": 1680
+  },
+  "flight": {
+    "t": 26,
+    "hp": 1680,
+    "initialHP": 1680,
+    "records": [
+      {
+        "type": "moveRelease",
+        "t": 11,
+        "slot": 0
+      },
+      {
+        "type": "fire",
+        "t": 11,
+        "slot": 0
+      },
+      {
+        "type": "fire",
+        "t": 13,
+        "slot": 0
+      },
+      {
+        "type": "fire",
+        "t": 15,
+        "slot": 0
+      },
+      {
+        "type": "fire",
+        "t": 20,
+        "slot": 0
+      },
+      {
+        "type": "fire",
+        "t": 22,
+        "slot": 0
+      },
+      {
+        "type": "fire",
+        "t": 24,
+        "slot": 0
+      }
+    ],
+    "plane": 10.549393697545668,
+    "pixel": [
+      656,
+      339
+    ],
+    "diameter": 0.2331,
+    "release": 11,
+    "confirm": 0,
+    "lockSize": "100% auto",
+    "guard": false,
+    "flash": false,
+    "reticleVisible": true,
+    "range": 25.277664108413532,
+    "gl": 0
+  },
+  "farFlight": {
+    "t": 42,
+    "hp": 1680,
+    "initialHP": 1680,
+    "records": [
+      {
+        "type": "moveRelease",
+        "t": 11,
+        "slot": 0
+      },
+      {
+        "type": "fire",
+        "t": 11,
+        "slot": 0
+      },
+      {
+        "type": "fire",
+        "t": 13,
+        "slot": 0
+      },
+      {
+        "type": "fire",
+        "t": 15,
+        "slot": 0
+      },
+      {
+        "type": "fire",
+        "t": 20,
+        "slot": 0
+      },
+      {
+        "type": "fire",
+        "t": 22,
+        "slot": 0
+      },
+      {
+        "type": "fire",
+        "t": 24,
+        "slot": 0
+      }
+    ],
+    "plane": 19.871730617602726,
+    "pixel": [
+      645,
+      236
+    ],
+    "diameter": 0.2331,
+    "release": 11,
+    "confirm": 0,
+    "lockSize": "100% auto",
+    "guard": false,
+    "flash": false,
+    "reticleVisible": true,
+    "range": 24.331619859762725,
+    "gl": 0
+  }
+}

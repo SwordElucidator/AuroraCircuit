@@ -4,7 +4,7 @@ import {Box3, Vector3} from "three";
 import chernobog from "../assets/packages/arknights/stages/ak_chernobog/stage.json" with {type:"json"};
 import {arenas} from "../web/arena-layouts.js";
 import {ArenaTerrain} from "../web/arena-terrain.js";
-import {FIGHTER_RADIUS} from "../web/arena-collision.js";
+import {FIGHTER_RADIUS,keepInsideArena} from "../web/arena-collision.js";
 import {projectileDuel} from "../scripts/measure-projectiles.mjs";
 import {advanceWeapons,dispatch,splashVisible,visibleFrom} from "../web/weapons.js";
 import {hoverStep} from "../web/hover-flight.js";
@@ -60,7 +60,19 @@ test("front-on pressure stops and a closed inside corner blocks either solid ord
 test("all nine symmetric layouts preserve spawn clearance and align every hard shell, deck, post and trunk",()=>{
   for (const [id,s] of Object.entries({...arenas,ak_chernobog:chernobog})) {
     const t=new ArenaTerrain().setStage(s,id), remaining=t.solids.slice();
-    assert.ok(s.radius<=56 ? s.cover.length===8 : s.radius>=70 ? s.cover.length===10 : [8,10].includes(s.cover.length),id);
+    const tenCover=["tidal_lock","polar_dock","dune_array","cloud_harvest"].includes(id);
+    assert.equal(s.cover.length,tenCover ? 10 : 8,id);
+    for (const x of [-1,1]) for (const z of [-1,1]) {
+      const corner=v(x*s.radius,3,z*s.radius);
+      const point=corner.clone().multiplyScalar(1.1).setY(3);
+      keepInsideArena(point,s.radius);
+      assert.deepEqual(point,corner,id);
+      point.z*=.8;
+      const along=point.clone();
+      point.x+=x;
+      keepInsideArena(point,s.radius);
+      assert.deepEqual(point,along,id+" slide along edge");
+    }
     if(["polar_dock","cloud_harvest"].includes(id)) assert.ok(s.cover.every(row=>row[5]!=="terrace"),id);
     const anchors=t.solids.filter(box=>box.coverIndex===undefined);
     for(const {box} of t.breakableCover.values())

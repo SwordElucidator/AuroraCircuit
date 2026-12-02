@@ -27,7 +27,7 @@ test("all sixteen official kits and their secondary forms have a measured 15/25/
     }
   }
   for(const [name,arrival] of Object.entries({
-    "ak_amiya/base/main_shot":[29,41,52],"ak_amiya/chant/main_shot":[11,15,19],
+    "ak_amiya/base/main_shot":[24,36,47],"ak_amiya/chant/main_shot":[11,15,19],
     "caster_a/base/sub_shot":[37,50,63],"pyro_f/base/special_shot.branch":[35,49,62],
     "melody/base/sub_shot":[24,30,36],"mecha_s/base/special_melee":[21,21,21],
     "noel/base/ultimate.next.next":[24,31,37],"eleanor/counter/sub_shot":[24,24,24]

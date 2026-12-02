@@ -1,0 +1,955 @@
+{
+  "results": [
+    {
+      "batch": 1,
+      "id": "meridian",
+      "guns": [
+        {
+          "form": "base",
+          "firstFrameMelee": [
+            17,
+            39,
+            64
+          ],
+          "releases": [
+            7,
+            28,
+            49
+          ],
+          "hits": [
+            [
+              31,
+              1
+            ],
+            [
+              46,
+              2
+            ],
+            [
+              63,
+              3
+            ]
+          ],
+          "step": null
+        }
+      ],
+      "steps": [
+        24
+      ],
+      "moves": [
+        [
+          16,
+          "melee"
+        ],
+        [
+          50,
+          "melee"
+        ]
+      ],
+      "hits": [
+        18,
+        57
+      ]
+    },
+    {
+      "batch": 1,
+      "id": "melody",
+      "guns": [
+        {
+          "form": "base",
+          "firstFrameMelee": [
+            17,
+            39,
+            67
+          ],
+          "releases": [
+            8,
+            30,
+            52
+          ],
+          "hits": [
+            [
+              31,
+              1
+            ],
+            [
+              48,
+              2
+            ],
+            [
+              66,
+              3
+            ]
+          ],
+          "step": null
+        }
+      ],
+      "steps": [
+        29
+      ],
+      "moves": [
+        [
+          16,
+          "melee"
+        ],
+        [
+          55,
+          "melee"
+        ]
+      ],
+      "hits": [
+        23,
+        55
+      ]
+    },
+    {
+      "batch": 1,
+      "id": "rin",
+      "guns": [
+        {
+          "form": "base",
+          "firstFrameMelee": [
+            14,
+            46,
+            81
+          ],
+          "releases": [
+            9,
+            32,
+            55
+          ],
+          "hits": [
+            [
+              35,
+              1
+            ],
+            [
+              51,
+              2
+            ],
+            [
+              70,
+              3
+            ]
+          ],
+          "step": null
+        }
+      ],
+      "steps": [
+        25
+      ],
+      "moves": [
+        [
+          14,
+          "melee"
+        ],
+        [
+          49,
+          "melee"
+        ]
+      ],
+      "hits": [
+        19,
+        49
+      ]
+    },
+    {
+      "batch": 1,
+      "id": "noel",
+      "guns": [
+        {
+          "form": "base",
+          "firstFrameMelee": [
+            17,
+            39,
+            65
+          ],
+          "releases": [
+            8,
+            30,
+            52
+          ],
+          "hits": [
+            [
+              31,
+              1
+            ],
+            [
+              47,
+              2
+            ],
+            [
+              65,
+              3
+            ]
+          ],
+          "step": null
+        }
+      ],
+      "steps": [
+        24
+      ],
+      "moves": [
+        [
+          16,
+          "melee"
+        ],
+        [
+          50,
+          "melee"
+        ]
+      ],
+      "hits": [
+        18,
+        53
+      ]
+    },
+    {
+      "batch": 2,
+      "id": "ak_amiya",
+      "guns": [
+        {
+          "form": "base",
+          "firstFrameMelee": [
+            14,
+            28,
+            43
+          ],
+          "releases": [
+            9,
+            30,
+            51
+          ],
+          "hits": [
+            [
+              24,
+              1
+            ],
+            [
+              42,
+              2
+            ]
+          ],
+          "step": null
+        }
+      ],
+      "steps": [
+        22
+      ],
+      "moves": [
+        [
+          14,
+          "melee"
+        ],
+        [
+          46,
+          "melee"
+        ]
+      ],
+      "hits": [
+        16,
+        48
+      ]
+    },
+    {
+      "batch": 2,
+      "id": "caster_a",
+      "guns": [
+        {
+          "form": "base",
+          "firstFrameMelee": [
+            17,
+            40,
+            67
+          ],
+          "releases": [
+            9,
+            32,
+            55
+          ],
+          "hits": [
+            [
+              39,
+              1
+            ],
+            [
+              55,
+              2
+            ],
+            [
+              73,
+              3
+            ],
+            [
+              78,
+              3
+            ],
+            [
+              82,
+              3
+            ]
+          ],
+          "step": 128
+        }
+      ],
+      "steps": [
+        30
+      ],
+      "moves": [
+        [
+          16,
+          "melee"
+        ],
+        [
+          56,
+          "melee"
+        ]
+      ],
+      "hits": [
+        24,
+        56
+      ]
+    },
+    {
+      "batch": 3,
+      "id": "mecha_s",
+      "guns": [
+        {
+          "form": "base",
+          "firstFrameMelee": [
+            17,
+            45,
+            79
+          ],
+          "releases": [
+            10,
+            34,
+            58
+          ],
+          "hits": [
+            [
+              39,
+              1
+            ],
+            [
+              42,
+              1
+            ],
+            [
+              55,
+              2
+            ],
+            [
+              57,
+              2
+            ],
+            [
+              75,
+              3
+            ]
+          ],
+          "step": null
+        },
+        {
+          "form": "armor",
+          "firstFrameMelee": [
+            18,
+            50,
+            88
+          ],
+          "releases": [
+            11,
+            36,
+            61
+          ],
+          "hits": [
+            [
+              34,
+              1
+            ],
+            [
+              37,
+              1
+            ],
+            [
+              52,
+              2
+            ],
+            [
+              55,
+              2
+            ],
+            [
+              74,
+              3
+            ],
+            [
+              78,
+              3
+            ],
+            [
+              80,
+              3
+            ],
+            [
+              86,
+              3
+            ],
+            [
+              88,
+              3
+            ],
+            [
+              89,
+              3
+            ]
+          ],
+          "step": 135
+        }
+      ],
+      "steps": [
+        30
+      ],
+      "moves": [
+        [
+          16,
+          "melee"
+        ],
+        [
+          56,
+          "melee"
+        ]
+      ],
+      "hits": [
+        24,
+        56
+      ]
+    },
+    {
+      "batch": 3,
+      "id": "pyro_f",
+      "guns": [
+        {
+          "form": "base",
+          "firstFrameMelee": [
+            17,
+            46,
+            81
+          ],
+          "releases": [
+            10,
+            34,
+            58
+          ],
+          "hits": [
+            [
+              37,
+              1
+            ],
+            [
+              40,
+              1
+            ],
+            [
+              52,
+              2
+            ],
+            [
+              55,
+              2
+            ],
+            [
+              75,
+              3
+            ]
+          ],
+          "step": null
+        }
+      ],
+      "steps": [
+        28
+      ],
+      "moves": [
+        [
+          16,
+          "melee"
+        ],
+        [
+          54,
+          "melee"
+        ]
+      ],
+      "hits": [
+        22,
+        54
+      ]
+    },
+    {
+      "batch": 3,
+      "id": "chloe",
+      "guns": [
+        {
+          "form": "base",
+          "firstFrameMelee": [
+            17,
+            41,
+            72
+          ],
+          "releases": [
+            10,
+            34,
+            74
+          ],
+          "hits": [
+            [
+              53,
+              1
+            ],
+            [
+              54,
+              1
+            ],
+            [
+              85,
+              2
+            ],
+            [
+              85,
+              2
+            ],
+            [
+              133,
+              3
+            ]
+          ],
+          "step": null
+        }
+      ],
+      "steps": [
+        33
+      ],
+      "moves": [
+        [
+          17,
+          "melee"
+        ],
+        [
+          59,
+          "melee"
+        ]
+      ],
+      "hits": [
+        27,
+        59
+      ]
+    },
+    {
+      "batch": 4,
+      "id": "knight_x",
+      "guns": [
+        {
+          "form": "base",
+          "firstFrameMelee": [
+            15,
+            44,
+            80
+          ],
+          "releases": [
+            7,
+            28,
+            49
+          ],
+          "hits": [
+            [
+              34,
+              1
+            ],
+            [
+              47,
+              2
+            ],
+            [
+              65,
+              3
+            ]
+          ],
+          "step": null
+        }
+      ],
+      "steps": [
+        28
+      ],
+      "moves": [
+        [
+          14,
+          "melee"
+        ],
+        [
+          52,
+          "melee"
+        ]
+      ],
+      "hits": [
+        22,
+        52
+      ]
+    },
+    {
+      "batch": 4,
+      "id": "sylvie",
+      "guns": [
+        {
+          "form": "base",
+          "firstFrameMelee": [
+            14,
+            35,
+            60
+          ],
+          "releases": [
+            9,
+            32,
+            55
+          ],
+          "hits": [
+            [
+              32,
+              1
+            ],
+            [
+              49,
+              2
+            ],
+            [
+              69,
+              3
+            ]
+          ],
+          "step": null
+        },
+        {
+          "form": "sail",
+          "firstFrameMelee": [
+            14,
+            35,
+            60
+          ],
+          "releases": [
+            8,
+            25,
+            42
+          ],
+          "hits": [
+            [
+              29,
+              1
+            ],
+            [
+              29,
+              1
+            ],
+            [
+              41,
+              2
+            ],
+            [
+              41,
+              2
+            ],
+            [
+              54,
+              3
+            ],
+            [
+              54,
+              3
+            ]
+          ],
+          "step": null
+        }
+      ],
+      "steps": [
+        23
+      ],
+      "moves": [
+        [
+          15,
+          "melee"
+        ],
+        [
+          48,
+          "melee"
+        ]
+      ],
+      "hits": [
+        17,
+        51
+      ]
+    },
+    {
+      "batch": 4,
+      "id": "eleanor",
+      "guns": [
+        {
+          "form": "base",
+          "firstFrameMelee": [
+            17,
+            41,
+            70
+          ],
+          "releases": [
+            17,
+            48,
+            79
+          ],
+          "hits": [
+            [
+              83,
+              3
+            ]
+          ],
+          "step": null
+        }
+      ],
+      "steps": [
+        28
+      ],
+      "moves": [
+        [
+          16,
+          "melee"
+        ],
+        [
+          54,
+          "melee"
+        ]
+      ],
+      "hits": [
+        22,
+        54
+      ]
+    },
+    {
+      "batch": 5,
+      "id": "suzune",
+      "guns": [
+        {
+          "form": "base",
+          "firstFrameMelee": [
+            17,
+            38,
+            64
+          ],
+          "releases": [
+            7,
+            28,
+            49
+          ],
+          "hits": [
+            [
+              31,
+              1
+            ],
+            [
+              47,
+              2
+            ],
+            [
+              64,
+              3
+            ]
+          ],
+          "step": null
+        }
+      ],
+      "steps": [
+        28
+      ],
+      "moves": [
+        [
+          16,
+          "melee"
+        ],
+        [
+          54,
+          "melee"
+        ]
+      ],
+      "hits": [
+        22,
+        54
+      ]
+    },
+    {
+      "batch": 5,
+      "id": "yura",
+      "guns": [
+        {
+          "form": "base",
+          "firstFrameMelee": [
+            15,
+            46,
+            80
+          ],
+          "releases": [
+            8,
+            30,
+            52
+          ],
+          "hits": [
+            [
+              32,
+              1
+            ],
+            [
+              48,
+              2
+            ],
+            [
+              66,
+              3
+            ]
+          ],
+          "step": null
+        }
+      ],
+      "steps": [
+        22
+      ],
+      "moves": [
+        [
+          14,
+          "melee"
+        ],
+        [
+          46,
+          "melee"
+        ]
+      ],
+      "hits": [
+        16,
+        49
+      ]
+    },
+    {
+      "batch": 6,
+      "id": "dual_k",
+      "guns": [
+        {
+          "form": "base",
+          "firstFrameMelee": [
+            15,
+            46,
+            83
+          ],
+          "releases": [
+            7,
+            28,
+            49
+          ],
+          "hits": [
+            [
+              31,
+              1
+            ],
+            [
+              46,
+              2
+            ],
+            [
+              63,
+              3
+            ]
+          ],
+          "step": null
+        }
+      ],
+      "steps": [
+        24
+      ],
+      "moves": [
+        [
+          14,
+          "melee"
+        ],
+        [
+          48,
+          "melee"
+        ]
+      ],
+      "hits": [
+        18,
+        48
+      ]
+    },
+    {
+      "batch": 6,
+      "id": "polearm_z",
+      "guns": [
+        {
+          "form": "base",
+          "firstFrameMelee": [
+            16,
+            46,
+            82
+          ],
+          "releases": [
+            7,
+            28,
+            49
+          ],
+          "hits": [
+            [
+              33,
+              1
+            ],
+            [
+              49,
+              2
+            ],
+            [
+              65,
+              3
+            ]
+          ],
+          "step": null
+        }
+      ],
+      "steps": [
+        20
+      ],
+      "moves": [
+        [
+          14,
+          "melee"
+        ],
+        [
+          46,
+          "melee"
+        ]
+      ],
+      "hits": [
+        14,
+        46
+      ]
+    }
+  ],
+  "network": [],
+  "errors": [],
+  "chrome": "158.0.8127.88",
+  "sha256": "b3e2f9e190b9a67ed0b3f9e48ad02d7cb1dd2d98a436faa0f714e3e227eadb85",
+  "file": "Aurora Circuit.html",
+  "bytes": 846964809,
+  "testSuite": {
+    "tests": 1066,
+    "pass": 1065,
+    "fail": 1,
+    "case": "tests/face-highpoly.test.mjs:120",
+    "observed": {
+      "actor": "noel",
+      "kind": "burst",
+      "age": 8,
+      "fierce": 0.31,
+      "expected": 0
+    }
+  }
+}

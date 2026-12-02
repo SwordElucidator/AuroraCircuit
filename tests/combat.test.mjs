@@ -489,7 +489,7 @@ test("the advancing cuts respect the arena edge, cover, counter and knockdown pr
   w.stage.radius=13;
   a.begin("special_melee");
   for(let t=0;t<175;t++){
-    w.tick(); assert.ok(Math.hypot(b.pos.x,b.pos.z)<=13.00001);
+    w.tick(); assert.ok(Math.max(Math.abs(b.pos.x),Math.abs(b.pos.z))<=13.00001);
   }
   assert.equal(a.hitCount,16);
   const wall=match("dual_k"),[kaiden,enemy]=wall.f;
@@ -983,7 +983,7 @@ test("yellow lock blocks fresh guidance, lunges and damage on every protected fr
 
 test("pressure and offensive charges leave time to confirm into melee on either side", () => {
   for (const [id, pressure, distance, stunTicks] of [
-    ["polearm_z", true, 4.3, 64],
+    ["polearm_z", true, 4.3, 90],
     ["polearm_z", false, 3, 80],
     ["polearm_z", false, 8, 80],
   ]) for (const slot of [0, 1]) {

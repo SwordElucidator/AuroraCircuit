@@ -1,0 +1,37 @@
+{
+  "c": {
+    "id": "rin",
+    "form": "base",
+    "path": "special_shot",
+    "slot": "special_shot",
+    "follow": false,
+    "expected": "special_shot",
+    "utility": true,
+    "range": 25,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 5,
+      "moves": [
+        "special_shot"
+      ],
+      "types": {},
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 5,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "special_shot"
+        }
+      ],
+      "flight": 8,
+      "verdict": 8
+    }
+  }
+}

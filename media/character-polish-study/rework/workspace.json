@@ -1,0 +1,22 @@
+[
+  {
+    "file": "web/bolt-shape.js",
+    "atStart": "83736d22a40ebc6d08caeabb00da7896f9debc89018485f1202d2e7bfc4ec3e2",
+    "atEnd": "83736d22a40ebc6d08caeabb00da7896f9debc89018485f1202d2e7bfc4ec3e2"
+  },
+  {
+    "file": "web/locomotion.js",
+    "atStart": "55ba089e0e300eb7c18486db9eaf86945a74541883f7ec05efc97d504834e370",
+    "atEnd": "f9ef7f6e15c6fe0ff707e2e382bbe84bc7e56b02c97a829f83ea4d7db8150dff"
+  },
+  {
+    "file": "web/combat-pacing.js",
+    "atStart": "7e5108f277e3279d73b0524b980f5f578048316eaf893d48f67fb6cdddcc6ab0",
+    "atEnd": "7e5108f277e3279d73b0524b980f5f578048316eaf893d48f67fb6cdddcc6ab0"
+  },
+  {
+    "file": "web/action-camera.js",
+    "atStart": "f3379595ffe8451d6bbbb629ba649858073d125f8632f167825361d5bc26de8a",
+    "atEnd": "f3379595ffe8451d6bbbb629ba649858073d125f8632f167825361d5bc26de8a"
+  }
+]

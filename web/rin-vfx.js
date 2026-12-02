@@ -84,7 +84,9 @@ export function sayaInk() {
       float fade=tips*(1.-smoothstep(.42+.18*fibres,.98,t));
       vec3 dye=mix(vec3(.015,.035,.095),vec3(.17,.50,.76),fibres);
       dye=mix(dye,vec3(.86,.96,1.),clamp(crest+wisps,0.,1.));
-      gl_FragColor=vec4(dye,fade*min(1.,.20+.43*fibres+.62*wisps+crest));
+      // Only the leading edge carries weight. Break up the ink behind it
+      // so the strip of empty air behind the blade reads as a wake.
+      gl_FragColor=vec4(dye,fade*min(1.,.09+.24*fibres+.42*wisps+crest));
       #include <colorspace_fragment>
     }`);
 }

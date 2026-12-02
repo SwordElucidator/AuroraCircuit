@@ -129,7 +129,7 @@
       "beat_count": 4,
       "red_lock_range_m": 39,
       "is_ashidome": true,
-      "entry_stun_ticks": 44,
+      "entry_stun_ticks": 68,
       "distracted_ticks": 108,
       "dispirited_ticks": 108,
       "hitstun_ticks_override": 9,
@@ -137,7 +137,7 @@
       "ammo_max": 1,
       "ammo_recover_ticks": 510,
       "cooldown_ticks": 510,
-      "note": "金色外圈标出 6.5 米范围，内圈用 1 秒收拢到中心后通电。向圈外冲刺可避开。通电后首次入网麻痹 48 帧，后续节拍使敌人走神、泄气。"
+      "note": "金色外圈标出 6.5 米范围，内圈用 1 秒收拢到中心后通电。向圈外冲刺可避开。通电后首次入网麻痹 72 帧，后续节拍使敌人走神、泄气。"
     },
     "melee": {
       "move_id": "melee",
@@ -234,7 +234,7 @@
       "dome_windup_ticks": 9,
       "dome_growth_ticks": 14,
       "dome_hold_ticks": 8,
-      "applies_stun_ticks": 66,
+      "applies_stun_ticks": 86,
       "super_armor_start_tick": 2,
       "super_armor_end_tick": 6,
       "applies_lock_break": true,
@@ -242,7 +242,7 @@
       "ammo_max": 1,
       "ammo_recover_ticks": 480,
       "cooldown_ticks": 480,
-      "note": "「可是，我不会弹吉他。」假面落下，拨片停在弦上方。休止 9 帧后面具裂开，重和弦用 14 帧扩至半径 10 米。全周命中麻痹 70 帧，可接主射、侧袭或格斗。"
+      "note": "「可是，我不会弹吉他。」假面落下，拨片停在弦上方。休止 9 帧后面具裂开，重和弦用 14 帧扩至半径 10 米。全周命中麻痹 90 帧，可接主射、侧袭或格斗。"
     }
   }
 }

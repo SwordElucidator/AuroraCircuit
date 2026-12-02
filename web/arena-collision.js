@@ -1,12 +1,20 @@
 export const FIGHTER_RADIUS = .32;
 export const FIGHTER_HEIGHT = 1.6;
 
-export function keepInsideArena(pos, radius) {
-  const distance = Math.hypot(pos.x, pos.z);
-  if (distance > radius) {
-    pos.x *= radius / distance;
-    pos.z *= radius / distance;
-  }
+// Stage files retain the radius field as the distance from centre to a side.
+export function keepInsideArena(pos, halfSide = Infinity) {
+  pos.x = Math.max(-halfSide, Math.min(halfSide, pos.x));
+  pos.z = Math.max(-halfSide, Math.min(halfSide, pos.z));
+}
+
+// Distance along a bearing to the edge, used by scenery around the playfield.
+export function squareRim(halfSide, angle) {
+  return halfSide / Math.max(Math.abs(Math.cos(angle)), Math.abs(Math.sin(angle)));
+}
+
+export function squareRimPoint(halfSide, angle) {
+  const distance = squareRim(halfSide, angle);
+  return [distance*Math.cos(angle), distance*Math.sin(angle)];
 }
 
 // Four axial and four diagonal support planes bound the round fighter at a

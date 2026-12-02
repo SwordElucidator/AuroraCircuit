@@ -1,0 +1,124 @@
+{
+  "c": {
+    "id": "knight_x",
+    "form": "base",
+    "path": "special_shot",
+    "slot": "special_shot",
+    "follow": false,
+    "expected": "special_shot",
+    "utility": false,
+    "range": 25,
+    "end": 210
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 210,
+      "release": 30,
+      "moves": [
+        "special_shot"
+      ],
+      "types": {
+        "beam/": {
+          "first": 30,
+          "radius": 1.6
+        }
+      },
+      "damage": 145,
+      "stepped": false,
+      "events": [
+        {
+          "t": 30,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "special_shot"
+        },
+        {
+          "t": 41,
+          "type": "hit",
+          "slot": 1,
+          "move": "special_shot",
+          "damage": 145
+        }
+      ],
+      "flight": 34,
+      "verdict": 41
+    },
+    "shield": {
+      "labels": [],
+      "done": true,
+      "t": 210,
+      "release": 30,
+      "moves": [
+        "special_shot"
+      ],
+      "types": {
+        "beam/": {
+          "first": 30,
+          "radius": 1.6
+        },
+        "beamTail/": {
+          "first": 60,
+          "radius": 1.6
+        }
+      },
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 30,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "special_shot"
+        },
+        {
+          "t": 41,
+          "type": "shieldBlock",
+          "slot": 1
+        }
+      ],
+      "flight": 34,
+      "verdict": 41
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 210,
+      "release": 30,
+      "moves": [
+        "special_shot"
+      ],
+      "types": {
+        "beam/": {
+          "first": 30,
+          "radius": 1.6
+        }
+      },
+      "damage": 145,
+      "stepped": true,
+      "events": [
+        {
+          "t": 30,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "special_shot"
+        },
+        {
+          "t": 31,
+          "type": "step",
+          "slot": 1
+        },
+        {
+          "t": 53,
+          "type": "hit",
+          "slot": 1,
+          "move": "special_shot",
+          "damage": 145
+        }
+      ],
+      "flight": 34,
+      "verdict": 40
+    }
+  }
+}

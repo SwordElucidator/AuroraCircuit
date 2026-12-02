@@ -1,0 +1,2516 @@
+{
+  "before": {
+    "rin-high-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 7.801875,
+          "p95": 10.930374,
+          "peak": 18.926833,
+          "over6": 121
+        },
+        "burst": {
+          "n": 60,
+          "p50": 1.514374,
+          "p95": 2.739208,
+          "peak": 3.14525,
+          "over6": 0
+        },
+        "battle": {
+          "n": 64,
+          "p50": 2.893125,
+          "p95": 5.263625,
+          "peak": 5.812416,
+          "over6": 0
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 34,
+          "p50": 9.143124,
+          "p95": 12.324125,
+          "peak": 77.270166,
+          "over6": 32
+        },
+        "burst": {
+          "n": 15,
+          "p50": 1.300875,
+          "p95": 2.557749,
+          "peak": 2.557749,
+          "over6": 0
+        },
+        "battle": {
+          "n": 16,
+          "p50": 2.809749,
+          "p95": 43.2295,
+          "peak": 43.2295,
+          "over6": 1
+        }
+      },
+      "preparation": null,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": null
+    },
+    "rin-standard-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 3.413625,
+          "p95": 6.583458,
+          "peak": 9.583749,
+          "over6": 7
+        },
+        "burst": {
+          "n": 60,
+          "p50": 0.991249,
+          "p95": 2.995791,
+          "peak": 3.225749,
+          "over6": 0
+        },
+        "battle": {
+          "n": 64,
+          "p50": 1.727624,
+          "p95": 5.219374,
+          "peak": 6.640375,
+          "over6": 2
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 34,
+          "p50": 3.623249,
+          "p95": 12.789416,
+          "peak": 76.109792,
+          "over6": 5
+        },
+        "burst": {
+          "n": 15,
+          "p50": 1.66275,
+          "p95": 3.529124,
+          "peak": 3.529124,
+          "over6": 0
+        },
+        "battle": {
+          "n": 16,
+          "p50": 2.342124,
+          "p95": 8.594333,
+          "peak": 8.594333,
+          "over6": 1
+        }
+      },
+      "preparation": null,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": null
+    },
+    "yura-high-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 9.176166,
+          "p95": 11.8875,
+          "peak": 14.506082,
+          "over6": 136
+        },
+        "burst": {
+          "n": 60,
+          "p50": 1.353499,
+          "p95": 2.600041,
+          "peak": 2.833374,
+          "over6": 0
+        },
+        "battle": {
+          "n": 64,
+          "p50": 3.19475,
+          "p95": 5.232166,
+          "peak": 5.817125,
+          "over6": 0
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 34,
+          "p50": 9.917583,
+          "p95": 13.285166,
+          "peak": 116.411041,
+          "over6": 34
+        },
+        "burst": {
+          "n": 15,
+          "p50": 1.332583,
+          "p95": 2.373333,
+          "peak": 2.373333,
+          "over6": 0
+        },
+        "battle": {
+          "n": 16,
+          "p50": 2.944666,
+          "p95": 38.011291,
+          "peak": 38.011291,
+          "over6": 1
+        }
+      },
+      "preparation": null,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": null
+    },
+    "yura-standard-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 3.20425,
+          "p95": 5.011875,
+          "peak": 7.420624,
+          "over6": 1
+        },
+        "burst": {
+          "n": 60,
+          "p50": 0.825083,
+          "p95": 2.3745,
+          "peak": 2.855166,
+          "over6": 0
+        },
+        "battle": {
+          "n": 64,
+          "p50": 1.895749,
+          "p95": 3.138958,
+          "peak": 3.74325,
+          "over6": 0
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 34,
+          "p50": 3.49425,
+          "p95": 8.024957,
+          "peak": 24.554666,
+          "over6": 3
+        },
+        "burst": {
+          "n": 15,
+          "p50": 1.124208,
+          "p95": 1.687,
+          "peak": 1.687,
+          "over6": 0
+        },
+        "battle": {
+          "n": 16,
+          "p50": 2.434374,
+          "p95": 36.801916,
+          "peak": 36.801916,
+          "over6": 1
+        }
+      },
+      "preparation": null,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": null
+    }
+  },
+  "release": {
+    "caster_a-high-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 2.950333,
+          "p95": 5.941583,
+          "peak": 9.642458,
+          "over6": 5
+        },
+        "burst": {
+          "n": 60,
+          "p50": 3.063875,
+          "p95": 7.7585,
+          "peak": 8.554708,
+          "over6": 14
+        },
+        "battle": {
+          "n": 64,
+          "p50": 5.634374,
+          "p95": 8.329916,
+          "peak": 9.304999,
+          "over6": 27
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 4.111,
+          "p95": 11.669124,
+          "peak": 11.669124,
+          "over6": 1
+        },
+        "burst": {
+          "n": 7,
+          "p50": 2.950333,
+          "p95": 4.272666,
+          "peak": 4.272666,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 3.90875,
+          "p95": 6.345957,
+          "peak": 6.345957,
+          "over6": 1
+        }
+      },
+      "preparation": 127.942584,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "caster_a-standard-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 3.346958,
+          "p95": 6.25175,
+          "peak": 7.80525,
+          "over6": 8
+        },
+        "burst": {
+          "n": 60,
+          "p50": 3.008333,
+          "p95": 6.293958,
+          "peak": 7.423166,
+          "over6": 4
+        },
+        "battle": {
+          "n": 64,
+          "p50": 4.731624,
+          "p95": 6.853249,
+          "peak": 9.025208,
+          "over6": 8
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 4.007541,
+          "p95": 6.088166,
+          "peak": 6.088166,
+          "over6": 1
+        },
+        "burst": {
+          "n": 7,
+          "p50": 3.696625,
+          "p95": 4.242791,
+          "peak": 4.242791,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 4.515375,
+          "p95": 5.368541,
+          "peak": 5.368541,
+          "over6": 0
+        }
+      },
+      "preparation": 30.948708,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "chloe-high-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 3.7435,
+          "p95": 4.889875,
+          "peak": 7.804375,
+          "over6": 2
+        },
+        "burst": {
+          "n": 60,
+          "p50": 3.110083,
+          "p95": 4.812874,
+          "peak": 5.487042,
+          "over6": 0
+        },
+        "battle": {
+          "n": 64,
+          "p50": 4.705874,
+          "p95": 7.895625,
+          "peak": 9.072249,
+          "over6": 12
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 2.705624,
+          "p95": 12.960791,
+          "peak": 12.960791,
+          "over6": 1
+        },
+        "burst": {
+          "n": 7,
+          "p50": 4.0775,
+          "p95": 7.354999,
+          "peak": 7.354999,
+          "over6": 2
+        },
+        "battle": {
+          "n": 9,
+          "p50": 5.108291,
+          "p95": 8.437249,
+          "peak": 8.437249,
+          "over6": 1
+        }
+      },
+      "preparation": 155.835624,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "chloe-standard-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 3.599666,
+          "p95": 7.670541,
+          "peak": 7.994833,
+          "over6": 18
+        },
+        "burst": {
+          "n": 60,
+          "p50": 3.623167,
+          "p95": 7.55975,
+          "peak": 7.947499,
+          "over6": 11
+        },
+        "battle": {
+          "n": 64,
+          "p50": 5.577416,
+          "p95": 9.384375,
+          "peak": 9.7215,
+          "over6": 28
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 5.592999,
+          "p95": 13.900416,
+          "peak": 13.900416,
+          "over6": 8
+        },
+        "burst": {
+          "n": 7,
+          "p50": 5.652083,
+          "p95": 9.722249,
+          "peak": 9.722249,
+          "over6": 3
+        },
+        "battle": {
+          "n": 9,
+          "p50": 6.121249,
+          "p95": 9.810541,
+          "peak": 9.810541,
+          "over6": 5
+        }
+      },
+      "preparation": 49.988042,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "dual_k-high-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 3.515583,
+          "p95": 5.755708,
+          "peak": 8.84925,
+          "over6": 5
+        },
+        "burst": {
+          "n": 60,
+          "p50": 2.125958,
+          "p95": 4.326958,
+          "peak": 9.172124,
+          "over6": 1
+        },
+        "battle": {
+          "n": 64,
+          "p50": 4.661333,
+          "p95": 9.154458,
+          "peak": 10.624708,
+          "over6": 14
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 3.755749,
+          "p95": 11.795041,
+          "peak": 11.795041,
+          "over6": 2
+        },
+        "burst": {
+          "n": 7,
+          "p50": 1.601291,
+          "p95": 2.279958,
+          "peak": 2.279958,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 4.160791,
+          "p95": 8.221333,
+          "peak": 8.221333,
+          "over6": 1
+        }
+      },
+      "preparation": 147.501124,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "dual_k-standard-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 4.629292,
+          "p95": 7.703749,
+          "peak": 8.360874,
+          "over6": 25
+        },
+        "burst": {
+          "n": 60,
+          "p50": 4.523375,
+          "p95": 7.777083,
+          "peak": 8.11675,
+          "over6": 13
+        },
+        "battle": {
+          "n": 64,
+          "p50": 7.281125,
+          "p95": 9.638375,
+          "peak": 12.578208,
+          "over6": 51
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 4.214458,
+          "p95": 8.364249,
+          "peak": 8.364249,
+          "over6": 1
+        },
+        "burst": {
+          "n": 7,
+          "p50": 2.288999,
+          "p95": 3.165333,
+          "peak": 3.165333,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 4.220958,
+          "p95": 6.328708,
+          "peak": 6.328708,
+          "over6": 2
+        }
+      },
+      "preparation": 32.591831,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "eleanor-high-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 3.135291,
+          "p95": 5.766708,
+          "peak": 7.55125,
+          "over6": 3
+        },
+        "burst": {
+          "n": 60,
+          "p50": 3.252208,
+          "p95": 5.257916,
+          "peak": 5.479291,
+          "over6": 0
+        },
+        "battle": {
+          "n": 64,
+          "p50": 5.570499,
+          "p95": 7.913833,
+          "peak": 9.815333,
+          "over6": 20
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 3.887999,
+          "p95": 8.376499,
+          "peak": 8.376499,
+          "over6": 1
+        },
+        "burst": {
+          "n": 7,
+          "p50": 3.09725,
+          "p95": 4.162542,
+          "peak": 4.162542,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 4.745208,
+          "p95": 9.441958,
+          "peak": 9.441958,
+          "over6": 2
+        }
+      },
+      "preparation": 169.558831,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "eleanor-standard-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 3.474749,
+          "p95": 5.286708,
+          "peak": 8.565208,
+          "over6": 2
+        },
+        "burst": {
+          "n": 60,
+          "p50": 2.559541,
+          "p95": 4.735791,
+          "peak": 5.578416,
+          "over6": 0
+        },
+        "battle": {
+          "n": 64,
+          "p50": 3.970666,
+          "p95": 7.123833,
+          "peak": 9.367541,
+          "over6": 10
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 4.997,
+          "p95": 6.537999,
+          "peak": 6.537999,
+          "over6": 1
+        },
+        "burst": {
+          "n": 7,
+          "p50": 2.825874,
+          "p95": 3.994333,
+          "peak": 3.994333,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 5.832999,
+          "p95": 6.492583,
+          "peak": 6.492583,
+          "over6": 3
+        }
+      },
+      "preparation": 25.685333,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "knight_x-high-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 2.903999,
+          "p95": 7.885875,
+          "peak": 10.665208,
+          "over6": 18
+        },
+        "burst": {
+          "n": 60,
+          "p50": 1.831749,
+          "p95": 3.75525,
+          "peak": 5.045958,
+          "over6": 0
+        },
+        "battle": {
+          "n": 64,
+          "p50": 4.591875,
+          "p95": 8.644,
+          "peak": 12.015124,
+          "over6": 21
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 2.917416,
+          "p95": 10.090374,
+          "peak": 10.090374,
+          "over6": 3
+        },
+        "burst": {
+          "n": 7,
+          "p50": 5.554249,
+          "p95": 7.35475,
+          "peak": 7.35475,
+          "over6": 3
+        },
+        "battle": {
+          "n": 9,
+          "p50": 7.305999,
+          "p95": 7.968666,
+          "peak": 7.968666,
+          "over6": 8
+        }
+      },
+      "preparation": 135.75596,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "knight_x-standard-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 2.561999,
+          "p95": 5.690624,
+          "peak": 7.485624,
+          "over6": 3
+        },
+        "burst": {
+          "n": 60,
+          "p50": 2.332291,
+          "p95": 4.150249,
+          "peak": 4.794874,
+          "over6": 0
+        },
+        "battle": {
+          "n": 64,
+          "p50": 3.823416,
+          "p95": 6.443625,
+          "peak": 7.812624,
+          "over6": 9
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 3.546583,
+          "p95": 5.670916,
+          "peak": 5.670916,
+          "over6": 0
+        },
+        "burst": {
+          "n": 7,
+          "p50": 3.295625,
+          "p95": 3.971708,
+          "peak": 3.971708,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 3.945833,
+          "p95": 7.475166,
+          "peak": 7.475166,
+          "over6": 1
+        }
+      },
+      "preparation": 28.090333,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "mecha_s_human-high-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 3.862958,
+          "p95": 8.528499,
+          "peak": 10.147166,
+          "over6": 26
+        },
+        "burst": {
+          "n": 60,
+          "p50": 2.48625,
+          "p95": 7.134958,
+          "peak": 10.374499,
+          "over6": 6
+        },
+        "battle": {
+          "n": 64,
+          "p50": 5.481,
+          "p95": 9.714708,
+          "peak": 12.739749,
+          "over6": 25
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 3.180958,
+          "p95": 8.703249,
+          "peak": 8.703249,
+          "over6": 1
+        },
+        "burst": {
+          "n": 7,
+          "p50": 1.398249,
+          "p95": 1.433624,
+          "peak": 1.433624,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 3.779374,
+          "p95": 6.887875,
+          "peak": 6.887875,
+          "over6": 1
+        }
+      },
+      "preparation": 99.076458,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "mecha_s_human-standard-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 3.609749,
+          "p95": 6.138625,
+          "peak": 9.434708,
+          "over6": 10
+        },
+        "burst": {
+          "n": 60,
+          "p50": 3.707791,
+          "p95": 5.657458,
+          "peak": 9.674,
+          "over6": 3
+        },
+        "battle": {
+          "n": 64,
+          "p50": 5.332166,
+          "p95": 7.715833,
+          "peak": 9.53875,
+          "over6": 17
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 4.614166,
+          "p95": 7.559958,
+          "peak": 7.559958,
+          "over6": 1
+        },
+        "burst": {
+          "n": 7,
+          "p50": 2.501707,
+          "p95": 4.598583,
+          "peak": 4.598583,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 2.644124,
+          "p95": 3.93925,
+          "peak": 3.93925,
+          "over6": 0
+        }
+      },
+      "preparation": 49.627708,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "melody-high-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 4.300583,
+          "p95": 5.5035,
+          "peak": 6.390458,
+          "over6": 2
+        },
+        "burst": {
+          "n": 60,
+          "p50": 3.069875,
+          "p95": 4.966874,
+          "peak": 5.292625,
+          "over6": 0
+        },
+        "battle": {
+          "n": 64,
+          "p50": 5.387499,
+          "p95": 9.444375,
+          "peak": 9.623124,
+          "over6": 22
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 4.30025,
+          "p95": 8.998875,
+          "peak": 8.998875,
+          "over6": 4
+        },
+        "burst": {
+          "n": 7,
+          "p50": 5.149624,
+          "p95": 6.210291,
+          "peak": 6.210291,
+          "over6": 2
+        },
+        "battle": {
+          "n": 9,
+          "p50": 7.374249,
+          "p95": 9.149208,
+          "peak": 9.149208,
+          "over6": 8
+        }
+      },
+      "preparation": 132.945082,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "melody-standard-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 2.923,
+          "p95": 6.19975,
+          "peak": 7.843832,
+          "over6": 10
+        },
+        "burst": {
+          "n": 60,
+          "p50": 2.565416,
+          "p95": 5.485333,
+          "peak": 7.245624,
+          "over6": 1
+        },
+        "battle": {
+          "n": 64,
+          "p50": 4.964957,
+          "p95": 7.977624,
+          "peak": 8.794874,
+          "over6": 16
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 4.747875,
+          "p95": 16.1025,
+          "peak": 16.1025,
+          "over6": 5
+        },
+        "burst": {
+          "n": 7,
+          "p50": 7.322791,
+          "p95": 8.489625,
+          "peak": 8.489625,
+          "over6": 4
+        },
+        "battle": {
+          "n": 9,
+          "p50": 6.651875,
+          "p95": 9.636374,
+          "peak": 9.636374,
+          "over6": 8
+        }
+      },
+      "preparation": 27.731457,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "meridian-high-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 3.349875,
+          "p95": 4.775791,
+          "peak": 5.261583,
+          "over6": 0
+        },
+        "burst": {
+          "n": 60,
+          "p50": 3.921333,
+          "p95": 4.647625,
+          "peak": 5.675291,
+          "over6": 0
+        },
+        "battle": {
+          "n": 64,
+          "p50": 5.84825,
+          "p95": 8.675625,
+          "peak": 9.367374,
+          "over6": 31
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 4.931374,
+          "p95": 8.881458,
+          "peak": 8.881458,
+          "over6": 1
+        },
+        "burst": {
+          "n": 7,
+          "p50": 2.983541,
+          "p95": 5.029916,
+          "peak": 5.029916,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 5.935958,
+          "p95": 9.115791,
+          "peak": 9.115791,
+          "over6": 4
+        }
+      },
+      "preparation": 88.24979,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "meridian-standard-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 3.562166,
+          "p95": 5.792458,
+          "peak": 6.467333,
+          "over6": 4
+        },
+        "burst": {
+          "n": 60,
+          "p50": 3.588125,
+          "p95": 5.301749,
+          "peak": 6.062208,
+          "over6": 1
+        },
+        "battle": {
+          "n": 64,
+          "p50": 4.732749,
+          "p95": 8.001375,
+          "peak": 8.696249,
+          "over6": 18
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 4.462416,
+          "p95": 10.233957,
+          "peak": 10.233957,
+          "over6": 1
+        },
+        "burst": {
+          "n": 7,
+          "p50": 3.968624,
+          "p95": 5.673,
+          "peak": 5.673,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 5.653083,
+          "p95": 6.277791,
+          "peak": 6.277791,
+          "over6": 2
+        }
+      },
+      "preparation": 27.020417,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "noel-high-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 3.493625,
+          "p95": 5.415,
+          "peak": 5.889124,
+          "over6": 0
+        },
+        "burst": {
+          "n": 60,
+          "p50": 3.22325,
+          "p95": 5.960583,
+          "peak": 6.490916,
+          "over6": 3
+        },
+        "battle": {
+          "n": 64,
+          "p50": 5.337624,
+          "p95": 8.197208,
+          "peak": 8.597,
+          "over6": 18
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 3.097624,
+          "p95": 13.273542,
+          "peak": 13.273542,
+          "over6": 1
+        },
+        "burst": {
+          "n": 7,
+          "p50": 3.993749,
+          "p95": 6.389333,
+          "peak": 6.389333,
+          "over6": 2
+        },
+        "battle": {
+          "n": 9,
+          "p50": 5.455041,
+          "p95": 7.141625,
+          "peak": 7.141625,
+          "over6": 3
+        }
+      },
+      "preparation": 63.569208,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "noel-standard-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 3.511666,
+          "p95": 5.185499,
+          "peak": 5.498958,
+          "over6": 0
+        },
+        "burst": {
+          "n": 60,
+          "p50": 3.840749,
+          "p95": 5.652375,
+          "peak": 5.930374,
+          "over6": 0
+        },
+        "battle": {
+          "n": 64,
+          "p50": 4.825499,
+          "p95": 6.544499,
+          "peak": 7.791041,
+          "over6": 7
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 4.662374,
+          "p95": 5.531041,
+          "peak": 5.531041,
+          "over6": 0
+        },
+        "burst": {
+          "n": 7,
+          "p50": 4.059083,
+          "p95": 4.855541,
+          "peak": 4.855541,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 5.334499,
+          "p95": 5.86575,
+          "peak": 5.86575,
+          "over6": 0
+        }
+      },
+      "preparation": 23.559334,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "polearm_z-high-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 1.918833,
+          "p95": 5.881291,
+          "peak": 10.281125,
+          "over6": 6
+        },
+        "burst": {
+          "n": 60,
+          "p50": 1.580124,
+          "p95": 4.57325,
+          "peak": 7.159499,
+          "over6": 1
+        },
+        "battle": {
+          "n": 64,
+          "p50": 4.429375,
+          "p95": 7.200166,
+          "peak": 8.725041,
+          "over6": 12
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 3.423791,
+          "p95": 11.209957,
+          "peak": 11.209957,
+          "over6": 1
+        },
+        "burst": {
+          "n": 7,
+          "p50": 2.191999,
+          "p95": 3.243458,
+          "peak": 3.243458,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 4.830124,
+          "p95": 7.790874,
+          "peak": 7.790874,
+          "over6": 1
+        }
+      },
+      "preparation": 149.730082,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "polearm_z-standard-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 2.430458,
+          "p95": 5.213124,
+          "peak": 6.752,
+          "over6": 2
+        },
+        "burst": {
+          "n": 60,
+          "p50": 1.958999,
+          "p95": 4.642208,
+          "peak": 5.529999,
+          "over6": 0
+        },
+        "battle": {
+          "n": 64,
+          "p50": 4.182875,
+          "p95": 6.213124,
+          "peak": 7.16575,
+          "over6": 6
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 4.604042,
+          "p95": 5.64775,
+          "peak": 5.64775,
+          "over6": 0
+        },
+        "burst": {
+          "n": 7,
+          "p50": 2.670874,
+          "p95": 6.580458,
+          "peak": 6.580458,
+          "over6": 2
+        },
+        "battle": {
+          "n": 9,
+          "p50": 4.379416,
+          "p95": 4.909458,
+          "peak": 4.909458,
+          "over6": 0
+        }
+      },
+      "preparation": 71.037208,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "pyro_f-high-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 3.028375,
+          "p95": 4.556833,
+          "peak": 5.118,
+          "over6": 0
+        },
+        "burst": {
+          "n": 60,
+          "p50": 1.626,
+          "p95": 3.36225,
+          "peak": 3.476833,
+          "over6": 0
+        },
+        "battle": {
+          "n": 64,
+          "p50": 5.436583,
+          "p95": 8.518916,
+          "peak": 9.552083,
+          "over6": 19
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 4.785874,
+          "p95": 7.911624,
+          "peak": 7.911624,
+          "over6": 3
+        },
+        "burst": {
+          "n": 7,
+          "p50": 3.330333,
+          "p95": 4.797458,
+          "peak": 4.797458,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 6.56,
+          "p95": 8.627291,
+          "peak": 8.627291,
+          "over6": 6
+        }
+      },
+      "preparation": 99.270166,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "pyro_f-standard-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 3.766708,
+          "p95": 5.747,
+          "peak": 8.317125,
+          "over6": 2
+        },
+        "burst": {
+          "n": 60,
+          "p50": 3.778374,
+          "p95": 5.860249,
+          "peak": 8.115292,
+          "over6": 3
+        },
+        "battle": {
+          "n": 64,
+          "p50": 4.481125,
+          "p95": 8.087916,
+          "peak": 8.318624,
+          "over6": 16
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 3.226583,
+          "p95": 5.513374,
+          "peak": 5.513374,
+          "over6": 0
+        },
+        "burst": {
+          "n": 7,
+          "p50": 3.151958,
+          "p95": 5.349416,
+          "peak": 5.349416,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 4.51325,
+          "p95": 6.253833,
+          "peak": 6.253833,
+          "over6": 1
+        }
+      },
+      "preparation": 40.036166,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "rin-high-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 4.2105,
+          "p95": 5.729291,
+          "peak": 6.632375,
+          "over6": 3
+        },
+        "burst": {
+          "n": 60,
+          "p50": 2.422041,
+          "p95": 4.431125,
+          "peak": 4.870832,
+          "over6": 0
+        },
+        "battle": {
+          "n": 64,
+          "p50": 5.076374,
+          "p95": 8.809541,
+          "peak": 10.154,
+          "over6": 19
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 4.182958,
+          "p95": 7.838374,
+          "peak": 7.838374,
+          "over6": 1
+        },
+        "burst": {
+          "n": 7,
+          "p50": 2.551583,
+          "p95": 3.266166,
+          "peak": 3.266166,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 5.852291,
+          "p95": 9.114083,
+          "peak": 9.114083,
+          "over6": 3
+        }
+      },
+      "preparation": 134.568625,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "rin-high-grid": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 3.723333,
+          "p95": 5.972874,
+          "peak": 7.205666,
+          "over6": 6
+        },
+        "burst": {
+          "n": 60,
+          "p50": 3.333332,
+          "p95": 4.947499,
+          "peak": 5.470208,
+          "over6": 0
+        },
+        "battle": {
+          "n": 64,
+          "p50": 4.205624,
+          "p95": 6.66475,
+          "peak": 7.972333,
+          "over6": 5
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 3.914624,
+          "p95": 117.324958,
+          "peak": 117.324958,
+          "over6": 1
+        },
+        "burst": {
+          "n": 7,
+          "p50": 2.866249,
+          "p95": 3.077749,
+          "peak": 3.077749,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 5.316291,
+          "p95": 6.917916,
+          "peak": 6.917916,
+          "over6": 3
+        }
+      },
+      "preparation": null,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "rin-standard-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 4.214541,
+          "p95": 4.874208,
+          "peak": 5.355125,
+          "over6": 0
+        },
+        "burst": {
+          "n": 60,
+          "p50": 4.189874,
+          "p95": 4.823999,
+          "peak": 4.945291,
+          "over6": 0
+        },
+        "battle": {
+          "n": 64,
+          "p50": 4.252583,
+          "p95": 7.012291,
+          "peak": 7.321666,
+          "over6": 7
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 4.527708,
+          "p95": 10.20625,
+          "peak": 10.20625,
+          "over6": 1
+        },
+        "burst": {
+          "n": 7,
+          "p50": 4.455375,
+          "p95": 5.733374,
+          "peak": 5.733374,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 5.328666,
+          "p95": 6.325374,
+          "peak": 6.325374,
+          "over6": 3
+        }
+      },
+      "preparation": 24.995959,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "rin-standard-grid": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 2.991708,
+          "p95": 5.710166,
+          "peak": 7.967874,
+          "over6": 5
+        },
+        "burst": {
+          "n": 60,
+          "p50": 1.964,
+          "p95": 3.796708,
+          "peak": 4.282583,
+          "over6": 0
+        },
+        "battle": {
+          "n": 64,
+          "p50": 3.585249,
+          "p95": 5.82625,
+          "peak": 6.817791,
+          "over6": 2
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 2.324708,
+          "p95": 30.609667,
+          "peak": 30.609667,
+          "over6": 2
+        },
+        "burst": {
+          "n": 7,
+          "p50": 1.52525,
+          "p95": 2.366499,
+          "peak": 2.366499,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 2.734125,
+          "p95": 5.846375,
+          "peak": 5.846375,
+          "over6": 0
+        }
+      },
+      "preparation": null,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "suzune-high-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 2.484249,
+          "p95": 4.398666,
+          "peak": 5.530124,
+          "over6": 0
+        },
+        "burst": {
+          "n": 60,
+          "p50": 1.781583,
+          "p95": 3.163666,
+          "peak": 4.089999,
+          "over6": 0
+        },
+        "battle": {
+          "n": 64,
+          "p50": 3.092249,
+          "p95": 4.325374,
+          "peak": 6.150749,
+          "over6": 1
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 1.594875,
+          "p95": 9.947166,
+          "peak": 9.947166,
+          "over6": 1
+        },
+        "burst": {
+          "n": 7,
+          "p50": 1.779124,
+          "p95": 2.203375,
+          "peak": 2.203375,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 2.615333,
+          "p95": 3.8835,
+          "peak": 3.8835,
+          "over6": 0
+        }
+      },
+      "preparation": 154.081166,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "suzune-standard-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 2.882208,
+          "p95": 6.494749,
+          "peak": 8.770458,
+          "over6": 10
+        },
+        "burst": {
+          "n": 60,
+          "p50": 2.941708,
+          "p95": 5.109124,
+          "peak": 7.310624,
+          "over6": 1
+        },
+        "battle": {
+          "n": 64,
+          "p50": 4.088708,
+          "p95": 6.838208,
+          "peak": 8.537999,
+          "over6": 7
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 1.476749,
+          "p95": 4.42725,
+          "peak": 4.42725,
+          "over6": 0
+        },
+        "burst": {
+          "n": 7,
+          "p50": 3.97875,
+          "p95": 5.75825,
+          "peak": 5.75825,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 2.939249,
+          "p95": 6.183666,
+          "peak": 6.183666,
+          "over6": 1
+        }
+      },
+      "preparation": 73.63896,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "sylvie-high-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 3.687624,
+          "p95": 5.35925,
+          "peak": 5.71125,
+          "over6": 0
+        },
+        "burst": {
+          "n": 60,
+          "p50": 3.846333,
+          "p95": 5.633249,
+          "peak": 5.730249,
+          "over6": 0
+        },
+        "battle": {
+          "n": 64,
+          "p50": 6.653083,
+          "p95": 10.025625,
+          "peak": 10.95775,
+          "over6": 42
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 4.754166,
+          "p95": 6.078333,
+          "peak": 6.078333,
+          "over6": 1
+        },
+        "burst": {
+          "n": 7,
+          "p50": 4.404583,
+          "p95": 4.75775,
+          "peak": 4.75775,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 5.62825,
+          "p95": 9.021958,
+          "peak": 9.021958,
+          "over6": 3
+        }
+      },
+      "preparation": 127.661126,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "sylvie-standard-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 3.38375,
+          "p95": 5.146624,
+          "peak": 5.487041,
+          "over6": 0
+        },
+        "burst": {
+          "n": 60,
+          "p50": 3.483666,
+          "p95": 5.38225,
+          "peak": 5.745083,
+          "over6": 0
+        },
+        "battle": {
+          "n": 64,
+          "p50": 4.708666,
+          "p95": 8.202124,
+          "peak": 8.770541,
+          "over6": 15
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 3.634624,
+          "p95": 5.040166,
+          "peak": 5.040166,
+          "over6": 0
+        },
+        "burst": {
+          "n": 7,
+          "p50": 3.714625,
+          "p95": 4.25775,
+          "peak": 4.25775,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 4.172625,
+          "p95": 6.917249,
+          "peak": 6.917249,
+          "over6": 2
+        }
+      },
+      "preparation": 29.696292,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "yura-high-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 3.797125,
+          "p95": 5.29725,
+          "peak": 5.726208,
+          "over6": 0
+        },
+        "burst": {
+          "n": 60,
+          "p50": 3.980666,
+          "p95": 5.007625,
+          "peak": 5.820875,
+          "over6": 0
+        },
+        "battle": {
+          "n": 64,
+          "p50": 5.565916,
+          "p95": 8.780166,
+          "peak": 9.696875,
+          "over6": 20
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 5.228875,
+          "p95": 13.017583,
+          "peak": 13.017583,
+          "over6": 3
+        },
+        "burst": {
+          "n": 7,
+          "p50": 4.122666,
+          "p95": 4.844833,
+          "peak": 4.844833,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 6.208874,
+          "p95": 9.737625,
+          "peak": 9.737625,
+          "over6": 7
+        }
+      },
+      "preparation": 213.933793,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    },
+    "yura-standard-auto": {
+      "warm": {
+        "sortie": {
+          "n": 136,
+          "p50": 3.676666,
+          "p95": 5.127999,
+          "peak": 5.431083,
+          "over6": 0
+        },
+        "burst": {
+          "n": 60,
+          "p50": 3.86575,
+          "p95": 4.978,
+          "peak": 5.300249,
+          "over6": 0
+        },
+        "battle": {
+          "n": 64,
+          "p50": 4.703166,
+          "p95": 6.722375,
+          "peak": 8.349874,
+          "over6": 11
+        }
+      },
+      "cold": {
+        "sortie": {
+          "n": 17,
+          "p50": 4.90025,
+          "p95": 8.221874,
+          "peak": 8.221874,
+          "over6": 1
+        },
+        "burst": {
+          "n": 7,
+          "p50": 2.786208,
+          "p95": 3.810583,
+          "peak": 3.810583,
+          "over6": 0
+        },
+        "battle": {
+          "n": 9,
+          "p50": 6.170708,
+          "p95": 7.728,
+          "peak": 7.728,
+          "over6": 5
+        }
+      },
+      "preparation": 28.625583,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "inode": 153916076
+    }
+  },
+  "viewport": {
+    "rin-standard": {
+      "close": [
+        2449,
+        1306
+      ],
+      "oldClose": [
+        1676,
+        894
+      ],
+      "chase": [
+        1676,
+        894
+      ],
+      "oldChase": [
+        1676,
+        894
+      ],
+      "headDraws": [
+        4,
+        4,
+        0
+      ],
+      "crop": "inset(31.5467% 31.5639% 0% 0%)"
+    },
+    "rin-high": {
+      "close": [
+        2738,
+        1460
+      ],
+      "oldClose": [
+        2098,
+        1119
+      ],
+      "chase": [
+        2098,
+        1119
+      ],
+      "oldChase": [
+        2098,
+        1119
+      ],
+      "headDraws": [
+        4,
+        4,
+        0
+      ],
+      "crop": "inset(23.3562% 23.3747% 0% 0%)"
+    },
+    "yura-standard": {
+      "close": [
+        2449,
+        1306
+      ],
+      "oldClose": [
+        1676,
+        894
+      ],
+      "chase": [
+        1676,
+        894
+      ],
+      "oldChase": [
+        1676,
+        894
+      ],
+      "headDraws": [
+        4,
+        4,
+        0
+      ],
+      "crop": "inset(31.5467% 31.5639% 0% 0%)"
+    },
+    "yura-high": {
+      "close": [
+        2738,
+        1460
+      ],
+      "oldClose": [
+        2098,
+        1119
+      ],
+      "chase": [
+        2098,
+        1119
+      ],
+      "oldChase": [
+        2098,
+        1119
+      ],
+      "headDraws": [
+        4,
+        4,
+        0
+      ],
+      "crop": "inset(23.3562% 23.3747% 0% 0%)"
+    },
+    "meridian-standard": {
+      "close": [
+        2449,
+        1306
+      ],
+      "oldClose": [
+        1676,
+        894
+      ],
+      "chase": [
+        1676,
+        894
+      ],
+      "oldChase": [
+        1676,
+        894
+      ],
+      "headDraws": [
+        3,
+        3,
+        0
+      ],
+      "crop": "inset(31.5467% 31.5639% 0% 0%)"
+    },
+    "meridian-high": {
+      "close": [
+        2738,
+        1460
+      ],
+      "oldClose": [
+        2098,
+        1119
+      ],
+      "chase": [
+        2098,
+        1119
+      ],
+      "oldChase": [
+        2098,
+        1119
+      ],
+      "headDraws": [
+        3,
+        3,
+        0
+      ],
+      "crop": "inset(23.3562% 23.3747% 0% 0%)"
+    },
+    "noel-standard": {
+      "close": [
+        2449,
+        1306
+      ],
+      "oldClose": [
+        1676,
+        894
+      ],
+      "chase": [
+        1676,
+        894
+      ],
+      "oldChase": [
+        1676,
+        894
+      ],
+      "headDraws": [
+        3,
+        3,
+        0
+      ],
+      "crop": "inset(31.5467% 31.5639% 0% 0%)"
+    },
+    "noel-high": {
+      "close": [
+        2738,
+        1460
+      ],
+      "oldClose": [
+        2098,
+        1119
+      ],
+      "chase": [
+        2098,
+        1119
+      ],
+      "oldChase": [
+        2098,
+        1119
+      ],
+      "headDraws": [
+        3,
+        3,
+        0
+      ],
+      "crop": "inset(23.3562% 23.3747% 0% 0%)"
+    },
+    "sylvie-standard": {
+      "close": [
+        2449,
+        1306
+      ],
+      "oldClose": [
+        1676,
+        894
+      ],
+      "chase": [
+        1676,
+        894
+      ],
+      "oldChase": [
+        1676,
+        894
+      ],
+      "headDraws": [
+        3,
+        3,
+        0
+      ],
+      "crop": "inset(31.5467% 31.5639% 0% 0%)"
+    },
+    "sylvie-high": {
+      "close": [
+        2738,
+        1460
+      ],
+      "oldClose": [
+        2098,
+        1119
+      ],
+      "chase": [
+        2098,
+        1119
+      ],
+      "oldChase": [
+        2098,
+        1119
+      ],
+      "headDraws": [
+        3,
+        3,
+        0
+      ],
+      "crop": "inset(23.3562% 23.3747% 0% 0%)"
+    },
+    "eleanor-standard": {
+      "close": [
+        2449,
+        1306
+      ],
+      "oldClose": [
+        1676,
+        894
+      ],
+      "chase": [
+        1676,
+        894
+      ],
+      "oldChase": [
+        1676,
+        894
+      ],
+      "headDraws": [
+        3,
+        3,
+        0
+      ],
+      "crop": "inset(31.5467% 31.5639% 0% 0%)"
+    },
+    "eleanor-high": {
+      "close": [
+        2738,
+        1460
+      ],
+      "oldClose": [
+        2098,
+        1119
+      ],
+      "chase": [
+        2098,
+        1119
+      ],
+      "oldChase": [
+        2098,
+        1119
+      ],
+      "headDraws": [
+        3,
+        3,
+        0
+      ],
+      "crop": "inset(23.3562% 23.3747% 0% 0%)"
+    },
+    "chloe-standard": {
+      "close": [
+        2449,
+        1306
+      ],
+      "oldClose": [
+        1676,
+        894
+      ],
+      "chase": [
+        1676,
+        894
+      ],
+      "oldChase": [
+        1676,
+        894
+      ],
+      "headDraws": [
+        4,
+        4,
+        0
+      ],
+      "crop": "inset(31.5467% 31.5639% 0% 0%)"
+    },
+    "chloe-high": {
+      "close": [
+        2738,
+        1460
+      ],
+      "oldClose": [
+        2098,
+        1119
+      ],
+      "chase": [
+        2098,
+        1119
+      ],
+      "oldChase": [
+        2098,
+        1119
+      ],
+      "headDraws": [
+        4,
+        4,
+        0
+      ],
+      "crop": "inset(23.3562% 23.3747% 0% 0%)"
+    },
+    "melody-standard": {
+      "close": [
+        2449,
+        1306
+      ],
+      "oldClose": [
+        1676,
+        894
+      ],
+      "chase": [
+        1676,
+        894
+      ],
+      "oldChase": [
+        1676,
+        894
+      ],
+      "headDraws": [
+        3,
+        3,
+        0
+      ],
+      "crop": "inset(31.5467% 31.5639% 0% 0%)"
+    },
+    "melody-high": {
+      "close": [
+        2738,
+        1460
+      ],
+      "oldClose": [
+        2098,
+        1119
+      ],
+      "chase": [
+        2098,
+        1119
+      ],
+      "oldChase": [
+        2098,
+        1119
+      ],
+      "headDraws": [
+        3,
+        3,
+        0
+      ],
+      "crop": "inset(23.3562% 23.3747% 0% 0%)"
+    },
+    "caster_a-standard": {
+      "close": [
+        2449,
+        1306
+      ],
+      "oldClose": [
+        1676,
+        894
+      ],
+      "chase": [
+        1676,
+        894
+      ],
+      "oldChase": [
+        1676,
+        894
+      ],
+      "headDraws": [
+        3,
+        3,
+        0
+      ],
+      "crop": "inset(31.5467% 31.5639% 0% 0%)"
+    },
+    "caster_a-high": {
+      "close": [
+        2738,
+        1460
+      ],
+      "oldClose": [
+        2098,
+        1119
+      ],
+      "chase": [
+        2098,
+        1119
+      ],
+      "oldChase": [
+        2098,
+        1119
+      ],
+      "headDraws": [
+        3,
+        3,
+        0
+      ],
+      "crop": "inset(23.3562% 23.3747% 0% 0%)"
+    },
+    "dual_k-standard": {
+      "close": [
+        2449,
+        1306
+      ],
+      "oldClose": [
+        1676,
+        894
+      ],
+      "chase": [
+        1676,
+        894
+      ],
+      "oldChase": [
+        1676,
+        894
+      ],
+      "headDraws": [
+        4,
+        4,
+        0
+      ],
+      "crop": "inset(31.5467% 31.5639% 0% 0%)"
+    },
+    "dual_k-high": {
+      "close": [
+        2738,
+        1460
+      ],
+      "oldClose": [
+        2098,
+        1119
+      ],
+      "chase": [
+        2098,
+        1119
+      ],
+      "oldChase": [
+        2098,
+        1119
+      ],
+      "headDraws": [
+        4,
+        4,
+        0
+      ],
+      "crop": "inset(23.3562% 23.3747% 0% 0%)"
+    },
+    "knight_x-standard": {
+      "close": [
+        2449,
+        1306
+      ],
+      "oldClose": [
+        1676,
+        894
+      ],
+      "chase": [
+        1676,
+        894
+      ],
+      "oldChase": [
+        1676,
+        894
+      ],
+      "headDraws": [
+        4,
+        4,
+        0
+      ],
+      "crop": "inset(31.5467% 31.5639% 0% 0%)"
+    },
+    "knight_x-high": {
+      "close": [
+        2738,
+        1460
+      ],
+      "oldClose": [
+        2098,
+        1119
+      ],
+      "chase": [
+        2098,
+        1119
+      ],
+      "oldChase": [
+        2098,
+        1119
+      ],
+      "headDraws": [
+        4,
+        4,
+        0
+      ],
+      "crop": "inset(23.3562% 23.3747% 0% 0%)"
+    },
+    "mecha_s_human-standard": {
+      "close": [
+        2449,
+        1306
+      ],
+      "oldClose": [
+        1676,
+        894
+      ],
+      "chase": [
+        1676,
+        894
+      ],
+      "oldChase": [
+        1676,
+        894
+      ],
+      "headDraws": [
+        4,
+        4,
+        0
+      ],
+      "crop": "inset(31.5467% 31.5639% 0% 0%)"
+    },
+    "mecha_s_human-high": {
+      "close": [
+        2738,
+        1460
+      ],
+      "oldClose": [
+        2098,
+        1119
+      ],
+      "chase": [
+        2098,
+        1119
+      ],
+      "oldChase": [
+        2098,
+        1119
+      ],
+      "headDraws": [
+        4,
+        4,
+        0
+      ],
+      "crop": "inset(23.3562% 23.3747% 0% 0%)"
+    },
+    "polearm_z-standard": {
+      "close": [
+        2449,
+        1306
+      ],
+      "oldClose": [
+        1676,
+        894
+      ],
+      "chase": [
+        1676,
+        894
+      ],
+      "oldChase": [
+        1676,
+        894
+      ],
+      "headDraws": [
+        3,
+        3,
+        0
+      ],
+      "crop": "inset(31.5467% 31.5639% 0% 0%)"
+    },
+    "polearm_z-high": {
+      "close": [
+        2738,
+        1460
+      ],
+      "oldClose": [
+        2098,
+        1119
+      ],
+      "chase": [
+        2098,
+        1119
+      ],
+      "oldChase": [
+        2098,
+        1119
+      ],
+      "headDraws": [
+        3,
+        3,
+        0
+      ],
+      "crop": "inset(23.3562% 23.3747% 0% 0%)"
+    },
+    "pyro_f-standard": {
+      "close": [
+        2449,
+        1306
+      ],
+      "oldClose": [
+        1676,
+        894
+      ],
+      "chase": [
+        1676,
+        894
+      ],
+      "oldChase": [
+        1676,
+        894
+      ],
+      "headDraws": [
+        3,
+        3,
+        0
+      ],
+      "crop": "inset(31.5467% 31.5639% 0% 0%)"
+    },
+    "pyro_f-high": {
+      "close": [
+        2738,
+        1460
+      ],
+      "oldClose": [
+        2098,
+        1119
+      ],
+      "chase": [
+        2098,
+        1119
+      ],
+      "oldChase": [
+        2098,
+        1119
+      ],
+      "headDraws": [
+        3,
+        3,
+        0
+      ],
+      "crop": "inset(23.3562% 23.3747% 0% 0%)"
+    }
+  }
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "shot": "pyro-collar",
+    "box": [
+      514,
+      332,
+      814,
+      530
+    ],
+    "pixelChanged": 94.68,
+    "delta8": 44.48
+  },
+  {
+    "shot": "polearm-clasp",
+    "box": [
+      645,
+      230,
+      945,
+      428
+    ],
+    "pixelChanged": 86.94,
+    "delta8": 23.7
+  },
+  {
+    "shot": "polearm-jade",
+    "box": [
+      495,
+      361,
+      795,
+      559
+    ],
+    "pixelChanged": 17.13,
+    "delta8": 10.41
+  },
+  {
+    "shot": "polearm-jade",
+    "box": [
+      747,
+      395,
+      1047,
+      593
+    ],
+    "pixelChanged": 33.63,
+    "delta8": 14.41
+  },
+  {
+    "shot": "meridian-ring",
+    "box": [
+      892,
+      259,
+      1192,
+      457
+    ],
+    "pixelChanged": 90.65,
+    "delta8": 44.07
+  },
+  {
+    "shot": "sylvie-gold",
+    "box": [
+      616,
+      182,
+      916,
+      380
+    ],
+    "pixelChanged": 83.85,
+    "delta8": 34.67
+  },
+  {
+    "shot": "sylvie-gold",
+    "box": [
+      650,
+      298,
+      950,
+      496
+    ],
+    "pixelChanged": 96.28,
+    "delta8": 50.76
+  }
+]

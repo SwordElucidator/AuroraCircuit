@@ -287,6 +287,7 @@ def build(archive, destination, work):
         path = destination/tier/'ak_amiya.glb'
         path.parent.mkdir(parents=True,exist_ok=True)
         writer.save(path)
+        importlib.import_module("portrait-atelier").polish(path)
         print(tier,counts,'protected head',int(head_patch.sum()),'hands',int(hand_patch.sum()),flush=True)
 
 

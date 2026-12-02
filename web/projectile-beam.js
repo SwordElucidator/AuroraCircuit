@@ -1,4 +1,5 @@
 import { animeShoulder } from "./anime-film.js";
+import {beamProfile} from "./beam-profile.js";
 // UV.y runs from the muzzle to the clipped endpoint on both the arena beams
 // and Chloe's independently aimed binders. Flow is measured in world metres.
 import { Color, ShaderMaterial, Vector3 } from "three";
@@ -32,26 +33,21 @@ export function beamMaterial(tint, character, axis = new Vector3(0,1,0)) {
       dye:{value:profile ? new Color(profile.dye) : tint.clone()},
       edge:{value:profile ? new Color(profile.edge) : tint.clone()},
       spiralSpeed:{value:profile?.spiralSpeed ?? .29}, arcFreq:{value:profile?.arcFreq ?? 1.35},
-      age:{value:0},span:{value:1},axisDirection:{value:axis}
+      age:{value:0},span:{value:1},axisDirection:{value:axis},shaftProfile:{value:new Vector3(...beamProfile(character))}
     },
     transparent:true,depthWrite:false,toneMapped:false,extensions:{derivatives:true},
     vertexShader:`
-      uniform vec3 axisDirection;
+      uniform vec3 axisDirection,shaftProfile;
       uniform float span;
       varying vec2 along;
       varying float facingViewer;
       void main(){
         vec3 tube=position;
         along=uv;
-        #ifdef MERIDIAN_BEAM
-          tube.xz*=.18+.82*smoothstep(0.,3.8,along.y*span);
-        #endif
-        #ifdef ANGEL_BEAM
-          // The short throat expands out of the lens even when cover clips the ray.
-          float throat=min(1.35,span*.5);
-          float travel=uv.y<.75 ? uv.y*2.*throat : span;
+        #if defined(MERIDIAN_BEAM) || defined(ANGEL_BEAM)
+          float travel=uv.y<.75 ? uv.y*2.*min(span,shaftProfile.z) : span;
           tube.y=travel/max(.001,span)-.5;
-          tube.xz*=mix(.075,.66,smoothstep(0.,1.35,travel));
+          tube.xz*=mix(shaftProfile.x,shaftProfile.y,min(1.,travel/shaftProfile.z));
           along.y=travel/max(.001,span);
         #endif
         vec4 p=modelViewMatrix*vec4(tube,1.);
@@ -92,21 +88,20 @@ export function beamMaterial(tint, character, axis = new Vector3(0,1,0)) {
         #endif
         #ifdef CRIMSON_BEAM
           float razor=pow(axis,18.);
-          col=mix(edge,dye,.13+.68*threads.x);
+          col=mix(dye,edge,.22*(1.-threads.x));
           col=mix(col,vec3(1.,.53,.16),threads.y*.90);
           col=mix(col,core,razor);
-          opacity=.25+.32*rim+.74*razor+.49*threads.x+.46*threads.y+.08*surge;
+          opacity=.09+.12*rim+.74*razor+.30*threads.x+.32*threads.y+.08*surge;
         #endif
         #ifdef MERIDIAN_BEAM
-          // A thin pearl cut through an indigo negative space, with two
-          // differently coloured seams still visible after the poles combine.
+          // Two coloured seams twist around the pearl filament.
           float seam=pow(axis,27.);
           float shear=sin(theta+axial*.44-age*.46);
           float cut=1.-smoothstep(.025,.15,abs(shear));
           vec3 pole=mix(vec3(.08,.49,1.),vec3(1.,.09,.38),.5+.5*cos(theta+phase*.15));
-          col=mix(edge*.38,dye,.28+.52*threads.x);
+          col=mix(edge,dye,.46+.38*threads.x);
           col=mix(col,pole,cut*.84);col=mix(col,core,clamp(seam+.47*cut,0.,1.));
-          opacity=.14+.46*rim+.73*seam+.50*cut+.15*threads.y;
+          opacity=.09+.18*rim+.73*seam+.40*cut+.12*threads.y;
         #endif
         #ifdef DRAGON_BEAM
           float spine=pow(axis,5.);
@@ -115,7 +110,9 @@ export function beamMaterial(tint, character, axis = new Vector3(0,1,0)) {
           col=mix(col,core,clamp(spine+.26*threads.x+.20*surge+.24*ends,0.,1.));
           opacity=.09+.24*rim+.83*spine+.52*threads.x+.40*threads.y;
         #endif
-        gl_FragColor=vec4(animeShoulder(col*(1.+.55*filament+.19*surge)),min(opacity,1.));
+        // Fade at grazing angles so even a broad shaft has no hard silhouette.
+        float feather=smoothstep(.05,.55,facingViewer);
+        gl_FragColor=vec4(animeShoulder(col*(1.+.55*filament+.19*surge)),min(opacity,1.)*feather);
         #include <colorspace_fragment>
       }`,
   });

@@ -1,0 +1,178 @@
+{
+  "c": {
+    "id": "dual_k",
+    "form": "base",
+    "path": "sub_shot",
+    "slot": "sub_shot",
+    "follow": false,
+    "expected": "twin_blade_katana",
+    "utility": false,
+    "range": 14,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 16,
+      "moves": [
+        "twin_blade_katana"
+      ],
+      "types": {
+        "bolt/twin_blade_katana": {
+          "first": 16,
+          "radius": 0.16742543999999998
+        }
+      },
+      "damage": 174,
+      "remaining": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 16,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 20,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 32,
+          "type": "hit",
+          "slot": 1,
+          "move": "sub_shot",
+          "damage": 57
+        },
+        {
+          "t": 37,
+          "type": "hit",
+          "slot": 1,
+          "move": "sub_shot",
+          "damage": 48
+        },
+        {
+          "t": 56,
+          "type": "hit",
+          "slot": 1,
+          "move": "sub_shot",
+          "damage": 39
+        },
+        {
+          "t": 61,
+          "type": "hit",
+          "slot": 1,
+          "move": "sub_shot",
+          "damage": 30
+        }
+      ],
+      "flight": 21,
+      "verdict": 32
+    },
+    "shield": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 16,
+      "moves": [
+        "twin_blade_katana"
+      ],
+      "types": {
+        "bolt/twin_blade_katana": {
+          "first": 16,
+          "radius": 0.16742543999999998
+        }
+      },
+      "damage": 0,
+      "remaining": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 16,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 20,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 31,
+          "type": "shieldBlock",
+          "slot": 1
+        },
+        {
+          "t": 36,
+          "type": "shieldBlock",
+          "slot": 1
+        }
+      ],
+      "flight": 21,
+      "verdict": 31
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 16,
+      "moves": [
+        "twin_blade_katana"
+      ],
+      "types": {
+        "bolt/twin_blade_katana": {
+          "first": 16,
+          "radius": 0.16742543999999998
+        }
+      },
+      "damage": 0,
+      "remaining": 0,
+      "stepped": true,
+      "events": [
+        {
+          "t": 16,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 17,
+          "type": "step",
+          "slot": 1
+        },
+        {
+          "t": 20,
+          "type": "fire",
+          "slot": 0,
+          "move": "sub_shot"
+        }
+      ],
+      "flight": 21,
+      "verdict": 31
+    }
+  }
+}

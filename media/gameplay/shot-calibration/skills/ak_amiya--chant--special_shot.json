@@ -1,0 +1,339 @@
+{
+  "c": {
+    "id": "ak_amiya",
+    "form": "chant",
+    "path": "special_shot",
+    "slot": "special_shot",
+    "follow": false,
+    "expected": "spiritBurst",
+    "utility": false,
+    "range": 25,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 20,
+      "moves": [
+        "spiritBurst"
+      ],
+      "types": {
+        "bolt/spiritBurst": {
+          "first": 20,
+          "radius": 0.238305182
+        }
+      },
+      "damage": 214,
+      "stepped": false,
+      "events": [
+        {
+          "t": 20,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 20,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 20,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 20,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 20,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 32,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 32,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 32,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 32,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 49,
+          "type": "hit",
+          "slot": 1,
+          "move": "spiritBurst",
+          "damage": 32
+        },
+        {
+          "t": 49,
+          "type": "hit",
+          "slot": 1,
+          "move": "spiritBurst",
+          "damage": 31
+        },
+        {
+          "t": 49,
+          "type": "hit",
+          "slot": 1,
+          "move": "spiritBurst",
+          "damage": 29
+        },
+        {
+          "t": 49,
+          "type": "hit",
+          "slot": 1,
+          "move": "spiritBurst",
+          "damage": 28
+        },
+        {
+          "t": 62,
+          "type": "hit",
+          "slot": 1,
+          "move": "spiritBurst",
+          "damage": 26
+        },
+        {
+          "t": 62,
+          "type": "hit",
+          "slot": 1,
+          "move": "spiritBurst",
+          "damage": 24
+        },
+        {
+          "t": 62,
+          "type": "hit",
+          "slot": 1,
+          "move": "spiritBurst",
+          "damage": 23
+        },
+        {
+          "t": 62,
+          "type": "hit",
+          "slot": 1,
+          "move": "spiritBurst",
+          "damage": 21
+        }
+      ],
+      "flight": 30,
+      "verdict": 49
+    },
+    "shield": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 20,
+      "moves": [
+        "spiritBurst"
+      ],
+      "types": {
+        "bolt/spiritBurst": {
+          "first": 20,
+          "radius": 0.238305182
+        }
+      },
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 20,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 20,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 20,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 20,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 20,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 32,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 32,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 32,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 32,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 48,
+          "type": "shieldBlock",
+          "slot": 1
+        },
+        {
+          "t": 61,
+          "type": "shieldBlock",
+          "slot": 1
+        }
+      ],
+      "flight": 30,
+      "verdict": 48
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 20,
+      "moves": [
+        "spiritBurst"
+      ],
+      "types": {
+        "bolt/spiritBurst": {
+          "first": 20,
+          "radius": 0.238305182
+        }
+      },
+      "damage": 120,
+      "stepped": true,
+      "events": [
+        {
+          "t": 20,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 20,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 20,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 20,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 20,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 21,
+          "type": "step",
+          "slot": 1
+        },
+        {
+          "t": 32,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 32,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 32,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 32,
+          "type": "fire",
+          "slot": 0,
+          "move": "spiritBurst"
+        },
+        {
+          "t": 62,
+          "type": "hit",
+          "slot": 1,
+          "move": "spiritBurst",
+          "damage": 32
+        },
+        {
+          "t": 62,
+          "type": "hit",
+          "slot": 1,
+          "move": "spiritBurst",
+          "damage": 31
+        },
+        {
+          "t": 62,
+          "type": "hit",
+          "slot": 1,
+          "move": "spiritBurst",
+          "damage": 29
+        },
+        {
+          "t": 62,
+          "type": "hit",
+          "slot": 1,
+          "move": "spiritBurst",
+          "damage": 28
+        }
+      ],
+      "flight": 30,
+      "verdict": 46
+    }
+  }
+}

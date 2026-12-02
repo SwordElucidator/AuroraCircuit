@@ -1,0 +1,24 @@
+{
+  "screen": "fight",
+  "packedAssets": 219,
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "glError": 0,
+  "links": 120,
+  "failedUses": [],
+  "errors": [],
+  "satellites": {
+    "pilot": "chloe",
+    "ammoBefore": "1",
+    "ammoAfter": "0"
+  },
+  "chantHUD": "∞ 3.9s",
+  "ammoBefore": "6",
+  "ammoAfter": "5",
+  "mainHUD": "主射\n术针\n5",
+  "clock": "时间\n2:52",
+  "seats": 4,
+  "runtimeErrors": [],
+  "httpResponses": [],
+  "sha256": "0064fc87bd7f765bf4d3fea6337bebb56d93f928352dd07ed463eb225ce7a0aa",
+  "bytes": 847267850
+}

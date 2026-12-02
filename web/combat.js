@@ -4,7 +4,7 @@ import { balanceWeapon, comboDamage, MIN_COMBO_RATE, COMBO_RESET_TICKS } from ".
 import {freezeChimeraRay,zoomFinish} from "./weapons.js";
 // Fixed 60 Hz match simulation. Inputs are frame snapshots, graphics consume events.
 import {
-  collectMovement,
+  collectMovement, switchMovementBearing, rotateLockDirection, airRecover,
   startMovement,
   advanceMovement,
   landingRecovery,
@@ -23,7 +23,7 @@ import {
 // always supplies the stages from its release snapshot and has no authoring assets.
 const arenas = globalThis.process?.argv?.includes("--release") ? undefined : (await import("./arena-layouts.js")).arenas;
 import { keepInsideArena } from "./arena-collision.js";
-import {freshArts, amiyaCast, canUseArts, spendArts, absorbEmotion, artsSupport} from "./amiya.js";
+import {preparePalmRoutes, freshArts, amiyaCast, canUseArts, spendArts, absorbEmotion, artsSupport} from "./amiya.js";
 import { contactMove } from "./move-style.js";
 import { DOWN_LIMIT, prepareRanged, burstLink, shotLinkPace, canChargeCancel } from "./ranged-rules.js";
 import { prepareSkill, selectSkill, advanceSkillTravel } from "./skill-travel.js";
@@ -40,13 +40,16 @@ import { advanceRushClones, summonRushClones } from "./noel-rush.js";
 import { yuraDefinition, prepareMoonPass, advanceMoonFlight, moonThrustTick } from "./yura.js";
 import { rinDefinition, sayaSeatFrame } from "./rin.js";
 import { wardBlocksHit, wardRiposteReady } from "./court-magic.js";
-import { blockWithShield } from "./shield.js";
-import { chloeDefinition, needsDockedParts } from "./chloe.js";
+import {duelingBlade,resolveBladePairs} from "./blade-contact.js";
+import {appendPrimaryTaps,consumePrimaryTap,discardPrimarySeries,preparePrimaryTap,primarySeriesKey} from "./primary-taps.js";
+import { openShieldCounter,blockWithShield, SHIELD_BLOCK, SHIELD_MIN } from "./shield.js";
+import { chloeDefinition, relayPair, needsDockedParts } from "./chloe.js";
 import { prepareLily, whipTouches } from "./lily.js";
 import { advanceTwinRush, releaseTwinRush, twistImpact } from "./kaiden-rush.js";
 import { prepareMeleeBranches, meleeBearing, meleeDirection, branchDistance, advanceMeleeSidestep } from "./melee-branches.js";
-import { impactClass, impacts } from "./impact-timing.js";
+import { bladeBeat,impactClass, impacts, torsoDrop, canAirRecover } from "./impact-timing.js";
 import { applyCombatPacing } from "./combat-pacing.js";
+import {BurstInput} from "./burst-input.js";
 import { BURST_STOP_TICKS, ESCAPE_GUARD_TICKS, ESCAPE_RADIUS, gainAwakening, makeAwakeningSkill } from "./awakening.js";
 export const v = (x = 0, y = 0, z = 0) => new Vector3(x, y, z);
 export const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -62,33 +65,36 @@ export const lockRange = (m, a) =>
     }[m.move_id] ||
     18) * (a.awake ? 1.15 : 1) * (a.distracted ? distractedRange : 1);
 export const CHARGE_TICKS = 60;
-const firingArcCos = Math.cos(110 * Math.PI / 180);
+// Either rear diagonal is a mobile firing direction. The last 35 degrees
+// on each side of straight back still require a planted turn.
+const firingArcCos = Math.cos(145 * Math.PI / 180);
+const precisionArcCos = Math.cos(110 * Math.PI / 180);
+const rangedInputs = new Set(["main_shot", "sub_shot", "special_shot"]);
 export const WAKE_GUARD_FRAMES = 72;
 export const yellowLock = (a) => !!(a.down || a.wake || a.spawnGuard || a.escapeGuard || a.cloak || (a.move?.chimeraCast && a.frame<=a.move.startup_ticks));
 // Timed lock breaks and move-bound protection suppress guidance, not contact.
 export const lockBroken = target => !!(target.broken || target.move?.sustainedLockBreak);
+const targetable = (a,b) => !!b && a.lock && !b.dead && !yellowLock(b) && !lockBroken(b);
 export function canAimAt(a, b, m, origin = a.pos) {
-  return (
-    !!b &&
-    a.lock &&
-    !b.dead &&
-    !yellowLock(b) &&
-    !lockBroken(b) &&
-    (origin.distanceTo(b.pos) <= lockRange(m, a) ||
-      (a.savedRedLock && a.move === m && a.castOpponent === b &&
-       a.castEpoch === b.trackEpoch && origin === a.pos))
-  );
+  if (!targetable(a,b)) return false;
+  // Only the committed attack inherits range. Search and detached emitters
+  // still evaluate their own target and origin.
+  if (a.savedRedLock != null && a.move === m && a.castOpponent === b && origin === a.pos)
+    return a.savedRedLock && a.castEpoch === b.trackEpoch;
+  return origin.distanceTo(b.pos) <= lockRange(m, a);
 }
 export function redReticle(a, b) {
+  if (!targetable(a,b)) return false;
   const m = a.move;
-  const firingAtTarget = m && a.castOpponent === b && (m.move_id.endsWith("_shot") || m.faceLockOnCast);
+  const cast = a.castOpponent?.slot === b.slot ? m : null;
+  const firingAtTarget = cast && (m.move_id.endsWith("_shot") || m.faceLockOnCast);
   // The ring reports the newly exposed target. Shots already committed to a yellow
   // lock keep their original bearing. A later Step still breaks the current lock.
-  const recovered = b && b.wakeEndEpoch === b.trackEpoch && a.castEpoch < b.wakeEndEpoch;
+  const recovered = b.wakeEndEpoch === b.trackEpoch && a.castEpoch < b.wakeEndEpoch;
   if (firingAtTarget && !recovered && (a.castYellow || a.castEpoch !== b.trackEpoch)) return false;
-  const useMoveRange = firingAtTarget || m?.travel?.directionalBlink || m?.wingArray ||
-    m?.variant === "roseSnipe" || m?.variant === "meteorKick";
-  return canAimAt(a, b, useMoveRange ? m : a.kit.main_shot);
+  const useMoveRange = firingAtTarget || cast?.travel?.directionalBlink || cast?.wingArray ||
+    cast?.variant === "roseSnipe" || cast?.variant === "meteorKick";
+  return a.pos.distanceTo(b.pos) <= lockRange(useMoveRange ? m : a.kit.main_shot, a);
 }
 const hurt = (a) => !!(a.stun || a.down || a.dead || !a.hp);
 function canAwaken(a) {
@@ -141,6 +147,7 @@ export function prepare(data, {legacyRoster = true} = {}) {
       }
       if (kit.special_melee?.onHitRush) balanceWeapon(kit.special_melee.onHitRush,rig);
       prepareMeleeBranches(kit, rig);
+      if (rig==="ak_amiya" && kit.melee) preparePalmRoutes(kit);
       if (rig === "yura" && kit.special_melee) prepareMoonPass(kit);
       if (kit.melee) {
         const ultimate = makeAwakeningSkill(kit, rig);
@@ -241,7 +248,8 @@ export class Fighter {
       trackEpoch: 0,
       castEpoch: 0,
       castRed: false,
-      savedRedLock: false,
+      hasAimPoint: false,
+      savedRedLock: null,
       routedShot: false,
       steerRate: 0,
       thrust: 0,
@@ -250,6 +258,9 @@ export class Fighter {
       turnShotTicks: 0,
       entryDrift: v(),
       lastJump: -Infinity,
+      jumpControlsBD: false,
+      jumpTapSpend: 0,
+      dashPrepaid: 0,
       lastStick: null,
       shieldHitFrame: -Infinity,
       stepDirection: v(),
@@ -258,6 +269,7 @@ export class Fighter {
       gaitCycle: 0,
       gaitSpeed: 0,
       landingLength: 0,
+      inertiaLanding: false,
       landingSpeed: 0,
       time: 0,
       held: {},
@@ -329,7 +341,11 @@ export class Fighter {
     if (!m || !a || (m.requires_mecha_form && !this.form)) return false;
     if (this.arts && !canUseArts(this,m)) return false;
     const recall = weaponCancel && m.variant === "bindArray" && canChargeCancel(this.move);
-    if (!recall && needsDockedParts(m,this)) return false;
+    if (!recall && needsDockedParts(m,this)) {
+      // A reserved trigger can wind up while the last pair is on final approach.
+      if(m.variant!=="relay" || !this.queue.has(k) || this.queue.get(k)!==this.relayReservedAt ||
+          !relayPair(this,this.partsAway & ~this.relayApproaching))return false;
+    }
     if (m.triggers_mecha_form_toggle) return this.form > 0 || this.formCD === 0;
     if (m.variant==="harmonicaRush") return this.phantomTicks>0 && this.time>=this.sailRushReadyAt;
     if (this.wingKickLink(m)) return true;
@@ -342,6 +358,7 @@ export class Fighter {
       this.frame >= this.move.cancel_window_start && this.frame < this.move.cancel_window_end;
   }
   transform(on) {
+    discardPrimarySeries(this);
     this.form = on ? this.def.mecha_form_duration_ticks : 0;
     this.formCD = on ? 0 : this.def.mecha_form_revert_cd_ticks;
     this.baseKit = on ? { ...this.def.moves, ...this.def.mecha } : this.def.moves;
@@ -399,7 +416,13 @@ export class Fighter {
   windowedWeaponRoutes() {
     const m=this.move;
     if (!m || !this.moveSpent) return;
-    const routes=this.authoredWeaponRoutes(), elapsed=this.frame-m.startup_ticks;
+    let routes=this.authoredWeaponRoutes();
+    const elapsed=this.frame-m.startup_ticks;
+    const target=this.primaryContact?.target;
+    if (m.move_id==="main_shot" && !m.supportShot && target && target===this.castOpponent &&
+        target.hp && target.stun && !yellowLock(target) && this.lock && this.pos.distanceToSquared(target.pos)<=36)
+      routes=[...new Set([...(routes??[]),"melee"])];
+
     const type=this.awake && this.def.awaken_type;
     const commitment=type==="blast" ? 10 : type==="assault" && contactMove(m) ? 6 : Math.max(6,Math.min(12,m.active_ticks));
     const burstOpen=type && elapsed>=commitment && this.frame<m.startup_ticks+m.active_ticks+m.recovery_ticks;
@@ -417,7 +440,7 @@ export class Fighter {
   }
   confirmedMelee() {
     const b = this.castOpponent;
-    return b && b === this.opponent && b.hp > 0 && b.stun > 0 && !yellowLock(b) &&
+    return this.move && b && b.hp > 0 && b.stun > 0 && !yellowLock(b) &&
       (this.struckAt.has(b.slot) || (this.move?.variant==="dragonVaultSlam" && this.waveConfirmed));
   }
   meleeFor(direction) {
@@ -425,9 +448,11 @@ export class Fighter {
   }
   bufferMeleeCancel() {
     const m = this.move, branches = this.kit.melee.branches;
-    if (!m || !branches || this.frame >= m.cancel_window_end || !this.confirmedMelee()) return;
+    if (!m || this.bufferedBranch || this.queue.has("step") || this.frame >= m.cancel_window_end || !this.confirmedMelee()) return;
     let key, next;
-    for (const route of m.confirmedCancelRoutes ?? (m.bufferCancelRoutes ? m.cancel_routes : [m.skillCancel])) {
+    const routes=m.confirmedCancelRoutes ?? (m.bufferCancelRoutes ? m.cancel_routes : [m.skillCancel]);
+    const closeLink=m.move_id.startsWith("melee") && this.kit.special_melee && this.queue.has("special_melee");
+    for (const route of closeLink ? ["special_melee",...routes] : routes) {
       if (route === "charge_shot" && canChargeCancel(m)) continue;
       if (!this.queue.has(route)) continue;
       const skillAxis = this.queuedAxes.get(route) || this.axis;
@@ -443,14 +468,14 @@ export class Fighter {
     if (this.queue.has("melee") && (m.move_id === "melee" || m.move_id === "melee_2")) {
       key = "melee";
       if (m.meleeBranch) next = m.nextMelee;
-      else next = branches[this.queuedMeleeDirection] || this.kit[m.move_id === "melee" ? "melee_2" : "melee_3"];
+      else next = branches?.[this.queuedMeleeDirection] || this.kit[m.move_id === "melee" ? "melee_2" : "melee_3"];
     } else if (this.queue.has("melee") && m.melee_followup === "hit") {
       key = "melee";
       next = this.meleeFor(this.queuedMeleeDirection);
     } else return;
     if (!next) return;
     this.queue.delete(key);
-    this.bufferedBranch = {move:next, axis:this.axis.clone()};
+    this.bufferedBranch = {move:next, axis:(this.queuedAxes.get(key) ?? this.axis).clone()};
   }
   endWakeGuard() {
     if (this.wake > 0) {
@@ -458,11 +483,12 @@ export class Fighter {
       this.wakeEndEpoch = ++this.trackEpoch;
     }
   }
-  begin(k, selected, axis = this.axis, weaponCancel = false) {
-    const start = this.planMove(k, selected, axis, weaponCancel);
+  begin(k, selected, axis = this.axis, route = null) {
+    const start = this.planMove(k, selected, axis, route);
     return start ? start() : false;
   }
-  planMove(k, selected, axis, weaponCancel = false) {
+  planMove(k, selected, axis, route = null) {
+    const weaponCancel = route === "cancel";
     const followup = this.canFollowUp(k) ? this.move.followup : null;
     const move = followup || selected || (k === "ultimate" ? this.ultimate : k === "melee"
       ? this.meleeFor(meleeDirection(this)) : this.kit[k] && selectSkill(this.kit[k],this,axis));
@@ -482,12 +508,13 @@ export class Fighter {
     }
     const chargeCancel = weaponCancel && k === "charge_shot" && canChargeCancel(this.move);
     if (weaponCancel && !chargeCancel && this.awake && this.move && !this.bufferedBranch &&
-        !this.authoredWeaponRoutes()?.includes(k) &&
+        !this.weaponCancelRoutes()?.includes(k) &&
         !burstLink(this.def.awaken_type,this.move,move,this.confirmedMelee())) return false;
     const pace = weaponCancel && !chargeCancel && !followup ? shotLinkPace(this.move,move,this.awake && this.def.awaken_type) : undefined;
     if (pace && this.frame-this.move.startup_ticks < pace.commit) return false;
-    const shootingLink = weaponCancel && !followup && k !== "charge_shot" && !isMelee(move);
-    const target = shootingLink && this.castOpponent?.hp ? this.castOpponent : this.opponent;
+    const nextStage = followup || move === this.move?.nextMelee;
+    const link = chargeCancel ? null : nextStage ? "followup" : route;
+    const target = link && this.castOpponent?.hp ? this.castOpponent : this.opponent;
     const alreadySpent = (!!followup && this.moveSpent) || this.wingKickLink(move);
     const prefix=this.chordPrefix;
     const fromPrefix=prefix && (chordActions[prefix.mask]===k ||
@@ -500,18 +527,25 @@ export class Fighter {
       // been sampled. Preserve the route and direction accepted on this frame.
       const bearing=axis.clone();
       prefix.parent=this.move;
-      prefix.launch=()=>this.startMove(move,bearing,target,alreadySpent,shootingLink,pace?.windup);
+      prefix.launch=()=>this.startMove(move,bearing,target,alreadySpent,link,pace?.windup);
       return () => true;
     }
-    return () => this.startMove(move, axis, target, alreadySpent, shootingLink, pace?.windup);
+    return () => this.startMove(move, axis, target, alreadySpent, link, pace?.windup);
   }
-  startMove(move, axis, opponent, alreadySpent = false, shootingLink = false, windup = move.startup_ticks) {
+  startMove(move, axis, opponent, alreadySpent = false, link = null, windup = move.startup_ticks) {
+    consumePrimaryTap(this,move);
     this.endWakeGuard();
-    if (this.arts) move=amiyaCast(this,move,axis);
+    if (this.arts) move=amiyaCast(this,move,axis,opponent);
     if (this.phantomTicks && !move.ultimateName && move.move_id.startsWith("melee"))
       move={...move,melee_hitbox_radius_m:move.melee_hitbox_radius_m+.52,ember:true};
-    this.savedRedLock = shootingLink && this.castRed && this.castOpponent === opponent &&
-      this.castEpoch === opponent?.trackEpoch && !!opponent?.hp && !yellowLock(opponent) && !lockBroken(opponent);
+    const inheritsLock = link && this.move && opponent && this.castOpponent === opponent;
+    this.savedRedLock = inheritsLock ? this.savedRedLock ?? this.castRed : null;
+    // A new weapon cancel acquires guidance again. Stages of one attack
+    // keep the same tracking epoch, so an opponent's Step still evades them.
+    if (!inheritsLock || link !== "followup") {
+      this.castEpoch = inheritsLock && lockBroken(opponent) ? -1 : opponent?.trackEpoch ?? 0;
+    }
+    const shootingLink = link === "cancel" && !isMelee(move);
     this.routedShot = shootingLink && !this.awake;
     if (move.ultimateName && move.variant==="resonanceDome") this.encoreCast={beat:0};
     if (move.variant==="crescentGuard") this.wardLocalAt=-Infinity;
@@ -531,13 +565,18 @@ export class Fighter {
     this.castWindup = !move.sniperSight && !move.chimeraCast && windup < move.startup_ticks ? windup : 0;
     this.windupElapsed = 0;
     this.move = move;
+    this.primaryContact = move.move_id==="main_shot" && !move.supportShot ? {target:null} : null;
     if (this.chordPrefix && chordActions[this.chordPrefix.mask]===move.move_id)
       this.chordPrefix.move=move;
     if (move.variant === "mepe") this.rushClones = summonRushClones(this.pos);
     else if (!this.mepeTicks) this.rushClones = null;
     this.bufferedBranch = null;
     this.castOpponent = opponent;
+    this.leadingBD=!!opponent && (opponent.mobility==="bd" || opponent.mobility==="coast");
+    this.closeApproach=!!opponent && Math.hypot(opponent.pos.x-this.pos.x,opponent.pos.z-this.pos.z)<=7;
+    this.chasingStrafe=false;
     if (move.variant === "vaultRoll" || move.startupLockBreak || move.sustainedLockBreak) this.trackEpoch++;
+    if (move.variant === "moonVault") this.moonVaultOrigin = this.pos.clone();
     if (move.variant === "wingPulseBackflip") this.wingPulseCast = {};
     if (move.variant === "frostFanVault") this.fanCast = {};
     this.castAxis.copy(axis);
@@ -549,10 +588,12 @@ export class Fighter {
     this.passShoulder = 0;
     this.frame = 0;
     this.pivotFrames = 0;
-    this.castEpoch = opponent?.trackEpoch ?? 0;
     this.castYellow = opponent && yellowLock(opponent);
     this.castRed = this.hadAim = canAimAt(this, opponent, move);
+    // Every selected living target supplies a firing mark. Only red lock can update it.
+    this.hasAimPoint = !!(this.lock && opponent?.hp && !opponent.dead);
     this.aimPoint.copy(opponent?.pos ?? this.pos);
+    if (this.hasAimPoint && !contactMove(move)) this.aimPoint.y -= torsoDrop(opponent);
     this.castBearing.set(0, 0, 0);
     if (
       this.lock &&
@@ -566,15 +607,22 @@ export class Fighter {
     // A mobile direct shot outside the firing arc becomes a planted turn shot.
     // A moving pivot plants the feet for longer than a standing turn.
     const directShot = move.move_id.endsWith("_shot") && !plantsFeet(move) &&
-      !move.funnel_count && !move.places_trap && !move.cloak_ticks && move.damage > 0;
-    const rearShot = directShot && move.variant!=="emotionFlare" && this.castRed && this.face.dot(this.castBearing) < firingArcCos;
-    const pivotTicks = Math.hypot(this.vel.x, this.vel.z) > .8 ? 9 : 6;
+      !move.funnel_count && !move.places_trap && !move.field_range_m && move.variant!=="satellites" &&
+      !move.cloak_ticks && move.damage > 0;
+    const arcCos = move.sniperSight ? precisionArcCos : firingArcCos;
+    // A primary fired from airborne BD has the same body turn on either side
+    // of red range. Green still uses the single mark captured at input.
+    const mobilePrimary = move.move_id==="main_shot" && !this.ground &&
+      (this.mobility==="bd" || this.mobility==="coast") && this.castBearing.lengthSq()>0;
+    const rearShot = directShot && move.variant!=="emotionFlare" && (this.castRed || mobilePrimary) &&
+      this.face.dot(this.castBearing) < arcCos-1e-10;
+    const pivotTicks = Math.hypot(this.vel.x, this.vel.z) > .8 ? 5 : 3;
     this.turnShotTicks = rearShot ? (move.faceLockOnCast ? 1 : pivotTicks) : 0;
-    if (move.faceLockOnCast && this.castRed && this.castBearing.lengthSq()) this.face.copy(this.castBearing);
+    if (move.faceLockOnCast && !mobilePrimary && this.castRed && this.castBearing.lengthSq()) this.face.copy(this.castBearing);
     this.struckAt.clear();
     this.intervalContacts?.clear();
     this.waveConfirmed = false;
-    if (this.move.startupStrafe) meleeBearing(this,this.launchDir);
+    if (this.move.startupStrafe) meleeBearing(this,this.launchDir,opponent);
     else this.launchDir.copy(this.face);
     afterAttackInput(this);
     if (drops && !this.turnShotTicks) {
@@ -661,6 +709,7 @@ export class Match {
     const d = incoming.clone().setY(0);
     if (d.lengthSq() < 0.0001) d.copy(victim.face).negate();
     d.normalize();
+    victim.clashStepUntil=undefined;
     victim.hitFore = d.dot(victim.face);
     victim.hitSide = d.x * victim.face.z - d.z * victim.face.x;
     victim.hitWeight = clamp(0.65 + damage / 220, 0.65, 1.4);
@@ -757,7 +806,9 @@ export class Match {
     const weight=impactClass(m,delivery);
     const [baseStop,baseStun,launch,lift]=impacts[weight];
     const finish = contact && (b.dv >= DOWN_LIMIT || b.hp === 0);
-    const stop = Math.min(finish?16:15,(m.hitstop_ticks_override || baseStop)+(finish?2:0)+(syncHit?3:0));
+    const timedStop=contact && !finish && m.chainLength && m.chainStep>1
+      ? Math.max(m.hitstop_ticks_override || baseStop,5+bladeBeat(m)) : m.hitstop_ticks_override || baseStop;
+    const stop = Math.min(finish?16:15,timedStop+(finish?2:0)+(syncHit?3:0));
     b.stop = Math.max(b.stop, stop);
     if (contact && !m.remoteContact) a.stop = Math.max(a.stop, stop);
     if (m.distracted_ticks) b.distracted = Math.max(b.distracted, m.distracted_ticks);
@@ -806,7 +857,10 @@ export class Match {
         : contact || m.damage >= 100 || m.applies_stun_ticks
           ? "heavy"
           : "light";
-    if (b.stun || b.down) this.interrupt(b, dmg, direction, kind, delivery);
+    if (b.stun || b.down) {
+      this.interrupt(b, dmg, direction, kind, delivery);
+      b.launchRecoverable = !b.down && m.launch_speed > 0 && !m.applies_stun_ticks && !m.applies_freeze;
+    }
     if (m.wardPulse && b.stun) {
       const next=b.pos.clone().addScaledVector(direction.clone().setY(0).normalize(),.85);
       this.terrain.slide?.(b.pos,next);
@@ -885,6 +939,7 @@ export class Match {
     if (this.burstCutIn?.remaining > 0) {
       for (const a of this.f) {
         const c=inputs[a.slot];
+        this.burstInputs[a.slot].sample(c || {},BURST_STOP_TICKS-this.burstCutIn.remaining+1);
         if (consumesMain(c)) {
           a.charge=0;
           a.chargeHeld=false;
@@ -901,6 +956,7 @@ export class Match {
       this.burstCutIn.remaining--;
       return;
     }
+    const resuming=this.burstCutIn;
     this.burstCutIn = null;
     this.frame++;
     for (const a of this.f)
@@ -920,7 +976,14 @@ export class Match {
       }
       if (a.escapeGuard) a.escapeGuard--;
     }
-    for (const a of this.f) this.readInput(a, inputs[a.slot] || {});
+    for (const a of this.f) {
+      let c=inputs[a.slot] || {};
+      const buffered=resuming && this.burstInputs[a.slot];
+      if(buffered) c=buffered.resume(a,c,BURST_STOP_TICKS+1,resuming.casts.some(cast=>cast.slot===a.slot));
+      this.readInput(a,c,buffered?.move);
+      if(buffered && !hurt(a)) buffered.restoreGesture(a,BURST_STOP_TICKS+1,this.frame);
+    }
+    this.burstInputs=null;
     // Resolve every burst before slot-ordered attacks and projectile contacts.
     const bursting = this.f.filter(a => a.queue.delete("awaken") && canAwaken(a));
     if (bursting.length) {
@@ -933,8 +996,24 @@ export class Match {
         this.emit("awaken", a, {escape});
         this.burstCutIn.casts.push({slot:a.slot, mecha:!!a.form, full});
       }
+      this.burstInputs=this.f.map(a=>{
+        const buffer=new BurstInput(a,inputs[a.slot],this.frame);
+        buffer.move=a.burstFollow || null;
+        a.burstFollow=null;
+        return buffer;
+      });
     }
-    for (const a of this.f) startMovement(this, a);
+    for (const a of this.f) {
+      const stepAt=a.queue.get("step");
+      openShieldCounter(this,a);
+      startMovement(this,a);
+      if (stepAt!==undefined && a.mobility==="step" && a.motionFrame===0 && !a.queue.has("step")) {
+        if(a.clashStepUntil>=this.frame) this.emit("cancelSnap",a);
+        // Simultaneous Step + strike can wait together through contact hitstop.
+        for (const key of [...rangedInputs,"melee","special_melee"])
+          if (a.queue.get(key)>=stepAt) a.queue.set(key,this.frame);
+      }
+    }
     // Resolve valid wake attacks together, before either slot can land a melee
     // contact or snapshot a shot. Blocked/buffered buttons keep their protection.
     let prepared;
@@ -946,11 +1025,15 @@ export class Match {
       for (const {actor} of starts) actor.endWakeGuard();
       for (const {start} of starts) start();
     }
+    this.liveBlades ??=[];this.bladeContacts ??=[];
+    this.liveBlades.length=this.bladeContacts.length=0;
+    for(const fighter of this.f)(fighter.tickOrigin??=v()).copy(fighter.pos);
     for (const a of this.f) {
       if (prepared?.has(a) && (a.stop || hurt(a))) continue;
       const state = prepared?.get(a) ?? this.prepareActorTick(a, bursting.includes(a));
       if (state) this.advanceActorTick(a, state);
     }
+    if (this.liveBlades.length) resolveBladePairs(this,this.liveBlades,this.bladeContacts);
     advanceWeapons(this);
     const knockedOut = this.f.filter(a => !a.hp && !a.dead);
     for (const a of knockedOut) a.cost = Math.max(0, a.cost - a.def.cost);
@@ -967,7 +1050,7 @@ export class Match {
       a.rushClones = null;
       a.ember=null;
       a.distracted = a.dispirited = 0;
-      a.cloak = a.partsAway = a.nextDiagonal = 0;
+      a.cloak = a.partsAway = a.relayApproaching = a.nextDiagonal = 0;
       for (const [key, resource] of Object.entries(a.ammo)) {
         resource.n = ["mepe","phantomLight"].includes(a.kit[key].variant) ? 0 : a.kit[key].ammo_max;
         resource.reload = 0;
@@ -1019,7 +1102,8 @@ export class Match {
     this.emptyCueFrames.set(a, times);
     this.emit("ammoEmpty", a, { key });
   }
-  readInput(a, c) {
+  readInput(a, c, bufferedMove) {
+    const movementAxis=bufferedMove || c;
     prepareChord(a,c,this);
     const raw = c.held || {},
       held = { ...raw };
@@ -1032,20 +1116,40 @@ export class Match {
     if (!charged && a.charge === CHARGE_TICKS) this.emit("chargeReady", a);
     // Target selection follows the input clock, even while combat actions are frozen.
     const freshLock = c.press?.includes("lock") || (raw.lock && !a.held.lock && !a.suppressed.has("lock"));
+    const priorTarget = a.opponent;
     if (freshLock && !a.dead && a.hp > 0) this.cycleTarget(a);
-    if (hurt(a)) {
-      const freshBurst = c.press?.includes("awaken") || (raw.awaken && !a.held.awaken && !a.suppressed.has("awaken"));
+    // A mutual blade rebound can queue normal controls. The movement and
+    // weapon gates still wait for both hitstop and recoil to finish.
+    const clashRecoil=a.clashStepUntil>=this.frame && !a.down && a.hp>0 && !a.dead;
+    const freshBurst=c.press?.includes("awaken") || (raw.awaken && !a.held.awaken && !a.suppressed.has("awaken"));
+    if (hurt(a) && (!clashRecoil || freshBurst)) {
+      const nearGetup = a.hp>0 && !a.dead && !a.stop && a.ground && a.down>=2 && a.down<=5;
+      const movementKeys = ["jump","boost","step","shield"];
+      const fresh = movementKeys.filter(k => c.press?.includes(k) || raw[k] && !a.suppressed.has(k));
+      const tech = fresh.includes("jump") && canAirRecover(a);
       for (const [key, pressed] of Object.entries(raw))
         if (pressed) a.suppressed.add(key);
       for (const key of a.suppressed) if (!raw[key]) a.suppressed.delete(key);
       a.held = {};
       a.axis.set(0, 0, 0);
-      a.queue.clear();
+      if (nearGetup) {
+        a.axis.set(movementAxis.x || 0,0,movementAxis.z || 0).clampLength(0,1);
+        collectMovement(a,c,fresh,this.frame);
+        if (a.opponent!==priorTarget) switchMovementBearing(a,c.lockView,this.frame);
+        a.axis.set(0,0,0);
+      } else a.queue.clear();
       if (freshBurst && canAwaken(a)) {
+        // A second seat may have pressed escape and then moved during the first
+        // portrait. Carry that seat's own follow-up across its new portrait.
+        const follow=new BurstInput(a,c,this.frame);
+        follow.sample({x:movementAxis.x,z:movementAxis.z,press:fresh,directionTaps:c.directionTaps},0);
+        a.burstFollow=follow.move;
+        if (a.burstFollow && a.opponent!==priorTarget)
+          rotateLockDirection(a.burstFollow,a.opponent.pos.clone().sub(a.pos),c.lockView);
         a.queue.set("awaken", this.frame);
         a.suppressed.delete("awaken");
         a.held.awaken = !!raw.awaken;
-      }
+      } else if (tech) airRecover(this,a,movementAxis);
       return;
     }
     const discardRelease =
@@ -1057,13 +1161,20 @@ export class Match {
     const edges = [...(c.press || [])];
     for (const k of Object.keys(held))
       if (held[k] && !a.held[k] && !edges.includes(k)) edges.push(k);
-    a.axis.set(c.x || 0, 0, c.z || 0).clampLength(0, 1);
+    a.axis.set(movementAxis.x || 0, 0, movementAxis.z || 0).clampLength(0, 1);
     collectMovement(a, c, edges, this.frame);
+    if (bufferedMove?.key==="boost" && a.axis.lengthSq()) a.queuedAxes.set("boost",a.axis.clone());
+    if (a.opponent!==priorTarget) switchMovementBearing(a,c.lockView,this.frame);
+    if (bufferedMove) a.axis.set(c.x || 0,0,c.z || 0).clampLength(0,1);
+    if (charged && released || edges.some(k=>shots.includes(k) && k!=="main_shot"))
+      discardPrimarySeries(a);
     if (released && !a.spawnGuard && (charged || !discardRelease)) {
       const key = charged ? "charge_shot" : "main_shot";
       this.observeEmptyAmmo(a, key, a.axis);
-      a.queue.set(key, this.frame);
-      a.queuedAxes.set(key, a.axis.clone());
+      if (charged || !c.primaryTaps || !appendPrimaryTaps(a,c.primaryTaps,this.frame)) {
+        a.queue.set(key, this.frame);
+        a.queuedAxes.set(key, a.axis.clone());
+      }
     }
     for (const k of edges) {
       if (k === "main_shot") this.observeEmptyAmmo(a, k, a.axis);
@@ -1072,16 +1183,38 @@ export class Match {
           a.queue.set(a.awake ? "ultimate" : "awaken", this.frame);
       } else if (shots.includes(k) && k !== "main_shot" && k !== "charge_shot") {
         if (k === "melee") a.queuedMeleeDirection = meleeDirection(a);
-        const chord = k === "sub_shot" ? c.subAxis : k === "special_melee" ? c.specialMeleeAxis : null;
+        const chord = k === "sub_shot" ? c.subAxis : k === "special_shot" ? c.specialShotAxis : k === "special_melee" ? c.specialMeleeAxis : null;
         const axis = chord ? v(chord.x,0,chord.z).clampLength(0,1) : a.axis.clone();
         this.observeEmptyAmmo(a, k, axis);
         a.queuedAxes.set(k,axis);
         a.queue.set(k, this.frame);
       }
     }
+    preparePrimaryTap(a,this.frame);
     for (const [k, t] of a.queue) {
-      const buffer = a.move?.followup && k===a.move.move_id ? Math.max(8,a.move.startup_ticks+4) : k === "special_melee" && a.kit[k].travel?.directionalBlink ? stepToAttackTicks : 8;
-      if (t < this.frame - buffer) a.queue.delete(k);
+      if (k===primarySeriesKey) continue;
+      let buffer = 8;
+      if ((a.mobility==="shield" || a.mobility==="shieldRecovery") && (k==="step" || k==="boost"))
+        buffer=Math.max(SHIELD_BLOCK,SHIELD_MIN);
+      if (a.move?.followup && k===a.move.move_id) buffer=Math.max(buffer,a.move.startup_ticks+4);
+      else if (k==="special_melee" && a.kit[k].travel?.directionalBlink) buffer=stepToAttackTicks;
+      else if ((rangedInputs.has(k) || k==="melee" || k==="special_melee") &&
+          (a.mobility==="step" || a.mobility==="stepBrake" || a.queue.has("step"))) buffer=stepToAttackTicks;
+      else if ((k==="melee" || k==="special_melee") && a.move && contactMove(a.move))
+        buffer=Math.max(16,Math.min(18,a.move.startup_ticks));
+      else if (rangedInputs.has(k) && (a.mobility==="bd" || a.queue.has("boost"))) {
+        // Carry one tap through a short weapon cooldown during BD.
+        // Longer bespoke cooldowns and empty magazines still gate the shot.
+        buffer=15;
+      }
+      // A relay can have both diagonal pairs in flight. Reserve this BD tap
+      // for one returning pair, without creating a limb or bypassing the dock.
+      if (k==="main_shot" && a.kit[k].variant==="relay" && (!a.kit[k].ammo_max || a.ammo[k].n>0)) {
+        if (t===this.frame && (a.mobility==="bd" || a.queue.has("boost") || a.move?.variant==="relay") &&
+            needsDockedParts(a.kit[k],a)) a.relayReservedAt=t;
+        if (a.relayReservedAt===t) buffer=60;
+      }
+      if (t < this.frame - buffer && !(k==="main_shot" && a.queue.has(primarySeriesKey))) a.queue.delete(k);
       else if (a.stop && t < this.frame && k !== "awaken" && k !== "ultimate")
         a.queue.set(k,t+1);
     }
@@ -1092,9 +1225,9 @@ export class Match {
     if (a.chordPrefix && a.bufferedBranch!==previousBranch) a.chordPrefix.branch=a.bufferedBranch;
     a.held = { ...held };
   }
-  startIdleAttack(a, wakeStarts) {
+  startIdleAttack(a, wakeStarts, landingDash) {
     for (const key of idleWeapons) {
-      if (!a.queue.has(key)) continue;
+      if (!a.queue.has(key) || (landingDash && rangedInputs.has(key))) continue;
       if (key === "ultimate") a.queue.delete(key);
       const melee = key === "melee" ? a.meleeFor(a.queuedMeleeDirection) : undefined;
       const start = a.planMove(key, melee, a.queuedAxes.get(key) ?? a.axis);
@@ -1171,6 +1304,12 @@ export class Match {
       if (a[k] > 0) a[k]--;
     if (a.form && --a.form === 0) a.transform(false);
     if (a.down > 1) a.down--;
+    const landingDash = a.land === 1 && a.queue.has("boost") && [...rangedInputs].some(key => a.queue.has(key));
+    if (landingDash) {
+      // Movement has already run this tick. Start the buffered dash first next tick.
+      a.queue.set("boost", this.frame);
+      for (const key of rangedInputs) if (a.queue.has(key)) a.queue.set(key, this.frame);
+    }
     if (a.land && --a.land === 0) {
       a.boost = a.def.boost_max;
       a.hot = false;
@@ -1217,11 +1356,11 @@ export class Match {
         else pending.launch();
       } else if (a.land) {
         // Touchdown during a confirmed chain preserves only the authored follow-up.
-        if (confirmedLink) a.begin(buffered.move_id, buffered, a.bufferedBranch.axis, true);
+        if (confirmedLink) a.begin(buffered.move_id, buffered, a.bufferedBranch.axis, "cancel");
       } else if (!a.move && !a.spawnGuard) {
-        this.startIdleAttack(a, wakeStarts);
+        this.startIdleAttack(a, wakeStarts, landingDash);
       } else if (a.queue.has("charge_shot") && canChargeCancel(a.move) &&
-          a.begin("charge_shot", undefined, a.queuedAxes.get("charge_shot"), true)) {
+          a.begin("charge_shot", undefined, a.queuedAxes.get("charge_shot"), "cancel")) {
         a.queue.delete("charge_shot");
       } else if (cancelWindow && a.queue.delete("ultimate") && a.begin("ultimate")) {
         this.emit("ultimate", a, {move:a.move, color:a.move.visual_color, radius:3.4});
@@ -1230,16 +1369,18 @@ export class Match {
       } else if (cancelWindow || cancelRoutes?.length) {
         const slot = a.move.move_id;
         if (confirmedLink) {
-          a.begin(buffered.move_id, buffered, a.bufferedBranch.axis, true);
+          a.begin(buffered.move_id, buffered, a.bufferedBranch.axis, "cancel");
         } else if (cancelWindow && held.melee && a.move.nextMelee && a.confirmedMelee()) {
           const next=a.move.nextMelee;
-          a.begin(next.move_id,next);
+          a.begin(next.move_id,next,a.axis,"followup");
         } else if (cancelWindow && !a.move.meleeBranch && (slot === "melee" || slot === "melee_2") && a.queue.delete("melee")) {
-          if (!a.meleeFor(a.queuedMeleeDirection).meleeBranch) a.begin(slot === "melee" ? "melee_2" : "melee_3");
-        } else if (a.canLinkMelee() && a.queue.delete("melee")) a.begin("melee", a.meleeFor(a.queuedMeleeDirection));
+          if (!a.meleeFor(a.queuedMeleeDirection).meleeBranch)
+            a.begin(slot === "melee" ? "melee_2" : "melee_3",undefined,a.axis,"followup");
+        } else if (a.canLinkMelee() && a.queue.delete("melee"))
+          a.begin("melee", a.meleeFor(a.queuedMeleeDirection), a.axis, "followup");
         else {
           for (const route of cancelRoutes ?? [])
-            if (a.queue.has(route) && a.begin(route, route==="melee" ? a.meleeFor(a.queuedMeleeDirection) : undefined, a.queuedAxes.get(route), true)) {
+            if (a.queue.has(route) && a.begin(route, route==="melee" ? a.meleeFor(a.queuedMeleeDirection) : undefined, a.queuedAxes.get(route), "cancel")) {
               a.queue.delete(route);
               break;
             }
@@ -1266,7 +1407,9 @@ export class Match {
       (!m.directional_dash || m.variant==="harmonicaRush" || m.prismVolley || m.whipSweepDeg || m.variant==="wingPulseBackflip" || m.crossedBlades || m.variant==="runicSwordSalvo" || m.wardPulse || m.dash_multi_hit || m.variant === "dragonVaultSlam" || m.variant === "vectorRoll" || m.variant === "astralSweep" || m.variant === "glissandoSpin" || m.variant === "vaultRoll" || m.variant === "frostFanVault");
     const recovering = m && a.frame >= m.startup_ticks + m.active_ticks;
     if (m) {
-      const delta = b.pos.clone().sub(a.pos),
+      // Contesting blades aim at the same tick boundary in either seat order.
+      const aimFrom=duelingBlade(a) && duelingBlade(b) ? b.tickOrigin : b.pos;
+      const delta = aimFrom.clone().sub(a.pos),
         distance = delta.length(),
         toward = delta.clone().setY(0).normalize();
       const tracking =
@@ -1281,8 +1424,16 @@ export class Match {
       let yawLeft = 0;
       if (canAim && tracking && a.frame < (m.aim_commit_tick ?? Infinity)) {
         a.hadAim = true;
-        a.aimPoint.copy(b.pos);
-        yawLeft = turnToward(a.face, toward, 0.48);
+        a.hasAimPoint = true;
+        a.aimPoint.copy(aimFrom);
+        let aim=toward;
+        if (a.leadingBD && m.move_id.startsWith("melee") && !m.ultimateName && !b.stun && (b.mobility==="bd" || b.mobility==="coast") && distance<12) {
+          const lead=Math.min(3,m.active_ticks)/60;
+          aim=delta.clone().addScaledVector(b.vel,lead).setY(0).normalize();
+        }
+        yawLeft = turnToward(a.face, aim, 0.48);
+      } else if (canAim && !contactMove(m) && !m.teleport_strike && a.lock && a.hasAimPoint && !b.dead) {
+        yawLeft = turnToward(a.face, a.aimPoint.clone().sub(a.pos), 0.48);
       } else if (
         canAim &&
         a.lock &&
@@ -1307,7 +1458,9 @@ export class Match {
       else {
         if (compressed) a.windupElapsed++;
         // The cast starts immediately. Its four emitters can deploy once every limb is home.
-        if (!(m.variant === "bindArray" && nextFrame === startup && a.partsAway)) a.frame=nextFrame;
+        const waiting=nextFrame===startup && (m.variant==="bindArray" && a.partsAway ||
+          m.variant==="relay" && !relayPair(a));
+        if(!waiting)a.frame=nextFrame;
       }
       if (m.chimeraCast && previousFrame<m.aim_commit_tick && a.frame>=m.aim_commit_tick)
         a.chimeraRay=freezeChimeraRay(this,a,b,m);
@@ -1343,14 +1496,14 @@ export class Match {
         a.lock &&
         tracking &&
         !b.dead &&
-        Math.abs(delta.y) <= 3.3 &&
+        Math.abs(delta.y) <= (a.closeApproach?4:3.3) &&
         isMelee(m) &&
         (!m.meleeBranch || (m.meleeBranch === "back" && a.canceledMove && b.stun)) &&
         !m.travel?.approach &&
         !m.teleport_strike &&
         !m.directional_dash && !m.whipSweepDeg &&
         !m.rush_distance_m &&
-        distance <= Math.min(m.melee_lunge_max_range_m || 22, lockRange(m, a))
+        distance <= (m.melee_lunge_max_range_m || 22)
       ) {
         const chase = Math.min(
           m.melee_lunge_speed || 26,
@@ -1359,9 +1512,24 @@ export class Match {
         a.vel.copy(toward).multiplyScalar(chase);
         a.vel.y = clamp(delta.y * 1.3, -2.8, 2.8);
       }
+      // Match the lock's altitude during the approach. The active swing keeps
+      // its committed bearing; a Step still breaks its tracking epoch.
+      const blade=m.move_id.startsWith("melee") && !m.ultimateName && !m.teleport_strike && !m.swordBeat;
+      if (blade && a.closeApproach && tracking && (a.frame>1 || !a.canceledMove) && a.frame<=startup && Math.abs(delta.y)<=4.5 &&
+          distance<=(m.melee_lunge_max_range_m || 12) &&
+          (!a.ground || !b.ground)) {
+        a.vel.y=clamp(b.vel.y+delta.y*15,-22,22);
+        const side=b.vel.x*toward.z-b.vel.z*toward.x;
+        if (a.leadingBD && Math.abs(side)>1.5 && !b.stun && a.frame<startup) {
+          const correction=clamp(side,-15,15)-(a.vel.x*toward.z-a.vel.z*toward.x);
+          a.vel.x+=toward.z*correction;
+          a.vel.z-=toward.x*correction;
+        }
+      }
       if (a.frame === Math.max(1, m.startup_ticks)) {
         a.spendMove();
         a.launchDir.copy(a.face);
+        a.chasingStrafe=blade && a.leadingBD && tracking && (b.mobility==="bd" || b.mobility==="coast") && b.vel.lengthSq()>9;
         if (m.staffBeat==="vault") {
           // A fixed fulcrum survives hitstop and the body's backward travel.
           a.staffPlant=a.pos.clone().addScaledVector(a.face,.45);
@@ -1420,8 +1588,23 @@ export class Match {
             }
           }
         }
+        if (a.chasingStrafe && blade && tracking && !a.struckAt.size && a.frame<startup+9 && distance<10) {
+          const sideX=a.launchDir.z,sideZ=-a.launchDir.x;
+          const relative=delta.x*sideX+delta.z*sideZ;
+          const desired=clamp(relative*14+(b.vel.x*sideX+b.vel.z*sideZ),-20,20);
+          const correction=desired-(a.vel.x*sideX+a.vel.z*sideZ);
+          a.vel.x+=sideX*correction;
+          a.vel.z+=sideZ*correction;
+          const along=delta.dot(a.launchDir)-(m.melee_hitbox_forward_m || 1.2);
+          if(along>.15) {
+            const closing=Math.min(18,along*13);
+            const extra=Math.max(0,closing-a.vel.dot(a.launchDir));
+            a.vel.addScaledVector(a.launchDir,extra);
+          }
+        }
         if (m.variant==="twinRush") strikeMove=advanceTwinRush(this,a,b,m);
-        else if (!bracing && contactMove(m) && m.damage > 0 && !(m.variant==="crimsonDive" && a.struckAt.size) && (!m.impactTick || a.frame >= startup+m.impactTick) &&
+        // The orbiting arm resolves its own swept blade in advanceOrbitArm.
+        else if (!bracing && m.variant!=="orbitCut" && contactMove(m) && m.damage > 0 && !(m.variant==="crimsonDive" && a.struckAt.size) && (!m.impactTick || a.frame >= startup+m.impactTick) &&
           (m.variant !== "moonPass" || a.frame >= startup + moonThrustTick) &&
           (m.variant !== "vaultCut" || a.frame >= startup + m.travel.riseTicks)) strikeMove=m;
       }
@@ -1461,11 +1644,14 @@ export class Match {
     const travel = (this.motionTravel ??= v()).set(a.pos.x-old.x,0,a.pos.z-old.z);
     const freeFacing = !m || (!attack && !m.travel?.roll) || (recovering && !plantsFeet(m) && !a.turnShotTicks);
     if (!wasHurt && !a.land && freeFacing && travel.lengthSq() > 1e-7) {
+      // A cross-body rainbow Step can leave the chest facing the cancelled
+      // strike. Pivot the rig over six ticks while the feet follow actual travel.
+      const pivot = a.lockStepPivot && a.mobility==="step" && a.motionFrame<=6;
       turnToward(
         a.face,
         travel,
-        a.ground ? 0.34 : 0.27,
-        a.ground ? 0.38 : 0.32,
+        pivot ? .45 : a.ground ? 0.34 : 0.27,
+        pivot ? .48 : a.ground ? 0.38 : 0.32,
       );
     }
     if (!m && (!wasHurt || a.down) && !collision) {
@@ -1489,7 +1675,7 @@ export class Match {
             !a.hot &&
             !a.ground &&
             !m &&
-            held.jump &&
+            held.jump && !a.jumpControlsBD &&
             ["free", "inertiaJump"].includes(a.mobility)
           ? 0.4
           : 0;
@@ -1501,20 +1687,30 @@ export class Match {
         (m.melee_hitbox_radius_m || 3) * m.visual_size_scale + 0.45;
       const from = old.clone().addScaledVector(heading, reach);
       const to = a.pos.clone().addScaledVector(heading, reach);
+      const duel=duelingBlade(a) && this.enemies(a).some(duelingBlade);
+      if(duel)this.liveBlades.push({actor:a,move:m,reach});
       // Confirmed rushes stay with their victim. Ordinary swings test both enemies.
       const rush = m.variant === "twinRush";
       for (const victim of rush || m.swordBeat || m.onHitRush || m.variant==="nightfallCut" ? [b] : this.enemies(a)) {
         const last = a.struckAt.get(victim.slot);
         if (!rush && last !== undefined &&
             (!m.melee_rehit_interval_ticks || a.frame-last < m.melee_rehit_interval_ticks)) continue;
-        const near = from.equals(to) ? to : new Line3(from,to).closestPointToPoint(victim.pos,true,v());
-        const ray = victim.pos.clone().sub(a.pos), distance = ray.length();
-        const clear = this.terrain.clip?.(a.pos.clone().add(v(0,1,0)),ray.normalize(),distance) ?? distance;
-        const touching = clear >= distance && (m.sonicCone ? sonicConeTouches(old,a,victim,m.sonicCone) :
-          m.whipSweepDeg ? whipTouches(a,victim,m) :
-          Math.abs(near.y-victim.pos.y) < Math.min(1.7,radius) && near.distanceToSquared(victim.pos) < radius*radius);
+        const touchesBody=()=>{
+          const near = from.equals(to) ? to : new Line3(from,to).closestPointToPoint(victim.pos,true,v());
+          const ray = victim.pos.clone().sub(a.pos), distance = ray.length();
+          const clear = this.terrain.clip?.(a.pos.clone().add(v(0,1,0)),ray.normalize(),distance) ?? distance;
+          const inner=m.move_id.startsWith("melee") && ray.dot(heading)>0 &&
+            new Line3(a.pos,to).closestPointToPoint(victim.pos,true,v()).distanceToSquared(victim.pos)<.55**2;
+          return clear >= distance && (m.sonicCone ? sonicConeTouches(old,a,victim,m.sonicCone) :
+            m.whipSweepDeg ? whipTouches(a,victim,m) :
+            inner || Math.abs(near.y-victim.pos.y) < Math.min(1.7,radius) && near.distanceToSquared(victim.pos) < radius*radius);
+        };
         const incoming = rush ? twistImpact(heading,strikeMove.rushHand) : m.variant === "meteorKick" ? heading : undefined;
-        if (touching && this.hit(a,victim,strikeMove,"contact",incoming)) {
+        const apply=()=>{
+          if(!this.hit(a,victim,strikeMove,"contact",incoming)) {
+            if(rush && a.move===m)releaseTwinRush(a,m);
+            return;
+          }
           a.struckAt.set(victim.slot,a.frame);
           if (m.stop_on_contact) a.vel.set(0,0,0);
           if (m.swordBeat===1) a.frame=m.startup_ticks+m.active_ticks;
@@ -1534,7 +1730,10 @@ export class Match {
             a.frame=a.move.startup_ticks;
           }
           if (m.shockwave_at === "impact") pulse(this,a,m,victim.pos);
-        } else if (rush && a.move===m) releaseTwinRush(a,m);
+        };
+        if(duel && duelingBlade(victim))this.bladeContacts.push({actor:a,move:m,victim,touchesBody,apply});
+        else if(touchesBody())apply();
+        else if(rush && a.move===m)releaseTwinRush(a,m);
         if (a.move !== m || ((m.variant === "meteorKick" || m.variant==="crimsonDive") && a.struckAt.size)) break;
       }
     }
@@ -1544,7 +1743,7 @@ export class Match {
         this.emit("sayaSeat",a,{move:m});
       if (m.nextStage && a.frame === m.startup_ticks + m.active_ticks &&
           (!m.confirmNext || (a.struckAt.has(b.slot) && b.stun && b.hp && !yellowLock(b))))
-        a.startMove(m.nextStage, a.castAxis, b, true);
+        a.startMove(m.nextStage, a.castAxis, b, true, "followup");
       else if (a.frame >= m.startup_ticks + m.active_ticks + m.recovery_ticks) a.move = null;
     }
     const floor = this.terrain.height?.(a.pos, old) || 0,
@@ -1552,6 +1751,7 @@ export class Match {
     a.ground = a.pos.y <= floor + 0.001 && a.vel.y <= 0;
     if (was && !a.ground && a.mobility==="bd" && (a.def.behaviorId ?? a.def.character_id)==="pyro_f") movingState(a,"coast");
     if (a.ground) {
+      a.launchRecoverable = false;
       const impactSpeed = Math.max(0, -a.vel.y);
       a.pos.y = floor;
       a.vel.y = 0;

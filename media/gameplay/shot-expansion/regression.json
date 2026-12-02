@@ -1,0 +1,18 @@
+{
+  "弹体与着色专项": {
+    "tests": 203,
+    "pass": 203,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "duration_ms": 73962.947375
+  },
+  "全量回归": {
+    "tests": 1100,
+    "pass": 1100,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "duration_ms": 112375.764542
+  }
+}

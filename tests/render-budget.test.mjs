@@ -38,6 +38,15 @@ test("native 60 Hz and isolated misses preserve resolution; sustained pressure a
   assert.equal(backingRatio(.75,1,640,360,false),1);
 });
 
+test("four seat tiles meet their physical pixel budgets while a small canvas keeps its density",()=>{
+  for(const [tier,tileWidth,tileHeight] of [[1.3,704,396],[1,640,360]]){
+    const ratio=backingRatio(tier,2,1920,1080,true);
+    assert.equal(Math.round(1920*ratio),2*tileWidth);
+    assert.equal(Math.round(1080*ratio),2*tileHeight);
+    assert.equal(backingRatio(tier,1,800,450,true),1);
+  }
+});
+
 test("leaving the briefing stops polling a released shader program",async()=>{
   let current=true, queries=0;
   const gl={isContextLost:()=>false,getProgramParameter(){assert.ok(current);queries++;return false;}};
@@ -45,6 +54,15 @@ test("leaving the briefing stops polling a released shader program",async()=>{
   const warming=compileCombatScene(renderer,{traverse(){}}, {},()=>current);
   current=false;
   assert.equal(await warming,false);assert.equal(queries,1);
+});
+
+test("an unlinked combat program reports its compiler log before reflection or drawing",async()=>{
+  const gl={LINK_STATUS:1,isContextLost:()=>false,getProgramParameter:()=>false,
+    getAttachedShaders:()=>[1,2],getShaderInfoLog:s=>s===2?"flesh: redefinition":"",
+    getProgramInfoLog:()=>"Fragment shader is not compiled"};
+  const renderer={compile(){},extensions:{get:()=>null},getContext:()=>gl,
+    info:{programs:[{program:{},getUniforms(){assert.fail("Invalid program was reflected");}}]}};
+  await assert.rejects(compileCombatScene(renderer,{traverse(){}},{},()=>true),/link failed[\s\S]+flesh: redefinition/);
 });
 
 test("loading resolves driver locations for every compiled program before combat",async()=>{

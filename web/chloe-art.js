@@ -1,11 +1,25 @@
 import * as T from "three";
+import {mergeGeometries} from "three/addons/utils/BufferGeometryUtils.js";
 import { jetNames } from "./chloe.js";
 import { BIND_RADIUS } from "./beam-flight.js";
 import { beamMaterial } from "./projectile-beam.js";
 import { horizonBlade, addBladeWake, placeBladeWake } from "./chloe-fx.js";
 import { radiantSteel } from "./oath-blade.js";
 
-const exhaust = new T.ConeGeometry(1,1,16).rotateX(-Math.PI/2);
+// Vertex alpha selects the shell or the hot inner cone in a single transparent draw.
+const nozzleCone=new T.ConeGeometry(1,1,16).rotateX(-Math.PI/2);
+const flameCone=nozzleCone.clone().scale(.65,.65,.87).translate(0,0,.056);
+const pearlTip=new T.Color(0xf3fffa),nozzleLip=new T.Color(0x09334d);
+for(const cone of [nozzleCone,flameCone]){
+  const positions=cone.getAttribute("position"),colors=[];
+  const shell=cone===nozzleCone;
+  for(let i=0;i<positions.count;i++){
+    const color=positions.getZ(i)<0 ? pearlTip : nozzleLip;
+    colors.push(color.r,color.g,color.b,shell ? 1 : 0);
+  }
+  cone.setAttribute("color",new T.Float32BufferAttribute(colors,4));
+}
+const exhaust=mergeGeometries([nozzleCone,flameCone]);
 const collar = new T.TorusGeometry(1,.13,8,32);
 const sight = new T.RingGeometry(.82,1,6);
 const ray = new T.CylinderGeometry(1,1,1,12,1,true).rotateX(Math.PI/2).translate(0,0,.5);
@@ -94,12 +108,18 @@ export function chloeArmament(s,cur) {
   }
   jet.rotation.x=Math.PI*.5;
   const ring=luminous(collar,0x68f2ff,.95);
-  ring.scale.setScalar(s.index<2 ? .049 : .042);jet.add(ring);
-  const plume=luminous(exhaust,0x64dfff,.72);
+  ring.scale.setScalar(s.m.variant==="relay" ? .073 : s.index<2 ? .049 : .042);jet.add(ring);
+  const plume=luminous(exhaust,0xffffff,.94);
+  plume.material.vertexColors=true;
+  plume.material.onBeforeCompile=shader=>{
+    shader.uniforms.innerTint={value:new T.Color(s.index===1 ? 0xffedb6 : 0xbffff9)};
+    shader.fragmentShader="uniform vec3 innerTint;\n"+shader.fragmentShader.replace(
+      "#include <color_fragment>",
+      "#include <color_fragment>\nif(vColor.a<.5) diffuseColor=vec4(innerTint,.92);"
+    );
+  };
   plume.scale.set(.045,.045,.35);plume.position.z=-.175;jet.add(plume);
   group.userData.plume=plume;
-  const flame=luminous(exhaust,s.index===1 ? 0xffda94 : 0xd7ffff,.92);
-  flame.scale.setScalar(.58); flame.position.z=.21; plume.add(flame);
   if(s.m.variant==="orbitCut") addBladeWake(group);
   if(s.bindMove) {
     const emitter=luminous(collar,0x89ffdc,.95);
@@ -121,8 +141,14 @@ export function placeChloeArmament(obj,s,cur) {
     plume.visible=true;
     plume.material.opacity=.48+.18*Math.cos(s.age*.63);
     const thrust=s.phase==="return" || s.phase==="orbit" || s.phase==="strike";
-    const length=(thrust ? .43 : .16)+.075*Math.cos(s.age*.83+s.index);
-    plume.scale.z=length; plume.position.z=-length/2;
+    if(s.m.variant==="relay"){
+      const outbound=s.phase==="strike";
+      plume.material.color.setHex(outbound ? 0xebfff8 : 0x687a8b);
+      plume.material.opacity=outbound ? .96 : .29;
+    }
+    const length=(thrust ? .78 : .16)+.075*Math.cos(s.age*.83+s.index);
+    const nozzle=s.m.variant==="relay" && s.phase==="strike" ? .095 : .055;
+    plume.scale.set(nozzle,nozzle,length); plume.position.z=-length/2;
     if(obj.userData.beam) {
       placeBindBeam(obj.userData.beam,s.phase==="bind" ? s.beamLength : 0,s.age);
       const charge=s.phase==="sight" ? 1-Math.min(1,(s.fireAt-s.age)/12) : 0;

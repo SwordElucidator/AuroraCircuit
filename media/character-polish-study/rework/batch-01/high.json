@@ -1,0 +1,101 @@
+[
+  {
+    "shot": "lily-rose",
+    "box": [
+      602,
+      230,
+      902,
+      428
+    ],
+    "pixelChanged": 79.2,
+    "delta8": 37.52
+  },
+  {
+    "shot": "lily-rose",
+    "box": [
+      442,
+      240,
+      742,
+      438
+    ],
+    "pixelChanged": 34.6,
+    "delta8": 12.88
+  },
+  {
+    "shot": "angel-plate",
+    "box": [
+      655,
+      274,
+      955,
+      472
+    ],
+    "pixelChanged": 53.98,
+    "delta8": 45.13
+  },
+  {
+    "shot": "angel-plate",
+    "box": [
+      320,
+      153,
+      620,
+      351
+    ],
+    "pixelChanged": 86.49,
+    "delta8": 75.33
+  },
+  {
+    "shot": "angel-optic",
+    "box": [
+      645,
+      346,
+      945,
+      544
+    ],
+    "pixelChanged": 84.73,
+    "delta8": 75.23
+  },
+  {
+    "shot": "yura-lace",
+    "box": [
+      980,
+      225,
+      1280,
+      423
+    ],
+    "pixelChanged": 80.3,
+    "delta8": 3.35
+  },
+  {
+    "shot": "yura-lace",
+    "box": [
+      655,
+      128,
+      955,
+      326
+    ],
+    "pixelChanged": 44.05,
+    "delta8": 1.95
+  },
+  {
+    "shot": "suzune-lace",
+    "box": [
+      917,
+      278,
+      1217,
+      476
+    ],
+    "pixelChanged": 38.83,
+    "delta8": 6.92
+  },
+  {
+    "shot": "suzune-lace",
+    "box": [
+      640,
+      230,
+      940,
+      428
+    ],
+    "pixelChanged": 95.24,
+    "delta8": 33.11
+  }
+]

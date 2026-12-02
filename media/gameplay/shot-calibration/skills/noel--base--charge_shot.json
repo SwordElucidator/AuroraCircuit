@@ -1,0 +1,131 @@
+{
+  "c": {
+    "id": "noel",
+    "form": "base",
+    "path": "charge_shot",
+    "slot": "charge_shot",
+    "follow": false,
+    "expected": "zoomLauncher",
+    "utility": false,
+    "range": 25,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 18,
+      "moves": [
+        "zoomLauncher"
+      ],
+      "types": {
+        "bolt/zoomLauncher": {
+          "first": 18,
+          "radius": 0.2958
+        }
+      },
+      "damage": 132,
+      "stepped": false,
+      "events": [
+        {
+          "t": 18,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "zoomLauncher"
+        },
+        {
+          "t": 18,
+          "type": "fire",
+          "slot": 0,
+          "move": "zoomLauncher"
+        },
+        {
+          "t": 32,
+          "type": "hit",
+          "slot": 1,
+          "move": "zoomLauncher",
+          "damage": 132
+        }
+      ],
+      "flight": 23,
+      "verdict": 32
+    },
+    "shield": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 18,
+      "moves": [
+        "zoomLauncher"
+      ],
+      "types": {
+        "bolt/zoomLauncher": {
+          "first": 18,
+          "radius": 0.2958
+        }
+      },
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 18,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "zoomLauncher"
+        },
+        {
+          "t": 18,
+          "type": "fire",
+          "slot": 0,
+          "move": "zoomLauncher"
+        },
+        {
+          "t": 31,
+          "type": "shieldBlock",
+          "slot": 1
+        }
+      ],
+      "flight": 23,
+      "verdict": 31
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 18,
+      "moves": [
+        "zoomLauncher"
+      ],
+      "types": {
+        "bolt/zoomLauncher": {
+          "first": 18,
+          "radius": 0.2958
+        }
+      },
+      "damage": 0,
+      "stepped": true,
+      "events": [
+        {
+          "t": 18,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "zoomLauncher"
+        },
+        {
+          "t": 18,
+          "type": "fire",
+          "slot": 0,
+          "move": "zoomLauncher"
+        },
+        {
+          "t": 19,
+          "type": "step",
+          "slot": 1
+        }
+      ],
+      "flight": 23,
+      "verdict": 31
+    }
+  }
+}

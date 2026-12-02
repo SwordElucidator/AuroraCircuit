@@ -1,0 +1,37 @@
+{
+  "c": {
+    "id": "sylvie",
+    "form": "base",
+    "path": "sub_shot",
+    "slot": "sub_shot",
+    "follow": false,
+    "expected": "phantomBash",
+    "utility": true,
+    "range": 25,
+    "end": 190
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 190,
+      "release": 8,
+      "moves": [
+        "phantomBash"
+      ],
+      "types": {},
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 8,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "phantomBash"
+        }
+      ],
+      "flight": 11,
+      "verdict": 11
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import {registerWallBatch} from "./camera-walls.js";
 import {registerCoverSlot} from "./cover-art.js";
 import { crossingPosts } from "./arena-structures.js";
 import { fitSolidSkin } from "./arena-skin.js";
@@ -144,7 +145,9 @@ export function buildArena(view, id, s, number) {
     }
   }
   const bridgeOccluders=view.environment.userData.bridgeOccluders=[];
-  let buildingBridge=false, skin=null, coverIndex;
+  const walls=view.cameraWalls=view.solids.map(box=>({box,slots:[],level:0}));
+  const bridgeWalls=view.environment.userData.bridgeWalls=[];
+  let buildingBridge=false, skin=null, coverIndex, wall;
   function put(shape, tint, x, y, z, w, h, d, rx = 0, ry = 0, rz = 0) {
     if (!pieces.has(shape)) pieces.set(shape, []);
     tmp.position.set(x, y, z);
@@ -152,21 +155,23 @@ export function buildArena(view, id, s, number) {
     tmp.rotation.set(rx, ry, rz);
     tmp.updateMatrix();
     const matrix=tmp.matrix.clone();
-    pieces.get(shape).push([matrix,tint,undefined,coverIndex]);
+    pieces.get(shape).push([matrix,tint,undefined,coverIndex,wall]);
     if (skin && !(shape==="facet" && (id==="verdant_vault" || id==="cloud_harvest"))) {
       const geo=geos[shape];
       if (!geo.boundingBox) geo.computeBoundingBox();
       skin.push({matrix,bounds:geo.boundingBox.clone().applyMatrix4(matrix)});
     }
-    if(buildingBridge && shape!=="lamp")bridgeOccluders.push(matrix);
+    if(buildingBridge && shape!=="lamp"){bridgeOccluders.push(matrix);bridgeWalls.push(wall);}
   }
   const box = (...a) => put("box", ...a),
     drum = (...a) => put("drum", ...a);
   const kit = { box, drum, put, spar, geos, solid(x,z,w,d,bottom,h,build,index) {
     coverIndex=index;
+    wall=walls.find(({box})=>box.min.x===x-w/2 && box.min.z===z-d/2 && box.min.y===bottom &&
+      box.max.x===x+w/2 && box.max.z===z+d/2 && box.max.y===bottom+h);
     skin=[];
     try { build(); fitSolidSkin(skin,x,z,w,d,bottom,h); }
-    finally { skin=null; coverIndex=undefined; }
+    finally { skin=null; coverIndex=undefined; wall=undefined; }
   }, groundClear(x,z,width,depth){
     return !s.cover.some(([cx,cz,w,d])=>Math.abs(x-cx)<(width+w)/2 && Math.abs(z-cz)<(depth+d)/2);
   }, mark(cell,...transform){
@@ -201,7 +206,7 @@ export function buildArena(view, id, s, number) {
   const anisotropy = Math.min((view.quality ?? 1.3) >= 2 ? 8 : 4, view.renderer?.capabilities?.getMaxAnisotropy?.() ?? 4);
   // Horizontal playing surface is flat, with the rim descending towards the outer landscape.
   const surface = new T.Mesh(
-    new T.CircleGeometry(r, 128),
+    new T.PlaneGeometry(2*r, 2*r),
     new T.MeshStandardMaterial({
       map: deckTexture(s, id, number, anisotropy),
       roughness: 0.94,
@@ -239,8 +244,8 @@ export function buildArena(view, id, s, number) {
   surface.rotation.x = -Math.PI / 2;
   env.add(surface);
   if (id !== "tidal_lock") {
-    put("platform", dark, 0, -1.03, 0, r, 2, r);
-    put("platform", paint, 0, -0.38, 0, r + 0.06, 0.18, r + 0.06);
+    box(dark, 0, -1.03, 0, 2*r, 2, 2*r);
+    box(paint, 0, -0.38, 0, 2*r + 0.12, 0.18, 2*r + 0.12);
   }
   buildPlayfieldCover(kit,id,s);
   if(["verdant_vault","tidal_lock","lunar_velodrome"].includes(id))geos.pennant=new T.PlaneGeometry(1,1,9,2);
@@ -257,6 +262,7 @@ export function buildArena(view, id, s, number) {
   mat.shadowSide = T.BackSide;
   const solid = mat.clone();
   solid.side = T.FrontSide;
+  const multisampled = view.renderer.getContext().getContextAttributes().antialias;
   let facadeMap;
   for (const [shape, entries] of pieces) {
     const base = closedStructures.has(shape) ? solid : mat;
@@ -321,8 +327,16 @@ export function buildArena(view, id, s, number) {
       ? Array.from({length: Math.ceil(entries.length / 12)}, (_, i) => entries.slice(i * 12, i * 12 + 12))
       : (id==="verdant_vault" && entries.length>70 && ["box","casing","facet","drum","platform","windows"].includes(shape))
         ? groupQuadrants(entries) : [entries];
-    for (const group of groups) {
-      const batch = new T.InstancedMesh(geos[shape], material, group.length);
+    const hasWalls = entries.some(entry=>entry[4]);
+    // Prepare the geometries before installing any group-specific instance attributes.
+    const geometries = groups.map((_,i)=>hasWalls && i ? geos[shape].clone() : geos[shape]);
+    for (const [groupIndex,group] of groups.entries()) {
+      const geometry = geometries[groupIndex];
+      const batch = new T.InstancedMesh(geometry, material, group.length);
+      if (hasWalls) {
+        batch.userData.cameraWalls=group.map(entry=>entry[4]);
+        registerWallBatch(batch,batch.userData.cameraWalls,multisampled);
+      }
       group.forEach(([matrix, tint,,index], i) => {
         batch.setMatrixAt(i, matrix);
         batch.setColorAt(i, new T.Color(tint));
@@ -337,7 +351,7 @@ export function buildArena(view, id, s, number) {
       if(geos[shape].userData.shadowVertices){
         // Keep the crown's shadow under the tree. Its individual blossom tufts
         // are smaller than the useful detail in the full-arena directional map.
-        const geometry=geos[shape],count=geometry.userData.shadowVertices;
+        const count=geometry.userData.shadowVertices;
         batch.onBeforeShadow=()=>geometry.setDrawRange(0,count);
         batch.onAfterShadow=()=>geometry.setDrawRange(0,Infinity);
         const center=new T.Vector3(),vp=new T.Vector4();

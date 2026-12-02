@@ -1,0 +1,990 @@
+{
+  "release": {
+    "previousSHA256": "0064fc87bd7f765bf4d3fea6337bebb56d93f928352dd07ed463eb225ce7a0aa",
+    "sha256": "17e49a6f20e333f4f72f6d155b09465657a87c12decbb2275f5d5a6463bd3a31",
+    "bytes": 849660090,
+    "jsSHA256": "5219c1ac165d350d0d4d2228ede2524109a36b914df92ab4e2dfecc906600b08"
+  },
+  "suite": {
+    "pass": 1119,
+    "fail": 0
+  },
+  "offline": {
+    "knight_x": {
+      "verifiedTiers": [
+        "standard",
+        "high"
+      ],
+      "evidence": "offline/knight_x/offline.json"
+    },
+    "dual_k": {
+      "verifiedTiers": [
+        "standard",
+        "high"
+      ],
+      "evidence": "offline/dual_k/offline.json"
+    },
+    "mecha_s": {
+      "verifiedTiers": [
+        "standard",
+        "high"
+      ],
+      "evidence": "offline/mecha_s/offline.json"
+    },
+    "noel": {
+      "verifiedTiers": [
+        "standard",
+        "high"
+      ],
+      "evidence": "offline/noel/offline.json"
+    },
+    "chloe": {
+      "verifiedTiers": [
+        "standard",
+        "high"
+      ],
+      "evidence": "offline/chloe/offline.json"
+    },
+    "melody": {
+      "verifiedTiers": [
+        "standard",
+        "high"
+      ],
+      "evidence": "offline/melody/offline.json"
+    },
+    "pyro_f": {
+      "verifiedTiers": [
+        "standard",
+        "high"
+      ],
+      "evidence": "offline/pyro_f/offline.json"
+    },
+    "sylvie": {
+      "verifiedTiers": [
+        "standard",
+        "high"
+      ],
+      "evidence": "offline/sylvie/offline.json"
+    },
+    "rin": {
+      "verifiedTiers": [
+        "standard",
+        "high"
+      ],
+      "evidence": "offline/rin/offline.json"
+    },
+    "meridian": {
+      "verifiedTiers": [
+        "standard",
+        "high"
+      ],
+      "evidence": "offline/meridian/offline.json"
+    },
+    "iron": {
+      "verifiedTiers": [
+        "standard",
+        "high"
+      ],
+      "evidence": "offline/iron/offline.json"
+    },
+    "caster_a": {
+      "verifiedTiers": [
+        "standard",
+        "high"
+      ],
+      "evidence": "offline/caster_a/offline.json"
+    },
+    "polearm_z": {
+      "verifiedTiers": [
+        "standard",
+        "high"
+      ],
+      "evidence": "offline/polearm_z/offline.json"
+    },
+    "ak_amiya": {
+      "verifiedTiers": [
+        "standard",
+        "high"
+      ],
+      "evidence": "offline/ak_amiya/offline.json"
+    },
+    "yura": {
+      "verifiedTiers": [
+        "standard",
+        "high"
+      ],
+      "evidence": "offline/yura/offline.json"
+    },
+    "suzune": {
+      "verifiedTiers": [
+        "standard",
+        "high"
+      ],
+      "evidence": "offline/suzune/offline.json"
+    },
+    "eleanor": {
+      "verifiedTiers": [
+        "standard",
+        "high"
+      ],
+      "evidence": "offline/eleanor/offline.json"
+    }
+  },
+  "gridControl": {
+    "identical": 6,
+    "frames": 10,
+    "maxChannelDelta": 3
+  },
+  "protectedFilesMatchStart": {
+    "web/projectile-models.js": true,
+    "web/projectile-contact.js": true,
+    "web/projectile-surface.js": true,
+    "web/projectile-profiles.js": true,
+    "web/projectile-beam.js": true,
+    "web/projectile-slices.js": true,
+    "web/shot-particles.js": true,
+    "web/bolt-shape.js": true,
+    "web/locomotion.js": true,
+    "web/combat-pacing.js": true,
+    "web/combat.js": true,
+    "web/action-camera.js": true
+  },
+  "gpu": {
+    "single-high": {
+      "p95": 4.430166,
+      "max": 4.729874,
+      "over6": 0,
+      "samples": 120
+    },
+    "single-standard": {
+      "p95": 3.095374,
+      "max": 3.594583,
+      "over6": 0,
+      "samples": 120
+    },
+    "four-high": {
+      "p95": 5.296333,
+      "max": 5.610875,
+      "over6": 0,
+      "samples": 120
+    },
+    "four-standard": {
+      "p95": 4.235583,
+      "max": 4.622874,
+      "over6": 0,
+      "samples": 120
+    },
+    "common-high": {
+      "p95": 4.108374,
+      "max": 4.175625,
+      "over6": 0,
+      "samples": 60
+    },
+    "common-standard": {
+      "p95": 2.40825,
+      "max": 5.556625,
+      "over6": 0,
+      "samples": 60
+    },
+    "battle-high": {
+      "p95": 5.697124,
+      "max": 6.141708,
+      "over6": 2,
+      "samples": 120
+    },
+    "battle-standard": {
+      "p95": 5.768249,
+      "max": 6.164208,
+      "over6": 3,
+      "samples": 120
+    },
+    "moving-high": {
+      "p95": 5.750583,
+      "max": 5.908416,
+      "over6": 0,
+      "samples": 60
+    },
+    "moving-standard": {
+      "p95": 4.705499,
+      "max": 4.952999,
+      "over6": 0,
+      "samples": 60
+    },
+    "single-cold-high": {
+      "p95": 4.430166,
+      "max": 4.729874,
+      "over6": 0,
+      "samples": 150
+    },
+    "single-cold-standard": {
+      "p95": 3.1045,
+      "max": 3.594583,
+      "over6": 0,
+      "samples": 150
+    }
+  },
+  "groups": {
+    "ledgerfour-high": {
+      "fighter": "7.07 → 4.36",
+      "scene": "4.09 → 4.00",
+      "projectile": "0.79 → 1.43",
+      "empty": "0.79 → 0.19",
+      "full": "8.78 → 6.75",
+      "faces": [
+        174818,
+        109874
+      ],
+      "draws": {
+        "i": 7,
+        "fighter": [
+          13,
+          109874
+        ],
+        "scene": [
+          41,
+          71886
+        ],
+        "projectile": [
+          0,
+          0
+        ],
+        "shadow": [
+          0,
+          0
+        ],
+        "pilots": [
+          32171,
+          26046,
+          29860,
+          21797
+        ],
+        "objects": {
+          "0/CafeSerenade/colour": [
+            1,
+            25837
+          ],
+          "0/BufferGeometry/colour": [
+            3,
+            3262
+          ],
+          "0/RightArm/colour": [
+            2,
+            1536
+          ],
+          "0/LeftArm/colour": [
+            2,
+            1536
+          ],
+          "1/char1/colour": [
+            1,
+            17310
+          ],
+          "1/HipsCostumeMount/colour": [
+            2,
+            8736
+          ],
+          "2/StarlightMelody/colour": [
+            1,
+            29860
+          ],
+          "3/LavenderKitty/colour": [
+            1,
+            21797
+          ]
+        }
+      },
+      "links": 0
+    },
+    "ledgerfour-standard": {
+      "fighter": "4.78 → 2.41",
+      "scene": "3.25 → 2.49",
+      "projectile": "0.57 → 0.19",
+      "empty": "0.58 → 0.18",
+      "full": "7.26 → 4.33",
+      "faces": [
+        134900,
+        89714
+      ],
+      "draws": {
+        "i": 7,
+        "fighter": [
+          13,
+          89714
+        ],
+        "scene": [
+          41,
+          71886
+        ],
+        "projectile": [
+          0,
+          0
+        ],
+        "shadow": [
+          0,
+          0
+        ],
+        "pilots": [
+          26413,
+          22056,
+          24562,
+          16683
+        ],
+        "objects": {
+          "0/CafeSerenade/colour": [
+            1,
+            20079
+          ],
+          "0/BufferGeometry/colour": [
+            3,
+            3262
+          ],
+          "0/RightArm/colour": [
+            2,
+            1536
+          ],
+          "0/LeftArm/colour": [
+            2,
+            1536
+          ],
+          "1/char1/colour": [
+            1,
+            13320
+          ],
+          "1/HipsCostumeMount/colour": [
+            2,
+            8736
+          ],
+          "2/StarlightMelody/colour": [
+            1,
+            24562
+          ],
+          "3/LavenderKitty/colour": [
+            1,
+            16683
+          ]
+        }
+      },
+      "links": 0
+    },
+    "ledgerbattle-high": {
+      "fighter": "5.18 → 2.05",
+      "scene": "5.79 → 4.00",
+      "projectile": "0.90 → 0.16",
+      "empty": "0.88 → 0.16",
+      "full": "6.58 → 5.54",
+      "faces": [
+        450445,
+        231167
+      ],
+      "draws": {
+        "i": 7,
+        "fighter": [
+          184,
+          231167
+        ],
+        "scene": [
+          61,
+          88116
+        ],
+        "projectile": [
+          0,
+          0
+        ],
+        "shadow": [
+          27,
+          67400
+        ],
+        "pilots": [
+          111783,
+          39228,
+          45844,
+          34312
+        ],
+        "objects": {
+          "0/RightHand/shadow": [
+            1,
+            1834
+          ],
+          "0/RightForeArm/shadow": [
+            2,
+            1920
+          ],
+          "0/RightArm/shadow": [
+            2,
+            1536
+          ],
+          "0/LeftHand/shadow": [
+            1,
+            1834
+          ],
+          "0/LeftForeArm/shadow": [
+            2,
+            1920
+          ],
+          "0/LeftArm/shadow": [
+            2,
+            1536
+          ],
+          "0/BufferGeometry/shadow": [
+            7,
+            3510
+          ],
+          "0/CafeSerenade/shadow": [
+            1,
+            8193
+          ],
+          "1/char1/shadow": [
+            1,
+            4340
+          ],
+          "1/HipsCostumeMount/shadow": [
+            2,
+            8736
+          ],
+          "2/StarlightMelody/shadow": [
+            1,
+            8521
+          ],
+          "3/LavenderKitty/shadow": [
+            1,
+            7954
+          ],
+          "0/CafeSerenade/colour": [
+            4,
+            32772
+          ],
+          "0/BufferGeometry/colour": [
+            28,
+            14040
+          ],
+          "0/LeftArm/colour": [
+            8,
+            6144
+          ],
+          "0/RightArm/colour": [
+            8,
+            6144
+          ],
+          "0/LeftForeArm/colour": [
+            8,
+            7680
+          ],
+          "0/RightForeArm/colour": [
+            8,
+            7680
+          ],
+          "0/LeftHand/colour": [
+            4,
+            7336
+          ],
+          "0/RightHand/colour": [
+            12,
+            7704
+          ],
+          "1/char1/colour": [
+            2,
+            8680
+          ],
+          "1/HipsCostumeMount/colour": [
+            4,
+            17472
+          ],
+          "2/StarlightMelody/colour": [
+            3,
+            25563
+          ],
+          "2/SplitWingFittings/colour": [
+            9,
+            2880
+          ],
+          "2/BufferGeometry/colour": [
+            36,
+            8880
+          ],
+          "3/LavenderKitty/colour": [
+            3,
+            23862
+          ],
+          "3/BufferGeometry/colour": [
+            12,
+            2400
+          ],
+          "3/OctahedronGeometry/colour": [
+            12,
+            96
+          ]
+        }
+      },
+      "links": 0
+    },
+    "ledgerbattle-standard": {
+      "fighter": "6.33 → 1.82",
+      "scene": "5.24 → 3.63",
+      "projectile": "0.91 → 0.17",
+      "empty": "1.04 → 0.15",
+      "full": "8.31 → 5.03",
+      "faces": [
+        350973,
+        204653
+      ],
+      "draws": {
+        "i": 7,
+        "fighter": [
+          184,
+          204653
+        ],
+        "scene": [
+          61,
+          88116
+        ],
+        "projectile": [
+          0,
+          0
+        ],
+        "shadow": [
+          27,
+          61280
+        ],
+        "pilots": [
+          101493,
+          39156,
+          37496,
+          26508
+        ],
+        "objects": {
+          "0/RightHand/shadow": [
+            1,
+            1834
+          ],
+          "0/RightForeArm/shadow": [
+            2,
+            1920
+          ],
+          "0/RightArm/shadow": [
+            2,
+            1536
+          ],
+          "0/LeftHand/shadow": [
+            1,
+            1834
+          ],
+          "0/LeftForeArm/shadow": [
+            2,
+            1920
+          ],
+          "0/LeftArm/shadow": [
+            2,
+            1536
+          ],
+          "0/BufferGeometry/shadow": [
+            7,
+            3510
+          ],
+          "0/CafeSerenade/shadow": [
+            1,
+            6135
+          ],
+          "1/char1/shadow": [
+            1,
+            4316
+          ],
+          "1/HipsCostumeMount/shadow": [
+            2,
+            8736
+          ],
+          "2/StarlightMelody/shadow": [
+            1,
+            6434
+          ],
+          "3/LavenderKitty/shadow": [
+            1,
+            6003
+          ],
+          "0/CafeSerenade/colour": [
+            4,
+            24540
+          ],
+          "0/BufferGeometry/colour": [
+            28,
+            14040
+          ],
+          "0/LeftArm/colour": [
+            8,
+            6144
+          ],
+          "0/RightArm/colour": [
+            8,
+            6144
+          ],
+          "0/LeftForeArm/colour": [
+            8,
+            7680
+          ],
+          "0/RightForeArm/colour": [
+            8,
+            7680
+          ],
+          "0/LeftHand/colour": [
+            4,
+            7336
+          ],
+          "0/RightHand/colour": [
+            12,
+            7704
+          ],
+          "1/char1/colour": [
+            2,
+            8632
+          ],
+          "1/HipsCostumeMount/colour": [
+            4,
+            17472
+          ],
+          "2/StarlightMelody/colour": [
+            3,
+            19302
+          ],
+          "2/SplitWingFittings/colour": [
+            9,
+            2880
+          ],
+          "2/BufferGeometry/colour": [
+            36,
+            8880
+          ],
+          "3/LavenderKitty/colour": [
+            3,
+            18009
+          ],
+          "3/BufferGeometry/colour": [
+            12,
+            2400
+          ],
+          "3/OctahedronGeometry/colour": [
+            12,
+            96
+          ]
+        }
+      },
+      "links": 0
+    },
+    "ledgervolley-high": {
+      "fighter": "4.48 → 2.79",
+      "scene": "5.73 → 4.03",
+      "projectile": "0.88 → 1.15",
+      "empty": "0.87 → 0.53",
+      "full": "7.99 → 6.33",
+      "faces": [
+        465277,
+        245999
+      ],
+      "draws": {
+        "i": 7,
+        "fighter": [
+          190,
+          245999
+        ],
+        "scene": [
+          65,
+          88156
+        ],
+        "projectile": [
+          46,
+          15276
+        ],
+        "shadow": [
+          29,
+          72344
+        ],
+        "pilots": [
+          111783,
+          54060,
+          45844,
+          34312
+        ],
+        "objects": {
+          "0/RightHand/shadow": [
+            1,
+            1834
+          ],
+          "0/RightForeArm/shadow": [
+            2,
+            1920
+          ],
+          "0/RightArm/shadow": [
+            2,
+            1536
+          ],
+          "0/LeftHand/shadow": [
+            1,
+            1834
+          ],
+          "0/LeftForeArm/shadow": [
+            2,
+            1920
+          ],
+          "0/LeftArm/shadow": [
+            2,
+            1536
+          ],
+          "0/BufferGeometry/shadow": [
+            7,
+            3510
+          ],
+          "0/CafeSerenade/shadow": [
+            1,
+            8193
+          ],
+          "1/char1/shadow": [
+            1,
+            4340
+          ],
+          "1/HipsCostumeMount/shadow": [
+            2,
+            8736
+          ],
+          "1/BufferGeometry/shadow": [
+            2,
+            4944
+          ],
+          "2/StarlightMelody/shadow": [
+            1,
+            8521
+          ],
+          "3/LavenderKitty/shadow": [
+            1,
+            7954
+          ],
+          "0/CafeSerenade/colour": [
+            4,
+            32772
+          ],
+          "0/BufferGeometry/colour": [
+            28,
+            14040
+          ],
+          "0/LeftArm/colour": [
+            8,
+            6144
+          ],
+          "0/LeftForeArm/colour": [
+            8,
+            7680
+          ],
+          "0/RightArm/colour": [
+            8,
+            6144
+          ],
+          "0/RightForeArm/colour": [
+            8,
+            7680
+          ],
+          "0/LeftHand/colour": [
+            4,
+            7336
+          ],
+          "0/RightHand/colour": [
+            12,
+            7704
+          ],
+          "1/char1/colour": [
+            2,
+            8680
+          ],
+          "1/BufferGeometry/colour": [
+            4,
+            9888
+          ],
+          "1/HipsCostumeMount/colour": [
+            4,
+            17472
+          ],
+          "2/StarlightMelody/colour": [
+            3,
+            25563
+          ],
+          "2/SplitWingFittings/colour": [
+            9,
+            2880
+          ],
+          "2/BufferGeometry/colour": [
+            36,
+            8880
+          ],
+          "3/LavenderKitty/colour": [
+            3,
+            23862
+          ],
+          "3/BufferGeometry/colour": [
+            12,
+            2400
+          ],
+          "3/OctahedronGeometry/colour": [
+            12,
+            96
+          ]
+        }
+      },
+      "links": 1
+    },
+    "ledgervolley-standard": {
+      "fighter": "3.24 → 1.83",
+      "scene": "4.79 → 3.92",
+      "projectile": "0.71 → 0.47",
+      "empty": "0.61 → 0.21",
+      "full": "7.37 → 5.39",
+      "faces": [
+        365805,
+        219485
+      ],
+      "draws": {
+        "i": 7,
+        "fighter": [
+          190,
+          219485
+        ],
+        "scene": [
+          65,
+          88156
+        ],
+        "projectile": [
+          46,
+          15276
+        ],
+        "shadow": [
+          29,
+          66224
+        ],
+        "pilots": [
+          101493,
+          53988,
+          37496,
+          26508
+        ],
+        "objects": {
+          "0/RightHand/shadow": [
+            1,
+            1834
+          ],
+          "0/RightForeArm/shadow": [
+            2,
+            1920
+          ],
+          "0/RightArm/shadow": [
+            2,
+            1536
+          ],
+          "0/LeftHand/shadow": [
+            1,
+            1834
+          ],
+          "0/LeftForeArm/shadow": [
+            2,
+            1920
+          ],
+          "0/LeftArm/shadow": [
+            2,
+            1536
+          ],
+          "0/BufferGeometry/shadow": [
+            7,
+            3510
+          ],
+          "0/CafeSerenade/shadow": [
+            1,
+            6135
+          ],
+          "1/char1/shadow": [
+            1,
+            4316
+          ],
+          "1/HipsCostumeMount/shadow": [
+            2,
+            8736
+          ],
+          "1/BufferGeometry/shadow": [
+            2,
+            4944
+          ],
+          "2/StarlightMelody/shadow": [
+            1,
+            6434
+          ],
+          "3/LavenderKitty/shadow": [
+            1,
+            6003
+          ],
+          "0/CafeSerenade/colour": [
+            4,
+            24540
+          ],
+          "0/BufferGeometry/colour": [
+            28,
+            14040
+          ],
+          "0/LeftArm/colour": [
+            8,
+            6144
+          ],
+          "0/LeftForeArm/colour": [
+            8,
+            7680
+          ],
+          "0/RightArm/colour": [
+            8,
+            6144
+          ],
+          "0/RightForeArm/colour": [
+            8,
+            7680
+          ],
+          "0/LeftHand/colour": [
+            4,
+            7336
+          ],
+          "0/RightHand/colour": [
+            12,
+            7704
+          ],
+          "1/char1/colour": [
+            2,
+            8632
+          ],
+          "1/BufferGeometry/colour": [
+            4,
+            9888
+          ],
+          "1/HipsCostumeMount/colour": [
+            4,
+            17472
+          ],
+          "2/StarlightMelody/colour": [
+            3,
+            19302
+          ],
+          "2/SplitWingFittings/colour": [
+            9,
+            2880
+          ],
+          "2/BufferGeometry/colour": [
+            36,
+            8880
+          ],
+          "3/LavenderKitty/colour": [
+            3,
+            18009
+          ],
+          "3/BufferGeometry/colour": [
+            12,
+            2400
+          ],
+          "3/OctahedronGeometry/colour": [
+            12,
+            96
+          ]
+        }
+      },
+      "links": 1
+    }
+  }
+}

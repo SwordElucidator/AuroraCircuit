@@ -1,0 +1,1032 @@
+{
+  "coverage": "sqrt(abs(det(dFdx(uv * textureSize),dFdy(uv * textureSize))))",
+  "unit": "equivalent base-map texels per framebuffer pixel, area-derived linear density",
+  "gallery1180": {
+    "suzune-high": {
+      "quarter/iris": {
+        "region": [
+          587,
+          163,
+          605,
+          177
+        ],
+        "validFraction": 1.0,
+        "q10median90": [
+          2.083,
+          2.152,
+          2.534
+        ]
+      },
+      "ex-live/iris": {
+        "region": [
+          508,
+          325,
+          548,
+          352
+        ],
+        "validFraction": 1.0,
+        "q10median90": [
+          0.922,
+          0.952,
+          1.121
+        ]
+      },
+      "ex-live/forelock": {
+        "region": [
+          510,
+          215,
+          575,
+          272
+        ],
+        "validFraction": 1.0,
+        "q10median90": [
+          0.863,
+          0.892,
+          0.984
+        ]
+      },
+      "ex-live/ruffle": {
+        "region": [
+          710,
+          500,
+          765,
+          540
+        ],
+        "validFraction": 1.0,
+        "q10median90": [
+          0.836,
+          0.984,
+          1.197
+        ]
+      }
+    },
+    "suzune-standard": {
+      "quarter/iris": {
+        "region": [
+          587,
+          163,
+          605,
+          177
+        ],
+        "validFraction": 1.0,
+        "q10median90": [
+          1.016,
+          1.085,
+          1.236
+        ]
+      },
+      "ex-live/iris": {
+        "region": [
+          508,
+          325,
+          548,
+          352
+        ],
+        "validFraction": 1.0,
+        "q10median90": [
+          0.45,
+          0.48,
+          0.584
+        ]
+      },
+      "ex-live/forelock": {
+        "region": [
+          510,
+          215,
+          575,
+          272
+        ],
+        "validFraction": 1.0,
+        "q10median90": [
+          0.435,
+          0.45,
+          0.48
+        ]
+      },
+      "ex-live/ruffle": {
+        "region": [
+          710,
+          500,
+          765,
+          540
+        ],
+        "validFraction": 1.0,
+        "q10median90": [
+          0.395,
+          0.48,
+          0.687
+        ]
+      }
+    },
+    "ak_amiya-high": {
+      "ex-live/iris": {
+        "region": [
+          510,
+          398,
+          542,
+          430
+        ],
+        "validFraction": 1.0,
+        "q10median90": [
+          1.197,
+          1.236,
+          1.236
+        ]
+      },
+      "ex-live/ear": {
+        "region": [
+          420,
+          125,
+          443,
+          157
+        ],
+        "validFraction": 1.0,
+        "q10median90": [
+          1.197,
+          1.197,
+          1.889
+        ]
+      },
+      "ex-live/tie": {
+        "region": [
+          586,
+          613,
+          621,
+          646
+        ],
+        "validFraction": 1.0,
+        "q10median90": [
+          1.277,
+          1.503,
+          2.152
+        ]
+      }
+    },
+    "ak_amiya-standard": {
+      "ex-live/iris": {
+        "region": [
+          510,
+          398,
+          542,
+          430
+        ],
+        "validFraction": 1.0,
+        "q10median90": [
+          1.158,
+          1.197,
+          1.277
+        ]
+      },
+      "ex-live/ear": {
+        "region": [
+          420,
+          125,
+          443,
+          157
+        ],
+        "validFraction": 1.0,
+        "q10median90": [
+          1.197,
+          1.197,
+          1.828
+        ]
+      },
+      "ex-live/tie": {
+        "region": [
+          586,
+          613,
+          621,
+          646
+        ],
+        "validFraction": 1.0,
+        "q10median90": [
+          1.32,
+          1.553,
+          2.152
+        ]
+      }
+    }
+  },
+  "window1920": {
+    "suzune-high": {
+      "quarter/iris": {
+        "rect": [
+          955,
+          265,
+          984,
+          288
+        ],
+        "median": 1.32,
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "ex-live/iris": {
+        "rect": [
+          827,
+          529,
+          892,
+          573
+        ],
+        "median": 0.584,
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "ex-live/forelock": {
+        "rect": [
+          830,
+          350,
+          936,
+          442
+        ],
+        "median": 0.547,
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "ex-live/ruffle": {
+        "rect": [
+          1155,
+          813,
+          1245,
+          878
+        ],
+        "median": 0.603,
+        "size": [
+          1920,
+          1080
+        ]
+      }
+    },
+    "suzune-standard": {
+      "quarter/iris": {
+        "rect": [
+          812,
+          225,
+          837,
+          245
+        ],
+        "median": 0.783,
+        "size": [
+          1632,
+          918
+        ]
+      },
+      "ex-live/iris": {
+        "rect": [
+          703,
+          449,
+          758,
+          487
+        ],
+        "median": 0.346,
+        "size": [
+          1632,
+          918
+        ]
+      },
+      "ex-live/forelock": {
+        "rect": [
+          705,
+          297,
+          795,
+          376
+        ],
+        "median": 0.325,
+        "size": [
+          1632,
+          918
+        ]
+      },
+      "ex-live/ruffle": {
+        "rect": [
+          982,
+          691,
+          1058,
+          747
+        ],
+        "median": 0.346,
+        "size": [
+          1632,
+          918
+        ]
+      }
+    },
+    "ak_amiya-high": {
+      "ex-live/iris": {
+        "rect": [
+          830,
+          647,
+          882,
+          699
+        ],
+        "median": 0.758,
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "ex-live/ear": {
+        "rect": [
+          683,
+          203,
+          721,
+          255
+        ],
+        "median": 0.734,
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "ex-live/tie": {
+        "rect": [
+          953,
+          997,
+          1010,
+          1051
+        ],
+        "median": 0.922,
+        "size": [
+          1920,
+          1080
+        ]
+      }
+    },
+    "ak_amiya-standard": {
+      "ex-live/iris": {
+        "rect": [
+          705,
+          550,
+          750,
+          594
+        ],
+        "median": 0.863,
+        "size": [
+          1632,
+          918
+        ]
+      },
+      "ex-live/ear": {
+        "rect": [
+          581,
+          173,
+          613,
+          217
+        ],
+        "median": 0.863,
+        "size": [
+          1632,
+          918
+        ]
+      },
+      "ex-live/tie": {
+        "rect": [
+          810,
+          847,
+          859,
+          893
+        ],
+        "median": 1.05,
+        "size": [
+          1632,
+          918
+        ]
+      }
+    }
+  },
+  "baseMaps": {
+    "assets/packages/arknights/fighters/ak_amiya/models/high/ak_amiya.glb": {
+      "diffuse": [
+        4096,
+        4096
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            4096,
+            4096
+          ]
+        ]
+      ]
+    },
+    "assets/packages/arknights/fighters/ak_amiya/models/standard/ak_amiya.glb": {
+      "diffuse": [
+        4096,
+        4096
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            4096,
+            4096
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/caster_a/models/high/caster_a.glb": {
+      "diffuse": [
+        4096,
+        4096
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            4096,
+            4096
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/caster_a/models/standard/caster_a.glb": {
+      "diffuse": [
+        2048,
+        2048
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/chloe/models/high/chloe.glb": {
+      "diffuse": [
+        4096,
+        4096
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            4096,
+            4096
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/chloe/models/standard/chloe.glb": {
+      "diffuse": [
+        2048,
+        2048
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/dual_k/models/high/dual_k.glb": {
+      "diffuse": [
+        4096,
+        4096
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            4096,
+            4096
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/dual_k/models/standard/dual_k.glb": {
+      "diffuse": [
+        2048,
+        2048
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/eleanor/models/high/eleanor.glb": {
+      "diffuse": [
+        4096,
+        4096
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            4096,
+            4096
+          ]
+        ],
+        [
+          "JPEG",
+          [
+            4096,
+            4096
+          ]
+        ],
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/eleanor/models/standard/eleanor.glb": {
+      "diffuse": [
+        2048,
+        2048
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ],
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ],
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/knight_x/models/high/knight_x.glb": {
+      "diffuse": [
+        4096,
+        4096
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            4096,
+            4096
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/knight_x/models/standard/knight_x.glb": {
+      "diffuse": [
+        2048,
+        2048
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/mecha_s/models/high/mecha_s_human.glb": {
+      "diffuse": [
+        4096,
+        4096
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            4096,
+            4096
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/mecha_s/models/iron_angel.glb": {
+      "diffuse": [
+        2048,
+        2048
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ],
+        [
+          "JPEG",
+          [
+            1024,
+            1024
+          ]
+        ],
+        [
+          "JPEG",
+          [
+            1024,
+            1024
+          ]
+        ],
+        [
+          "JPEG",
+          [
+            1024,
+            1024
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/mecha_s/models/standard/mecha_s_human.glb": {
+      "diffuse": [
+        2048,
+        2048
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/melody/models/high/melody.glb": {
+      "diffuse": [
+        4096,
+        4096
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            4096,
+            4096
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/melody/models/standard/melody.glb": {
+      "diffuse": [
+        2048,
+        2048
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/meridian/models/high/meridian.glb": {
+      "diffuse": [
+        4096,
+        4096
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            4096,
+            4096
+          ]
+        ],
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ],
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/meridian/models/standard/meridian.glb": {
+      "diffuse": [
+        2048,
+        2048
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ],
+        [
+          "JPEG",
+          [
+            1024,
+            1024
+          ]
+        ],
+        [
+          "JPEG",
+          [
+            1024,
+            1024
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/noel/models/high/noel.glb": {
+      "diffuse": [
+        4096,
+        4096
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            4096,
+            4096
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/noel/models/standard/noel.glb": {
+      "diffuse": [
+        2048,
+        2048
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/polearm_z/models/high/polearm_z.glb": {
+      "diffuse": [
+        4096,
+        4096
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            4096,
+            4096
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/polearm_z/models/standard/polearm_z.glb": {
+      "diffuse": [
+        2048,
+        2048
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/pyro_f/models/high/pyro_f.glb": {
+      "diffuse": [
+        4096,
+        4096
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            4096,
+            4096
+          ]
+        ],
+        [
+          "JPEG",
+          [
+            4096,
+            4096
+          ]
+        ],
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/pyro_f/models/standard/pyro_f.glb": {
+      "diffuse": [
+        2048,
+        2048
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ],
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ],
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/rin/models/high/rin.glb": {
+      "diffuse": [
+        4096,
+        4096
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            4096,
+            4096
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/rin/models/standard/rin.glb": {
+      "diffuse": [
+        2048,
+        2048
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/suzune/models/high/suzune.glb": {
+      "diffuse": [
+        4096,
+        4096
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            4096,
+            4096
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/suzune/models/standard/suzune.glb": {
+      "diffuse": [
+        2048,
+        2048
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/sylvie/models/high/sylvie.glb": {
+      "diffuse": [
+        4096,
+        4096
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            4096,
+            4096
+          ]
+        ],
+        [
+          "JPEG",
+          [
+            4096,
+            4096
+          ]
+        ],
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/sylvie/models/standard/sylvie.glb": {
+      "diffuse": [
+        2048,
+        2048
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ],
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ],
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/yura/models/high/yura.glb": {
+      "diffuse": [
+        4096,
+        4096
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            4096,
+            4096
+          ]
+        ]
+      ]
+    },
+    "assets/packages/base/fighters/yura/models/standard/yura.glb": {
+      "diffuse": [
+        2048,
+        2048
+      ],
+      "images": [
+        [
+          "JPEG",
+          [
+            2048,
+            2048
+          ]
+        ]
+      ]
+    }
+  }
+}

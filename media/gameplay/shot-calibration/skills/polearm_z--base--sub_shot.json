@@ -1,0 +1,37 @@
+{
+  "c": {
+    "id": "polearm_z",
+    "form": "base",
+    "path": "sub_shot",
+    "slot": "sub_shot",
+    "follow": false,
+    "expected": "sub_shot",
+    "utility": true,
+    "range": 25,
+    "end": 188
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 188,
+      "release": 8,
+      "moves": [
+        "sub_shot"
+      ],
+      "types": {},
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 8,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "sub_shot"
+        }
+      ],
+      "flight": 11,
+      "verdict": 11
+    }
+  }
+}

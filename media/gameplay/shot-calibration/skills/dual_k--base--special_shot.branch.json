@@ -1,0 +1,142 @@
+{
+  "c": {
+    "id": "dual_k",
+    "form": "base",
+    "path": "special_shot.branch",
+    "slot": "special_shot",
+    "input": "side",
+    "follow": false,
+    "expected": "crossCrescent",
+    "utility": false,
+    "range": 25,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [
+        "verdict"
+      ],
+      "done": true,
+      "t": 185,
+      "release": 8,
+      "moves": [
+        "crossCrescent"
+      ],
+      "types": {
+        "bolt/crossCrescent": {
+          "first": 16,
+          "radius": 1.1404369899999998
+        }
+      },
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 8,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "crossCrescent"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "crossCrescent"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "crossCrescent"
+        }
+      ],
+      "flight": 30,
+      "verdict": null
+    },
+    "shield": {
+      "labels": [
+        "verdict"
+      ],
+      "done": true,
+      "t": 185,
+      "release": 8,
+      "moves": [
+        "crossCrescent"
+      ],
+      "types": {
+        "bolt/crossCrescent": {
+          "first": 16,
+          "radius": 1.1404369899999998
+        }
+      },
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 8,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "crossCrescent"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "crossCrescent"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "crossCrescent"
+        }
+      ],
+      "flight": 30,
+      "verdict": null
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 8,
+      "moves": [
+        "crossCrescent"
+      ],
+      "types": {
+        "bolt/crossCrescent": {
+          "first": 16,
+          "radius": 1.1404369899999998
+        }
+      },
+      "damage": 0,
+      "stepped": true,
+      "events": [
+        {
+          "t": 8,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "crossCrescent"
+        },
+        {
+          "t": 9,
+          "type": "step",
+          "slot": 1
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "crossCrescent"
+        },
+        {
+          "t": 16,
+          "type": "fire",
+          "slot": 0,
+          "move": "crossCrescent"
+        }
+      ],
+      "flight": 30,
+      "verdict": 50
+    }
+  }
+}

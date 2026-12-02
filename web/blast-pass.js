@@ -1,3 +1,4 @@
+import {registerWallBatch} from "./camera-walls.js";
 import {registerCoverSlot} from "./cover-art.js";
 // Depth guide for the authored solid cover and walkable bridge decks. Fine silhouettes
 // (including animated fighters) also test against native full-resolution canvas depth.
@@ -60,6 +61,7 @@ export function installBlastPass(view) {
     registerCoverSlot(view,box.coverIndex,boxes,i);
   });
   bridge.forEach((matrix,i)=>boxes.setMatrixAt(view.solids.length+i,matrix));
+  registerWallBatch(boxes,[...view.cameraWalls,...view.environment.userData.bridgeWalls]);
   boxes.frustumCulled=false;solidScene.add(boxes);
   const depth=new T.WebGLRenderTarget(1,1,{depthTexture:new T.DepthTexture(1,1,T.UnsignedShortType)});
   view.scene.userData.resizeVolume=(w,h)=>{

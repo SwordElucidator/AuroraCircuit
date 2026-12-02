@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>上半身实机审图 · 极光回路</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171b21;color:#e8ecf0;font:16px/1.5 system-ui,sans-serif}main{max-width:1500px;margin:auto;padding:22px clamp(12px,3vw,44px)}header{display:flex;align-items:baseline;justify-content:space-between;gap:1em;flex-wrap:wrap}h1{font-size:clamp(22px,3vw,32px);margin:0 0 .4em}a{color:#a4d6ff}fieldset{border:0;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wrap;align-items:end}label{display:grid;gap:4px;font-size:14px}select{background:#272e38;color:#f4f7fb;border:1px solid #687180;border-radius:5px;padding:6px;font-size:16px}input{accent-color:#a4d6ff}#pan{margin:14px 0 8px;overflow:auto;border:1px solid #4b5260;background:#0d1014}#frame{position:relative;width:1180px;aspect-ratio:1180/664}#frame.fit{width:min(100%,1180px)}#frame img{display:block;width:100%;height:100%}#post{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut))}#line{position:absolute;inset-block:0;left:var(--cut);border-left:1px solid white;box-shadow:-1px 0 #222;pointer-events:none}.tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.tools label{display:flex;align-items:center;gap:7px}.tools input[type=range]{width:clamp(140px,27vw,410px)}#note{color:#becad7}#status{min-height:1.5em;color:#ffb8ac;font-weight:700}
+</style>
+<main><header><h1>上半身实机审图</h1><a href="README.md">验收记录与 GPU 账单</a></header>
+<fieldset><label>造型<select id="actor"></select></label><label>模型档位<select id="tier"><option value="high">高档</option><option value="standard">标准档</option></select></label><label>镜头<select id="angle"><option value="ex-live">觉醒 · 游戏原镜头</option><option value="front">常态 · 正面半身</option><option value="quarter">常态 · 微侧半身</option><option value="ex-half" selected>觉醒 · 完整半身</option></select></label></fieldset>
+<div id="pan"><div id="frame" style="--cut:50%"><img id="pre" alt="返工前"><img id="post" alt="返工后"><span id="line"></span></div></div>
+<div class="tools"><span>左为改前，右为改后</span><label>分界<input id="swipe" type="range" min="0" max="100" value="50"></label><label><input id="fit" type="checkbox">适应窗口</label></div>
+<p class="tools"><a id="original">改前原图</a><a id="current">改后原图</a><a id="pair">整张并排 PNG</a><a id="entry">断网菜单出击</a><a id="offline">断网实战觉醒</a></p>
+<p id="note"></p><p id="status" role="alert"></p></main>
+<script>
+const looks=[['suzune','铃音','双肩白色荷叶边、蓬袖和覆盖左肩的栗色前发'],['iron','铁天使','反应堆内外圈、下巴与双翼内折面'],['yura','由良','袖口与指腕、锁骨肌肤和领缘'],['chloe','大肥鱼','肩饰内衬、女仆发箍、蓝色发梢和唇线'],['ak_amiya','阿米娅','兔耳内绒、眉上碎发和领带褶皱'],['sylvie','希尔薇','金叶饰边、浅色布料与胸甲交界'],['noel','诺艾尔','额发、两侧头饰和白蕾丝'],['meridian','衡司','颈口搭边和前发间隙'],['rin','凛','白色衬衣、翻领与侧刘海'],['melody','星律','头饰、胸前蕾丝和饰件边缘'],['eleanor','埃莉诺','领口白布、深色翻领与绣边'],['caster_a','塞雷妮','兜帽金边和双肩轮廓'],['dual_k','沃尔塔','胸带、衣领和深浅发缕交界'],['knight_x','玛瑞尔','领缘、深色甲片的金线与眉线'],['mecha_s','莉莉','白领、披风滚边和玫瑰扣'],['polearm_z','却月','上衣肩线、发饰与眉弓'],['pyro_f','雪代','水手领、发夹和刘海尖端']];
+const el=id=>document.getElementById(id);
+for(const [label,first,last] of [['点名返工 · 肩甲与袖缘',0,3],['点名返工 · 外轮廓与五官',3,5],['巡检一 · 头饰与衣领',5,8],['巡检二 · 领缘与饰件',8,11],['巡检三 · 护甲与披肩',11,14],['巡检四 · 红披风与礼服',14,17]]){
+ const group=document.createElement('optgroup');group.label=label;
+ for(const [id,name] of looks.slice(first,last))group.append(new Option(name,id));
+ el('actor').append(group);
+}
+const hash=new URLSearchParams(location.hash.slice(1));
+for(const id of ['actor','tier','angle'])if([...el(id).options].some(o=>o.value===hash.get(id)))el(id).value=hash.get(id);
+function show(){
+ const id=el('actor').value,tier=el('tier').value,angle=el('angle').value;
+ const dir=id+'/'+tier+'/',name=angle+'.png',restored=id==='ak_amiya',hd=id==='suzune'||id==='iron';
+ const latest=restored?'amiya-rollback/'+tier+'/':hd?'portrait-hd/gallery/'+dir:dir+'after/';
+ const offline=restored?'amiya-rollback/offline/':hd?'portrait-hd/offline/'+id+'/':'offline/'+id+'/';
+ el('status').textContent='';
+ el('original').href=el('pre').src=dir+(restored||hd?'after/':'before/')+name;el('current').href=el('post').src=latest+name;
+ el('pair').href=(restored||hd?latest:dir)+'comparison.png';
+ el('offline').href=offline+tier+'-awakening.png';el('entry').href=offline+tier+'-sortie.png';
+ const note=restored?'左侧是半身返工版，右侧是已恢复的阿米娅':id==='iron'?'左侧是半身返工版，右侧已恢复反应堆、下巴和翼内折面的旧涂装':id==='suzune'?'左侧是原共用图集，右侧是脸与前发专用近景贴图':looks.find(l=>l[0]===id)[2];
+ el('note').textContent=note+'。原图 1180 × 664，默认按原始尺寸显示。';
+ history.replaceState(null,'','#'+new URLSearchParams({actor:id,tier,angle}));
+}
+for(const id of ['actor','tier','angle'])el(id).onchange=show;
+for(const id of ['pre','post'])el(id).onerror=()=>{el('status').textContent='此原图未能加载，请检查目录中的 PNG。';};
+el('swipe').oninput=e=>el('frame').style.setProperty('--cut',e.target.value+'%');
+el('fit').onchange=e=>el('frame').classList.toggle('fit',e.target.checked);
+show();
+</script></html>

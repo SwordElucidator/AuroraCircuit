@@ -1,0 +1,86 @@
+{
+  "high": {
+    "iris": {
+      "rect": [
+        827,
+        529,
+        892,
+        573
+      ],
+      "original": 0.584,
+      "effective": 1.658,
+      "plateFraction": 0.8773
+    },
+    "forelock": {
+      "rect": [
+        830,
+        350,
+        936,
+        442
+      ],
+      "original": 0.547,
+      "effective": 1.553,
+      "plateFraction": 0.9211
+    },
+    "ruffle": {
+      "rect": [
+        1155,
+        813,
+        1245,
+        878
+      ],
+      "original": 0.603,
+      "effective": 0.603,
+      "plateFraction": 0.0
+    },
+    "ironMatches": {
+      "front": true,
+      "quarter": true,
+      "ex-half": true,
+      "ex-live": true
+    },
+    "sleeveRGBMaxDelta": 0
+  },
+  "standard": {
+    "iris": {
+      "rect": [
+        703,
+        449,
+        758,
+        487
+      ],
+      "original": 0.346,
+      "effective": 1.952,
+      "plateFraction": 0.8641
+    },
+    "forelock": {
+      "rect": [
+        705,
+        297,
+        795,
+        376
+      ],
+      "original": 0.325,
+      "effective": 1.828,
+      "plateFraction": 0.9198
+    },
+    "ruffle": {
+      "rect": [
+        982,
+        691,
+        1058,
+        747
+      ],
+      "original": 0.346,
+      "effective": 0.346,
+      "plateFraction": 0.0
+    },
+    "ironMatches": {
+      "front": true,
+      "quarter": true,
+      "ex-half": true,
+      "ex-live": true
+    },
+    "sleeveRGBMaxDelta": 0
+  }
+}

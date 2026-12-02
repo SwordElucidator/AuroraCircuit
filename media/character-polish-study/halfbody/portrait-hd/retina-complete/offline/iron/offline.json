@@ -1,0 +1,58 @@
+{
+  "sha256": "01330012bb7174561c92c186553e7c6dfacb536ee4ae23065248b1416ac201eb",
+  "bytes": 879723174,
+  "fileIdentity": {
+    "inode": 154175514,
+    "mtimeMs": 1796183635356.1453
+  },
+  "runs": [
+    {
+      "subject": "mecha_s:mecha",
+      "tier": "standard",
+      "assets": [
+        "assets/packages/base/fighters/mecha_s/models/standard/mecha_s_human.glb",
+        "assets/packages/base/fighters/mecha_s/models/iron_angel.glb",
+        "assets/packages/base/fighters/rin/models/standard/rin.glb"
+      ],
+      "lost": 0,
+      "sortieLensDraws": 12,
+      "exposureTick": 7.608000000000647,
+      "awakeningLensDraws": 6,
+      "size": [
+        2245,
+        1197
+      ],
+      "packed": 240,
+      "glError": 0,
+      "links": 93,
+      "failedUses": [],
+      "shaderErrors": [],
+      "errors": [],
+      "external": []
+    },
+    {
+      "subject": "mecha_s:mecha",
+      "tier": "high",
+      "assets": [
+        "assets/packages/base/fighters/mecha_s/models/high/mecha_s_human.glb",
+        "assets/packages/base/fighters/mecha_s/models/iron_angel.glb",
+        "assets/packages/base/fighters/rin/models/high/rin.glb"
+      ],
+      "lost": 0,
+      "sortieLensDraws": 12,
+      "exposureTick": 7.704000011444511,
+      "awakeningLensDraws": 6,
+      "size": [
+        2471,
+        1318
+      ],
+      "packed": 240,
+      "glError": 0,
+      "links": 93,
+      "failedUses": [],
+      "shaderErrors": [],
+      "errors": [],
+      "external": []
+    }
+  ]
+}

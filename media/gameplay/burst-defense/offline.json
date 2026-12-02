@@ -1,0 +1,164 @@
+{
+  "bundleSha256": "b2e2c8b076c687158fd58cdeab6f3127cb6f0f8178895e195b8e0249617d4fdd",
+  "cases": 1134,
+  "alreadyActive": 126,
+  "guard": 105,
+  "sequence": [
+    [
+      0,
+      0,
+      "awaken"
+    ],
+    [
+      49,
+      1,
+      "awaken"
+    ],
+    [
+      49,
+      0,
+      "dash"
+    ],
+    [
+      98,
+      1,
+      "step"
+    ]
+  ],
+  "layout": "layout-4",
+  "screen": "fight",
+  "assets": 230,
+  "network": [],
+  "errors": [],
+  "file": "Aurora Circuit.html",
+  "fileSha256": "676485ee8cca43c7586d0b2d8feaf770041a92d916a2c33ca681126077c11dd4",
+  "bytes": 847260810,
+  "splitPads": [
+    {
+      "n": 2,
+      "layout": "layout-2",
+      "events": [
+        [
+          4,
+          0,
+          "lockSwitch"
+        ],
+        [
+          4,
+          1,
+          "lockSwitch"
+        ],
+        [
+          4,
+          0,
+          "step"
+        ],
+        [
+          4,
+          1,
+          "step"
+        ],
+        [
+          22,
+          0,
+          "awaken"
+        ],
+        [
+          71,
+          1,
+          "awaken"
+        ],
+        [
+          71,
+          0,
+          "dash"
+        ],
+        [
+          120,
+          1,
+          "dash"
+        ]
+      ],
+      "heading": [
+        {
+          "slot": 0,
+          "target": 1,
+          "deg": 29,
+          "error": 0
+        },
+        {
+          "slot": 1,
+          "target": 0,
+          "deg": 163,
+          "error": 0
+        }
+      ],
+      "hash": "b2e2c8b076c687158fd58cdeab6f3127cb6f0f8178895e195b8e0249617d4fdd",
+      "net": [],
+      "err": []
+    },
+    {
+      "n": 4,
+      "layout": "layout-4",
+      "events": [
+        [
+          4,
+          0,
+          "lockSwitch"
+        ],
+        [
+          4,
+          1,
+          "lockSwitch"
+        ],
+        [
+          4,
+          0,
+          "step"
+        ],
+        [
+          4,
+          1,
+          "step"
+        ],
+        [
+          22,
+          0,
+          "awaken"
+        ],
+        [
+          71,
+          1,
+          "awaken"
+        ],
+        [
+          71,
+          0,
+          "dash"
+        ],
+        [
+          120,
+          1,
+          "dash"
+        ]
+      ],
+      "heading": [
+        {
+          "slot": 0,
+          "target": 3,
+          "deg": 29,
+          "error": 8.837750987242596e-15
+        },
+        {
+          "slot": 1,
+          "target": 2,
+          "deg": 163,
+          "error": 8.837750987242593e-15
+        }
+      ],
+      "hash": "b2e2c8b076c687158fd58cdeab6f3127cb6f0f8178895e195b8e0249617d4fdd",
+      "net": [],
+      "err": []
+    }
+  ]
+}

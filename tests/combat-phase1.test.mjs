@@ -46,7 +46,8 @@ for(const [def,armored] of forms){
 }
 test("S grants ranged links only after commitment, F grants shot-to-blade, E keeps neutral routes",()=>{
   for(const [id,button,grant] of [["melody","main_shot",true],["rin","melee",true],["suzune","melee",false]]){
-    const {a,tick}=match(id);
+    const {a,b,tick}=match(id);
+    b.pos.x=9; // Beyond the universal close-range hit confirm.
     a.awaken();tick({releaseShot:true});
     const first=a.move,cmd=button==="main_shot"?{releaseShot:true}:{press:[button]};
     while(a.frame<first.startup_ticks+5){tick(cmd);assert.equal(a.move,first);assert.equal(a.canceledMove,null);}
@@ -130,7 +131,7 @@ test("F uses a confirmed melee buffer before the neutral window but cannot confi
     assert.ok(!far.a.weaponCancelRoutes()?.includes("melee"));
   }
 });
-test("three BRs need two paid dashes including a rear pivot and hit one target three times",()=>{
+test("three BRs need two paid dashes across the firing line and hit one target three times",()=>{
   const {w,a,b,tick}=match("melody");b.pos.x=12;
   const releases=[],dashes=[],hits=[];
   for(let t=1;t<=120;t++){
@@ -141,7 +142,7 @@ test("three BRs need two paid dashes including a rear pivot and hit one target t
     if(w.events.some(e=>e.a===a && e.type==="moveRelease"))releases.push(t);
     if(w.events.some(e=>e.a===b && e.type==="hit"))hits.push(t);
   }
-  assert.deepEqual(releases,[14,42,79]);assert.deepEqual(dashes,[18,46]);assert.equal(hits.length,3);
+  assert.deepEqual(releases,[8,30,52]);assert.deepEqual(dashes,[12,34]);assert.equal(hits.length,3);
 });
 test("rainbow step cancels a melee whiff but the new shot still pays its startup",()=>{
   const {a,b,w,tick}=match("melody");a.pos.y=b.pos.y=7;a.ground=b.ground=false;b.pos.x=45;

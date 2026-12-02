@@ -1,0 +1,27 @@
+{
+  "before": "46e8fa0610b0b371ef55beecabeb9e919e5ebe557959a1ec35c3330682db155c",
+  "after": "01330012bb7174561c92c186553e7c6dfacb536ee4ae23065248b1416ac201eb",
+  "oldBytes": 877128304,
+  "newBytes": 879723174,
+  "changedAssets": [
+    "assets/packages/arknights/fighters/ak_amiya/models/high/ak_amiya.glb",
+    "assets/packages/arknights/fighters/ak_amiya/models/standard/ak_amiya.glb"
+  ],
+  "packedCount": 373,
+  "amiya": {
+    "high": {
+      "rollback": "9bb376a206342d462740ac624dec90e3045525859259cbc661ee56bfeca7ab64",
+      "enhanced": "8e6fb43ec50768f03a74561ba3b89ccea2f8a543f039e7229808196057165da9",
+      "unchangedOriginalBinaryBytes": 43551700,
+      "oldAccessors": 8
+    },
+    "standard": {
+      "rollback": "00734b61a7033d47112ee5116628eb036a8b1dd03266dcd0c5da1874cbc3280e",
+      "enhanced": "4f1e46fe79078065b690821c794a3404e1399b505fe90d37b42a49252b364fd0",
+      "unchangedOriginalBinaryBytes": 30669600,
+      "oldAccessors": 8
+    }
+  },
+  "ironModel": "7e2fa97bfc833c8d9d26071184d3edff8a4266598b2c0ebd98612374e3b72a10",
+  "allBytesExceptCatalogSha256": "ced569461f6ab939de7ee27fef1a8d1612485bf4f3bee6e0d05992d900fbd9b7"
+}

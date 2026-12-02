@@ -1,0 +1,37 @@
+{
+  "c": {
+    "id": "rin",
+    "form": "base",
+    "path": "charge_shot",
+    "slot": "charge_shot",
+    "follow": false,
+    "expected": "flameRush",
+    "utility": true,
+    "range": 25,
+    "end": 201
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 201,
+      "release": 17,
+      "moves": [
+        "flameRush"
+      ],
+      "types": {},
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 17,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "flameRush"
+        }
+      ],
+      "flight": 20,
+      "verdict": 20
+    }
+  }
+}

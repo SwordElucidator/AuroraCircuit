@@ -80,7 +80,8 @@ export function staffWake(particles) {
         vec3 side=normalize(cross(dir,abs(dir.y)>.97?vec3(0.,0.,1.):vec3(0.,1.,0.)));
         vec3 up=normalize(.75*cross(side,dir)+.4*side);
         p+=radius*up*(position.y*.32+.10*sin(age*.31-t*.5)+.043*position.z);
-        fade=(1.-t/${historyLength-1}.)*.83; dye=(position.y+2.)*.25;
+        // The five staff lines fade before the opaque notehead arrives.
+        fade=pow(1.-t/${historyLength-1}.,1.6)*.48; dye=(position.y+2.)*.25;
         gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
       }`,
     fragmentShader:`varying float fade,dye; void main(){

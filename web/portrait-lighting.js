@@ -1,14 +1,46 @@
 // The RGB channels store artist-authored transmission colour and A stores
 // illumination. Sample texel centres to keep adjacent material rows separate.
+import {paintedPortrait} from "./portrait-cast.js";
 import { DataTexture, LinearFilter, RGBAFormat } from "three";
 import {unzlibSync} from "three/addons/libs/fflate.module.js";
 import {lidPaints} from "./lid-paints.js";
 import { fringeProfiles } from "./fringe-profiles.js";
-// Green stores the key azimuth at which the terminator crosses each point
-// of the face. Red retains the independently measured fringe depth profile.
+// Upper half: fringe depth, shadow threshold, local nose relief. The lower
+// half contains the pilot's closed eyelids in RGBA.
 const locks = new Map();
 const width = 256, height = 96;
-export function faceThreshold(x, y) {
+// Eye-centred bind chart: nose height, half width, half height, relief
+// strength. The last three control lock shadow, sheen and lower side-lock tint.
+const portraitGrades = {
+  dual_k:        [-.56,.37,.36,1.00, .89,.82,.12],
+  rin:           [-.52,.26,.29, .63,1.02,.68,.27],
+  yura:          [-.57,.25,.27, .66,1.37,.81,.87],
+  caster_a:      [-.52,.30,.31, .78,1.32,.89,.74],
+  polearm_z:     [-.55,.27,.39, .41, .92,.78,.18],
+  mecha_s_human: [-.56,.30,.31, .74,1.17,.91,.51],
+  knight_x:      [-.55,.32,.36, .86,1.09,.80,.25],
+  pyro_f:        [-.57,.28,.31, .70,1.35,.79,.78],
+  chloe:         [-.59,.30,.34, .91,1.07,.96,.40],
+  eleanor:       [-.54,.28,.33, .58,1.09,.69,.31],
+  melody:        [-.53,.25,.28, .35,1.20,.84,.69],
+  suzune:        [-.55,.28,.30, .56,1.24,.83,.40],
+  noel:          [-.57,.23,.25, .29,1.31,.82,.87],
+  sylvie:        [-.54,.24,.29, .43,1.17,.75,.54],
+  meridian:      [-.59,.26,.39, .40,1.43,.81,.43],
+  ak_amiya:      [-.53,.25,.29, .52,1.08,.80,.22]
+};
+export function portraitHairGrade(id){
+  const grade=portraitGrades[id];
+  return grade ? grade.slice(4) : [1,1,0];
+}
+export function faceThreshold(x, y, connected=false) {
+  if(connected){
+    // A monotonic temple-to-jaw boundary keeps the nose connected to the cheek.
+    const cheek=.14*Math.exp(-Math.pow((y+.69)/.40,2));
+    const nosePlane=.23*Math.exp(-Math.pow((y+.46)/.20,2));
+    const jaw=.28*Math.max(0,Math.min(1,-y-.76));
+    return Math.min(.995,Math.max(.025,.44+.155*(x+cheek+nosePlane-jaw)));
+  }
   const nose = Math.exp(-((y + .47) ** 2) / .025);
   const brow = Math.exp(-((y - .22) ** 2) / .065);
   const cheek = Math.exp(-((y + .57) ** 2) / .18);
@@ -19,11 +51,19 @@ export function faceThreshold(x, y) {
 export function fringeTexture(id) {
   if (locks.has(id)) return locks.get(id);
   const profile = fringeProfiles[id] ? atob(fringeProfiles[id]) : String.fromCharCode(255).repeat(64);
+  const nose=portraitGrades[id];
+  const atelier=paintedPortrait(id);
   const bytes = new Uint8Array(width*height*8);
   for (let y=0; y<height; y++) for (let x=0; x<width; x++) {
     const i = 4*(y*width+x);
     bytes[i] = profile.charCodeAt(Math.floor(64*(x+.5)/width));
-    bytes[i+1] = Math.round(255*faceThreshold(4*(x+.5)/width-2, 3*(y+.5)/height-1.75));
+    const u=4*(x+.5)/width-2, v=3*(y+.5)/height-1.75;
+    bytes[i+1] = Math.round(255*faceThreshold(u,v,atelier));
+    if(nose){
+      const [center,rx,ry,strength]=nose;
+      const t=Math.min(1,Math.max(0,((u/rx)**2+((v-center)/ry)**2-.38)/.62));
+      bytes[i+2]=Math.round(255*strength*(1-t*t*(3-2*t)));
+    }
     bytes[i+3] = 255;
   }
   if(lidPaints[id]) bytes.set(unzlibSync(Uint8Array.from(atob(lidPaints[id]),c=>c.charCodeAt(0))),width*height*4);
@@ -59,11 +99,24 @@ export function illustrationRamp(){
 }
 export const facialShadow = /* glsl */ `
   float azimuth=mix(headLight.z,.86,portraitLight*.73);
-  vec2 chart=clamp(vec2(.5+.25*sign(azimuth)*face.x,(face.y+1.75)/3.),0.,1.);
-  float threshold=texture2D(fringeStrip,vec2(chart.x,clamp(chart.y*.5,.0026,.4974))).g;
-  float distanceToLight=threshold-abs(azimuth)/3.141593;
+  #ifdef ATELIER_FACE
+    // Place the studio key three-quarters to the face, retaining the arena key in play.
+    azimuth=mix(headLight.z,1.04+.16*headLight.x,portraitLight*.92);
+  #endif
+  vec2 chart=clamp(vec2(.5+.25*(azimuth==0.?face.x:sign(azimuth)*face.x),(face.y+1.75)/3.),0.,1.);
+  vec4 faceMap=texture2D(fringeStrip,vec2(chart.x,clamp(chart.y*.5,.0026,.4974)));
+  float distanceToLight=faceMap.g-abs(azimuth)/3.141593;
+  #if FIGHTER_DETAIL == 2
+    noseRelief=faceMap.b*skin*portraitLight;
+  #endif
   float faceSun=smoothstep(-.051,.051,distanceToLight);
+  #ifdef ATELIER_FACE
+    float feather=max(.022,fwidth(distanceToLight));
+    faceSun=smoothstep(-feather,feather,distanceToLight);
+    band=mix(band,.10+.90*faceSun,skin);
+  #else
   band=mix(band,.18+.80*faceSun,(.85-.15*portraitLight)*skin);
+  #endif
 `;
 export const materialBands = /* glsl */ `
   float darkCloth=max(vWeave.g,vWeave.a);
@@ -80,6 +133,9 @@ export const materialBands = /* glsl */ `
     float jaw=smoothstep(.72,1.60,-face.y);
     float cheekSide=smoothstep(.72,1.85,abs(face.x));
     lit*=mix(vec3(1.),vec3(.90,.848,.85),skin*(.64*jaw+.30*cheekSide));
+    #ifdef ATELIER_FACE
+      lit*=mix(vec3(1.),vec3(.88,.75,.81),skin*(1.-band)*(.32+.68*portraitLight));
+    #endif
     float blush=exp2(-4.*(abs(face.x)-.95)*(abs(face.x)-.95)-9.*(face.y+.54)*(face.y+.54));
     lit*=mix(vec3(1.),vec3(1.016,.978,.968),skin*blush);
   }
@@ -87,7 +143,11 @@ export const materialBands = /* glsl */ `
   // the crown even on pale hair, following the key around the scalp.
   if(hair>0.){
     float turn=smoothstep(-.63,.69,dot(lockNormal,key));
-    lit*=mix(vec3(1.),mix(vec3(.69,.65,.76),vec3(1.),turn),hair*.78);
+    lit*=mix(vec3(1.),vec3(.69,.65,.76),hair*.78*(1.-turn)*mix(1.,hairGrade.x,portraitLight));
+    #if FIGHTER_DETAIL == 2
+      float sideLocks=smoothstep(.84,1.50,abs(face.x))*smoothstep(.20,1.14,-face.y);
+      lit*=mix(vec3(1.),vec3(.74,.73,.84),sideLocks*hair*hairGrade.z*portraitLight);
+    #endif
   }
 `;
 export const fringeShade = /* glsl */ `
@@ -99,7 +159,11 @@ export const fringeShade = /* glsl */ `
   float underLock=smoothstep(browLine-.15,browLine+.08,face.y)
     *(1.-smoothstep(browLine+.10,browLine+.22,face.y));
   float fringeShade=skin*lineMask*underLock*(1.-smoothstep(.75,1.48,abs(face.x)));
-  lit*=mix(vec3(1.),vec3(.978,.930,.922),fringeShade);
+  #ifdef ATELIER_FACE
+    lit*=mix(vec3(1.),vec3(.93,.81,.84),fringeShade);
+  #else
+    lit*=mix(vec3(1.),vec3(.978,.930,.922),fringeShade);
+  #endif
 `;
 // Camera-space softboxes follow the face framing in every district. Pigment
 // modulates the diffuse lights, so the SDF terminator and lash ink survive.
@@ -111,6 +175,9 @@ export const portraitStudio = /* glsl */ `
     lit+=portraitLight*(1.-.42*hair*smoothstep(.45,.90,peak))*(paint*(.55+.45*band)*(.64*skin+.59*hair+.18)
       *(keyBox*vec3(.14,.085,.055)+fillBox*vec3(.033,.051,.078))
       +edgeBox*(.12+.63*hair+.16*skin)*vec3(.20,.099,.042));
+    // Keep the cheeks smooth while the original nose planes turn through the softbox.
+    float recess=1.-smoothstep(.12,.46,dot(normal,vec3(-.46,.67,.58)));
+    lit*=mix(vec3(1.),vec3(.86,.76,.74),recess*noseRelief);
   }
 `;
 export const cornea = /* glsl */ `
@@ -138,6 +205,14 @@ export const cornea = /* glsl */ `
     vec3 enamel=mix(vec3(.16,.049,.056),vec3(.32,.106,.11),smoothstep(-2.,5.,seam));
     lit=mix(lit,enamel,inside*.78);
   }
+  #ifdef ATELIER_FACE
+    // Keep the gold/blue/violet iris pigment, restoring a dark upper limbus
+    // and a brighter lower pool under the two reflected windows.
+    float pool=smoothstep(.04,.78,-iris.y);
+    lit*=1.+irisMask*(.42*pool-.35*smoothstep(-.09,.59,iris.y));
+    lit+=irisMask*portraitLight*(vec3(.41,.45,.50)*optic+vec3(.21,.30,.37)*glint
+        +pool*crescent*(.045+.24*paint));
+  #endif
   lit+=irisMask*(1.+portraitLight*(.42+.78*fierceAmount))*(vec3(.044,.067,.092)*crescent+
                  vec3(.16,.155,.15)*optic+vec3(.050,.066,.083)*glint);
 `;
@@ -148,11 +223,26 @@ export const fibreLight = /* glsl */ `
   float primary=th+(.17+.025*strand)*nh;
   float silk=exp2(-20.*primary*primary);
   vec3 pearl=mix(vec3(1.,.85,.74),keyTint,.38);
+  pearl*=mix(1.,hairGrade.y,portraitLight);
   lit+=hair*visibleKey*pearl*(.013+.13*paint)*silk*smoothstep(-.32,.73,spec);
   #if FIGHTER_DETAIL == 2
     float crown=dot(lockNormal,up)-(.42+.16*dot(key,up))+.018*strand;
     float arc=exp2(-31.*crown*crown)*smoothstep(-.06,.62,facing);
-    lit+=hair*arc*visibleKey*pearl*(.010+.053*paint);
+    #ifdef ATELIER_FACE
+      // The shared crown normal joins disconnected locks. The half-vector
+      // slides the shoulder across the locks as the head or key turns.
+      float height=dot(lockNormal,up)-(.51+.17*dot(halfDir,up)+.09*dot(lockNormal,key));
+      float forehead=face.y-.135*face.x*face.x;
+      float sweep=.81+.20*dot(halfDir,up)+.12*dot(lockNormal,key);
+      float frontal=1.-smoothstep(.063,.19,abs(forehead-sweep+.055*th));
+      float ribbon=max(frontal, .63*(1.-smoothstep(.037,.135,abs(height+.054*th))));
+      float edge=1.-smoothstep(.015,.051,abs(height+.062+.047*th));
+      float coverage=hair*visibleKey*(.24+.76*smoothstep(-.08,.72,dot(lockNormal,eye)));
+      lit+=coverage*pearl*((.042+.20*paint)*ribbon+(.012+.083*paint)*edge)*(.30+.70*portraitLight);
+      lit+=hair*smoothstep(.39,.83,grazing)*(.025+.070*paint)*mix(vec3(.69,.77,1.),pearl,.44);
+    #else
+      lit+=hair*arc*visibleKey*pearl*(.010+.053*paint);
+    #endif
   #endif
   lit+=hair*rim*vec3(.10,.058,.038)*smoothstep(-.2,.9,-dot(key,eye))*(.4+.6*paint);
 `;
@@ -167,6 +257,12 @@ export const wardrobe = /* glsl */ `
     lit+=cloth.r*metalTint*(studio*(.12+.15*visibleKey)+keyTint*visibleKey*
       (.07*smoothstep(.55,.90,spec)+.16*smoothstep(.83,.98,spec)));
   }
+  #ifdef ATELIER_FACE
+    // A folded satin band catches a long reflection. The parka's matte panels stay diffuse.
+    float ribbonAxis=reflected.y+.40*reflected.x;
+    float stripe=1.-smoothstep(.06,.24,abs(ribbonAxis-.29));
+    lit+=cloth.b*stripe*(.028+.19*paint)*mix(vec3(.78,.74,1.),keyTint,.35);
+  #endif
   // Charlie's sin(theta_h) lobe with a fixed artist-selected roughness,
   // bounded at grazing angles for stable single-sample toon highlights.
   float sin2=max(.0,1.-spec*spec);

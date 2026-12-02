@@ -1,0 +1,38 @@
+{
+  "c": {
+    "id": "chloe",
+    "form": "base",
+    "path": "sub_shot.branch",
+    "slot": "sub_shot",
+    "input": "back",
+    "follow": false,
+    "expected": "veilSidestep",
+    "utility": true,
+    "range": 25,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 8,
+      "moves": [
+        "veilSidestep"
+      ],
+      "types": {},
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 8,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "veilSidestep"
+        }
+      ],
+      "flight": 11,
+      "verdict": 11
+    }
+  }
+}

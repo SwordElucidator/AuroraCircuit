@@ -1,0 +1,20 @@
+[
+  {
+    "load": "volley",
+    "pixels": 2073600,
+    "identical": 2072937,
+    "maxChannelDiffGt5": 179,
+    "maxChannelDiffGt28": 40,
+    "meanAbsChannelDiff": 0.0014740869341563787,
+    "PSNRdB": 61.07927236197919
+  },
+  {
+    "load": "mixed",
+    "pixels": 2073600,
+    "identical": 2073371,
+    "maxChannelDiffGt5": 115,
+    "maxChannelDiffGt28": 56,
+    "meanAbsChannelDiff": 0.0013729745370370371,
+    "PSNRdB": 60.36228415694645
+  }
+]

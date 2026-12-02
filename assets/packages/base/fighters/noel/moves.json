@@ -38,7 +38,7 @@
         1
       ],
       "projectile_visual_style": "noel_rifle",
-      "projectile_speed_mps": 34,
+      "projectile_speed_mps": 35,
       "projectile_range_m": 58,
       "projectile_radius_m": 0.29,
       "homing_turn_rate_rad_per_sec": 1.27,

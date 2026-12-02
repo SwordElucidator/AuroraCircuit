@@ -1,3 +1,4 @@
+import {PortraitGpuBudget} from "./portrait-gpu-budget.js";
 import {CoverDebris} from "./cover-debris.js";
 import {showCoverHealth} from "./cover-art.js";
 import {armorModel} from "./fighter-packages.js";
@@ -6,7 +7,7 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import {buildPhantomGear,placePhantomGear} from "./sylvie-gear.js";
 import {fighterPalettes} from "./fighter-colors.js";
 import {buildGuardField,placeGuardField} from "./guard-field.js";
-import {HitstunCamera, steadyLens} from "./steady-lens.js";
+import {frameChasePair, hitFraming, HitstunCamera, steadyLens} from "./steady-lens.js";
 import { cleaverImpact, placeCleaverImpact } from "./chloe-fx.js";
 import { cleaverGlow } from "./chloe.js";
 import { cacheCoastShadow } from "./arena-shadow-visibility.js";
@@ -17,9 +18,11 @@ import { loadFighterLods, bindMainLod, shareLodHistory } from "./main-lod.js";
 import { installBlastPass } from "./blast-pass.js";
 import { bakeCavity } from "./cavity.js";
 import * as T from "three";
+import {BattleSurface,SplitPortrait} from "./split-portrait.js";
+import {lineChloeCuffs} from "./chloe-cuff-lining.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { clone as cloneRig } from "three/addons/utils/SkeletonUtils.js";
-import { v, redReticle } from "./combat.js";
+import { v, lockRange, redReticle } from "./combat.js";
 import { alignCannons, mountIronAngel, placeIronLights } from "./rose-mecha.js";
 import { buildCafeGuitar } from "./cafe-guitar.js";
 import { moonWake } from "./yura-fx.js";
@@ -53,15 +56,19 @@ import {
   placeImpact,
   triggerImpact,
 } from "./hit-impact.js";
+import {paintedPortrait} from "./portrait-cast.js";
+import {specializeAwakening} from "./portrait-surfaces.js";
 import { portraitAnchor, placeHeroLens } from "./hero-portrait.js";
-import { heroBeat, actionSubject, aimLock, clipCameraEye, placeChaseEye, slideChaseEye, createActionCamera, ensureTargetVisible, limitBattlePitch, needsSteadyChase, sampleActionCamera, resetActionCamera, applyActionCamera, targetInFrame } from "./action-camera.js";
+import {frameCameraWalls} from "./camera-walls.js";
+import { heroBeat, actionSubject, keepsChaseBearing, rushesAt, aimLock, unobstructedCameraPath, clipCameraEye, placeChaseEye, slideChaseEye, createActionCamera, ensureTargetVisible, limitBattlePitch, needsSteadyChase, sampleActionCamera, resetActionCamera, applyActionCamera, targetInFrame } from "./action-camera.js";
 import { buildArena } from "./arena-art.js";
 import {collectSamplers, filterSamplers, loadDistrictReflection, reflectDistrict, sizeDistrictShadow} from "./arena-lighting.js";
-import {DuelFrameBudget,backingRatio} from "./frame-budget.js";
+import {DuelFrameBudget,backingRatio,portraitBackingRatio} from "./frame-budget.js";
 import {combatWarmup,compileCombatScene} from "./combat-warmup.js";
 import { buildShadow, placeShadow } from "./fighter-shadow.js";
 import { combatLights } from "./combat-lights.js";
 import { applyHeightFog } from "./height-fog.js";
+import {installSplitBattleGeometry} from "./split-battle-geometry.js";
 import { prepareShadowLod } from "./shadow-lod.js";
 import { FighterMotion } from "./fighter-motion.js";
 import { seraphinaImpact, sampleSeraphinaImpact } from "./seraphina-fx.js";
@@ -98,8 +105,15 @@ blinkStreak.userData.reusable = true;
 const tracerTube = new T.CylinderGeometry(1, .68, 1, 12);
 tracerTube.userData.reusable = true;
 const tracerAxis = new T.Vector3(0,1,0);
+const chaseFov = 46;
 const clearChaseGoal = v(), chaseTravel = v();
 const chaseLine = v(), chaseRight = v(), chaseGoal = v(), chaseAim = v(), chaseFocus = v(), lockChest = v(), chaseRay = v();
+function holdsPassBearing(actor, target) {
+  // An evasive move breaks the original approach. A confirmed knockdown also
+  // changes the target's tracking epoch, but still belongs to this pass.
+  return keepsChaseBearing(actor.move) && actor.castOpponent?.slot===target.slot &&
+    (actor.castEpoch===target.trackEpoch || (target.down && actor.struckAt.has(target.slot)));
+}
 function behindCover(focus, fighter, clip) {
   chaseRay.copy(fighter.pos);
   chaseRay.y += 1;
@@ -211,8 +225,12 @@ export class View extends ArenaTerrain {
       alpha: false,
       powerPreference: "high-performance",
     });
+    // A CSS source rectangle lets the compositor scale the chase viewport
+    // directly. The WebGL canvas and the HUD keep their normal layout sizes.
+    this.canCropBattleCanvas = typeof CSS!=="undefined" &&
+      CSS.supports("object-view-box","inset(50% 50% 0 0)") && Boolean(canvas.style);
     this.setQuality(1);
-    this.camera = new T.PerspectiveCamera(46, 1, 0.12, 650);
+    this.camera = new T.PerspectiveCamera(chaseFov, 1, 0.12, 650);
     this.renderCamera = this.camera.clone();
     this.actionCameraEnabled = true;
     this.motionStyle = "steady";
@@ -234,10 +252,11 @@ export class View extends ArenaTerrain {
     }
   }
   setQuality(quality) {
+    if(this.quality!==quality){this.portraitGpuBudget?.dispose();this.portraitGpuBudget=null;}
     this.quality = quality;
     this.frameBudget=new DuelFrameBudget();
     this.lastSplitShadow=null;
-    filterSamplers(this.samplers,quality);
+    filterSamplers(this.samplers,quality,this.gridSamplers);
     this.w = 0;
     this.budgetSeats = 0;
     sizeDistrictShadow(this);
@@ -260,7 +279,12 @@ export class View extends ArenaTerrain {
       this.warmEffects.set(program, item);
       return true;
     };
+    this.splitPortrait?.dispose();this.splitPortrait=null;
+    this.battlePresentation?.dispose();this.battlePresentation=null;this.sortieShadow=null;
+    this.portraitGpuBudget?.dispose();this.portraitGpuBudget=null;
+    if(this.canCropBattleCanvas){this.canvas.style.objectViewBox="";this.lastBattleCrop=null;}
     this.effectWidth=0;this.lastSplitShadow=null;
+    this.releaseSplitGeometry?.();this.releaseSplitGeometry=null;
     this.releaseGlow?.();this.releaseGlow=null;
     this.releaseBlastPass?.();this.releaseBlastPass=null;
     this.sun?.shadow.dispose();
@@ -290,6 +314,7 @@ export class View extends ArenaTerrain {
     this.breakableCover.clear();
     this.coverDebris=null;
     this.coverSlots=new Map();
+    this.cameraWalls=null;
     this.fx = [];
     this.tracers = []; this.tracerBatch=null;
     this.freeTracers=[];
@@ -381,6 +406,7 @@ export class View extends ArenaTerrain {
       detail.far.visible = false;
     }
     const faceMeshes = [];
+    let retinaPortrait = Boolean(detail?.near);
     const caps=this.renderer.capabilities;
     const compactFace=!caps.isWebGL2 && caps.maxAttributes<16;
     const skeletons = new Set();
@@ -400,6 +426,11 @@ export class View extends ArenaTerrain {
         if (!custom && !definition.behaviorId) dressHuman(n, palette, anisotropy, id, this);
         if (!definition.behaviorId && bindHurtFace(n,id,compactFace)) faceMeshes.push(n);
         if (!bindMainLod(n,root,this)) prepareShadowLod(n);
+        else if (!custom) {
+          specializeAwakening(n,root,this);
+          if (n.material.portraitPlate && n.geometry.userData.portraitCrownLodV1 &&
+              n.material.defines?.HERO_PALETTE && !n.material.defines.COMPACT_GARMENT) retinaPortrait = true;
+        }
         if (n.isSkinnedMesh && !skeletons.has(n.skeleton)) {
           const skeleton = n.skeleton, update = skeleton.update.bind(skeleton);
           let lastPose = -1;
@@ -412,6 +443,7 @@ export class View extends ArenaTerrain {
         }
       }
     });
+    const cuffLining = id==="chloe" ? lineChloeCuffs(model) : null;
     const fit = asset.userData;
     if (fit?.fitScale !== undefined) {
       model.scale.multiplyScalar(fit.fitScale);
@@ -470,12 +502,13 @@ export class View extends ArenaTerrain {
       zoomGear,
       rushArt:zoomGear ? buildRushArt(root,model,!caps.isWebGL2,zoomGear) : null,
       spectrum: id === "melody" ? buildSpectrumWings(root) : null,
+      cuffLining,
       parts: id === "chloe" ? chloeParts(model) : null,
       gearVeil: gearPalette.veil,
       palette,
       circuitMount:id==="caster_a"?model.getObjectByName("SpineCostumeMount"):
         id==="dual_k"?model.getObjectByName("HipsCostumeMount"):null,
-      faceMeshes, portrait:portraitAnchor(id,faceMeshes,rig),
+      retinaPortrait, faceMeshes, portrait:portraitAnchor(id,faceMeshes,rig),
       auraDye:new T.Color(fighterPalettes[definition.character_id].accent).offsetHSL(0,.22,-.16),
       awakeningWake:awakeningWake(root),
       detail,
@@ -548,8 +581,11 @@ export class View extends ArenaTerrain {
     this.releaseBlastPass=installBlastPass(this);
     this.releaseGlow=installEmissiveGlow(this);
     cacheCoastShadow(this);
+    await installSplitBattleGeometry(this);
+    if(!current())return false;
     this.samplers=collectSamplers(this.scene);
-    filterSamplers(this.samplers,this.quality);
+    this.gridSamplers=this.models.length===4;
+    filterSamplers(this.samplers,this.quality,this.gridSamplers);
     if (this.breakableCover.size) {
       this.coverDebris=new CoverDebris(this.breakableCover.size);
       this.scene.add(this.coverDebris);
@@ -562,7 +598,7 @@ export class View extends ArenaTerrain {
     this.camera.position.set(0, 4, -10);
     this.camera.lookAt(0, 1, 0);
     this.camera.updateMatrixWorld();
-    if (!await compileCombatScene(this.renderer,this.scene,this.camera,current)) return false;
+    if (!await compileCombatScene(this.renderer,this.scene,this.camera,current,this.models.length===4)) return false;
     samples.removeFromParent();
     this.warmTemplates=samples;
     progress?.publish(2/3);
@@ -684,7 +720,8 @@ export class View extends ArenaTerrain {
       }
       const model=this.models?.[e.a?.slot];
       if (e.type === "dash" || e.type === "step") {
-        if (model?.mobilityFx) startMobilityFx(model.mobilityFx,e);
+        if (model?.mobilityFx) startMobilityFx(model.mobilityFx,e,e.type==="step" &&
+          events.some(other=>other.type==="cancelSnap" && other.a===e.a && other.frame===e.frame && other.cancelledMove));
         if (!this.reducedMotion?.matches && (this.splitCount<4 || e.type==="dash")){
           const shock=buildEventBurst({...e,type:"sonicRing",direction:e.a.impulse,radius:.86});
           this.scene.add(shock.mesh);this.fx.push(shock);
@@ -693,6 +730,12 @@ export class View extends ArenaTerrain {
       }
       if (model?.mobilityFx && ["warp", "ko", "respawn", "form"].includes(e.type))
         model.mobilityFx.kind = null;
+      if(e.type==="bladeClash" || e.type==="shieldBlock" && e.melee) {
+        const burst=buildEventBurst({...e,type:e.type==="bladeClash"?"bladeClash":"shieldMelee"});
+        burst.mesh.position.copy(e.pos);
+        this.scene.add(burst.mesh);this.fx.push(burst);
+        if(e.type==="bladeClash")continue;
+      }
       if(e.type==="shieldBlock" && model?.guardField) {
         model.guardField.hit=e.frame;
         const sparks=buildEventBurst({...e,type:"deflect",direction:e.a.face,radius:1});
@@ -861,6 +904,11 @@ export class View extends ArenaTerrain {
   listenerFor(slot) {
     return this.cameras[slot]?.listener || this.cameraFor(slot);
   }
+  canShowRetinaPortrait(seats){
+    return seats.length===1 && this.actionCameraEnabled && !this.reducedMotion.matches &&
+      this.renderer.capabilities.isWebGL2 && this.quality>=1 && window.devicePixelRatio>1 &&
+      this.canvas.clientWidth>0 && this.canvas.clientHeight>0 && this.models.some(model=>model.retinaPortrait || model.alt?.retinaPortrait);
+  }
   draw(w, dt, seats = [0], alpha = 1, watching = [], finish = null, frameInterval = dt) {
     if (!Array.isArray(seats)) seats = seats ? w.f.map(a => a.slot) : [0];
     if (this.cameraMatch !== w) {
@@ -875,7 +923,7 @@ export class View extends ArenaTerrain {
       this.cameraMatch = w;
       this.frameBudget=new DuelFrameBudget();
       this.lastSplitShadow=null;
-      for (const state of this.cameras) if (state) state.subject = -1;
+      for (const state of this.cameras) if (state) { state.subject = -1; state.wallFades?.fill(0); }
     }
     const W = this.canvas.clientWidth,
       H = this.canvas.clientHeight;
@@ -883,20 +931,40 @@ export class View extends ArenaTerrain {
     const duel=seats.length===1 && w.f.length===2;
     if (duel && !finish && this.quality>=1) this.frameBudget.sample(frameInterval);
     const scale=duel ? this.frameBudget.scale : 1;
-    const budgetSeats = seats.length >= 4 ? 4 : 1;
-    if (W !== this.w || H !== this.h || density !== this.density || budgetSeats !== this.budgetSeats || scale!==this.renderScale) {
-      this.w = W;
-      this.h = H;
-      this.density = density;
-      this.budgetSeats = budgetSeats;
-      // Calibrate backing density and total pixel budget so Retina displays stay
-      // crisp with hardware MSAA without paying 4+ megapixel fillrate overhead.
-      this.renderScale=scale;
-      this.renderer.setPixelRatio(backingRatio(this.quality,density,W,H,seats.length>=4,scale));
-      this.renderer.setSize(W, H, false);
+    // Reserve the single-seat backing once. Camera cuts only change the viewport.
+    const portraitSeat=this.canShowRetinaPortrait(seats);
+    if(portraitSeat && !this.portraitGpuBudget)this.portraitGpuBudget=new PortraitGpuBudget(this.renderer.getContext());
+    const fallbackScale=portraitSeat && !this.canCropBattleCanvas ? this.portraitGpuBudget.scale : 1;
+    const budgetSeats=seats.length;
+    if(W!==this.w || H!==this.h || density!==this.density || budgetSeats!==this.budgetSeats ||
+       scale!==this.renderScale || portraitSeat!==this.portraitSeat || fallbackScale!==this.fallbackPortraitScale){
+      this.w=W;this.h=H;this.density=density;this.budgetSeats=budgetSeats;
+      this.renderScale=scale;this.portraitSeat=portraitSeat;
+      const base=backingRatio(this.quality,density,W,H,seats.length>=4,scale);
+      this.fallbackPortraitScale=fallbackScale;
+      const ceiling=portraitSeat ? portraitBackingRatio(this.quality,density,W,H,scale) : base;
+      const close=ceiling>base ? Math.max(Math.min(ceiling,base+1/W),ceiling*fallbackScale) : base;
+      this.battlePixelRatio=base;this.closePixelRatio=close;
+      if(close>base && this.canCropBattleCanvas){
+        const top=100*(1-Math.floor(H*base)/Math.floor(H*close));
+        const right=100*(1-Math.floor(W*base)/Math.floor(W*close));
+        this.battleCrop=`inset(${top}% ${right}% 0% 0%)`;
+      }
+      if(close<=base){this.battlePresentation?.dispose();this.battlePresentation=null;}
+      this.renderer.setDrawingBufferSize(close>base ? (Math.floor(W*close)+.01)/base : W,
+        close>base ? (Math.floor(H*close)+.01)/base : H,base);
     }
+    if(this.closePixelRatio>this.battlePixelRatio && !this.canCropBattleCanvas && !this.battlePresentation){
+      this.battlePresentation=new BattleSurface(this.renderer);
+      this.battlePresentation.prepare(this.renderer,this.scene,this.camera,
+        Math.floor(W*this.battlePixelRatio),Math.floor(H*this.battlePixelRatio));
+    }
+    this.closeFrameShown=false;this.portraitCrop="";
     const poseFrame = w.frame + (finish?.ticks ?? 0);
     const frame = poseFrame + alpha;
+    // A burst freezes the combat clock; retire the previous impulse instead of
+    // repeating its same sample throughout the cut-in or on the return to chase.
+    if(w.burstCutIn)for(const model of this.models)if(model.impact)model.impact.kickMuted=true;
     this.scene.userData.presentationTime=frame/60;
     const circuitPulse=this.reducedMotion.matches?1:1+.045*Math.sin(frame*.048);
     const actors=finish?.actors ?? this.poseActors;
@@ -924,7 +992,9 @@ export class View extends ArenaTerrain {
       cur.root.position.copy(a.pos);
       const hitAge=frame-base.impact.frame;
       if (!finish && a.stop && hitAge>=0 && hitAge<10 && !this.reducedMotion.matches) {
-        cur.root.position.addScaledVector(base.impact.direction,.048*(base.impact.accent || 0)*Math.exp(-.29*hitAge)*Math.cos(hitAge*2.65));
+        const stroke=base.impact.stroke;
+        const recoil=stroke==="slam" ? .085 : stroke==="heavy" ? .064 : stroke==="thrust" ? .052 : .038;
+        cur.root.position.addScaledVector(base.impact.direction,recoil*(base.impact.accent || 0)*Math.exp(-.48*hitAge)*Math.cos(hitAge*2.1));
       }
       cur.root.rotation.y = Math.atan2(a.face.x, a.face.z);
       const beams = a.move?.is_beam
@@ -943,10 +1013,16 @@ export class View extends ArenaTerrain {
         placeFrostStream(cur,a,submerged);
       }
 
-      // The original atlas already defines the eyes and mouth. Hero shots hold
-      // that expression for their short camera beat; ordinary play can blink.
-      const expression = expressionPose(a,Boolean(beat || finish?.victory));
+      const expression = expressionPose(a,beat ?? Boolean(finish?.victory));
+      // Use the protected near indices during animated facial close-ups.
+      cur.root.userData.nearPortrait=(beat?.kind==="burst" && (cur.retinaPortrait || paintedPortrait(cur.rig.id))) ||
+        (beat?.kind==="sortie" && cur.retinaPortrait && this.closePixelRatio>this.battlePixelRatio);
       cur.palette.portraitLight.value = beat?.light ?? 0;
+      if(cur.palette.ironFocus){
+        const active=beat?.kind==="burst";
+        cur.palette.ironClose.value=active ? 1 : 0;
+        cur.palette.ironFocus.value=active ? Math.sin(Math.PI*Math.min(1,beat.age/14)) : 0;
+      }
       poseHurtFace(cur.faceMeshes,beat ? 0 : painWeight(base.faceHit,a.time),expression);
       placeShadow(
         base.shadow,
@@ -969,6 +1045,7 @@ export class View extends ArenaTerrain {
         const swordCloaked=!!a.cloak && !cur.swordArm;
         if (cur.cloaked!==!!a.cloak || cur.swordCloaked!==swordCloaked) {
           cur.cloaked=!!a.cloak;
+          if(cur.cuffLining)cur.cuffLining.visible=!cur.cloaked;
           cur.swordCloaked=swordCloaked;
           for(const [obj,hidden] of [[cur.model,cur.cloaked],[cur.gear[0].group,swordCloaked]])
             obj.traverse(n=>{if(n.isMesh && !n.material.transparent) n.castShadow=!hidden;});
@@ -1001,7 +1078,7 @@ export class View extends ArenaTerrain {
       if(a.move?.variant==="meridianNull") cur.awakeningWake.visible=false;
       placeGuardField(base.guardField,cur,a,frame,seats.length,this.reducedMotion.matches);
       placePlumes(cur, a);
-      placeMobilityFx(base.mobilityFx, a, frame - 1);
+      placeMobilityFx(base.mobilityFx,a,frame-1,this.reducedMotion.matches);
       showCue(
         cur.cue,
         a,
@@ -1027,9 +1104,9 @@ export class View extends ArenaTerrain {
       if (cur.glowAwake && rim.w<.65)rim.set(cur.auraDye.r,cur.auraDye.g,cur.auraDye.b,.94);
       const armor=base.impact.kind==="armor" && hitAge>=0 && hitAge<10;
       if(armor)rim.set(1.9,.92,.035,1-hitAge/14);
-      else if (a.flash && hitAge<3 && hitAge>=0)rim.set(2.25,2.08,1.92,1);
+      else if (a.flash && hitAge>=0 && hitAge<2)rim.set(1.05,.90,.72,.42*(1-hitAge/2));
       const glint = a.flash
-        ? Math.max(0, 1 - (frame - base.impact.frame) / (armor ? 9 : 3.1))
+        ? (armor ? 1 : base.impact.slash ? .42 : .30)*Math.max(0,1-hitAge/(armor ? 9 : 2))
         : 0;
       fighterTint(cur.palette, a, base.impact, glint*(base.impact.tintStrength ?? 1),shadowSword ? .34 : redGlow);
       if (beat) {
@@ -1117,6 +1194,10 @@ export class View extends ArenaTerrain {
     }
     this.poseSerial = (this.poseSerial ?? 0) + 1;
     this.updateCombatLights?.(w,this.models,poseFrame,weapons);
+    if(this.gridSamplers!==(seats.length===4)){
+      this.gridSamplers=seats.length===4;
+      filterSamplers(this.samplers,this.quality,this.gridSamplers);
+    }
     this.splitCount=seats.length;
     this.environment.userData.animate?.(frame);
     const split = seats.length > 1, grid = seats.length === 4;
@@ -1124,7 +1205,7 @@ export class View extends ArenaTerrain {
     const cols = split && !stacked ? 2 : 1, rows = grid || stacked ? 2 : 1;
     // Allocate from the largest physical seat before rendering any seat. Each
     // camera fills the same target, so sampling stays in normalized [0,1] UV.
-    const ratio=this.renderer.getPixelRatio();
+    const ratio=this.battlePixelRatio;
     const tileW=Math.ceil(Math.ceil(W/cols)*ratio),tileH=Math.ceil(Math.ceil(H/rows)*ratio);
     if(this.effectWidth!==tileW || this.effectHeight!==tileH || this.effectSeats!==seats.length){
       this.scene.userData.resizeVolume?.(tileW,tileH);
@@ -1150,8 +1231,36 @@ export class View extends ArenaTerrain {
         (state.poses[i] ??= v()).copy(a.pos); state.forms[i]=a.form; state.dead[i]=a.dead;
       });
     } else if (cadence===1) this.lastSplitShadow=null;
+    // Identical integer-sized tiles and one common cast are required. An
+    // optical veil has team-specific colouring, so each seat renders its own.
+    const sharedCast=grid && !finish && w.burstCutIn?.casts.length===1 &&
+      this.renderer.capabilities.isWebGL2 && this.renderer.getRenderTarget()===null &&
+      W%2===0 && H%2===0 && this.canvas.width===2*Math.round(W*ratio/2) &&
+      this.canvas.height===2*Math.round(H*ratio/2) &&
+      !actors.some(actor=>actor.cloak);
     this.inPoseRender = split;
-    const targets = seats.map((seat, index) => {
+    // All four rectangles are disjoint. One unconditional native clear gives
+    // Metal a load-action clear instead of four scissored clears of the MSAA
+    // surface. Offscreen blast and shadow passes own their own clears.
+    // A cropped Retina seat on the default framebuffer also benefits from a
+    // native load-action clear. Only enable it on the direct compositor path.
+    const nativeClear=grid || (!split && this.canCropBattleCanvas && this.closePixelRatio>this.battlePixelRatio);
+    const nativeBackdrop=nativeClear && this.renderer.autoClear && this.scene.background?.isColor &&
+      this.renderer.getRenderTarget()===null ? this.scene.background : null;
+    if(nativeBackdrop){
+      this.gridClearColour??=new T.Color();
+      this.renderer.getClearColor(this.gridClearColour);
+      const alpha=this.renderer.getClearAlpha();
+      this.renderer.setScissorTest(false);
+      this.renderer.setClearColor(nativeBackdrop,1);
+      this.renderer.clear(true,true,false);
+      this.renderer.setClearColor(this.gridClearColour,alpha);
+      this.renderer.setScissorTest(split);
+      this.scene.background=null;
+      this.renderer.autoClear=false;
+    }
+    let targets;
+    try{targets = seats.map((seat, index) => {
       const col = index % cols, row = Math.floor(index / cols);
       const x = Math.floor(W * col / cols), top = Math.floor(H * row / rows);
       const width = Math.floor(W * (col + 1) / cols) - x;
@@ -1181,9 +1290,11 @@ export class View extends ArenaTerrain {
         const base = this.models[a.slot], cur = a.form && base.alt ? base.alt : base;
         finish.placeCamera(lens, width / Math.max(1, height), this, this.reducedMotion.matches,
           cur.rig.chest.getWorldPosition(chaseFocus), a.slot);
+        frameCameraWalls(this.cameraWalls,state,lens,null,null,frame);
         this.renderFighters(lens, height, frame);
         shareLodHistory(lens,state.camera);
         this.portraitSubject = finish.victory ? cur.root : null;
+        this.beginBattleSurface();
         try { this.renderer.render(this.scene, lens); }
         finally { this.portraitSubject = null; }
         return;
@@ -1197,7 +1308,26 @@ export class View extends ArenaTerrain {
         const lens = this.renderCamera;
         if (placeHeroLens(lens,form,width/Math.max(1,height),still.beat,this)) {
           state.subject = -1;
-          return this.renderSeat(state,a,b,actors,height,frame,lens,form,pilot.phantom?.plate);
+          // EX freezes the arena while the head and eyes settle. Reuse its last
+          // directional depth map through the frozen cut. A cold/dirty map
+          // and the first frame back in combat still render normally.
+          let reuseDepth=still.beat.kind==="burst";
+          if(still.beat.kind==="sortie" && form.retinaPortrait && !split && this.closePixelRatio>this.battlePixelRatio){
+            // The ready camera moves around a stationary cast. Refresh the
+            // arena depth map only when a caster moves or changes form.
+            const last=this.sortieShadow;
+            const stable=last?.match===w && last.at===this.sortieAt && actors.every((a,i)=>{
+              const p=last.poses[i];
+              return p && p.pos.distanceToSquared(a.pos)<.001 && p.face.distanceToSquared(a.face)<.000625 && p.form===a.form;
+            });
+            if(!stable)this.sortieShadow={match:w,at:this.sortieAt,poses:actors.map(a=>({pos:a.pos.clone(),face:a.face.clone(),form:a.form}))};
+            reuseDepth=stable;
+          }
+          if(reuseDepth && this.sun.shadow.map &&
+             !this.sun.shadow.needsUpdate && !this.renderer.shadowMap.needsUpdate){
+            this.renderer.shadowMap.autoUpdate=false;
+          }
+          return this.renderSeat(state,a,b,actors,height,frame,lens,form,pilot.phantom?.plate,null,sharedCast && still.beat.kind==="burst");
         }
       }
       // Use the HUD's simulation lock. Interpolated fighter proxies have different
@@ -1205,27 +1335,46 @@ export class View extends ArenaTerrain {
       const pilot = w.f[subject];
       return this.drawPerspective(state, a, b, dt, frame, width, height, snap, actors, portraits.get(seat),
         redReticle(pilot, pilot.opponent));
-    });
-    this.inPoseRender = false;
-    this.reusingPose = false;
-    this.scene.matrixWorldAutoUpdate = true;
-    this.renderer.shadowMap.autoUpdate = true;
-    this.renderer.setScissorTest(false);
-    this.renderer.setViewport(0, 0, W, H);
+    });}finally{
+      if(nativeBackdrop){this.scene.background=nativeBackdrop;this.renderer.autoClear=true;}
+      if(this.battlePresentation && this.renderer.getRenderTarget()===this.battlePresentation.target)this.renderer.setRenderTarget(null);
+      this.inPoseRender = false;
+      this.reusingPose = false;
+      this.scene.matrixWorldAutoUpdate = true;
+      this.renderer.shadowMap.autoUpdate = true;
+      this.renderer.setScissorTest(false);
+      this.renderer.setViewport(0, 0, W, H);
+    }
+    const cropped=this.closePixelRatio>this.battlePixelRatio && !this.closeFrameShown;
+    if(this.canCropBattleCanvas){
+      const rect=cropped ? this.battleCrop : this.portraitCrop;
+      if(this.lastBattleCrop!==rect){
+        this.canvas.style.objectViewBox=rect;
+        this.lastBattleCrop=rect;
+      }
+    }else if(cropped)this.battlePresentation.present(this.renderer,this.camera,W,H);
     return targets;
   }
-  placeChaseCamera(state, a, target, chest, dt, frame, aspect, snap, locked, focus, clip, redLock) {
+  placeChaseCamera(state, a, target, chest, dt, frame, aspect, snap, locked, focus, clip, lockClearance, previousAim, holdBearing, flightAxis) {
     const {camera, heading, look, hitView} = state;
+    if (!flightAxis || snap) state.flybySide = 0;
+    const easePass = hitView.launched || holdBearing || state.chaseEaseTime>0;
+    const lastAnchor = state.chaseAnchor ??= focus.clone();
     if (hitView.held) {
+      lastAnchor.copy(focus);
       camera.position.copy(a.pos).add(hitView.eye);
       clipCameraEye(camera.position, focus, clip);
       look.copy(a.pos).add(hitView.aim);
       camera.quaternion.copy(hitView.rotation);
       return;
     }
-    // Cover can shorten the camera boom, but the lock still supplies its bearing.
-    if (locked) {
+    // The locked boom follows the combatants through scenery. The draw fades any intervening wall.
+    if (locked && (!holdBearing || snap || !heading.lengthSq())) {
       const line = chaseLine.subVectors(target,a.pos).setY(0);
+      // Start turning as the opponent passes the pilot, before the filtered
+      // aim point makes the same crossing.
+      chaseRay.subVectors(chest,a.pos).setY(0);
+      line.lerp(chaseRay,1-T.MathUtils.smoothstep(chaseRay.lengthSq(),4,25));
       if (line.lengthSq() > .35 ** 2)
         heading.copy(line.normalize());
       else if (snap) heading.copy(a.face);
@@ -1236,17 +1385,56 @@ export class View extends ArenaTerrain {
     const goal = chaseGoal, aim = chaseAim;
     const horizGap = Math.hypot(target.x - a.pos.x, target.z - a.pos.z);
     const dy = locked ? target.y - focus.y : 0;
-    // Leave room for both fighters at a steep red lock without tilting past the pitch limits.
-    const halfFov = T.MathUtils.degToRad(camera.fov * .46);
-    const normalBack = Math.max(aspect < 1 ? 6.9 : 5.5, Math.min(52, Math.abs(dy)*1.5),
-      redLock ? Math.abs(dy)/Math.tan(halfFov) - horizGap*.7 : 0);
+    const baseBack = aspect < 1 ? 6.9 : 5.5;
+    // Start lowering the eye as soon as the opponent climbs. The filtered
+    // target still governs the orbit and eases the return after the pass.
+    const riseDistance = Math.max(baseBack,horizGap);
+    const liveRise = locked ? Math.max(0,chest.y-focus.y) : 0;
+    const trackedRise = Math.max(0,dy);
+    const riseLead = lockClearance*T.MathUtils.smoothstep(liveRise/riseDistance,.18,.48);
+    const ascent = trackedRise + riseLead*Math.max(0,liveRise-trackedRise);
+    const elevation = Math.atan2(ascent,riseDistance);
+    const overhead = lockClearance*T.MathUtils.smoothstep(elevation,.40,.86);
+    const descent = Math.atan2(Math.max(0,-dy), Math.max(1,horizGap));
+    const underneath = lockClearance*T.MathUtils.smoothstep(descent,.73,1.28);
+    // Approach low with a wider lens as the target crosses overhead. The
+    // foreground pilot and the higher opponent can then share the same shot.
+    const targetFov = chaseFov + 24*overhead + 16*underneath;
+    const fov = snap || Math.abs(targetFov-camera.fov)<.01 ? targetFov :
+      T.MathUtils.lerp(camera.fov,targetFov,-Math.expm1(-dt*28));
+    if (fov !== camera.fov) {
+      camera.fov = fov;
+      camera.updateProjectionMatrix();
+    }
+    const halfFov = T.MathUtils.degToRad(fov * .46);
+    // At long range a high target still needs extra depth. Inside lock range
+    // aimLock fits the actual target from the final eye, including crossups.
+    const extraBack = Math.max(0, Math.min(52, dy*1.5) - horizGap*.65 - baseBack);
+    const normalBack = baseBack*(1-.38*overhead) + extraBack*(1-lockClearance);
     const formation = a.move?.variant==="mepe" ? 1-T.MathUtils.smoothstep(a.frame-a.move.startup_ticks,18,36) : 0;
     const formationBack = Math.min(18,1.8+5.7/(Math.max(.56,aspect)*Math.tan(halfFov)));
-    const back = normalBack + formation*Math.max(0,formationBack-normalBack);
-    goal
-        .copy(a.pos)
-        .addScaledVector(q, -back)
-        .addScaledVector(right, (aspect < 1 ? 1.1 : 2.25)*(1-.84*formation)).y += 2.55+.7*formation;
+    // Leave the fall and its landing point in the lower half of the chase view.
+    const falling = a.down && !hitView.launched && !hitView.ordinaryDown ? T.MathUtils.smoothstep(a.down,0,18) : 0;
+    const back = normalBack + formation*Math.max(0,formationBack-normalBack) + 2.4*falling;
+    goal.copy(a.pos);
+    if (locked) {
+      goal.x=focus.x; goal.z=focus.z;
+      // Shorten the boom as it tilts down to compensate for foreshortening.
+      const descentScale = 1 - .39*lockClearance*T.MathUtils.smoothstep(descent,.12,.61);
+      const rise = 2.5 + 1.6 * (1-T.MathUtils.smoothstep(horizGap,2,18)) -
+        baseBack * ascent / riseDistance;
+      const behind = Math.max(back*.25, back*Math.cos(descent)-rise*Math.sin(descent));
+      const lift = back*Math.sin(descent)+Math.max(-2.5,rise)*Math.cos(descent);
+      goal.addScaledVector(q, -descentScale*behind);
+      // At the nadir the pilot can cover the entire reticle. Move onto the
+      // shoulder through this alignment and open the lens for both bodies.
+      goal.addScaledVector(right, 2.2*underneath);
+      goal.y = Math.max((this.floorBase ?? 0)+.75-.45*overhead, focus.y+descentScale*lift);
+    } else {
+      goal.addScaledVector(q,-back).addScaledVector(right, (aspect < 1 ? 1.1 : 2.25)*(1-.84*formation)*(1-.55*falling));
+      goal.y += 2.55;
+    }
+    goal.y += .7*formation+.55*falling;
     if (locked && a.move?.ultimateName && a.def.character_id==="knight_x" &&
         this.actionCameraEnabled!==false && !this.reducedMotion.matches) {
       // See past the wings to the locked opponent during Mareel's sword summon.
@@ -1257,72 +1445,154 @@ export class View extends ArenaTerrain {
     if (this.sortieAt!==undefined && frame-this.sortieAt<82 && !this.reducedMotion.matches) {
       const intro=1-T.MathUtils.smoothstep(frame-this.sortieAt,0,82);goal.addScaledVector(q,-1.7*intro);goal.y+=.74*intro;
     }
-    const lastAnchor = state.chaseAnchor ??= focus.clone();
-    chaseTravel.subVectors(focus,lastAnchor).setY(0);
-    chaseTravel.multiplyScalar(snap || dt<=0 ? 0 : .18/dt).clampLength(0,3);
+    chaseTravel.subVectors(focus,lastAnchor);
+    if (locked && !snap) camera.position.add(chaseTravel);
     lastAnchor.copy(focus);
-    placeChaseEye(goal, focus, snap ? null : camera.position, locked ? target : null, clip,chaseTravel);
-    clearChaseGoal.copy(goal);
-    const k = snap ? 1 : 1 - Math.exp(-dt * 10);
+    if (!locked) {
+      chaseTravel.y = 0;
+      chaseTravel.multiplyScalar(snap || dt<=0 ? 0 : .18/dt).clampLength(0,3);
+      placeChaseEye(goal, focus, snap ? null : camera.position, clip,chaseTravel);
+      clearChaseGoal.copy(goal);
+    }
+    const k = snap ? 1 : -Math.expm1(-dt*(hitView.launched ? 16 : 10));
+    let orbitStep = 0;
     if (locked && !snap) {
-      // Orbit from the previous tracking point. An optical correction at the
-      // edge of the lock window should not also swing the boom on the next frame.
-      const pivot = target;
-      const curYaw = Math.atan2(camera.position.x-look.x, camera.position.z-look.z);
+      // Orbit around the pilot. A target running through the pilot must not
+      // drag the camera's pivot to the opposite side of the fight.
+      const pivot = focus;
+      const curYaw = Math.atan2(camera.position.x-pivot.x, camera.position.z-pivot.z);
       const dx = goal.x - pivot.x, dz = goal.z - pivot.z;
       const delta = Math.atan2(dx,dz) - curYaw;
       const turn = Math.atan2(Math.sin(delta),Math.cos(delta));
-      const maxTurn = 150 * Math.PI / 180 * dt;
-      const yaw = curYaw + T.MathUtils.clamp(turn*k, -maxTurn, maxTurn);
-      const radius = T.MathUtils.lerp(Math.hypot(camera.position.x-pivot.x,camera.position.z-pivot.z),Math.hypot(dx,dz),k);
-      goal.set(pivot.x+Math.sin(yaw)*radius, T.MathUtils.lerp(camera.position.y,goal.y,k), pivot.z+Math.cos(yaw)*radius);
-      camera.position.add(goal.sub(camera.position).clampLength(0,32*dt));
+      const previousRadius = Math.hypot(camera.position.x-pivot.x,camera.position.z-pivot.z);
+      // Take the short arc during flight. On the ground a long boom can
+      // settle more slowly without sweeping sideways across the arena.
+      const turnRate = 195*Math.PI/180;
+      const maxTurn = (hitView.launched ? 320*Math.PI/180 :
+        a.down && !hitView.ordinaryDown ? Math.min(turnRate,20/Math.max(1,previousRadius)) : turnRate)*dt;
+      let yaw = curYaw + T.MathUtils.clamp(turn*k, -maxTurn, maxTurn);
+      if (flightAxis && !holdBearing) {
+        // Orbit via one shoulder before a head-on pass. The bearing to the
+        // actual lock reverses at contact and would send the boom downrange.
+        const dx = focus.x-chest.x, dz = focus.z-chest.z;
+        const side = dx*flightAxis.z-dz*flightAxis.x;
+        const near = 1-T.MathUtils.smoothstep(Math.hypot(dx,dz),0,2*baseBack);
+        const eyeSide = Math.sin(curYaw)*flightAxis.z-Math.cos(curYaw)*flightAxis.x;
+        const turnSide = state.flybySide || ((Math.abs(side)>.35 ? side : eyeSide)<-.01 ? -1 : 1);
+        // A head-on windup does not yet determine which way the pilot will
+        // dodge. Commit only once the eye is actually orbiting on that side.
+        if (near && eyeSide*turnSide>.25) state.flybySide = turnSide;
+        // A wall can bend the flight path across the original line. Finish
+        // the orbit on the chosen side even if the opponent crosses that line.
+        const shoulder = turnSide*Math.max(0,baseBack*.8-turnSide*side)*near;
+        const rear = Math.atan2(dx+shoulder*flightAxis.z,dz-shoulder*flightAxis.x);
+        const margin = Math.atan(.5*aspect*Math.tan(halfFov));
+        const lag = Math.atan2(Math.sin(yaw-rear),Math.cos(yaw-rear));
+        const goalYaw = rear+T.MathUtils.clamp(lag,-margin,margin);
+        const arc = Math.atan2(Math.sin(goalYaw-curYaw),Math.cos(goalYaw-curYaw));
+        const step = T.MathUtils.clamp(arc,-4*Math.PI*dt,4*Math.PI*dt);
+        yaw = curYaw+step;
+        orbitStep = Math.abs(step);
+      }
+      // When the old eye is on the opponent's side, let the aim keep pace
+      // with the orbit. Small bearing changes keep ordinary lock smoothing.
+      if (hitView.launched && !flightAxis) orbitStep = Math.abs(yaw-curYaw)*
+        T.MathUtils.smoothstep(Math.abs(turn),Math.PI/3,Math.PI/2);
+      const retract = hitView.launched ? 32 : 12;
+      const radius = previousRadius + T.MathUtils.clamp((Math.hypot(dx,dz)-previousRadius)*k,-retract*dt,32*dt);
+      let lift = (goal.y-camera.position.y)*k;
+      if (easePass) lift = T.MathUtils.clamp(lift,-14*dt,14*dt);
+      goal.set(pivot.x+Math.sin(yaw)*radius, camera.position.y+lift, pivot.z+Math.cos(yaw)*radius);
+      camera.position.copy(goal);
     } else {
       camera.position.lerp(goal, k);
     }
-    slideChaseEye(camera.position,focus,clearChaseGoal,clip);
+    if (!locked) slideChaseEye(camera.position,focus,clearChaseGoal,clip);
     if (locked) {
       look.copy(target);
-      aimLock(camera,chest,look,focus,clip,redLock);
+      const paddingStep = state.staggerReturn>0 ? 24*dt : Infinity;
+      aimLock(camera,chest,look,focus,clip,lockClearance,previousAim,dt,easePass,orbitStep,paddingStep);
     } else {
       const reach = Math.max(3, Math.min(12, focus.distanceTo(target) * .58));
       aim.copy(a.pos).addScaledVector(q, reach);
       aim.y = 1.45 + a.pos.y;
       look.lerp(aim, k);
       camera.lookAt(look);
+      limitBattlePitch(camera);
     }
-    limitBattlePitch(camera);
   }
   drawPerspective(state, a, b, dt, frame, W, H, snap, actors, portrait, selectedRed = redReticle(a,b)) {
     const {camera, look} = state;
+    // A seat can miss an entire KO countdown between draws. Death counts still identify the new life.
+    const life = a.dead ? null : a.stats.deaths;
+    const targetLife = b.dead ? null : b.stats.deaths;
+    const targetRespawned = a.lock && targetLife !== null && targetLife !== state.targetLife;
+    if (state.life !== undefined && life !== null && (life !== state.life || targetRespawned)) {
+      snap = true;
+      state.wallFades?.fill(0);
+    }
+    state.life = life;
+    state.targetLife = targetLife;
     const hitView = state.hitView ??= new HitstunCamera();
     const switched = snap || hitView.targetSlot !== b.slot;
-    snap = hitView.update(a, b.slot, snap);
+    const followLock = a.lock && !a.dead && !b.dead;
+    const received = this.models[a.slot].impact;
+    const attacker = actors?.[received.attackerSlot];
+    // The final contact releases the defender's camera when the attack enters
+    // recovery or is cancelled, even if the pilot is still falling or prone.
+    const ordinaryDown = !!(followLock && a.down && !a.stop && received.kind==="knockdown" && received.delivery==="contact" &&
+      (!attacker?.move || !attacker.struckAt.has(a.slot) || attacker.frame>=attacker.move.startup_ticks+attacker.move.active_ticks));
+    const resumeDown = ordinaryDown && !hitView.ordinaryDown;
+    snap = hitView.update(a, b.slot, snap || resumeDown, followLock, ordinaryDown);
     const aspect = W / Math.max(1, H);
     if (camera.aspect !== aspect) {
       camera.aspect = aspect;
       camera.updateProjectionMatrix();
     }
-    const clip = this.clipCamera ??= this.clip.bind(this);
+    const clip = followLock ? unobstructedCameraPath : (this.clipCamera ??= this.clip.bind(this));
     const focus = chaseFocus.copy(a.pos);
     focus.y += 1;
     const shot = actionSubject(a,b,actors,this.models,frame);
     const switchedFromCastTarget = a.move && a.castOpponent && a.castOpponent.slot !== b.slot;
-    const locked = !!(a.lock && !b.dead && !a.dead && !hitView.held);
-    const redLock = locked && selectedRed;
+    const locked = !!(followLock && !hitView.held);
+    // A Step or wake-up can change the ring colour without changing the
+    // subject. Keep the same boom clearance throughout ordinary lock range.
+    const range = lockRange(a.kit.main_shot,a);
+    const lockClearance = selectedRed ? 1 : 1-T.MathUtils.smoothstep(a.pos.distanceTo(b.pos),range,range+8);
     shot.locked = locked;
+    shot.clip = clip;
     const contactSeat = shot.contact && !switchedFromCastTarget && (state.slot === undefined || state.slot === a.slot);
     // Reacquire aim on the first recovery frame. A nearby opponent can cross
     // the pilot during stagger and still be in front of the held camera.
-    const snapEye = snap && (switched || !locked || (a.pos.distanceToSquared(b.pos) > camera.position.distanceToSquared(focus)
+    const snapEye = snap && (switched || resumeDown || !locked || (a.pos.distanceToSquared(b.pos) > camera.position.distanceToSquared(focus)
       && !targetInFrame(camera,b)));
+    const ownPass = holdsPassBearing(a,b);
+    const ownRush = rushesAt(a,b);
+    const incomingRush = rushesAt(b,a);
+    const flightAxis = incomingRush && b.frame>=b.move.startup_ticks && b.frame<b.move.startup_ticks+b.move.active_ticks ? b.launchDir : null;
+    // Volta's confirmed sixteen-hit sequence orbits on the attacker's seat.
+    // Both seats still track the approach and the defender keeps the chase view.
+    shot.chasePass = locked && a.move?.variant!=="twinRush" && (ownPass || ownRush);
+    if (snapEye || !locked) state.passChaseOffset?.set(0,0,0);
+    else if (ownPass && state.trackingLock) {
+      // Leave enough space for the pilot to cross the picture while the
+      // eye follows her forward. A narrow seat has less room on either side.
+      const drift = state.passChaseOffset ??= v();
+      drift.subVectors(state.chaseAnchor,focus).multiplyScalar(Math.exp(-dt*8));
+      drift.y=T.MathUtils.clamp(drift.y,-.7,.7);
+      drift.clampLength(0,Math.min(2.2,1.45*aspect));
+      focus.add(drift);
+    } else if (state.passChaseOffset?.lengthSq()>.00001) {
+      focus.add(state.passChaseOffset.multiplyScalar(Math.exp(-dt*14)));
+    }
     lockChest.copy(b.pos).y += 1;
     const target = state.lockFocus ??= v();
-    if (snap || !locked || !state.trackingLock) target.copy(lockChest);
+    if (snap || !locked || !state.trackingLock || hitView.launched) target.copy(lockChest);
     else {
       // Filter opponent motion before it drives either the orbit or the aim.
       // The final lens enforces the framing limit without dragging the boom.
-      target.lerp(lockChest, -Math.expm1(-dt*7));
+      target.add(chaseLine.subVectors(focus,state.chaseAnchor));
+      target.lerp(lockChest, -Math.expm1(-dt*8));
       // Let lateral motion play out on screen, but keep up with a rush
       // towards the eye before the opponent can cross the near plane.
       const ray = chaseRay.subVectors(lockChest,camera.position);
@@ -1334,14 +1604,33 @@ export class View extends ArenaTerrain {
         target.addScaledVector(ray, T.MathUtils.clamp(depthLag,-limit,limit)-depthLag);
       }
     }
+    // Let the banks and confirmed crossings travel across the frame on both
+    // seats. Aim still follows the real lock from the established chase side.
+    const framingHit = followLock && lockClearance>0 && (a.stun || a.down);
+    // On launch the victim's own chase bearing takes priority even while
+    // the attacker's crossing move is still playing.
+    const heldReaction = framingHit && (!a.down || a.stop);
+    const holdBearing = !hitView.launched && !ordinaryDown && (ownPass || heldReaction || holdsPassBearing(b,a));
+    // A knockdown or the end of hitstun resumes this same opponent from
+    // the held lens. An explicit target or seat switch starts a fresh shot.
+    const resumeLock = snap && !snapEye && locked && dt>0;
+    if (resumeLock) state.staggerReturn = .4;
+    else if (snapEye || !locked) state.staggerReturn = 0;
+    else if (state.staggerReturn>0) state.staggerReturn -= dt;
+    if (resumeDown && !switched) state.chaseEaseTime = .4;
+    else if (snapEye || !locked) state.chaseEaseTime = 0;
+    else if (resumeLock || holdBearing || ownRush || incomingRush)
+      state.chaseEaseTime = .4;
+    else if (state.chaseEaseTime>0) state.chaseEaseTime -= dt;
+    const previousAim = (!snap && state.trackingLock) || resumeLock || (resumeDown && !switched) ? hitView.rotation : null;
     state.trackingLock = locked;
-    this.placeChaseCamera(state,a,target,lockChest,dt,frame,aspect,snapEye,locked,focus,clip,redLock);
+    this.placeChaseCamera(state,a,target,lockChest,dt,frame,aspect,snapEye,locked,focus,clip,lockClearance,previousAim,holdBearing,flightAxis);
     camera.updateMatrixWorld();
     let lens = camera;
     const actionCam = state.actionCam ??= createActionCamera();
     const reduced = this.reducedMotion.matches;
     this.actionCameraEnabled ??= true;
-    shot.suppressed = switchedFromCastTarget || ((a.move || actionCam.weight > 0) && behindCover(focus, shot.partner, clip));
+    shot.suppressed = switchedFromCastTarget || (!followLock && (a.move || actionCam.weight > 0) && behindCover(focus, shot.partner, clip));
     const action = sampleActionCamera(state, a, b, dt, frame, snap, actors, this, shot);
     if (!reduced && !needsSteadyChase(state,a,this.models[a.slot].impact,frame)) {
       const movingLens = sampleMobilityLens(state.mobilityLens, camera, a, dt, snap, this.motionStyle);
@@ -1371,22 +1660,27 @@ export class View extends ArenaTerrain {
       clip, floor: action ? actionCam.floor : Math.max(this.floorBase ?? 0, Math.min(a.pos.y, guardTarget.pos.y)) + .55,
       safeX: sacredSword ? .28 : .78, safeY: sacredSword ? .48 : .74,
     };
-    if (snap || reduced || !locked || !this.actionCameraEnabled) state.returningFromShot = false;
-    if (locked && !action) {
-      // The boom can ease and clip. Aim from the final eye every frame so
+    if (snap || reduced || !locked || !this.actionCameraEnabled || framingHit ||
+        (b.down && (!a.move || !a.struckAt.has(b.slot)))) state.returningFromShot = false;
+    // A confirmed crossing moves the eye in slightly, but keeps
+    // the chase aim through the cuts, including its steeper downward pitch.
+    const chaseAimActive = locked && (!action || (shot.chasePass && guardTarget.slot===b.slot));
+    if (chaseAimActive) {
+      const returnAim = state.returningFromShot ? state.shotRotation : null;
+      // Aim from the final eye every frame so
       // the reticle stays inside the framing limit even as the eye returns.
-      if (state.returningFromShot) {
-        // The target gets the lens immediately. Move the eye out of the last
-        // close-up at a bounded speed, including when the next move starts.
+      if (!action && state.returningFromShot) {
+        // Carry the remaining close-up offset with the live chase boom. Its
+        // rotation during recovery must not open a gap that a cancel would cut across.
         if (lens === camera) lens = copyChaseLens(this.renderCamera,camera);
-        const step = chaseLine.subVectors(lens.position,state.shotEye);
-        state.returningFromShot = step.lengthSq() > .0025;
-        if (state.returningFromShot)
-          lens.position.copy(state.shotEye).add(step.multiplyScalar(-Math.expm1(-dt*12)).clampLength(0,24*dt));
+        const offset = state.shotOffset;
+        offset.sub(chaseLine.copy(offset).multiplyScalar(-Math.expm1(-dt*12)).clampLength(0,24*dt));
+        state.returningFromShot = offset.lengthSq() > .0025;
+        if (state.returningFromShot) lens.position.add(offset);
       }
       if (lens !== camera) {
         clipCameraEye(lens.position, focus, clip);
-        aimLock(lens,lockChest,look,focus,clip,redLock);
+        aimLock(lens,lockChest,look,focus,clip,lockClearance,returnAim ?? previousAim,dt,holdBearing || state.chaseEaseTime>0);
         lens.updateMatrixWorld();
       }
     } else if (!hitView.held && this.motionStyle && this.motionStyle !== "arcade" && !reduced) {
@@ -1403,7 +1697,31 @@ export class View extends ArenaTerrain {
         ensureTargetVisible(lens, a, guardTarget, {...guard, maxRoll: reduced ? 0 : 3.5 * Math.PI / 180});
       }
     }
-    limitBattlePitch(lens);
+    if ((!locked && !hitView.held) || (action && !chaseAimActive)) limitBattlePitch(lens);
+    const framing = hitView.framing;
+    if (framingHit) {
+      const base = this.models[a.slot], model = a.form && base.alt ? base.alt : base;
+      hitFraming(lens,a,model.rig,hitView.held ? null : lockChest,framing);
+    } else if (switched || resumeDown || !followLock || action || a.move) {
+      framing.set(0,0,1);
+    } else if (framing.x || framing.y || framing.z!==1) {
+      const retain = Math.exp(-dt*14);
+      framing.set(framing.x*retain,framing.y*retain,1+(framing.z-1)*retain);
+      if (Math.abs(framing.x)+Math.abs(framing.y)+1-framing.z<.001) framing.set(0,0,1);
+    }
+    const composed = locked && lockClearance>0 && !action && !framingHit
+      ? frameChasePair(lens,a,lockChest,framing,lockClearance) : framing;
+    if (composed.x || composed.y || composed.z!==1) {
+      if (lens===camera) lens=copyChaseLens(this.renderCamera,camera);
+      lens.zoom*=composed.z;
+      lens.updateProjectionMatrix();
+      // Off-axis perspective keeps the HUD projection and the rendered body
+      // on the same pixel while preserving the control camera's orientation.
+      const projection=lens.projectionMatrix;
+      projection.elements[8]-=composed.x;
+      projection.elements[9]-=composed.y;
+      lens.projectionMatrixInverse.copy(projection).invert();
+    }
     if (locked && !action && state.steadyPose) {
       // A rehit may re-enter the shot during its return. Start from the lens
       // actually displayed on this seat, even when the control eye is elsewhere.
@@ -1412,7 +1730,10 @@ export class View extends ArenaTerrain {
       state.steadyPose.shift.subVectors(lens.position,camera.position);
     }
     if (action) state.returningFromShot = locked && guardTarget.slot === b.slot;
-    if (state.returningFromShot) (state.shotEye ??= v()).copy(lens.position);
+    if (state.returningFromShot) {
+      if (action) (state.shotOffset ??= v()).subVectors(lens.position,camera.position);
+      (state.shotRotation ??= new T.Quaternion()).copy(lens.quaternion);
+    }
     if (!hitView.held) hitView.remember(action ? camera : lens, look, a.pos);
     let portraitModel = null;
     if (portrait && !locked && !hitView.held) {
@@ -1423,13 +1744,36 @@ export class View extends ArenaTerrain {
         portraitModel = featured;
       }
     }
+    const hitAge=frame-received.frame;
+    const receivingKick=!reduced && !portraitModel && !received.kickMuted && received.accent &&
+      hitAge>=0 && hitAge<13 && received.attackerSlot!==undefined && received.attackerSlot!==a.slot;
     return this.renderSeat(state,a,b,actors,H,frame,lens,portraitModel,
       portraitModel && this.models[portrait.slot].phantom?.plate,
-      portraitModel?.rig.id==="ak_amiya" && portrait.beat.kind==="ultimate" && portraitModel.gear[0].group);
+      portraitModel?.rig.id==="ak_amiya" && portrait.beat.kind==="ultimate" && portraitModel.gear[0].group,false,receivingKick ? {received,focus,clip} : null);
   }
-  renderSeat(state,a,b,actors,H,frame,lens,portraitModel,closePlate,heroWeapon) {
+  beginBattleSurface(){
+    if(this.closePixelRatio>this.battlePixelRatio && !this.closeFrameShown){
+      if(this.canCropBattleCanvas){
+        this.renderer.setScissor(0,0,this.w,this.h);
+        this.renderer.setScissorTest(true);
+      }else this.battlePresentation.begin(this.renderer,Math.floor(this.w*this.battlePixelRatio),Math.floor(this.h*this.battlePixelRatio));
+    }
+  }
+  renderSeat(state,a,b,actors,H,frame,lens,portraitModel,closePlate,heroWeapon,sharedCast=false,receiver=null) {
     const camera = state.camera;
-    this.renderFighters(lens, H, frame);
+    if(this.closePixelRatio>this.battlePixelRatio && portraitModel?.retinaPortrait && portraitModel.root.userData.nearPortrait){
+      this.closeFrameShown=true;
+      const scale=this.canCropBattleCanvas ? this.portraitGpuBudget.scale : 1;
+      const width=this.canvas.width,height=this.canvas.height,ratio=this.battlePixelRatio;
+      const pixelsX=Math.max(1,Math.floor(width*scale)),pixelsY=Math.max(1,Math.floor(height*scale));
+      this.renderer.setViewport(0,0,(pixelsX+.01)/ratio,(pixelsY+.01)/ratio);
+      if(scale<1){
+        this.renderer.setScissor(0,0,(pixelsX+.01)/ratio,(pixelsY+.01)/ratio);
+        this.renderer.setScissorTest(true);
+        this.portraitCrop=`inset(${100*(1-pixelsY/height)}% ${100*(1-pixelsX/width)}% 0% 0%)`;
+      }
+    }
+    this.renderFighters(lens, H, frame, this.models[a.slot]);
     shareLodHistory(lens,camera);
     if (actors) {
       sampleAttackRadar(state.attackAlerts ??= [0,0,0,0],actors,a,lens);
@@ -1440,8 +1784,29 @@ export class View extends ArenaTerrain {
     if (heroWeapon) heroWeapon.traverse(node=>node.layers.enable(1));
     if (closeUp) lens.layers.set(1);
     this.portraitSubject = portraitModel?.root;
-    try { this.renderer.render(this.scene, lens); }
+    // Keep the seat's control lens, reticle and remembered chase pose stable.
+    // Only the actual scene draw gets the short forward impulse.
+    const savedEye=receiver ? (state.preImpactEye??=v()).copy(lens.position) : null;
+    try {
+      if(receiver){
+        applyImpactKick(lens,receiver.received,frame,.36);
+        clipCameraEye(lens.position,receiver.focus,receiver.clip);
+        lens.updateMatrixWorld();
+      }
+      const showLock = !closeUp && a.lock && !a.dead && !b.dead;
+      frameCameraWalls(this.cameraWalls,state,lens,showLock ? a : null,b,frame);
+      if(sharedCast){
+        this.splitPortrait??=new SplitPortrait();
+        this.splitPortrait.render(this.renderer,this.scene,lens,this.poseSerial);
+      }else{
+        this.beginBattleSurface();
+        const timed=this.closeFrameShown && this.portraitGpuBudget?.start();
+        try{this.renderer.render(this.scene,lens);}
+        finally{if(timed)this.portraitGpuBudget.end();}
+      }
+    }
     finally {
+      if(savedEye){lens.position.copy(savedEye);lens.updateMatrixWorld();}
       this.portraitSubject = null;
       if (closeUp) lens.layers.mask = camera.layers.mask;
       if (closePlate) closePlate.layers.enable(1);
@@ -1453,7 +1818,7 @@ export class View extends ArenaTerrain {
     listener.matrixWorld.copy(lens.matrixWorld);
     return b.pos.clone().add(v(0, 1, 0)).project(lens);
   }
-  renderFighters(lens, H, frame) {
+  renderFighters(lens, H, frame, viewerModel) {
     for (const model of this.models) {
       const armour = model.alt;
       if (armour?.root.visible) {
@@ -1464,7 +1829,7 @@ export class View extends ArenaTerrain {
         near.visible = this.splitCount !== 4 && pixels > (near.visible ? 96 : 125);
         far.visible = !near.visible;
       }
-      placeImpact(model.impact, frame, lens, Math.max(1, H));
+      placeImpact(model.impact, frame, lens, Math.max(1, H), model===viewerModel);
       if (this.reusingPose && model.impact.root.visible) model.impact.root.updateMatrixWorld(true);
     }
   }

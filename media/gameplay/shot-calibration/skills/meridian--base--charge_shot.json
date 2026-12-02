@@ -1,0 +1,135 @@
+{
+  "c": {
+    "id": "meridian",
+    "form": "base",
+    "path": "charge_shot",
+    "slot": "charge_shot",
+    "follow": false,
+    "expected": "meridianNull",
+    "utility": false,
+    "range": 25,
+    "end": 191
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 191,
+      "release": 29,
+      "moves": [
+        "meridianNull"
+      ],
+      "types": {
+        "beam/meridianNull": {
+          "first": 29,
+          "radius": 1.15
+        },
+        "beamTail/meridianNull": {
+          "first": 41,
+          "radius": 1.15
+        }
+      },
+      "damage": 131,
+      "stepped": false,
+      "events": [
+        {
+          "t": 29,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "meridianNull"
+        },
+        {
+          "t": 40,
+          "type": "hit",
+          "slot": 1,
+          "move": "meridianNull",
+          "damage": 48
+        },
+        {
+          "t": 44,
+          "type": "hit",
+          "slot": 1,
+          "move": "meridianNull",
+          "damage": 44
+        },
+        {
+          "t": 48,
+          "type": "hit",
+          "slot": 1,
+          "move": "meridianNull",
+          "damage": 39
+        }
+      ],
+      "flight": 33,
+      "verdict": 40
+    },
+    "shield": {
+      "labels": [],
+      "done": true,
+      "t": 191,
+      "release": 29,
+      "moves": [
+        "meridianNull"
+      ],
+      "types": {
+        "beam/meridianNull": {
+          "first": 29,
+          "radius": 1.15
+        }
+      },
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 29,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "meridianNull"
+        },
+        {
+          "t": 40,
+          "type": "shieldBlock",
+          "slot": 1
+        }
+      ],
+      "flight": 33,
+      "verdict": 40
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 191,
+      "release": 29,
+      "moves": [
+        "meridianNull"
+      ],
+      "types": {
+        "beam/meridianNull": {
+          "first": 29,
+          "radius": 1.15
+        },
+        "beamTail/meridianNull": {
+          "first": 41,
+          "radius": 1.15
+        }
+      },
+      "damage": 0,
+      "stepped": true,
+      "events": [
+        {
+          "t": 29,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "meridianNull"
+        },
+        {
+          "t": 30,
+          "type": "step",
+          "slot": 1
+        }
+      ],
+      "flight": 33,
+      "verdict": 39
+    }
+  }
+}

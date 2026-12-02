@@ -1,0 +1,260 @@
+{
+  "c": {
+    "id": "mecha_s",
+    "form": "armor",
+    "path": "charge_shot.branch",
+    "slot": "charge_shot",
+    "input": "back",
+    "follow": false,
+    "expected": "microMissileArc",
+    "utility": false,
+    "range": 25,
+    "end": 186
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 186,
+      "release": 20,
+      "moves": [
+        "microMissileArc"
+      ],
+      "types": {
+        "bolt/microMissileArc": {
+          "first": 20,
+          "radius": 0.14787
+        }
+      },
+      "damage": 130,
+      "stepped": false,
+      "events": [
+        {
+          "t": 20,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "microMissileArc"
+        },
+        {
+          "t": 20,
+          "type": "fire",
+          "slot": 0,
+          "move": "microMissileArc"
+        },
+        {
+          "t": 23,
+          "type": "fire",
+          "slot": 0,
+          "move": "microMissileArc"
+        },
+        {
+          "t": 26,
+          "type": "fire",
+          "slot": 0,
+          "move": "microMissileArc"
+        },
+        {
+          "t": 29,
+          "type": "fire",
+          "slot": 0,
+          "move": "microMissileArc"
+        },
+        {
+          "t": 32,
+          "type": "fire",
+          "slot": 0,
+          "move": "microMissileArc"
+        },
+        {
+          "t": 35,
+          "type": "fire",
+          "slot": 0,
+          "move": "microMissileArc"
+        },
+        {
+          "t": 60,
+          "type": "hit",
+          "slot": 1,
+          "move": "microMissileArc",
+          "damage": 34
+        },
+        {
+          "t": 64,
+          "type": "hit",
+          "slot": 1,
+          "move": "microMissileArc",
+          "damage": 30
+        },
+        {
+          "t": 68,
+          "type": "hit",
+          "slot": 1,
+          "move": "microMissileArc",
+          "damage": 26
+        },
+        {
+          "t": 71,
+          "type": "hit",
+          "slot": 1,
+          "move": "microMissileArc",
+          "damage": 22
+        },
+        {
+          "t": 75,
+          "type": "hit",
+          "slot": 1,
+          "move": "microMissileArc",
+          "damage": 18
+        }
+      ],
+      "flight": 35,
+      "verdict": 60
+    },
+    "shield": {
+      "labels": [],
+      "done": true,
+      "t": 186,
+      "release": 20,
+      "moves": [
+        "microMissileArc"
+      ],
+      "types": {
+        "bolt/microMissileArc": {
+          "first": 20,
+          "radius": 0.14787
+        }
+      },
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 20,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "microMissileArc"
+        },
+        {
+          "t": 20,
+          "type": "fire",
+          "slot": 0,
+          "move": "microMissileArc"
+        },
+        {
+          "t": 23,
+          "type": "fire",
+          "slot": 0,
+          "move": "microMissileArc"
+        },
+        {
+          "t": 26,
+          "type": "fire",
+          "slot": 0,
+          "move": "microMissileArc"
+        },
+        {
+          "t": 29,
+          "type": "fire",
+          "slot": 0,
+          "move": "microMissileArc"
+        },
+        {
+          "t": 32,
+          "type": "fire",
+          "slot": 0,
+          "move": "microMissileArc"
+        },
+        {
+          "t": 35,
+          "type": "fire",
+          "slot": 0,
+          "move": "microMissileArc"
+        },
+        {
+          "t": 60,
+          "type": "shieldBlock",
+          "slot": 1
+        },
+        {
+          "t": 64,
+          "type": "shieldBlock",
+          "slot": 1
+        },
+        {
+          "t": 74,
+          "type": "shieldBlock",
+          "slot": 1
+        }
+      ],
+      "flight": 35,
+      "verdict": 60
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 186,
+      "release": 20,
+      "moves": [
+        "microMissileArc"
+      ],
+      "types": {
+        "bolt/microMissileArc": {
+          "first": 20,
+          "radius": 0.14787
+        }
+      },
+      "damage": 0,
+      "stepped": true,
+      "events": [
+        {
+          "t": 20,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "microMissileArc"
+        },
+        {
+          "t": 20,
+          "type": "fire",
+          "slot": 0,
+          "move": "microMissileArc"
+        },
+        {
+          "t": 21,
+          "type": "step",
+          "slot": 1
+        },
+        {
+          "t": 23,
+          "type": "fire",
+          "slot": 0,
+          "move": "microMissileArc"
+        },
+        {
+          "t": 26,
+          "type": "fire",
+          "slot": 0,
+          "move": "microMissileArc"
+        },
+        {
+          "t": 29,
+          "type": "fire",
+          "slot": 0,
+          "move": "microMissileArc"
+        },
+        {
+          "t": 32,
+          "type": "fire",
+          "slot": 0,
+          "move": "microMissileArc"
+        },
+        {
+          "t": 35,
+          "type": "fire",
+          "slot": 0,
+          "move": "microMissileArc"
+        }
+      ],
+      "flight": 36,
+      "verdict": 59
+    }
+  }
+}

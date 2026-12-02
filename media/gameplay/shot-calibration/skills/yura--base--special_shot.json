@@ -1,0 +1,37 @@
+{
+  "c": {
+    "id": "yura",
+    "form": "base",
+    "path": "special_shot",
+    "slot": "special_shot",
+    "follow": false,
+    "expected": "moonVault",
+    "utility": true,
+    "range": 25,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 5,
+      "moves": [
+        "moonVault"
+      ],
+      "types": {},
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 5,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "moonVault"
+        }
+      ],
+      "flight": 8,
+      "verdict": 8
+    }
+  }
+}

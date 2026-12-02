@@ -1,0 +1,364 @@
+{
+  "high": {
+    "size": [
+      1920,
+      1080
+    ],
+    "tileSize": [
+      960,
+      540
+    ],
+    "frames": [
+      {
+        "frame": 0,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0006332,
+        "p99": 0.0,
+        "maxChannelError": 71,
+        "fractionPixelsOver8": 1.35e-05
+      },
+      {
+        "frame": 1,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0014344,
+        "p99": 0.0,
+        "maxChannelError": 142,
+        "fractionPixelsOver8": 2.99e-05
+      },
+      {
+        "frame": 2,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0013013,
+        "p99": 0.0,
+        "maxChannelError": 141,
+        "fractionPixelsOver8": 2.56e-05
+      },
+      {
+        "frame": 3,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0011899,
+        "p99": 0.0,
+        "maxChannelError": 141,
+        "fractionPixelsOver8": 2.51e-05
+      },
+      {
+        "frame": 4,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0010081,
+        "p99": 0.0,
+        "maxChannelError": 106,
+        "fractionPixelsOver8": 2.31e-05
+      },
+      {
+        "frame": 5,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0014516,
+        "p99": 0.0,
+        "maxChannelError": 106,
+        "fractionPixelsOver8": 3.95e-05
+      },
+      {
+        "frame": 6,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0015492,
+        "p99": 0.0,
+        "maxChannelError": 141,
+        "fractionPixelsOver8": 3.18e-05
+      },
+      {
+        "frame": 7,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0018943,
+        "p99": 0.0,
+        "maxChannelError": 142,
+        "fractionPixelsOver8": 4.15e-05
+      },
+      {
+        "frame": 8,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.000572,
+        "p99": 0.0,
+        "maxChannelError": 41,
+        "fractionPixelsOver8": 1.25e-05
+      },
+      {
+        "frame": 9,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0005723,
+        "p99": 0.0,
+        "maxChannelError": 47,
+        "fractionPixelsOver8": 8.7e-06
+      },
+      {
+        "frame": 10,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0007845,
+        "p99": 0.0,
+        "maxChannelError": 142,
+        "fractionPixelsOver8": 1.74e-05
+      },
+      {
+        "frame": 11,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0021005,
+        "p99": 0.0,
+        "maxChannelError": 142,
+        "fractionPixelsOver8": 3.38e-05
+      },
+      {
+        "frame": 12,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0010672,
+        "p99": 0.0,
+        "maxChannelError": 141,
+        "fractionPixelsOver8": 2.12e-05
+      },
+      {
+        "frame": 13,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0005806,
+        "p99": 0.0,
+        "maxChannelError": 70,
+        "fractionPixelsOver8": 8.7e-06
+      },
+      {
+        "frame": 14,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0013309,
+        "p99": 0.0,
+        "maxChannelError": 142,
+        "fractionPixelsOver8": 3.04e-05
+      }
+    ],
+    "drawsBefore": [
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72
+    ],
+    "drawsAfter": [
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21
+    ]
+  },
+  "standard": {
+    "size": [
+      1632,
+      918
+    ],
+    "tileSize": [
+      816,
+      459
+    ],
+    "frames": [
+      {
+        "frame": 0,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0629109,
+        "p99": 0.0,
+        "maxChannelError": 142,
+        "fractionPixelsOver8": 0.0029222
+      },
+      {
+        "frame": 1,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0639153,
+        "p99": 1.0,
+        "maxChannelError": 142,
+        "fractionPixelsOver8": 0.0029876
+      },
+      {
+        "frame": 2,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0630086,
+        "p99": 0.0,
+        "maxChannelError": 107,
+        "fractionPixelsOver8": 0.0029883
+      },
+      {
+        "frame": 3,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0638325,
+        "p99": 1.0,
+        "maxChannelError": 142,
+        "fractionPixelsOver8": 0.0030017
+      },
+      {
+        "frame": 4,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0638281,
+        "p99": 0.0,
+        "maxChannelError": 142,
+        "fractionPixelsOver8": 0.0030083
+      },
+      {
+        "frame": 5,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0638336,
+        "p99": 0.0,
+        "maxChannelError": 106,
+        "fractionPixelsOver8": 0.0029923
+      },
+      {
+        "frame": 6,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0635526,
+        "p99": 1.0,
+        "maxChannelError": 142,
+        "fractionPixelsOver8": 0.0029603
+      },
+      {
+        "frame": 7,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0639811,
+        "p99": 1.0,
+        "maxChannelError": 141,
+        "fractionPixelsOver8": 0.0029796
+      },
+      {
+        "frame": 8,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0641222,
+        "p99": 0.0,
+        "maxChannelError": 142,
+        "fractionPixelsOver8": 0.0029943
+      },
+      {
+        "frame": 9,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.063428,
+        "p99": 1.0,
+        "maxChannelError": 106,
+        "fractionPixelsOver8": 0.002985
+      },
+      {
+        "frame": 10,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0611595,
+        "p99": 1.0,
+        "maxChannelError": 55,
+        "fractionPixelsOver8": 0.0028842
+      },
+      {
+        "frame": 11,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.061258,
+        "p99": 1.0,
+        "maxChannelError": 142,
+        "fractionPixelsOver8": 0.0029182
+      },
+      {
+        "frame": 12,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0617362,
+        "p99": 1.0,
+        "maxChannelError": 142,
+        "fractionPixelsOver8": 0.0029009
+      },
+      {
+        "frame": 13,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0618334,
+        "p99": 1.0,
+        "maxChannelError": 142,
+        "fractionPixelsOver8": 0.0029583
+      },
+      {
+        "frame": 14,
+        "allFourCopiesIdentical": true,
+        "firstSeatIdentical": true,
+        "meanAbsoluteChannelError": 0.0613025,
+        "p99": 1.0,
+        "maxChannelError": 142,
+        "fractionPixelsOver8": 0.0029322
+      }
+    ],
+    "drawsBefore": [
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72
+    ],
+    "drawsAfter": [
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21
+    ]
+  }
+}

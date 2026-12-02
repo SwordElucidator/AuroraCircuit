@@ -1,4 +1,5 @@
 import {Group,Vector3} from "three";
+import {warmAwakeningMaterials} from "./portrait-surfaces.js";
 import {weaponArt} from "./weapon-art.js";
 import {reflectDistrict} from "./arena-lighting.js";
 import {detachedPart} from "./chloe-art.js";
@@ -9,12 +10,13 @@ import {buildAtomicBlast} from "./atomic-blast-art.js";
 
 // The user can leave during the briefing. Poll the driver only while this
 // generation owns the programs; a reset may already have deleted them.
-export async function compileCombatScene(renderer,scene,camera,current) {
+export async function compileCombatScene(renderer,scene,camera,current,split=false) {
   // Distance and split-screen changes select shader defines at draw time.
   // Compile those variants against the live rig and district lights as well.
   scene.traverse(mesh=>{
     const defines=mesh.material?.defines;
     if (!defines?.FIGHTER_ATLAS) return;
+    warmAwakeningMaterials(renderer,mesh,camera,scene,split);
     const original=defines.FIGHTER_DETAIL;
     try {
       for(const detail of [0,1]) {
@@ -30,6 +32,10 @@ export async function compileCombatScene(renderer,scene,camera,current) {
     if (gl.isContextLost()) throw Error("WebGL context lost during warm-up");
     for(const program of pending) {
       if(ext && !gl.getProgramParameter(program.program,ext.COMPLETION_STATUS_KHR)) continue;
+      if(!gl.getProgramParameter(program.program,gl.LINK_STATUS)){
+        const logs=(gl.getAttachedShaders(program.program)??[]).map(shader=>gl.getShaderInfoLog(shader)).filter(Boolean);
+        throw Error(["Combat shader link failed",program.name,gl.getProgramInfoLog(program.program),...logs].filter(Boolean).join("\n"));
+      }
       // r160 defers driver reflection until the first draw, even after linking.
       // Resolve both uniform and attribute locations while the briefing is up.
       program.getUniforms();

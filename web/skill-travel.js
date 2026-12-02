@@ -189,7 +189,7 @@ const branches = {
       note:"横＋特射，横移 4.4 米，双刃交错封住侧步路线。可接特格，与阴阳月牙斩共用弹仓。"} },
   polearm_z: { charge_shot: { input: "back", name: "龙威", variant: "pressure",
     shockwave_at: "active_start", shockwave_radius_m: 4.4, shockwave_damage: 45,
-    shockwave_down_value: 30, applies_stun_ticks: 60, is_ashidome: true,
+    shockwave_down_value: 30, applies_stun_ticks: 86, is_ashidome: true,
     startup_ticks: 15, active_ticks: 5, recovery_ticks: 32,
     note: "后方向松开满蓄主射，枪尾顿地。命中后麻痹对手，可上前接格斗。掩体能阻挡震波。" },
     special_melee: {input:"side", name:"盘龙腾跃·裂空砸枪", variant:"dragonVaultSlam",
@@ -367,7 +367,9 @@ export function advanceSkillTravel(a, m, distance) {
   // The kick commits to its full run. Only the height of its dive is aimed
   // at the opponent's position on release; a miss continues down that lane.
   const kick = m.variant === "meteorKick";
-  const forward = (q-p) * (kick ? m.rush_distance_m : distance) * 60;
+  const vault = m.variant === "moonVault" && a.moonVaultPath;
+  const reach = kick ? m.rush_distance_m : vault === "dive" ? distance*.5 : distance;
+  const forward = (q-p) * reach * 60;
   const bow = (q*(1-q) - p*(1-p)) * 4 * (m.travel.arc || a.passArc || 0);
   const amplitude = m.travel.weave || m.travel.spiral || 0;
   const weave = amplitude ? amplitude*(Math.sin(2*Math.PI*q)-Math.sin(2*Math.PI*p)) : 0;
@@ -388,6 +390,8 @@ export function advanceSkillTravel(a, m, distance) {
   const climb = m.travel.spiral ? 60*m.travel.spiral*(Math.cos(2*Math.PI*p)-Math.cos(2*Math.PI*q)) : m.travel.height ? (Math.sin(Math.PI*q)-Math.sin(Math.PI*p))*m.travel.height*60 : 0;
   a.vel.set(a.launchDir.x*forward + a.launchDir.z*sideways, m.meleeBranch || m.travel.limit !== undefined ? a.vel.y : climb,
     a.launchDir.z*forward - a.launchDir.x*sideways);
+  if (vault === "rise") a.vel.y = (q-p)*9*60;
+  if (vault === "dive") a.vel.y = -48;
   if (kick) {
     const span = m.rush_distance_m / Math.max(1,distance);
     const before = Math.min(1,p*span), after = Math.min(1,q*span);

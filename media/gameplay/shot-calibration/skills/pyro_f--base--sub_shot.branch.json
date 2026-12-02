@@ -1,0 +1,38 @@
+{
+  "c": {
+    "id": "pyro_f",
+    "form": "base",
+    "path": "sub_shot.branch",
+    "slot": "sub_shot",
+    "input": "front",
+    "follow": false,
+    "expected": "frostSlideCut",
+    "utility": true,
+    "range": 25,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 6,
+      "moves": [
+        "frostSlideCut"
+      ],
+      "types": {},
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 6,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "frostSlideCut"
+        }
+      ],
+      "flight": 9,
+      "verdict": 9
+    }
+  }
+}

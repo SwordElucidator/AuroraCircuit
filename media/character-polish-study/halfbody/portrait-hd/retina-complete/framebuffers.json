@@ -1,0 +1,1192 @@
+{
+ "ak_amiya-standard": {
+  "before": {
+   "sortie": [
+    1676,
+    894
+   ],
+   "ex": [
+    1676,
+    894
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "after": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2738,
+    1460
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "plateDraws": {
+   "sortie": 4,
+   "ex": 4,
+   "battle": 0
+  }
+ },
+ "iron_angel-standard": {
+  "before": {
+   "sortie": [
+    1676,
+    894
+   ],
+   "ex": [
+    1676,
+    894
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "after": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2327,
+    1241
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "plateDraws": {
+   "sortie": 0,
+   "ex": 0,
+   "battle": 0
+  }
+ },
+ "suzune-standard": {
+  "before": {
+   "sortie": [
+    2449,
+    1306
+   ],
+   "ex": [
+    2081,
+    1110
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "after": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2532,
+    1350
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "plateDraws": {
+   "sortie": 4,
+   "ex": 4,
+   "battle": 0
+  }
+ },
+ "ak_amiya-high": {
+  "before": {
+   "sortie": [
+    2098,
+    1119
+   ],
+   "ex": [
+    2098,
+    1119
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "after": {
+   "sortie": [
+    3014,
+    1608
+   ],
+   "ex": [
+    3014,
+    1608
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "plateDraws": {
+   "sortie": 4,
+   "ex": 4,
+   "battle": 0
+  }
+ },
+ "iron_angel-high": {
+  "before": {
+   "sortie": [
+    2098,
+    1119
+   ],
+   "ex": [
+    2098,
+    1119
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "after": {
+   "sortie": [
+    3014,
+    1608
+   ],
+   "ex": [
+    2561,
+    1366
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "plateDraws": {
+   "sortie": 0,
+   "ex": 0,
+   "battle": 0
+  }
+ },
+ "suzune-high": {
+  "before": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2327,
+    1241
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "after": {
+   "sortie": [
+    3014,
+    1608
+   ],
+   "ex": [
+    3014,
+    1608
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "plateDraws": {
+   "sortie": 4,
+   "ex": 4,
+   "battle": 0
+  }
+ },
+ "rin-standard": {
+  "before": {
+   "sortie": [
+    2449,
+    1306
+   ],
+   "ex": [
+    2265,
+    1208
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "after": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2738,
+    1460
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "plateDraws": {
+   "sortie": 4,
+   "ex": 4,
+   "battle": 0
+  }
+ },
+ "yura-standard": {
+  "before": {
+   "sortie": [
+    2449,
+    1306
+   ],
+   "ex": [
+    2265,
+    1208
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "after": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2738,
+    1460
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "plateDraws": {
+   "sortie": 4,
+   "ex": 4,
+   "battle": 0
+  }
+ },
+ "meridian-standard": {
+  "before": {
+   "sortie": [
+    2449,
+    1306
+   ],
+   "ex": [
+    2081,
+    1110
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "after": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2738,
+    1460
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "plateDraws": {
+   "sortie": 3,
+   "ex": 3,
+   "battle": 0
+  }
+ },
+ "noel-standard": {
+  "before": {
+   "sortie": [
+    2449,
+    1306
+   ],
+   "ex": [
+    2265,
+    1208
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "after": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2738,
+    1460
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "plateDraws": {
+   "sortie": 3,
+   "ex": 3,
+   "battle": 0
+  }
+ },
+ "sylvie-standard": {
+  "before": {
+   "sortie": [
+    2449,
+    1306
+   ],
+   "ex": [
+    2081,
+    1110
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "after": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2738,
+    1460
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "plateDraws": {
+   "sortie": 3,
+   "ex": 3,
+   "battle": 0
+  }
+ },
+ "rin-high": {
+  "before": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2327,
+    1241
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "after": {
+   "sortie": [
+    3014,
+    1608
+   ],
+   "ex": [
+    3014,
+    1608
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "plateDraws": {
+   "sortie": 4,
+   "ex": 4,
+   "battle": 0
+  }
+ },
+ "yura-high": {
+  "before": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2327,
+    1241
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "after": {
+   "sortie": [
+    3014,
+    1608
+   ],
+   "ex": [
+    3014,
+    1608
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "plateDraws": {
+   "sortie": 4,
+   "ex": 4,
+   "battle": 0
+  }
+ },
+ "meridian-high": {
+  "before": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2532,
+    1350
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "after": {
+   "sortie": [
+    3014,
+    1608
+   ],
+   "ex": [
+    3014,
+    1608
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "plateDraws": {
+   "sortie": 3,
+   "ex": 3,
+   "battle": 0
+  }
+ },
+ "noel-high": {
+  "before": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2532,
+    1350
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "after": {
+   "sortie": [
+    3014,
+    1608
+   ],
+   "ex": [
+    3014,
+    1608
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "plateDraws": {
+   "sortie": 3,
+   "ex": 3,
+   "battle": 0
+  }
+ },
+ "sylvie-high": {
+  "before": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2532,
+    1350
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "after": {
+   "sortie": [
+    3014,
+    1608
+   ],
+   "ex": [
+    3014,
+    1608
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "plateDraws": {
+   "sortie": 3,
+   "ex": 3,
+   "battle": 0
+  }
+ },
+ "eleanor-standard": {
+  "before": {
+   "sortie": [
+    2449,
+    1306
+   ],
+   "ex": [
+    2081,
+    1110
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "after": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2738,
+    1460
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "plateDraws": {
+   "sortie": 3,
+   "ex": 3,
+   "battle": 0
+  }
+ },
+ "chloe-standard": {
+  "before": {
+   "sortie": [
+    2449,
+    1306
+   ],
+   "ex": [
+    2081,
+    1110
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "after": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2532,
+    1350
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "plateDraws": {
+   "sortie": 4,
+   "ex": 4,
+   "battle": 0
+  }
+ },
+ "melody-standard": {
+  "before": {
+   "sortie": [
+    2449,
+    1306
+   ],
+   "ex": [
+    2265,
+    1208
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "after": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2738,
+    1460
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "plateDraws": {
+   "sortie": 3,
+   "ex": 3,
+   "battle": 0
+  }
+ },
+ "caster_a-standard": {
+  "before": {
+   "sortie": [
+    2449,
+    1306
+   ],
+   "ex": [
+    2265,
+    1208
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "after": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2738,
+    1460
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "plateDraws": {
+   "sortie": 3,
+   "ex": 3,
+   "battle": 0
+  }
+ },
+ "dual_k-standard": {
+  "before": {
+   "sortie": [
+    2449,
+    1306
+   ],
+   "ex": [
+    2081,
+    1110
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "after": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2738,
+    1460
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "plateDraws": {
+   "sortie": 4,
+   "ex": 4,
+   "battle": 0
+  }
+ },
+ "eleanor-high": {
+  "before": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2327,
+    1241
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "after": {
+   "sortie": [
+    3014,
+    1608
+   ],
+   "ex": [
+    2787,
+    1487
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "plateDraws": {
+   "sortie": 3,
+   "ex": 3,
+   "battle": 0
+  }
+ },
+ "chloe-high": {
+  "before": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2532,
+    1350
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "after": {
+   "sortie": [
+    3014,
+    1608
+   ],
+   "ex": [
+    2787,
+    1487
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "plateDraws": {
+   "sortie": 4,
+   "ex": 4,
+   "battle": 0
+  }
+ },
+ "melody-high": {
+  "before": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2327,
+    1241
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "after": {
+   "sortie": [
+    3014,
+    1608
+   ],
+   "ex": [
+    3014,
+    1608
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "plateDraws": {
+   "sortie": 3,
+   "ex": 3,
+   "battle": 0
+  }
+ },
+ "caster_a-high": {
+  "before": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2532,
+    1350
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "after": {
+   "sortie": [
+    3014,
+    1608
+   ],
+   "ex": [
+    3014,
+    1608
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "plateDraws": {
+   "sortie": 3,
+   "ex": 3,
+   "battle": 0
+  }
+ },
+ "dual_k-high": {
+  "before": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2532,
+    1350
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "after": {
+   "sortie": [
+    3014,
+    1608
+   ],
+   "ex": [
+    2787,
+    1487
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "plateDraws": {
+   "sortie": 4,
+   "ex": 4,
+   "battle": 0
+  }
+ },
+ "knight_x-standard": {
+  "before": {
+   "sortie": [
+    2449,
+    1306
+   ],
+   "ex": [
+    2081,
+    1110
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "after": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2738,
+    1460
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "plateDraws": {
+   "sortie": 4,
+   "ex": 4,
+   "battle": 0
+  }
+ },
+ "mecha_s_human-standard": {
+  "before": {
+   "sortie": [
+    2449,
+    1306
+   ],
+   "ex": [
+    2265,
+    1208
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "after": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2532,
+    1350
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "plateDraws": {
+   "sortie": 4,
+   "ex": 4,
+   "battle": 0
+  }
+ },
+ "polearm_z-standard": {
+  "before": {
+   "sortie": [
+    2449,
+    1306
+   ],
+   "ex": [
+    2265,
+    1208
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "after": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2738,
+    1460
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "plateDraws": {
+   "sortie": 3,
+   "ex": 3,
+   "battle": 0
+  }
+ },
+ "pyro_f-standard": {
+  "before": {
+   "sortie": [
+    2449,
+    1306
+   ],
+   "ex": [
+    2265,
+    1208
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "after": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2738,
+    1460
+   ],
+   "battle": [
+    1676,
+    894
+   ]
+  },
+  "plateDraws": {
+   "sortie": 3,
+   "ex": 3,
+   "battle": 0
+  }
+ },
+ "knight_x-high": {
+  "before": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2327,
+    1241
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "after": {
+   "sortie": [
+    3014,
+    1608
+   ],
+   "ex": [
+    3014,
+    1608
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "plateDraws": {
+   "sortie": 4,
+   "ex": 4,
+   "battle": 0
+  }
+ },
+ "mecha_s_human-high": {
+  "before": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2327,
+    1241
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "after": {
+   "sortie": [
+    3014,
+    1608
+   ],
+   "ex": [
+    2787,
+    1487
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "plateDraws": {
+   "sortie": 4,
+   "ex": 4,
+   "battle": 0
+  }
+ },
+ "polearm_z-high": {
+  "before": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2327,
+    1241
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "after": {
+   "sortie": [
+    3014,
+    1608
+   ],
+   "ex": [
+    3014,
+    1608
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "plateDraws": {
+   "sortie": 3,
+   "ex": 3,
+   "battle": 0
+  }
+ },
+ "pyro_f-high": {
+  "before": {
+   "sortie": [
+    2738,
+    1460
+   ],
+   "ex": [
+    2532,
+    1350
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "after": {
+   "sortie": [
+    3014,
+    1608
+   ],
+   "ex": [
+    3014,
+    1608
+   ],
+   "battle": [
+    2098,
+    1119
+   ]
+  },
+  "plateDraws": {
+   "sortie": 3,
+   "ex": 3,
+   "battle": 0
+  }
+ }
+}

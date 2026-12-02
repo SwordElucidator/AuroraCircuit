@@ -1,3 +1,4 @@
+import {bladeBeat,contactStroke} from "./impact-timing.js";
 import {
   BufferGeometry,
   Color,
@@ -88,6 +89,14 @@ slashTrace.setAttribute("color",new Float32BufferAttribute([
 slashTrace.userData.reusable=true;
 const collar = new RingGeometry(.86,1,48);
 collar.userData.reusable = true;
+const contactGlint=new RingGeometry(0,1,4,4);
+const glintColors=[];
+for(const shade of [0xffffff,0xffffff,0xfff4bd,0xe8af60,0x583754]){
+  const c=new Color(shade);
+  for(let i=0;i<5;i++) glintColors.push(c.r,c.g,c.b);
+}
+contactGlint.setAttribute("color",new Float32BufferAttribute(glintColors,3));
+contactGlint.userData.reusable=true;
 // Vertex alpha adds the diffuse light on both sides of the sharp outer ring
 // in the same indexed draw. The ground mark and kick rings keep their hard edges.
 const shockRing = new RingGeometry(.38,1.16,48,5);
@@ -170,7 +179,7 @@ export function impactAccent(e, since) {
   if (finish) return 1;
   if (e.kind === "armor") return .21;
   if (e.move?.variant==="twinRush") return e.move.hitstop_ticks_override>1 ? .54 : .32;
-  return e.delivery === "contact" ? .78 : e.kind === "heavy" ? .59 : .34;
+  return e.delivery === "contact" ? Math.min(.94,.78+.05*bladeBeat(e.move)) : e.kind === "heavy" ? .59 : .34;
 }
 export function buildImpact() {
   const root = new Group();
@@ -198,10 +207,14 @@ export function buildImpact() {
   sparks.setColorAt(0,white);
   sparks.renderOrder = 8;
   root.add(sparks);
+  const contact=new Mesh(contactGlint,new MeshBasicMaterial({
+    vertexColors:true,transparent:true,depthWrite:false,toneMapped:false,
+  }));
+  contact.visible=false;contact.renderOrder=9;root.add(contact);
   const groundMark=new Mesh(collar,new MeshBasicMaterial({transparent:true,depthWrite:false,toneMapped:false}));
   groundMark.visible=false;groundMark.rotation.x=-Math.PI/2;
   return {
-    groundMark,markFrame:-Infinity,
+    groundMark,markFrame:-Infinity,contact,
     root,
     pieces,
     sparks,
@@ -212,7 +225,9 @@ export function buildImpact() {
   };
 }
 export function triggerImpact(fx, e, frame) {
-  const accent = impactAccent(e, frame - fx.frame);
+  const mainContact=e.type==="hit" && e.move?.move_id==="main_shot" && (e.delivery==="shot" || e.delivery==="beam");
+  const changedShooter=mainContact && e.attacker?.slot!==fx.attackerSlot;
+  const accent = impactAccent(e, changedShooter ? Infinity : frame - fx.frame);
   if (!accent) return;
   fx.element=styleElements[e.move?.projectile_visual_style] ?? characterElements[e.attacker?.def?.character_id];
   fx.theme=impactThemes[fx.element] ?? themeNeutral;
@@ -228,12 +243,14 @@ export function triggerImpact(fx, e, frame) {
     fx.root.add(fx.secondCollar);
   }
   if (fx.secondCollar) fx.secondCollar.visible=fx.dualBlade;
+  fx.kickMuted=false;
   fx.accent = accent;
   fx.frame = frame;
   fx.kind = e.kind;
   fx.attackerSlot = e.attacker?.slot;
   fx.delivery = e.delivery;
   fx.move = e.move;
+  fx.mainContact=mainContact;
   fx.comboHits=e.comboHits || 0;
   fx.direction.copy(e.direction);
   fx.at.copy(e.contactPoint || e.impactPos || e.pos);
@@ -262,6 +279,7 @@ export function triggerImpact(fx, e, frame) {
     }
   }
   fx.slash = !fx.meteor && (e.delivery === "contact" || e.type === "counter");
+  fx.stroke=fx.slash ? contactStroke(e.move) : null;
   fx.pieces[0].geometry=fx.slash ? slashTrace : flare;
   if(fx.slash && fx.element!=="crimson")fx.pieces[3].geometry=strikeWave;
   fx.finisher = accent === 1;
@@ -277,6 +295,17 @@ export function triggerImpact(fx, e, frame) {
   }
   if (fx.element==="cyber" && fx.slash) {
     fx.bladeSweep.set(e.direction.z,.16,-e.direction.x).normalize();
+    fx.twist=0;
+  }
+  if (fx.stroke==="slam") {
+    fx.bladeSweep.copy(e.direction).setY(-1.25).normalize();
+    fx.twist=0;
+  } else if (fx.stroke==="thrust") {
+    fx.bladeSweep.copy(e.direction);
+    fx.twist=0;
+  } else if (fx.slash && !fx.bladeSweep.lengthSq() && e.move?.meleeBranch) {
+    const sign=e.move.meleeBranch==="right" ? -1 : 1;
+    fx.bladeSweep.set(sign*e.direction.z,.30,-sign*e.direction.x).normalize();
     fx.twist=0;
   }
   const tint = fx.pieces[0].material.color;
@@ -299,12 +328,12 @@ export function triggerImpact(fx, e, frame) {
 }
 // Only the rendered camera receives this envelope. Camera-relative movement
 // and the normal follow filter continue to use the unperturbed gameplay camera.
-export function applyImpactKick(camera, fx, frame) {
+export function applyImpactKick(camera, fx, frame, strength=1) {
   const age = frame - fx.frame;
-  if (!fx.accent || age < 0 || age >= 13) return;
+  if (fx.kickMuted || !fx.accent || age < 0 || age >= 13) return;
   // One forward impulse with a critically damped return. No lateral or angular kick.
   const t = age * .55;
-  const pulse = fx.accent * (1+t) * Math.exp(-t) * (1-age/13);
+  const pulse = strength * fx.accent * (1+t) * Math.exp(-t) * (1-age/13);
   camera.translateZ(-(fx.meteor ? .105 : fx.finisher ? .075 : .042)*pulse);
 }
 // Sample the posed torso once so a side hit actually touches the tilted model.
@@ -318,7 +347,7 @@ export function anchorImpact(fx, cur) {
   fx.at.add(chest).addScaledVector(fx.direction, -0.16);
   fx.at.y -= 0.075;
 }
-export function placeImpact(fx, frame, camera, height) {
+export function placeImpact(fx, frame, camera, height, receiving = false) {
   const markAge=frame-fx.markFrame;
   fx.groundMark.visible=markAge>=0 && markAge<16;
   if(fx.groundMark.visible){
@@ -333,7 +362,12 @@ export function placeImpact(fx, frame, camera, height) {
     .applyMatrix4(camera.matrixWorldInverse).z;
   const metresPerPixel =
     (-2 * depth * Math.tan((camera.fov * Math.PI) / 360)) / height;
-  const size = fx.size * Math.max(1, Math.min(2.35, 14 * metresPerPixel));
+  // A distant spark must clear the reticle. In the victim's view keep the
+  // flash tight enough to see the shoulder react behind it.
+  const floorPixels = Math.max(15, Math.min(42, height*.038));
+  let size = fx.size * Math.max(1, Math.min(4, floorPixels * metresPerPixel));
+  if (receiving && metresPerPixel>0)
+    size=Math.min(size, height*(fx.finisher ? .10 : .065)*metresPerPixel);
   // Offset slightly toward the viewer to keep the contact visible on dense
   // armor. Depth testing still lets intervening map geometry hide the sparks.
   towardsCamera.copy(camera.position).sub(fx.at).normalize();
@@ -354,20 +388,28 @@ export function placeImpact(fx, frame, camera, height) {
     wave.material.opacity=.85*(1-phase)**1.6;
   }
   const angle = Math.atan2(screenDirection.y, screenDirection.x) + fx.twist;
+  fx.contact.visible=fx.mainContact && age<7;
+  if(fx.contact.visible){
+    const fade=1-age/7;
+    const radius=Math.max(.14,Math.min(.62,7*metresPerPixel));
+    fx.contact.scale.set(radius*(.70+.30*fade),radius*(.90+.38*fade),1);
+    fx.contact.material.opacity=fade;
+  }
   const [edge, core, shards, ring] = fx.pieces;
   edge.rotation.z = angle;
   core.rotation.z = angle + (fx.slash ? 0.24 : 0);
   shards.rotation.z = angle + 0.18;
-  const impulse=1+.48*Math.max(0,1-age/3);
+  const lightRound=fx.kind==="light" && fx.delivery==="shot";
+  const impulse=1+(lightRound ? .65 : .48)*Math.max(0,1-age/(lightRound ? 2 : 3));
   const flareSize = impulse * size * (0.93 + 0.17 * Math.sin(Math.PI * t));
   edge.scale.set(
     flareSize * (fx.slash ? 1.82 : 1.48),
-    flareSize * (fx.slash ? 0.76 : 1),
+    flareSize * (fx.slash ? 0.58 : 1),
     1,
   );
   core.scale.set(flareSize * (fx.slash ? 1.23 : 0.78), flareSize * 0.6, 1);
   edge.material.opacity = Math.max(0, 1 - t * 1.9);
-  core.material.opacity = Math.max(0, 1 - t * 2.6);
+  core.material.opacity = Math.max(0, 1 - (receiving ? age/2 : t*2.6));
   shards.scale.setScalar(size * (0.52 + 1.04 * t));
   shards.material.opacity = (1 - t) * Math.min(1, 0.32 + t * 4);
   const spread = size*(.53+1.52*(1-(1-t)**3));
@@ -378,6 +420,7 @@ export function placeImpact(fx, frame, camera, height) {
     ring.scale.multiplyScalar(1.26);
     ring.material.opacity=fx.accent*(1-t)**1.24;
   }
+  if (!fx.finisher) ring.material.opacity *= fx.slash ? .42 : .58;
   if (fx.secondCollar?.visible) {
     fx.secondCollar.rotation.z=angle-.50;
     fx.secondCollar.scale.set(.77*spread,.43*spread,1);
@@ -385,7 +428,7 @@ export function placeImpact(fx, frame, camera, height) {
   }
   // A narrow slash sheds metal along the cut. A blunt or ranged hit throws
   // a wider cone. These instance transforms are sampled on the combat clock.
-  const fan = (fx.slash ? 1.12 : 2.18)*fx.theme.spread;
+  const fan = (fx.stroke==="thrust" ? .32 : fx.stroke==="slam" ? 1.42 : fx.slash ? .88 : 2.18)*fx.theme.spread;
   const travel = 1 - (1 - t)**2;
   for (let i = 0; i < fx.sparks.count; i++) {
     const lane = (i * .618034 + fx.twist) % 1;

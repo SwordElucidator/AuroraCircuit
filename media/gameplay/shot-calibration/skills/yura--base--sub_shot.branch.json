@@ -1,0 +1,43 @@
+{
+  "c": {
+    "id": "yura",
+    "form": "base",
+    "path": "sub_shot.branch",
+    "slot": "sub_shot",
+    "input": "back",
+    "follow": false,
+    "expected": "crescentGuard",
+    "utility": true,
+    "range": 25,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 4,
+      "moves": [
+        "crescentGuard"
+      ],
+      "types": {
+        "wardCharge/crescentGuard": {
+          "first": 4,
+          "radius": null
+        }
+      },
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 4,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "crescentGuard"
+        }
+      ],
+      "flight": 7,
+      "verdict": 7
+    }
+  }
+}

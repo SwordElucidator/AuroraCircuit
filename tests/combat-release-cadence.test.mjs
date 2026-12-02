@@ -16,18 +16,21 @@ test("all 16 loaded kits separate natural, BD, linked and S-burst release interv
   for(const r of q.timing){
     if(r.form==="eleanor"){
       interval(r.natural,56,56,"main_shot",r.form);
-      interval(r.zunda,35,35,"main_shot",r.form);
+      interval(r.zunda,31,31,"main_shot",r.form);
     }else if(r.form==="sylvie"){
       interval(r.natural,37,37,"main_shot",r.form);
-      interval(r.zunda,24,24,"main_shot",r.form);
+      interval(r.zunda,23,23,"main_shot",r.form);
     }else{
       interval(r.natural,45,49,"main_shot",r.form);
-      interval(r.zunda,25,29,"main_shot",r.form);
+      const primary=q.arms.find(m=>m.form===r.form && m.path==="main_shot");
+      if(primary.type==="rifle") interval(r.zunda,21,23,"main_shot",r.form);
+      else if(primary.type==="vulcan") interval(r.zunda,25,25,"main_shot",r.form);
+      else interval(r.zunda,23,24,"main_shot",r.form);
     }
     assert.ok(r.zunda.dashAt>r.zunda.release[0]);
     interval(r.link,20,30,"sub_shot",r.form);assert.ok(r.link.routed,r.form);
     assert.equal(r.unlinked.routed,false,r.form);
-    if(r.form==="sylvie") assert.equal(r.unlinked.interval,41);
+    if(r.form==="sylvie") assert.equal(r.unlinked.interval,42);
     else assert.ok(r.unlinked.interval>=42,r.form);
     if(r.form==="chloe"){assert.equal(r.special.routed,false);assert.ok(r.special.interval>r.natural.interval);}
     else{interval(r.special,20,30,"special_shot",r.form);assert.ok(r.special.routed,r.form);}

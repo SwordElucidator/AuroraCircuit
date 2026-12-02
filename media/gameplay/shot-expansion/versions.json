@@ -1,0 +1,28 @@
+{
+  "comparedModules": 189,
+  "changedModules": {
+    "web/chloe-art.js": {
+      "before": "eb4589586f9ce88e223b7c96bf38a1655599f7a4b3b8df6c3e11899ad20761a1",
+      "after": "87c643e08b4bb59ec1cfa6b7a3e20fd6b633d19ed748ebc8fc71c38d1956ca83"
+    },
+    "web/meridian-fx.js": {
+      "before": "e6ffd864b534427aebd8e252ec939b8bfb35dd2b67e6bb5b35a43f3aa27c5960",
+      "after": "b7eea3c68105c74221522dc864efe32baf2c8358709aed502352e84d7b4fd4fd"
+    },
+    "web/projectile-beam.js": {
+      "before": "4e95612ea5a812ed23980555fc912aa88179df9344ccbe7c21525914b3e034c0",
+      "after": "dbc985e3cce1ee7dfd306e29b19ba15db79593682b273fd248ca25cd5cb46c07"
+    },
+    "web/projectile-models.js": {
+      "before": "a4c9e4f335d99f9449435a2d09dc4efe187532a6ea0312ee0e72e42fc28ddd52",
+      "after": "29800a0b7d4ff9d6a2415bb0e66e81509748790064aa9366c148c29ab7498e57"
+    },
+    "web/shot-particles.js": {
+      "before": "663cbf1110f2a6f69279ec24b9e637a58a1e91245b5f3846306294a2e7a2a854",
+      "after": "adf775de6d28846e5bac900530dd2202cd7b1026d9beda2e434c9ef2fb5425f2"
+    }
+  },
+  "captureStage": "tidal_lock",
+  "width": 1280,
+  "height": 720
+}

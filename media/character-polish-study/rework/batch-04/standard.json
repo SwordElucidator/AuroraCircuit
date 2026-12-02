@@ -1,0 +1,68 @@
+[
+  {
+    "shot": "rin-tips",
+    "box": [
+      834,
+      545,
+      1134,
+      743
+    ],
+    "pixelChanged": 7.67,
+    "delta8": 0.15
+  },
+  {
+    "shot": "ak_amiya-tips",
+    "box": [
+      771,
+      419,
+      1071,
+      617
+    ],
+    "pixelChanged": 11.14,
+    "delta8": 1.83
+  },
+  {
+    "shot": "chloe-tips",
+    "box": [
+      873,
+      511,
+      1173,
+      709
+    ],
+    "pixelChanged": 25.77,
+    "delta8": 1.55
+  },
+  {
+    "shot": "noel-tips",
+    "box": [
+      854,
+      467,
+      1154,
+      665
+    ],
+    "pixelChanged": 17.24,
+    "delta8": 0.06
+  },
+  {
+    "shot": "knight_x-tips",
+    "box": [
+      815,
+      511,
+      1115,
+      709
+    ],
+    "pixelChanged": 12.68,
+    "delta8": 1.01
+  },
+  {
+    "shot": "caster_a-tips",
+    "box": [
+      829,
+      477,
+      1129,
+      675
+    ],
+    "pixelChanged": 17.0,
+    "delta8": 0.15
+  }
+]

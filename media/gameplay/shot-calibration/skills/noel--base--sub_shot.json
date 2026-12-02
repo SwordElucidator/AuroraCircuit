@@ -1,0 +1,347 @@
+{
+  "c": {
+    "id": "noel",
+    "form": "base",
+    "path": "sub_shot",
+    "slot": "sub_shot",
+    "follow": false,
+    "expected": "vsbrPair",
+    "utility": false,
+    "range": 25,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 17,
+      "moves": [
+        "vsbrPair"
+      ],
+      "types": {
+        "bolt/vsbrPair": {
+          "first": 17,
+          "radius": 0.21280000000000002
+        }
+      },
+      "damage": 158,
+      "stepped": false,
+      "events": [
+        {
+          "t": 17,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 17,
+          "type": "fire",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 17,
+          "type": "fire",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 20,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 20,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 24,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 24,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 28,
+          "type": "hit",
+          "slot": 1,
+          "move": "vsbrPair",
+          "damage": 83
+        },
+        {
+          "t": 28,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 28,
+          "type": "hit",
+          "slot": 1,
+          "move": "vsbrPair",
+          "damage": 75
+        },
+        {
+          "t": 28,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        }
+      ],
+      "flight": 20,
+      "verdict": 28
+    },
+    "shield": {
+      "labels": [
+        "verdict"
+      ],
+      "done": true,
+      "t": 185,
+      "release": 17,
+      "moves": [
+        "vsbrPair"
+      ],
+      "types": {
+        "bolt/vsbrPair": {
+          "first": 17,
+          "radius": 0.21280000000000002
+        }
+      },
+      "damage": 158,
+      "stepped": false,
+      "events": [
+        {
+          "t": 17,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 17,
+          "type": "fire",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 17,
+          "type": "fire",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 20,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 20,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 24,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 24,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 28,
+          "type": "hit",
+          "slot": 1,
+          "move": "vsbrPair",
+          "damage": 83
+        },
+        {
+          "t": 28,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 28,
+          "type": "hit",
+          "slot": 1,
+          "move": "vsbrPair",
+          "damage": 75
+        },
+        {
+          "t": 28,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        }
+      ],
+      "flight": 20,
+      "verdict": null
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 17,
+      "moves": [
+        "vsbrPair"
+      ],
+      "types": {
+        "bolt/vsbrPair": {
+          "first": 17,
+          "radius": 0.21280000000000002
+        }
+      },
+      "damage": 0,
+      "stepped": true,
+      "events": [
+        {
+          "t": 17,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 17,
+          "type": "fire",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 17,
+          "type": "fire",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 18,
+          "type": "step",
+          "slot": 1
+        },
+        {
+          "t": 20,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 20,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 24,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 24,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 28,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 28,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 32,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 32,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 36,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 36,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 40,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 40,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 44,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 44,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 48,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 48,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 52,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        },
+        {
+          "t": 52,
+          "type": "tracer",
+          "slot": 0,
+          "move": "vsbrPair"
+        }
+      ],
+      "flight": 20,
+      "verdict": 27
+    }
+  }
+}

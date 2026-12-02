@@ -28,7 +28,7 @@ export function melodyDefinition() {
     move_speed_ground:5.55, move_speed_air:5.65, awaken_type:"blast", awaken_max:100,
     awaken_duration_ticks:600, npr_rim_color:aqua, npr_shadow_tint:[.42,.42,.65,1], mecha:{}, moves:{
       main_shot:move("main_shot",[7,4,15],69,20,{projectile_visual_style:"pulse_needle",
-        projectile_speed_mps:34, projectile_radius_m:.29, projectile_range_m:58,
+        projectile_speed_mps:35, projectile_radius_m:.29, projectile_range_m:58,
         homing_turn_rate_rad_per_sec:1.22, red_lock_range_m:38, ammo_max:7, ammo_recover_ticks:87,
         cooldown_ticks:12, cancel_window_start:9, cancel_window_end:25,
         note:"抬起食指打出一枚青色光针。可以边走边打，出手后接双轨炮或全谱齐射。"}),

@@ -21,6 +21,25 @@ const duel = (range, terrain={}) => new Match(data,["rin","dual_k"],
   {P1Spawn:[0,0,0], EnemySpawn:[range,0,0], radius:80},terrain);
 const press = key => ({press:[key]});
 
+test("Rin can spend her shared special melee round again 60 ticks after either cut releases",()=>{
+  const published=JSON.parse(readFileSync(new URL("../assets/packages/base/fighters/rin/moves.json",import.meta.url)));
+  const packaged=prepare({...data,roster:{...data.roster,rin:published}});
+  const key="special_melee", forward=press(key), back={...press(key),specialMeleeAxis:{x:-1,z:0}};
+  for(const rules of [data,packaged])for(const reverse of [false,true]){
+    const w=new Match(rules,["rin","dual_k"],{P1Spawn:[0,0,0],EnemySpawn:[50,0,0],radius:80},{}),[a]=w.f;
+    w.tick([reverse?back:forward,{}]);
+    assert.equal(a.move?.variant,reverse?"reverseIai":"vaultCut");
+    for(let t=0;t<a.kit[key].branch.startup_ticks && a.ammo[key].n;t++)w.tick();
+    assert.equal(a.ammo[key].n,0);
+    for(let t=1;t<60;t++)w.tick();
+    assert.equal(a.available(key,a.kit[key]),false);
+    assert.equal(a.available(key,a.kit[key].branch),false);
+    w.tick([reverse?forward:back,{}]);
+    assert.equal(a.move?.variant,reverse?"vaultCut":"reverseIai");
+    assert.equal(a.frame,1);
+  }
+});
+
 test("Rin vaults above the target, strikes on descent and confirms the three cuts through player inputs", () => {
   const w=duel(9),[a,b]=w.f;
   w.tick([press("special_melee"),{}]);

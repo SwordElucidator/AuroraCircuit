@@ -1,0 +1,22 @@
+{
+  "trials": [
+    {
+      "screen": "fight",
+      "wasChant": true,
+      "hits": 1,
+      "programs": 61
+    }
+  ],
+  "gpu": {
+    "links": 61,
+    "uses": 8875,
+    "retired": 0,
+    "contexts": [
+      "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    ],
+    "errors": [],
+    "failedUses": [],
+    "phase": "retire"
+  },
+  "messages": []
+}

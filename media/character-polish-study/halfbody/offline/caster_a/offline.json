@@ -1,0 +1,56 @@
+{
+  "sha256": "17e49a6f20e333f4f72f6d155b09465657a87c12decbb2275f5d5a6463bd3a31",
+  "bytes": 849660090,
+  "fileIdentity": {
+    "inode": 152331926,
+    "mtimeMs": 1796158229610.6257
+  },
+  "runs": [
+    {
+      "subject": "caster_a",
+      "tier": "standard",
+      "assets": [
+        "assets/packages/base/fighters/caster_a/models/standard/caster_a.glb",
+        "assets/packages/base/fighters/rin/models/standard/rin.glb"
+      ],
+      "lost": 0,
+      "sortieLensDraws": 5,
+      "exposureTick": 7.030000000000539,
+      "awakeningLensDraws": 9,
+      "size": [
+        1180,
+        664
+      ],
+      "packed": 251,
+      "glError": 0,
+      "links": 73,
+      "failedUses": [],
+      "shaderErrors": [],
+      "errors": [],
+      "external": []
+    },
+    {
+      "subject": "caster_a",
+      "tier": "high",
+      "assets": [
+        "assets/packages/base/fighters/caster_a/models/high/caster_a.glb",
+        "assets/packages/base/fighters/rin/models/high/rin.glb"
+      ],
+      "lost": 0,
+      "sortieLensDraws": 5,
+      "exposureTick": 7.5160000228893225,
+      "awakeningLensDraws": 9,
+      "size": [
+        1180,
+        664
+      ],
+      "packed": 251,
+      "glError": 0,
+      "links": 73,
+      "failedUses": [],
+      "shaderErrors": [],
+      "errors": [],
+      "external": []
+    }
+  ]
+}

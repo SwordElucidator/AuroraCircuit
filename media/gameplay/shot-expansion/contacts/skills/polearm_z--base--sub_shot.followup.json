@@ -1,0 +1,152 @@
+{
+  "c": {
+    "id": "polearm_z",
+    "form": "base",
+    "path": "sub_shot.followup",
+    "slot": "sub_shot",
+    "follow": true,
+    "expected": "guardSnipe",
+    "utility": false,
+    "range": 25,
+    "end": 185
+  },
+  "results": {
+    "still": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 28,
+      "moves": [
+        "sub_shot",
+        "guardSnipe"
+      ],
+      "types": {
+        "bolt/guardSnipe": {
+          "first": 28,
+          "radius": 0.10384
+        }
+      },
+      "damage": 110,
+      "stepped": false,
+      "events": [
+        {
+          "t": 8,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 28,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "guardSnipe"
+        },
+        {
+          "t": 28,
+          "type": "fire",
+          "slot": 0,
+          "move": "guardSnipe"
+        },
+        {
+          "t": 42,
+          "type": "hit",
+          "slot": 1,
+          "move": "guardSnipe",
+          "damage": 110
+        }
+      ],
+      "flight": 33,
+      "verdict": 42
+    },
+    "shield": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 28,
+      "moves": [
+        "sub_shot",
+        "guardSnipe"
+      ],
+      "types": {
+        "bolt/guardSnipe": {
+          "first": 28,
+          "radius": 0.10384
+        }
+      },
+      "damage": 0,
+      "stepped": false,
+      "events": [
+        {
+          "t": 8,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 28,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "guardSnipe"
+        },
+        {
+          "t": 28,
+          "type": "fire",
+          "slot": 0,
+          "move": "guardSnipe"
+        },
+        {
+          "t": 41,
+          "type": "shieldBlock",
+          "slot": 1
+        }
+      ],
+      "flight": 33,
+      "verdict": 41
+    },
+    "step": {
+      "labels": [],
+      "done": true,
+      "t": 185,
+      "release": 28,
+      "moves": [
+        "sub_shot",
+        "guardSnipe"
+      ],
+      "types": {
+        "bolt/guardSnipe": {
+          "first": 28,
+          "radius": 0.10384
+        }
+      },
+      "damage": 0,
+      "stepped": true,
+      "events": [
+        {
+          "t": 8,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "sub_shot"
+        },
+        {
+          "t": 28,
+          "type": "moveRelease",
+          "slot": 0,
+          "move": "guardSnipe"
+        },
+        {
+          "t": 28,
+          "type": "fire",
+          "slot": 0,
+          "move": "guardSnipe"
+        },
+        {
+          "t": 29,
+          "type": "step",
+          "slot": 1
+        }
+      ],
+      "flight": 33,
+      "verdict": 40
+    }
+  }
+}
