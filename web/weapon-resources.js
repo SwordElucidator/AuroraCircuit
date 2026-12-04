@@ -58,8 +58,9 @@ export const weaponResources = {
     special_shot:{ammo_recover_ticks:285, cooldown_ticks:84},
   },
   gi_lumine: {
-    sub_shot:{ammo_recover_ticks:210, cooldown_ticks:54},
-    special_shot:{ammo_recover_ticks:270, cooldown_ticks:72},
-    special_melee:{ammo_recover_ticks:240, cooldown_ticks:84},
+    main_shot:{ammo_recover_ticks:120},
+    sub_shot:{ammo_recover_ticks:240, cooldown_ticks:54},
+    special_shot:{ammo_recover_ticks:300, cooldown_ticks:72},
+    special_melee:{ammo_recover_ticks:270, cooldown_ticks:84},
   },
 };
