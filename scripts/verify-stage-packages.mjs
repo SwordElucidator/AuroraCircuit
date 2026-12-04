@@ -42,7 +42,7 @@ try {
     await home(); await rows.filter({hasText:"线上对战"}).click();
     await rows.filter({hasText:"好友房间"}).click(); await rows.filter({hasText:"创建 1v1 房间"}).click();
     const maps=page.locator(".room-panel select").filter({has:page.locator('option[value="tidal_lock"]')});
-    await maps.waitFor(); assert.equal(await maps.locator("option").count(),9);
+    await maps.waitFor(); assert.equal(await maps.locator("option").count(),10);
     assert.equal(await maps.locator('option[value="strait_shipyard"]').count(),0);
     await maps.selectOption("polar_dock"); await page.waitForFunction(()=>[...document.querySelectorAll(".room-panel select")].some(s=>s.value==="polar_dock"));
     await page.locator(".room-panel .row").filter({hasText:"离开房间"}).click();
@@ -57,7 +57,7 @@ try {
     const other=await open(); await other.locator(".menu-list .row").filter({hasText:"内容包"}).click();
     const row=other.locator(".package-list article").filter({hasText:"海峡测绘社"});
     await tag.click(); await row.getByText("停用").click(); await tag.waitFor({state:"detached"});
-    assert.equal(await page.locator("[data-stage]").count(),9);
+    assert.equal(await page.locator("[data-stage]").count(),10);
     await row.getByText("启用").click(); await tag.waitFor(); await other.close();
   }
   await page.setViewportSize({width:390,height:844});

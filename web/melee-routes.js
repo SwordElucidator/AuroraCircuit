@@ -55,6 +55,7 @@ const prismCross = beat("棱光交斩","right",close(7.2,1.34,-.60),7,10,38,"ope
 const finisher = {meleeBranch:"finish"};
 const combo = (...beats) => [...beats,finisher];
 export const routeBeats = {
+  gi_lumine:routes(combo(backhand),combo(levelCut),combo(backhand),[]),
   sylvie:routes(combo(beat("盾缘撞飞","front",close(7,1.1),6,9,36,"high cross guard","fold stab reach")),
     combo(backhand),combo(levelCut),combo()),
   meridian:routes(combo(beat("入怀寸劲","front",close(7,1),5,8,28,"chamber stab check","cover lead fold")),

@@ -1,4 +1,7 @@
 import {bladeBeat,contactStroke} from "./impact-timing.js";
+import {isFireCutImpact} from "./rin.js";
+import {sampleImpactCamera} from "./impact-camera-motion.js";
+import {hotShell,impactProfiles,impactProfileFor} from "./impact-profiles.js";
 import {
   BufferGeometry,
   Color,
@@ -97,6 +100,24 @@ for(const shade of [0xffffff,0xffffff,0xfff4bd,0xe8af60,0x583754]){
 }
 contactGlint.setAttribute("color",new Float32BufferAttribute(glintColors,3));
 contactGlint.userData.reusable=true;
+// Small confirmed targets can fit inside their own lock reticle. Leave the
+// centre open and cast three tapered sparks just outside it, at the actual wound.
+function distantStreaks(){
+  const coords=[],shades=[];
+  const bronze=new Color(0x814334),gold=new Color(0xffb650),hot=new Color(0xffffed);
+  for(const [angle,from,to,width] of [[.10,.65,1.67,.11],[3.32,.59,1.45,.09],[-1.94,.53,1.14,.064]]){
+    const x=Math.cos(angle),y=Math.sin(angle),mid=from+(to-from)*.31;
+    for(const [r,w,c] of [[from,0,gold],[mid,-width,bronze],[to,0,bronze],
+      [from,0,hot],[mid,width,hot],[to,0,gold],[from,0,hot],[to,0,gold],[mid,-width*.30,gold]]){
+      coords.push(x*r-y*w,y*r+x*w,0);shades.push(c.r,c.g,c.b);
+    }
+  }
+  const g=new BufferGeometry();
+  g.setAttribute("position",new Float32BufferAttribute(coords,3));
+  g.setAttribute("color",new Float32BufferAttribute(shades,3));
+  g.userData.reusable=true;return g;
+}
+const distantShot=distantStreaks();
 // Vertex alpha adds the diffuse light on both sides of the sharp outer ring
 // in the same indexed draw. The ground mark and kick rings keep their hard edges.
 const shockRing = new RingGeometry(.38,1.16,48,5);
@@ -163,13 +184,23 @@ boltShard.userData.reusable=true;
 const cyan=new Color(0x4aefff), violet=new Color(0xae74ff);
 const shardTransform = new Object3D();
 const white = new Color(0xffffff),
-  amber = new Color(0xff982d);
+  amber = new Color(0xff982d), copper=new Color(0x9b493b);
 const towardsCamera = new Vector3(),
-  screenDirection = new Vector3();
+  screenDirection = new Vector3(), screenUp = new Vector3();
 const themeNeutral=theme(1,0xffc68a,0xffe8c8);
 const ringNormal = new Vector3(0,0,1);
 const leftShoulder = new Vector3(),
   chest = new Vector3();
+// Three open tongues leave gaps over the victim's body. They are sampled on
+// the clock and attached to the posed torso independently of the world hit.
+const embers=new BufferGeometry();
+embers.setAttribute("position",new Float32BufferAttribute([
+  -.40,-.22,0,-.22,-.16,0,-.36,.40,0, -.34,-.18,0,-.17,.15,0,-.36,.40,0,
+  .15,-.1,0,.36,-.22,0,.32,.52,0, .22,.01,0,.36,-.22,0,.45,.22,0,
+  -.1,.10,0,.025,.09,0,-.025,.51,0,
+],3));
+embers.setAttribute("color",new Float32BufferAttribute(Array.from({length:5},()=>[1,.52,.08,1,.17,.025,.94,.044,.008]).flat(),3));
+embers.userData.reusable=true;
 // One accent per burst, while individually timed melee contacts keep their beat.
 export function impactAccent(e, since) {
   if (e.shatter) return 1;
@@ -210,23 +241,35 @@ export function buildImpact() {
   const contact=new Mesh(contactGlint,new MeshBasicMaterial({
     vertexColors:true,transparent:true,depthWrite:false,toneMapped:false,
   }));
+  const farSpark=new Mesh(distantShot,new MeshBasicMaterial({
+    vertexColors:true,side:DoubleSide,forceSinglePass:true,transparent:true,depthWrite:false,toneMapped:false,
+  }));
+  farSpark.visible=false;farSpark.renderOrder=7;root.add(farSpark);
   contact.visible=false;contact.renderOrder=9;root.add(contact);
+  const heat=new Mesh(embers,new MeshBasicMaterial({vertexColors:true,side:DoubleSide,transparent:true,depthWrite:false,toneMapped:false}));
+  heat.visible=false;heat.renderOrder=7;root.add(heat);
   const groundMark=new Mesh(collar,new MeshBasicMaterial({transparent:true,depthWrite:false,toneMapped:false}));
   groundMark.visible=false;groundMark.rotation.x=-Math.PI/2;
   return {
-    groundMark,markFrame:-Infinity,contact,
+    groundMark,markFrame:-Infinity,contact,heat,farSpark,
     root,
     pieces,
     sparks,
     at: new Vector3(),
     direction: new Vector3(),
     bladeSweep: new Vector3(),
-    frame: -Infinity,
+    frame: -Infinity, travel:0,
   };
 }
 export function triggerImpact(fx, e, frame) {
   const mainContact=e.type==="hit" && e.move?.move_id==="main_shot" && (e.delivery==="shot" || e.delivery==="beam");
-  const changedShooter=mainContact && e.attacker?.slot!==fx.attackerSlot;
+  const changedShooter=e.attacker?.slot!==fx.attackerSlot;
+  const beam=e.delivery==="beam", m=e.move ?? {};
+  const beamKey=m.variant || m.projectile_visual_style || m.move_id;
+  const sustained=beam && !changedShooter && fx.delivery==="beam" && fx.beamKey===beamKey &&
+    frame-fx.lastBeamFrame<=Math.max(8,(m.beam_tick_interval || 0)+1);
+  fx.lastBeamFrame=beam ? frame : -Infinity;
+  fx.beamKey=beamKey;
   const accent = impactAccent(e, changedShooter ? Infinity : frame - fx.frame);
   if (!accent) return;
   fx.element=styleElements[e.move?.projectile_visual_style] ?? characterElements[e.attacker?.def?.character_id];
@@ -248,15 +291,26 @@ export function triggerImpact(fx, e, frame) {
   fx.frame = frame;
   fx.kind = e.kind;
   fx.attackerSlot = e.attacker?.slot;
-  fx.delivery = e.delivery;
+  fx.delivery = e.type==="counter" ? "contact" : e.delivery;
   fx.move = e.move;
   fx.mainContact=mainContact;
+  fx.fireCut=isFireCutImpact(e);
+  fx.profile=e.impactProfile ?? (e.move && impactProfileFor(m,e.type==="counter" ? "counter" : e.delivery,
+    e.attacker?.def?.character_id,!!e.attacker?.form));
+  fx.response=e.response;
+  fx.airburst=fx.profile==="blast" && !!e.airborneImpact;
+  fx.confirmed=e.type==="hit" || (e.type==="counter" && (e.hpLost ?? e.damage)>0);
+  fx.travel=fx.confirmed && e.kind!=="armor" && !fx.fireCut ? impactProfiles[fx.profile]?.travel ?? 0 : 0;
+  if (m.variant==="twinRush" && !m.rushFinish) fx.travel*=accent;
+  if (!sustained) fx.lensFrame=frame;
+  fx.afterburn=e.kind!=="armor" && (m.ember || hotShell(m));
   fx.comboHits=e.comboHits || 0;
   fx.direction.copy(e.direction);
   fx.at.copy(e.contactPoint || e.impactPos || e.pos);
   fx.needsAnchor = !e.contactPoint;
   fx.size = { armor: 0.56, light: .98, heavy: 1.38, knockdown: 1.62 }[e.kind];
   fx.duration = e.kind === "knockdown" ? 17 : e.kind === "armor" ? 8 : 13;
+  if (fx.afterburn || fx.profile==="blast") fx.duration=Math.max(fx.duration,18);
   fx.tintStrength=1;
   if(e.move?.variant==="twinRush" && e.kind!=="knockdown") {
     fx.size*=.49+.32*accent;
@@ -280,7 +334,8 @@ export function triggerImpact(fx, e, frame) {
   }
   fx.slash = !fx.meteor && (e.delivery === "contact" || e.type === "counter");
   fx.stroke=fx.slash ? contactStroke(e.move) : null;
-  fx.pieces[0].geometry=fx.slash ? slashTrace : flare;
+  const blunt=fx.profile==="jab" || fx.profile==="smash";
+  fx.pieces[0].geometry=fx.slash && !blunt ? slashTrace : flare;
   if(fx.slash && fx.element!=="crimson")fx.pieces[3].geometry=strikeWave;
   fx.finisher = accent === 1;
   fx.sparks.count = fx.finisher ? 14 : fx.slash ? 10 : e.kind === "armor" ? 3 : e.kind==="heavy" ? 9 : 7;
@@ -297,7 +352,12 @@ export function triggerImpact(fx, e, frame) {
     fx.bladeSweep.set(e.direction.z,.16,-e.direction.x).normalize();
     fx.twist=0;
   }
-  if (fx.stroke==="slam") {
+  if (fx.fireCut) {
+    // Match the rightward, descending path of the drawn blade in fighter space.
+    const axis=e.attacker.launchDir || e.direction;
+    fx.bladeSweep.set(.91*axis.z+.38*axis.x,-.25,-.91*axis.x+.38*axis.z).normalize();
+    fx.twist=0;
+  } else if (fx.stroke==="slam") {
     fx.bladeSweep.copy(e.direction).setY(-1.25).normalize();
     fx.twist=0;
   } else if (fx.stroke==="thrust") {
@@ -309,7 +369,9 @@ export function triggerImpact(fx, e, frame) {
     fx.twist=0;
   }
   const tint = fx.pieces[0].material.color;
-  if (e.type === "counter") tint.setHex(0xffed9a);
+  if (fx.fireCut) tint.setHex(0xffa348);
+  else if (fx.profile==="blast" && e.kind!=="armor") tint.setHex(0xffad57);
+  else if (e.type === "counter") tint.setHex(0xffed9a);
   else if (e.kind === "armor") tint.setHex(0xffad36);
   else if (e.color) tint.fromArray(e.color).lerp(white, 0.47);
   else tint.copy(amber);
@@ -320,21 +382,66 @@ export function triggerImpact(fx, e, frame) {
     fx.pieces[3].material.color.setHex(0x1bb6aa);
   }
   for (let i = 0; i < fx.sparks.count; i++) {
-    const color=fx.element==="dragon" && i%3===0 ? emberRed : i%3===0 ? white :
+    const color=fx.travel && i%4===1 ? copper : fx.element==="dragon" && i%3===0 ? emberRed : i%3===0 ? white :
       i%3===1 ? fx.pieces[3].material.color : fx.element==="dragon" ? fx.pieces[1].material.color : tint;
     fx.sparks.setColorAt(i, fx.element==="crimson" ? featherDyes[i%3] : fx.dualBlade ? (i%2 ? violet : cyan) : color);
   }
   fx.sparks.instanceColor.needsUpdate = true;
 }
+// The victim takes the load in the first displayed frame, braces, then releases.
+// Use the first beam tick's clock so a sustained beam cannot pump the body.
+export function contactTravel(fx,frame) {
+  const age=frame-(fx.lensFrame ?? fx.frame);
+  if (!fx.travel || fx.kickMuted || age<0) return 0;
+  const end=impactProfiles[fx.profile].frames;
+  if (age>=end) return 0;
+  if (age<1) return fx.travel*(.78+.22*age);
+  const hold=end>=6 ? 2 : 1;
+  const t=Math.max(0,(age-hold)/(end-hold));
+  return fx.travel*(1-t*t*(3-2*t));
+}
 // Only the rendered camera receives this envelope. Camera-relative movement
 // and the normal follow filter continue to use the unperturbed gameplay camera.
 export function applyImpactKick(camera, fx, frame, strength=1) {
-  const age = frame - fx.frame;
+  const age = frame - (fx.lensFrame ?? fx.frame);
   if (fx.kickMuted || !fx.accent || age < 0 || age >= 13) return;
   // One forward impulse with a critically damped return. No lateral or angular kick.
   const t = age * .55;
   const pulse = strength * fx.accent * (1+t) * Math.exp(-t) * (1-age/13);
-  camera.translateZ(-(fx.meteor ? .105 : fx.finisher ? .075 : .042)*pulse);
+  const receive=strength<1 && !fx.fireCut ? impactProfiles[fx.profile]?.receive ?? 1 : 1;
+  camera.translateZ(-(fx.meteor ? .105 : fx.finisher ? .075 : .042)*pulse*receive);
+}
+
+// Apply to the composed render lens once per draw. Magnify about the wound,
+// including when the chase camera already has an off-centre projection.
+const cutAnchor = new Vector3(), cameraMotion = new Vector3();
+export function applyFireCutLens(lens, fx, frame) {
+  if (fx.fireCut) applyContactLens(lens,fx,frame);
+}
+export function applyContactLens(lens, fx, frame, lockPoint) {
+  const age=frame-(fx.lensFrame ?? fx.frame);
+  const profile=impactProfiles[fx.profile];
+  if (!profile || !fx.confirmed || fx.kind==="armor" || fx.kickMuted || age<0 ||
+      age>=(fx.fireCut ? 8 : profile.frames)) return;
+  cutAnchor.copy(lockPoint ?? fx.at).project(lens);
+  if (!(Math.abs(cutAnchor.x)<=.88 && Math.abs(cutAnchor.y)<=.82 && Math.abs(cutAnchor.z)<=1)) return;
+  let zoom, dx=0, dy=0;
+  if (fx.fireCut) {
+    const t=Math.max(0,age-1);
+    zoom=1+.055*(1-t/7)**2;
+    dy=.016*(t<2 ? 1-.8125*t : -.625*Math.max(0,1-(t-2)/3)**2);
+  } else {
+    if (!sampleImpactCamera(fx,frame,"attack",lens,cameraMotion)) return;
+    zoom=1+profile.zoom*cameraMotion.z;
+    dx=cameraMotion.x*.01/lens.aspect;
+    dy=cameraMotion.y*.01;
+  }
+  const p=lens.projectionMatrix.elements;
+  p[0]*=zoom;
+  p[5]*=zoom;
+  p[8]=zoom*p[8]+(zoom-1)*cutAnchor.x-(lockPoint ? 0 : dx);
+  p[9]=zoom*p[9]+(zoom-1)*cutAnchor.y-(lockPoint ? 0 : dy);
+  lens.projectionMatrixInverse.copy(lens.projectionMatrix).invert();
 }
 // Sample the posed torso once so a side hit actually touches the tilted model.
 // Sparks remain in world space after contact, even if the target falls away.
@@ -347,7 +454,7 @@ export function anchorImpact(fx, cur) {
   fx.at.add(chest).addScaledVector(fx.direction, -0.16);
   fx.at.y -= 0.075;
 }
-export function placeImpact(fx, frame, camera, height, receiving = false) {
+export function placeImpact(fx, frame, camera, height, receiving = false, torso, attacking = false) {
   const markAge=frame-fx.markFrame;
   fx.groundMark.visible=markAge>=0 && markAge<16;
   if(fx.groundMark.visible){
@@ -373,6 +480,15 @@ export function placeImpact(fx, frame, camera, height, receiving = false) {
   towardsCamera.copy(camera.position).sub(fx.at).normalize();
   fx.root.position.copy(fx.at).addScaledVector(towardsCamera, 0.36);
   fx.root.quaternion.copy(camera.quaternion);
+  fx.heat.visible=!!(fx.afterburn && torso && age>=2 && age<17);
+  if (fx.heat.visible) {
+    torso.getWorldPosition(fx.heat.position);
+    fx.root.worldToLocal(fx.heat.position);
+    const trail=(age-2)/15;
+    fx.heat.position.y+=.30*trail;
+    fx.heat.scale.set(.88-.26*trail,.72+.54*trail,1);
+    fx.heat.material.opacity=(receiving ? .51 : .77)*Math.min(1,(age-1)/3)*(1-trail);
+  }
   screenDirection
     .copy(fx.bladeSweep.lengthSq() ? fx.bladeSweep : fx.direction)
     .transformDirection(camera.matrixWorldInverse);
@@ -387,7 +503,17 @@ export function placeImpact(fx, frame, camera, height, receiving = false) {
     wave.scale.setScalar((i ? .72 : 1)*size*(.27+1.53*spread));
     wave.material.opacity=.85*(1-phase)**1.6;
   }
-  const angle = Math.atan2(screenDirection.y, screenDirection.x) + fx.twist;
+  const angle = Math.atan2(screenDirection.y, screenDirection.x) + (fx.profile==="drive" ? 0 : fx.twist);
+  const distanceFade=Math.max(0,Math.min(1,(-depth-28)/16));
+  fx.farSpark.visible=attacking && !receiving && fx.confirmed && fx.kind!=="armor" && fx.delivery==="shot" &&
+    (fx.profile==="shot" || fx.profile==="drive") && distanceFade>0 && age<6;
+  if (fx.farSpark.visible) {
+    const pixelWorld=-2*depth/(height*camera.projectionMatrix.elements[5]);
+    const reach=Math.min(36,height*.049)*pixelWorld*(.83+.25*Math.min(1,age/2));
+    fx.farSpark.scale.setScalar(reach);
+    fx.farSpark.rotation.z=fx.profile==="drive" ? angle+.18 : fx.twist-.25;
+    fx.farSpark.material.opacity=distanceFade*Math.min(1,(6-age)/3);
+  }
   fx.contact.visible=fx.mainContact && age<7;
   if(fx.contact.visible){
     const fade=1-age/7;
@@ -400,27 +526,45 @@ export function placeImpact(fx, frame, camera, height, receiving = false) {
   core.rotation.z = angle + (fx.slash ? 0.24 : 0);
   shards.rotation.z = angle + 0.18;
   const lightRound=fx.kind==="light" && fx.delivery==="shot";
-  const impulse=1+(lightRound ? .65 : .48)*Math.max(0,1-age/(lightRound ? 2 : 3));
+  const snap=fx.travel ? Math.max(0,1-age/6) : 0;
+  const impulse=1+(lightRound ? .65 : .48)*Math.max(0,1-age/(lightRound ? 2 : 3))
+    + snap*(.18+fx.travel*1.6);
   const flareSize = impulse * size * (0.93 + 0.17 * Math.sin(Math.PI * t));
   edge.scale.set(
     flareSize * (fx.slash ? 1.82 : 1.48),
-    flareSize * (fx.slash ? 0.58 : 1),
+    flareSize * (fx.fireCut ? .40 : fx.slash ? .58 : 1),
     1,
   );
+  // Bound the blade mark in a close chase view; keep it attached to the fighters.
+  if (fx.fireCut && metresPerPixel>0)
+    edge.scale.x=Math.min(edge.scale.x,height*.23*metresPerPixel/1.85);
   core.scale.set(flareSize * (fx.slash ? 1.23 : 0.78), flareSize * 0.6, 1);
+  if (fx.profile==="drive" || fx.profile==="beam") {
+    edge.scale.x*=1.22;edge.scale.y*=.50;
+  } else if (fx.profile==="jab" || fx.profile==="smash") {
+    edge.scale.x*=.64;edge.scale.y*=1.35;
+  }
   edge.material.opacity = Math.max(0, 1 - t * 1.9);
-  core.material.opacity = Math.max(0, 1 - (receiving ? age/2 : t*2.6));
+  core.material.opacity = Math.max(0, 1 - (receiving || fx.fireCut || fx.travel || fx.profile==="blast" ? age/2 : t*2.6));
   shards.scale.setScalar(size * (0.52 + 1.04 * t));
   shards.material.opacity = (1 - t) * Math.min(1, 0.32 + t * 4);
   const spread = size*(.53+1.52*(1-(1-t)**3));
   ring.scale.set(spread*(fx.slash ? 1.22 : 1),spread*(fx.slash ? .84 : 1),1);
   ring.rotation.z = fx.slash ? angle-.70 : angle;
   ring.material.opacity = Math.min(1,fx.accent*1.54)*(1-t)**1.7;
+  if (fx.fireCut) {
+    ring.scale.multiplyScalar(.68);
+    ring.material.opacity*=.64*(1-t);
+  }
   if (fx.element==="dragon") {
     ring.scale.multiplyScalar(1.26);
     ring.material.opacity=fx.accent*(1-t)**1.24;
   }
   if (!fx.finisher) ring.material.opacity *= fx.slash ? .42 : .58;
+  if (fx.kind!=="armor" && (fx.profile==="blast" || fx.profile==="pulse")) {
+    ring.scale.multiplyScalar(1+.52*(1-(1-t)**2));
+    ring.material.opacity=Math.max(ring.material.opacity,.74*(1-t)**2);
+  }
   if (fx.secondCollar?.visible) {
     fx.secondCollar.rotation.z=angle-.50;
     fx.secondCollar.scale.set(.77*spread,.43*spread,1);
@@ -428,8 +572,9 @@ export function placeImpact(fx, frame, camera, height, receiving = false) {
   }
   // A narrow slash sheds metal along the cut. A blunt or ranged hit throws
   // a wider cone. These instance transforms are sampled on the combat clock.
-  const fan = (fx.stroke==="thrust" ? .32 : fx.stroke==="slam" ? 1.42 : fx.slash ? .88 : 2.18)*fx.theme.spread;
-  const travel = 1 - (1 - t)**2;
+  const fan = (fx.fireCut ? .46 : impactProfiles[fx.profile]?.fan ?? (fx.slash ? .88 : 2.18))*fx.theme.spread;
+  const travel = 1 - (1 - t)**(fx.travel ? 3.2 : 2);
+  screenUp.set(0,1,0).transformDirection(camera.matrixWorldInverse);
   for (let i = 0; i < fx.sparks.count; i++) {
     const lane = (i * .618034 + fx.twist) % 1;
     const direction = fx.shatter ? angle+(i%2)*Math.PI+(2*lane-1)*.68 :
@@ -437,12 +582,19 @@ export function placeImpact(fx, frame, camera, height, receiving = false) {
     const speed = .6 + (i * .381966) % 1;
     const distance = size * speed * (.53 + travel * (fx.finisher ? 2.75 : 2.05)) * (fx.dualBlade ? 1.45 : 1);
     const dx = Math.cos(direction), dy = Math.sin(direction);
-    shardTransform.position.set(dx * distance, dy * distance - size * .42*t*t, .008*i);
+    // The upper plume of an aerial explosion follows world up. From directly
+    // overhead it foreshortens instead of drifting toward the top of the HUD.
+    const lift=size*travel*(fx.airburst && i%3===0 ? 1.88 : fx.response==="launch" ? .92 : fx.profile==="blast" ? .58 : 0);
+    shardTransform.position.set(dx*distance+screenUp.x*lift,dy*distance+screenUp.y*lift-size*.42*t*t,.008*i);
     shardTransform.rotation.z = Math.atan2(dy*(1-t)-.40*t, dx*(1-t));
     shardTransform.scale.set(size*(.20+.24*speed)*(1-.64*t), size*(fx.dualBlade ? .068 : .018+.014*speed), 1);
     if (fx.element==="crimson") shardTransform.scale.y=size*.105*(1-.55*t);
     if (fx.element==="ice" || fx.shatter) shardTransform.scale.y=size*(.055+.025*speed)*(1-.56*t);
     if (fx.element==="dragon") shardTransform.scale.y=size*.074*(1-.65*t);
+    if (snap) {
+      shardTransform.scale.x*=1+snap*(.42+fx.travel*2);
+      shardTransform.scale.y*=1+snap*(.72+fx.travel*2);
+    }
     shardTransform.updateMatrix();
     fx.sparks.setMatrixAt(i, shardTransform.matrix);
   }

@@ -1,3 +1,4 @@
+import {elementArt,placeElementArt} from "./lumine-art.js";
 import {bindBeamArt,placeBindBeam} from "./chloe-art.js";
 import {placeChimeraColumn} from "./originium-art.js";
 import {meridianPayload,placeMeridianPayload} from "./meridian-fx.js";
@@ -143,6 +144,7 @@ export function payloadShape(m) {
 }
 const cafePayload = s => s.type==="cafeStage" || s.type==="resonanceDome" || s.type==="duetPick";
 export function weaponArt(s, floor = 0) {
+  if (["bolt","gravityWell"].includes(s.type) && s.m?.element) return elementArt(s);
   if(s.type==="mirrorReturn") {
     const sight=new T.Group();
     const line=new T.BufferGeometry().setFromPoints([new T.Vector3(),new T.Vector3(0,0,1)]);
@@ -243,6 +245,7 @@ export function weaponArt(s, floor = 0) {
   return group;
 }
 export function placeWeapon(obj, s) {
+  if (obj.userData.element) return placeElementArt(obj,s);
   if(s.type==="mirrorReturn") {
     obj.position.copy(s.pos);obj.quaternion.setFromUnitVectors(forward,s.dir);
     obj.children[0].scale.z=s.length;

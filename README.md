@@ -1,6 +1,6 @@
 # Aurora Circuit · 极光回路
 
-基于 Three.js 的第三人称锁定动作游戏，支持单人对战、本地分屏和线上 1v1／2v2。默认内容包括 16 名角色与 9 张战场，界面支持中文、英语、日语和韩语。
+基于 Three.js 的第三人称锁定动作游戏，支持单人对战、本地分屏和线上 1v1／2v2。默认内容包括 17 名角色与 10 张战场，界面支持中文、英语、日语和韩语。
 
 ## 12 月 2 日对战更新
 
@@ -24,7 +24,7 @@
 
 > 《极光回路》（Aurora Circuit）原作者 SwordElucidator · [原项目](https://github.com/SwordElucidator/AuroraCircuit) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
 
-第三方程序、字体、模型、音效等按各自的许可与署名要求使用。「明日方舟（同人）」中的《明日方舟》角色、名称和游戏原声归相应权利人所有，使用这些内容需遵循权利人的授权。仓库收录的素材可从以下记录追溯来源。[第三方素材与署名](assets/credits/) · [Three.js 许可证](vendor/THREE-LICENSE.txt) · [明日方舟同人包素材记录](media/arknights/README.md)
+第三方程序、字体、模型、音效等按各自的许可与署名要求使用。「名角色（同人）」中的《明日方舟》和《原神》角色、名称及相应原作素材归相应权利人所有，使用这些内容需遵循权利人的授权。仓库收录的素材可从以下记录追溯来源。[第三方素材与署名](assets/credits/) · [Three.js 许可证](vendor/THREE-LICENSE.txt) · [明日方舟同人包素材记录](media/arknights/README.md) · [荧与蒙德野外的操作及来源](assets/credits/Genshin.md)
 
 ## 开发与构建
 
@@ -40,6 +40,8 @@ npm start
 开发服默认在本机 4174 端口提供游戏和联机接口。
 
 修改角色、特效或逐帧逻辑时，按项目准则核对画质、局内 P99 和最长帧间隔。[性能优化准则](PERFORMANCE.md)
+
+设计技能的命中演出时，按实际伤害段选择打击类型，再核对受击运动、附身特效和双方镜头。[打击感定义与实机示例](media/gameplay/impact-profiles/README.md) · [全角色技能分类表](media/gameplay/impact-profiles/skills.csv)
 
 | 命令 | 结果 |
 | --- | --- |
@@ -92,7 +94,7 @@ npm start
 
 在 Codex 中调用 `$exvsx-create`，或打开[创作 skill](skills/exvsx-create/SKILL.md)。它可以新建内容包，也能向已有包追加条目。[角色流程](skills/exvsx-create/references/fighter.md)覆盖立绘与模型、技能演示、COST 对标和声线试听；[地图流程](skills/exvsx-create/references/stage.md)覆盖地形试玩、Suno 配乐和现成音频导入。官方角色的模型与引擎工作另见[角色工程 skill](skills/exvsx-fighter/SKILL.md)。
 
-内置基础包 `base` 包含 15 名角色和 8 张地图。内置 `arknights` 包提供术师阿米娅与切尔诺伯格，首次启动即可在本地与同版本线上房间使用。首页的「内容包」、本地选人页和选图页的「包管理」均支持导入社区 ZIP、导出原 ZIP、启停和卸载。官方包始终启用。选人页可上下滚动包标签，随机和 COST 随机都从当前标签中的角色抽取。导入内容保存在当前浏览器、当前站点的 IndexedDB 中；存储不可用时，包管理会提示本次打开期间有效。清除站点数据前可导出 ZIP。
+内置基础包 `base` 包含 15 名角色和 8 张地图。内置 `arknights` 包提供术师阿米娅和旅行者荧，以及切尔诺伯格和蒙德野外两张地图，首次启动即可在本地与同版本线上房间使用。首页的「内容包」、本地选人页和选图页的「包管理」均支持导入社区 ZIP、导出原 ZIP、启停和卸载。官方包始终启用。选人页可上下滚动包标签，随机和 COST 随机都从当前标签中的角色抽取。导入内容保存在当前浏览器、当前站点的 IndexedDB 中；存储不可用时，包管理会提示本次打开期间有效。清除站点数据前可导出 ZIP。
 
 一个 ZIP 可以只带地图、只带角色，或同时带两种内容。根目录放 `package.json`，也可以在外面多套一层文件夹。以下是角色包的结构。
 

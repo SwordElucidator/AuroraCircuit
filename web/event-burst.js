@@ -7,6 +7,7 @@ import {
 } from "three";
 import { lunarPulseBurst } from "./yura-fx.js";
 import { spectrumBurst } from "./melody-fx.js";
+import { thunderDraw } from "./rin.js";
 
 function radialShards(count, vertical) {
   const vertices=[];
@@ -199,8 +200,18 @@ function deflectionFan() {
   const g=new BufferGeometry();g.setAttribute("position",new Float32BufferAttribute(xyz,3));
   g.setAttribute("color",new Float32BufferAttribute(rgba,4));return g;
 }
+function rockSpurs(){
+  const points=[];
+  for(let i=0;i<13;i++){
+    const a=i*Math.PI*2/13+.16*Math.sin(i),r=.76+.12*Math.sin(i*2.7);
+    const x=r*Math.cos(a),z=r*Math.sin(a),tip=[1.11*x,.19+.21*(i%3)/2,1.11*z];
+    const foot=(j)=>[x+.075*Math.cos(a+j*1.57),.0,z+.075*Math.sin(a+j*1.57)];
+    for(let k=0;k<4;k++)points.push(...foot(k),...tip,...foot(k+1));
+  }
+  const g=new BufferGeometry();g.setAttribute("position",new Float32BufferAttribute(points,3));return g;
+}
 const shapes={
-  diffraction:diffractionStar(),front:shockFront(),fan:deflectionFan(),
+  spurs:rockSpurs(),diffraction:diffractionStar(),front:shockFront(),fan:deflectionFan(),
   iris:deployBlades(false), petals:deployBlades(true),
   diamonds:prismSplinters(), mist:mistSkirt(),
   tethers:tetherGeometry(),
@@ -222,6 +233,23 @@ const halo=[
   layer("ring",1,.86,{tilt:.28}), layer("ring",.85,.66,{tilt:-.43,rise:.26}),
   layer("dome",.87,.12), layer("column",1.25,.78,{height:9.6,rise:.12}),
 ];
+const travelerImpacts={
+  hydro:[layer("ring",.84,.85,{tilt:.83}),layer("mist",.60,.50),layer("rays",.54,.72)],
+  wind:[layer("crescent",1.0,.85),layer("ring",.85,.60,{tilt:-.64})],
+  geo:[layer("prism",1.0,.85),layer("rays",.82,.94),layer("cinders",.79,.84)],
+  electro:[layer("cross",1.04,.94,{roll:.54}),layer("tethers",.80,.86)],
+  dendro:[layer("petals",.86,.86),layer("rays",.64,.71,{tilt:.48})],
+  cryo:[layer("diamonds",.98,.92),layer("star",.72,.80),layer("mist",.64,.36)],
+  pyro:[layer("cinders",1.04,.98),layer("crescent",.83,.85),layer("dome",.58,.23)],
+};
+export function travelerImpact(e) {
+  if (!e.move?.element || e.type!=="hit" || !e.hpLost || e.kind==="armor") return null;
+  const large=e.kind==="knockdown" || e.delivery==="wave";
+  const style={duration:large?.27:.17,start:.34,layers:travelerImpacts[e.move.element]};
+  const burst=buildEventBurst({...e,type:"elementContact",radius:large?1.30:.67},style);
+  if(e.contactPoint)burst.mesh.position.copy(e.contactPoint);
+  return burst;
+}
 export const eventBurstStyles={
   finishBreak:{duration:.42,layers:[
     layer("cinders",1.43,1,{color:0xffcd77}),
@@ -301,6 +329,10 @@ const oathCharge={duration:.48,layers:[
   layer("ring",.92,.62,{color:0xffd368}),
   layer("cinders",.81,.88,{height:1.1,rise:.22,color:0xffe6a5}),
 ]};
+const iaiFooting={duration:.24,start:.42,layers:[
+  layer("ring",.78,.65,{color:0xa2bdff}),
+  layer("rays",.64,.48,{height:.08,color:0xe8edff}),
+]};
 const trapBloom={duration:.42,layers:[
   layer("ring",1,.91,{color:0xffc071}),
   layer("tethers",1,.95,{height:.88,spin:1.5,color:0xe52355}),
@@ -350,9 +382,14 @@ export const fatalShatter={duration:.28,start:.55,layers:[
 export function buildEventBurst(e, style=eventBurstStyles[e.type]) {
   // The two hand-bound lenses are the anticipation for this finisher.
   if (e.type==="ultimate" && e.move?.variant==="meridianNull") return null;
+  if (e.type==="ultimate" && e.a?.def?.character_id==="rin" && thunderDraw(e.move)) style=iaiFooting;
   if (e.a?.def?.character_id==="melody" && (e.type==="awaken" || e.type==="ultimate" ||
       (e.type==="moveRelease" && e.move?.variant==="fullSpectrum"))) style=spectrumBurst;
   if (e.type==="wave" && (e.move?.wardPulse || e.move?.variant==="moonVault")) style=lunarPulseBurst;
+  if (e.type==="wave" && e.move?.element==="geo") style={duration:.37,layers:[
+    layer("spurs",1,.90,{color:0xb4873a}),layer("prism",.92,.84,{color:0xf8c45d}),layer("rays",.79,.73)]};
+  if (e.type==="wave" && e.move?.element==="pyro") style={duration:.34,layers:[
+    layer("cinders",.95,.98),layer("front",.81,.65,{color:0xffaf48}),layer("mist",.87,.34,{color:0x8b574c})]};
   if (e.type==="wave" && e.move?.cloak_ticks) style=veilEntry;
   if (e.type==="veilExit") style=veilExit;
   if (e.type==="form" && e.a?.def?.character_id==="mecha_s") style=armorDeploy;

@@ -1,3 +1,7 @@
+import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+import {readAsset} from "./assets.js";
+import {stageEntry} from "./stage-packages.js";
+import {buildMondstadt} from "./mondstadt-art.js";
 import {registerWallBatch} from "./camera-walls.js";
 import {registerCoverSlot} from "./cover-art.js";
 import { crossingPosts } from "./arena-structures.js";
@@ -95,7 +99,17 @@ export function buildPlayfieldCover(kit,id,stage) {
     },breakable.has(index) ? index : undefined);
   }
 }
-export function buildArena(view, id, s, number) {
+export function buildArena(view,id,s,number) {
+  const ready=buildStageEnvironment(view,id,s,number), entry=stageEntry(s.id);
+  if (!entry?.assets.landmark) return ready;
+  const environment=view.environment;
+  const landmark=readAsset(entry.folder+entry.assets.landmark)
+    .then(bytes=>new GLTFLoader().parseAsync(bytes,""))
+    .then(({scene})=>environment.add(scene));
+  return Promise.all([ready,landmark]);
+}
+function buildStageEnvironment(view, id, s, number) {
+  if (s.id==="gi_mondstadt") return buildMondstadt(view,id,s);
   const [, , , dark, paint] = s.palette,
     { environment: env } = view,
     r = s.radius;

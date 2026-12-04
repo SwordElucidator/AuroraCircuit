@@ -5,7 +5,9 @@ import { faceLandmarks } from "./face-landmarks.js";
 // The painted atlases have no material IDs. Work in each face's tilted bind
 // frame so long hair, hoods and detached headgear cannot stretch the cheek mask.
 export function headFrame(id) {
-  const landmarks = faceLandmarks[id];
+  // Lumine's lids, eyes and brows are separate surfaces. Her lighting uses
+  // the eye centres and lip seam without adding the single-atlas facial morphs.
+  const landmarks = id==="gi_lumine" ? [[-.043,1.383,.10],[.043,1.383,.10],[0,1.329,.108]] : faceLandmarks[id];
   if (!landmarks) return null;
   const left = new Vector3(...landmarks[0]);
   const right = new Vector3(...landmarks[1]);
@@ -24,6 +26,7 @@ export function addHeadRegion(geometry, joints, frame, id) {
   const {position, skinIndex, skinWeight} = geometry.attributes;
   const head = joints.map(name => /^(Head|head_end|headfront)$/i.test(name));
   const hand=joints.map(name=>id==="yura" && /hand|finger/i.test(name));
+  const region=geometry.userData.illustrationRegion;
   const encoded=geometry.userData.complexionV1;
   const coverage=encoded && unzlibSync(Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)));
   if(coverage && coverage.length!==position.count)throw Error("Stale portrait coverage for "+id);
@@ -43,7 +46,8 @@ export function addHeadRegion(geometry, joints, frame, id) {
     const painted=coverage?.[i]??0;
     const complexion=Math.max(0,(painted-1)/254);
     weight=Math.max(weight,complexion);
-    if(weight===0){values[4*i+3]=byte(glove);continue;}
+    if(region) weight=region==="outfit" ? 0 : 1;
+    if(weight===0){values[4*i+3]=region==="outfit" ? painted : byte(glove);continue;}
     local.fromBufferAttribute(position, i).sub(frame.center);
     const side = local.dot(frame.across) / frame.width;
     const height = local.dot(frame.up) / frame.height;
@@ -64,11 +68,14 @@ export function addHeadRegion(geometry, joints, frame, id) {
     const curtain = sideOrBack * MathUtils.smoothstep(height, -4.9, -2.9);
     const bounds = (1 - MathUtils.smoothstep(Math.abs(side), 3.2, 4.7))
       * (1 - MathUtils.smoothstep(height, 2.15, 3.25));
-    hairShell[4 * i + 3] = byte(weight * bounds * Math.max(crown, curtain, fringe));
+    // The traveler packs eyes and hair into the same primitive and UV atlas.
+    const iris=region==="hair" && id==="gi_lumine" && geometry.attributes.uv.getY(i)>.81 &&
+      Math.abs(position.getX(i))<.061 && position.getZ(i)>.084 && position.getY(i)>1.36 && position.getY(i)<1.403;
+    hairShell[4 * i + 3] = region ? (region==="hair" && !iris ? 255 : 0) : byte(weight * bounds * Math.max(crown, curtain, fringe));
     values[4 * i] = byte(weight);
     values[4 * i + 1] = byte(.5 + height * .25);
     values[4 * i + 2] = byte(.5 + side * .22);
-    values[4 * i + 3] = byte(painted ? complexion : (1 - MathUtils.smoothstep(Math.abs(side), 1.24, 1.86))
+    values[4 * i + 3] = region ? (region==="face" ? 255 : 0) : byte(painted ? complexion : (1 - MathUtils.smoothstep(Math.abs(side), 1.24, 1.86))
       * MathUtils.smoothstep(depth, -1.40, -.38)
       * (1 - MathUtils.smoothstep(height, .62, 1.22))
       * MathUtils.smoothstep(height, -1.84, -1.25) * (1 - .90 * fringe));

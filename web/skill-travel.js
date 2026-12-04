@@ -23,7 +23,7 @@ const skillTravel = {
   },
   pyro_f: {
     sub_shot: { frames: 11, start: .3, end: .22, arc: .95, roll: true,
-      note: "朝输入方向翻身切断诱导，起点留下冰影替身。替身凝结 14 帧后武装，持续 120 帧。敌人靠近 2.2 米时碎裂并冻结，掩体可隔断冰雾。" },
+      note: "朝输入方向翻身，在起点留下冰影替身。放出替身后，对手有 1 秒只能绿锁雪代。替身在第 14 帧武装，最多存在 2 秒。敌人靠近 2.2 米时替身碎裂并将其冻结，掩体可隔断冰雾。" },
     special_melee: { directionalBlink: true, blinkTravelTicks:30, windupTicks:4,
       note: "基础锁定距离二十米。红锁时连续贴近目标同高度，沿弧线换位，前到远侧，左右及斜向到对应一侧，后输入改为冰刃扇跃，单按落在来路一侧。超距或对手切诱导时，按输入方向短闪七米，单按向前。掩体会截住闪袭，刀身命中才会冰封。" },
   },
@@ -100,7 +100,7 @@ const branches = {
       cancel_window_start:8, cancel_window_end:43,
       note:"前＋特格，起手切诱导，四片裙翼展刃，沿机身纵轴滚转突进 11.5 米。触敌急停，命中可接格斗、副射或特射。与横滚、跃升翻滚共用弹仓。"}] },
   rin: {special_melee: {input:"back", name:"一线返切", variant:"reverseIai",
-    startup_ticks:7, active_ticks:11, recovery_ticks:18, damage:82, down_value:32,
+    startup_ticks:7, active_ticks:11, recovery_ticks:18, damage:82, down_value:32, ammo_recover_ticks:180,
     travel:{approach:true,limit:0,distance:-3.2,start:.52,end:.14}, is_ashidome:true,
     melee_hitbox_forward_m:1.24, melee_hitbox_radius_m:.77, hitstun_ticks_override:22,
     melee_followup:"", cancel_window_start:0,cancel_window_end:0,visual_color:[1,.12,.24,1],
@@ -128,14 +128,14 @@ const branches = {
       note:"后＋特格，起跳切诱导，后翻 6.4 米、高 3.3 米，在弧顶俯掷五枚冰苦无。下落和收招可接特射或已蓄满的 CS，与瞬霜闪袭共用冷却。"},
     sub_shot: {input:"front", name:"踏霜突袭·滑刃斩", variant:"frostSlideCut",
       startup_ticks:5, active_ticks:16, recovery_ticks:21, is_ashidome:true,
-      directional_dash:true, dash_direction_mode:"forward", dash_distance_m:8.2, frostDecoy:null, travel:{start:1.23,end:.18},
+      directional_dash:true, dash_direction_mode:"forward", dash_distance_m:8.2, travel:{start:1.23,end:.18},
       dash_multi_hit:true, melee_rehit_interval_ticks:0, impactTick:12, red_lock_range_m:13,
       melee_hitbox_forward_m:1.12, melee_hitbox_radius_m:.88, visual_size_scale:1,
-      invincible_end_tick:0, applies_lock_break:true, lock_break_duration_ticks:0,
+      invincible_end_tick:0, applies_lock_break:true,
       damage:71, down_value:24, launch_speed:3.6, hitstun_ticks_override:27,
       applies_freeze:true, freeze_duration_ticks:140, freeze_speed_mult:.7,
       cancel_window_start:19, cancel_window_end:41,
-      note:"前＋副射，压低身位滑行 8.2 米，起滑切诱导，末段上挑冰封。命中或滑行末段可接格斗、特格，与雪雾步共用弹药。"},
+      note:"前＋副射，在起点留下冰影替身，使对手绿锁雪代 1 秒。向前滑行 8.2 米，末段上挑冰封。命中或滑行末段可接格斗、特格，与雪雾步共用弹药和冷却。"},
     special_shot: {input:"side", name:"双霜穿刺", variant:"twinKunai",
     startup_ticks:14, active_ticks:6, recovery_ticks:26,
     burst_count:2, burst_interval_ticks:3, burst_spread_angle_deg:11,
@@ -322,7 +322,8 @@ export function prepareSkill(m, rig) {
       homing_turn_rate_rad_per_sec: 0, projectile_visual_style: "dragon_snipe",
     };
   }
-  const branch = branches[rig]?.[m.move_id];
+  const branch = m.directionalVariants ?? branches[rig]?.[m.move_id];
+  delete m.directionalVariants;
   if (branch) {
     delete m.branch;
     delete m.extraBranches;

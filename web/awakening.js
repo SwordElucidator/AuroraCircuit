@@ -14,6 +14,11 @@ export function gainAwakening(world, fighter, hundredths) {
 // is the single finisher use shared by all stages and both of Lily's forms.
 import {shadowSword} from "./amiya.js";
 const finishers = {
+  gi_lumine:{name:"风与星的旅路",range:34,note:"以风压打断起手，接三道雷影，最后投出聚冰长矛。横移与掩体可截断追击。",
+    stages:[["sub_shot",{portraitCard:true,startup_ticks:15,active_ticks:15,projectile_range_m:36,red_lock_range_m:34,
+      projectile_speed_mps:50,damage:64,down_value:10,shot_push_mps:1,hitstun_ticks_override:40}],
+      ["special_shot",{startup_ticks:6,active_ticks:15,burst_spread_angle_deg:0,damage:41,down_value:8}],
+      ["special_melee",{startup_ticks:9,active_ticks:4,damage:132,down_value:100}]]},
   ak_amiya:shadowSword,
   meridian:{name:"子午归零",range:52,note:"双手在胸前扣合两极，将一条六米宽的紫白断面推过战场。掩体可截断射线。",
     stages:[["charge_shot",{portraitCard:true,startup_ticks:33,active_ticks:24,recovery_ticks:38,

@@ -107,7 +107,7 @@ const probe={}, witness=new Vector3();
 export function projectileClearance(terrain,p,d,limit,s,contact) {
   if(contact) contact.box=null;
   const r=radiusOf(s),span=spanOf(s),start=fromRear(p,d,s);
-  let clear=limit;
+  let clear=terrain.groundClearance?.(p,d,limit,r) ?? limit;
   // Some custom terrains supply just a ray clip. Built-in arenas expose the
   // actual solids, so the edge and face tests below take precedence there.
   const customClip=terrain.clip && terrain.clip!==ArenaTerrain.prototype.clip;
@@ -115,7 +115,10 @@ export function projectileClearance(terrain,p,d,limit,s,contact) {
   else if(customClip){
     const reach=limit+(s.front??0)+r;
     const rayHit=terrain.clip(p,d,reach,probe);
-    if(rayHit<reach) {clear=Math.max(0,rayHit-((s.front??0)+r));if(contact) contact.box=probe.box;}
+    if(rayHit<reach) {
+      const distance=Math.max(0,rayHit-((s.front??0)+r));
+      if(distance<=clear){clear=distance;if(contact) contact.box=probe.box;}
+    }
   }
   for(const box of terrain.solids ?? []) {
     if(s.slices){
@@ -165,7 +168,8 @@ export function impactSurface(terrain,center,dir,s,victim,wall,out=new Vector3()
   if(s.slices && terrain.clip && terrain.clip!==ArenaTerrain.prototype.clip && slicedClip(terrain,center,dir,s,.0001,witness)<.0001) return out.copy(witness);
   if(s.slices && slicedFloor(center,dir,s,floor,witness)<.0001) return out.copy(witness);
   nose.copy(start).addScaledVector(dir,dir.y<=0 ? span : 0);
-  if(nose.y-r<=floor+.0001) return out.copy(nose).setY(floor);
+  const surface=terrain.groundHeight?.(nose.x,nose.z) ?? floor;
+  if(nose.y-r<=surface+.002) return out.copy(nose).setY(surface);
   return out.copy(center).addScaledVector(dir,(s.front??0)+r);
 }
 

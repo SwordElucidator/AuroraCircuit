@@ -23,6 +23,7 @@ const handling = {
   pyro_f: { opening: .05, coast: 0, link: -1, carry: .90, airTurn: .085, airThrust: 1.10 },
   caster_a: { opening: .085, step: 1.045, carry: 1.035, link: -1, airTurn: .085, airThrust: 1.09 },
   eleanor: { opening: .075, step: 1.035, carry: 1.025, link: -1, airTurn: .083 },
+  gi_lumine: { opening:.08, step:1.02, carry:1.02, airTurn:.086 },
   ak_amiya: { opening: .105, step: 1.055, carry: 1.04, link: -1, airTurn: .084 },
   dual_k: { opening: .045, coast: 2, airTurn: .087 },
   mecha_s: { opening: .025, coast: 3, step: .97, carry: .975, airTurn: .084 },

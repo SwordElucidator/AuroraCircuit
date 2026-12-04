@@ -3,6 +3,7 @@ import { directionalScores, directStroke } from "./directional-choreography.js";
 import { burstDelay } from "./move-style.js";
 import { twinRushPose } from "./kaiden-rush.js";
 import { moonThrustTick } from "./yura.js";
+import { fireCutAge, fireCutFollow, thunderDraw, thunderSweep } from "./rin.js";
 // Each hand has three keys: preparation, contact, and the exit into recovery
 // or the next attack. Names here describe a shoulder/elbow pair in fighter space.
 export const handShapes = {
@@ -81,12 +82,49 @@ export function vaultGripWeight(a) {
   if (!a.staffPlant || a.move?.staffBeat!=="vault") return 0;
   return 1-smooth((a.frame-a.move.startup_ticks-2)/3);
 }
+const crescentCorridor = phrase("high fan open","draw sweep lead",rise,crosswind,-1,1.12);
+const thunderIai = phrase("high sweep back","fold balance guard",rise,carve,-1,1.10);
+// Routes sharing a button still need different hand accents and transfers of weight.
+const travelerCast = {
+  wind: phrase("guard across back","draw cast open",fan,crosswind,-1,1.12,staffFlourish),
+  vortex: phrase("low rise high","fold sweep fan",rise,hover,-1,1.06,staffFlourish),
+  geo: phrase("chamber stab low","reach high guard",brace,thrust,1,1.06,spearDrive),
+  quake: phrase("high cut low","cast low balance",crush,dive,1,1.18,greatsword),
+  electro: phrase("back across high","cover reach check",draw,scissors,1,1.12,kunaiFlick),
+  lightning: phrase("high stab lead","fold cover back",lunge,thrust,1,1.18,spearDrive),
+  dendro: phrase("draw flick open","guard fan balance",sweep,carve,-1,1.04,kunaiFlick),
+  lotus: phrase("cover rise open","low cast high",rise,hover,-1,.95,staffFlourish),
+  cryo: phrase("chamber stab lead","open across back",brace,thrust,1,1.14,spearDrive),
+  stars: phrase("high fan open","cover sweep reach",fan,scissors,-1,1.08,kunaiFlick),
+  rush: phrase("draw stab lead","reach back guard",lunge,dive,1,1.19,spearDrive),
+  wildfire: phrase("back cast high","lead cover balance",draw,carve,1,1.12,greatsword),
+};
+function travelerScore(m) {
+  const form = m.elementField ? (m.element==="wind" ? "vortex" : "lotus")
+    : m.shockwave_at==="active_start" ? "quake" : m.variant==="travelerLightning" ? "lightning"
+    : m.variant==="travelerIceStars" ? "stars" : m.variant==="travelerFlameRush" ? "rush"
+    : m.element==="pyro" ? "wildfire" : m.element;
+  return travelerCast[form];
+}
 export function scoreFor(rig, m) {
+  if (rig==="gi_lumine" && m.element && m.element!=="hydro") return travelerScore(m);
+  if (rig === "rin" && thunderDraw(m)) return thunderIai;
+  if (rig === "yura" && m.ultimateName && m.variant === "crescentGuard") return crescentCorridor;
   const direction=m.meleeBranch && directionalScores[rig]?.[m.meleeBranch];
   if (direction) return direction;
   return branchPhrases[m.variant] || skillBook[rig][m.meleePose || m.move_id];
 }
 export const skillBook = {
+  gi_lumine:{
+    main_shot:phrase("draw guard open","fold stab lead",flick,float,1,.8),
+    charge_shot:phrase("back guard balance","fold stab lead",brace,thrust,1,.95),
+    sub_shot:phrase("draw cover open","fold cast fan",cast,crosswind,-1,1),
+    special_shot:phrase("high sweep open","cover lead fold",sweep,carve,1,1.05),
+    special_melee:phrase("back stab lead","fold fan balance",lunge,thrust,1,1.10),
+    melee:phrase("draw cross open","cover guard fold",draw,carve,1,1),
+    melee_2:phrase("back rise high","guard cover reach",rise,crosswind,-1,1),
+    melee_3:phrase("high cut low","fold reach check",crush,dive,1,1.1),
+  },
   ak_amiya:{
     main_shot:phrase("chamber flick lead","rest fold rest",flick,float,1,.8),
     charge_shot:phrase("open across stab","fold cover guard",brace,thrust,1,1.04),
@@ -340,15 +378,15 @@ const accents = {
     finish:       [[-.19,.35,-.15,.22],[.27,-.40,.17,-.04],[.10,-.22,.05,0]],
   },
   rin: {
-    main_shot: [[.17,-.34,-.07,0],[.09,.27,.07,0],[.03,.16,.03,0]],
-    flameRush: [[.31,-.32,-.12,-.10],[.41,.24,.14,.16],[.09,.45,.05,0]],
-    sub_shot: [[.21,-.45,-.11,-.04],[.06,.48,.15,.06],[-.04,.31,.06,0]],
-    special_shot: [[.24,.17,-.14,-.06],[.35,-.21,-.24,.12],[.08,-.15,.06,0]],
-    vaultCut: [[.34,-.18,-.08,.12],[-.24,.12,.05,.32],[.38,.26,-.12,0]],
-    reverseIai: [[.29,-.23,-.13,.06],[-.14,.42,.17,-.12],[-.08,.18,.05,0]],
-    melee: [[.31,-.40,-.12,0],[.25,.36,.20,.12],[.10,.48,.11,0]],
-    melee_2: [[.34,.32,.14,.07],[-.19,-.42,-.18,-.14],[-.12,-.27,-.06,0]],
-    melee_3: [[.14,-.35,-.08,-.07],[.19,.43,.15,0],[.02,.54,.07,0]],
+    main_shot: [[.10,-.46,-.06,0],[.09,.27,.07,0],[.03,.16,.03,0]],
+    flameRush: [[.49,-.39,-.18,-.10],[.41,.24,.14,.16],[.09,.45,.05,0]],
+    sub_shot: [[.25,-.70,-.23,-.04],[.06,.48,.15,.06],[-.04,.31,.06,0]],
+    special_shot: [[.31,.22,-.21,-.10],[.35,-.21,-.24,.12],[.08,-.15,.06,0]],
+    vaultCut: [[.48,-.18,-.10,.18],[-.24,.12,.05,.32],[.38,.26,-.12,0]],
+    reverseIai: [[.20,-.51,-.23,.06],[-.14,.42,.17,-.12],[-.08,.18,.05,0]],
+    melee: [[.38,-.54,-.16,0],[.25,.36,.20,.12],[.10,.48,.11,0]],
+    melee_2: [[.43,.43,.19,.10],[-.19,-.42,-.18,-.14],[-.12,-.27,-.06,0]],
+    melee_3: [[.12,-.62,-.17,-.10],[.19,.43,.15,0],[.02,.54,.07,0]],
     front: [[.24,-.21,-.06,.06],[.32,.24,.10,-.10],[.09,.16,.03,0]],
     left: [[.19,.32,-.17,-.09],[.26,-.28,-.22,.14],[.09,-.18,-.08,0]],
     right: [[.28,-.29,.14,.10],[-.12,.38,.21,-.13],[.06,.25,.07,0]],
@@ -635,6 +673,25 @@ export function sequenceAt(score, m, frame, phase, airborne, rig, travelSide = 1
     stroke.chestYaw+=.26*w*stroke.exit;
   }
   if (accent) accentStroke(stroke, accent, m, frame, w, airborne, travelSide);
+  if (rig==="rin" && thunderDraw(m)) {
+    const sweep=thunderSweep(m,frame);
+    stroke.wrist=stroke.elbow=sweep;
+    stroke.depth+=.20*w*(1-sweep);
+    stroke.chestYaw+=w*(.52-.98*sweep);
+    stroke.ribPitch-=.26*w*(1-sweep);
+    stroke.bank+=.20*w*(1-2*sweep);
+  }
+  if (rig==="rin" && m.variant==="flameRush") {
+    const contactAge=fireCutAge(actor);
+    const bite=(1-smooth(contactAge/6))*w, through=fireCutFollow(contactAge)*w;
+    stroke.depth+=.29*bite+.26*through;
+    stroke.drive+=.18*bite;
+    stroke.ribPitch+=.25*bite;
+    stroke.hipYaw-=.42*through;
+    stroke.chestYaw-=.56*through;
+    stroke.ribPitch+=.18*through;
+    stroke.stride+=.22*through;
+  }
   if (m.variant==="powerSlideStrum") {
     const slide=w*smooth(frame/m.startup_ticks);
     stroke.kneeSlide=Math.min(1,slide); stroke.depth+=.48*slide;

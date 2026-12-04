@@ -3,14 +3,149 @@ import assert from "node:assert/strict";
 import {Vector3} from "three";
 import {projectileCasts,projectileDuel} from "../scripts/measure-projectiles.mjs";
 import {poseFighter} from "../web/choreography.js";
+import {FighterMotion} from "../web/fighter-motion.js";
+import {fireCutAge} from "../web/rin.js";
+import {moonArray,poseMoonArray} from "../web/moon-blades.js";
 import {placeGear} from "../web/held-gear.js";
 import {dispatch} from "../web/weapons.js";
 import {FIGHTER_RADIUS} from "../web/arena-collision.js";
 import {buildImpact,triggerImpact} from "../web/hit-impact.js";
+import {buildEventBurst} from "../web/event-burst.js";
 import {fighterTint} from "../web/fighter-material.js";
 import {castTrace,reactions,model,defendingLens,skeleton,difference} from "../scripts/measure-combat-readability.mjs";
 
 const casts=projectileCasts(), v=()=>new Vector3();
+
+test("Yura's corridor has a different silhouette from the ordinary ward before their shared release",async()=>{
+  const w=projectileDuel("yura",25),[a,b]=w.f,cur=await model("yura");
+  a.face.set(0,0,1);b.face.set(0,0,-1);
+  const cam=defendingLens(b,a);
+  cur.moons=moonArray(cur.root);
+  const poses=[a.kit.sub_shot,a.def.ultimate].map(m=>{
+    a.startMove(m,a.axis,b);a.frame=4;poseFighter(cur,a);poseMoonArray(cur,a);
+    const skeletonAtF4=skeleton(cur,cam),upper=cur.moons.blades[0];
+    assert.equal(cur.moons.veil.visible,false);
+    const bladeAtF4=upper.position.clone();
+    a.frame=m.startup_ticks;poseMoonArray(cur,a);
+    assert.equal(cur.moons.veil.visible,true);
+    return {skeletonAtF4,bladeAtF4,active:upper.position.clone()};
+  });
+  const [ward,corridor]=poses;
+  assert.equal(a.kit.sub_shot.startup_ticks,a.def.ultimate.startup_ticks);
+  assert.ok(difference(ward.skeletonAtF4,corridor.skeletonAtF4).px>5);
+  assert.ok(corridor.bladeAtF4.x>ward.bladeAtF4.x+.7);
+  assert.ok(corridor.bladeAtF4.y>ward.bladeAtF4.y+.4);
+  assert.ok(corridor.active.distanceTo(ward.active)<1e-6);
+});
+
+test("a BD-to-Step turn carries the torso through the cut while the fighter stays level",async()=>{
+  const cur=await model("noel");
+  for (const side of [-1,0,1]) {
+    const w=projectileDuel("noel",25),[a]=w.f;
+    a.pos.y=1.5;a.ground=false;
+    for(let f=0;f<18;f++) w.tick([{z:1,held:{boost:true}}]);
+    w.tick([{x:side,z:side?0:1,press:["step"]}]);
+    assert.equal(a.mobility,"step");assert.equal(a.pos.y,1.5);
+    const torsoDelta=()=>{
+      poseFighter(cur,a);const withCarry=cur.rig.chest.quaternion.clone();
+      poseFighter(cur,{...a,stepCarryX:0,stepCarryZ:0});
+      return withCarry.angleTo(cur.rig.chest.quaternion);
+    };
+    if (side) {
+      assert.equal(Math.sign(a.stepCarryX),-side);assert.ok(a.stepCarryZ>.8);
+      assert.ok(torsoDelta()>.10);
+    } else assert.ok(torsoDelta()<1e-5);
+    for(let f=0;f<6;f++) w.tick();
+    assert.ok(torsoDelta()<1e-5);assert.equal(a.pos.y,1.5);
+  }
+});
+
+test("the receiving skeleton distinguishes a light cut from a heavy strike at equal damage",async()=>{
+  const cur=await model("noel");
+  const reacts=["melee","special_melee"].map(key=>{
+    const w=projectileDuel("rin",25,{},"noel"),[a,b]=w.f,cam=defendingLens(a,b);
+    cur.root.position.copy(b.pos);poseFighter(cur,b);const rest=skeleton(cur,cam);
+    w.hit(a,b,{...a.kit[key],move_id:key,damage:65,down_value:0},"contact",new Vector3(.45,0,.89));
+    poseFighter(cur,b);
+    return {type:b.hitStroke,px:difference(rest,skeleton(cur,cam)).px};
+  });
+  assert.deepEqual(reacts.map(r=>r.type),["light","heavy"]);
+  assert.ok(reacts[1].px>reacts[0].px+2);
+});
+
+test("Rin raises exposed steel before Thunderfire while the ordinary thunder draw stays at the hip",async()=>{
+  const cur=await model("rin"), poses=[];
+  for(const key of ["sub_shot","awaken"]) {
+    const w=projectileDuel("rin",25,{},"noel"),[a,b]=w.f,cam=defendingLens(b,a);
+    a.awaken();
+    let release;
+    for(let f=1;f<=18;f++) {
+      w.tick([f===1 ? {press:[key]} : {}]);
+      if(w.events.some(e=>e.type==="moveRelease" && e.a===a)) release=f;
+      const cue=w.events.find(e=>e.type==="ultimate");
+      if(cue) assert.deepEqual(buildEventBurst(cue).mesh.children.map(m=>m.name),["ring","rays"]);
+      if(f!==4 && f!==8) continue;
+      poseFighter(cur,a);placeGear(cur,a);
+      const gear=cur.gear[0],drawn=f===8 || key==="awaken";
+      assert.equal(gear.group.visible,drawn);
+      assert.equal(gear.sheathed.visible,!drawn);
+      if(drawn) {
+        const tip=gear.blade.localToWorld(new Vector3(.08,.98,0)),head=cur.rig.head.getWorldPosition(v());
+        if(key==="awaken") assert.ok(tip.y-head.y>.40);
+        else assert.ok(tip.y-head.y<-.2);
+      }
+      if(f===4) poses.push(skeleton(cur,cam));
+    }
+    assert.equal(release,key==="awaken" ? 18 : 16);
+  }
+  assert.ok(difference(...poses).px>10);
+});
+
+test("Rin plants on a confirmed fire cut, holds the contact pose, and carries the blade through after hitstop",async()=>{
+  const cur=await model("rin"),control=await model("rin");
+  for(const range of [7,58]) {
+    const w=projectileDuel("rin",range,{},"noel"),[a]=w.f;
+    a.awaken();
+    const motion=new FighterMotion(a);
+    let firstPose,held=0,through=false,samples=0;
+    for(let f=1;f<=83;f++) {
+      const cancel=range===7 && f===66;
+      motion.capture(a);
+      w.tick([f===1 ? {press:["awaken"]} : cancel ? {z:1,press:["boost"]} : {}]);
+      motion.sample(a,1);
+      if(cancel) {
+        assert.equal(a.mobility,"bd");
+        assert.equal(fireCutAge(motion.transition.from),6);
+      }
+      if(a.move?.variant!=="flameRush") continue;
+      samples++;
+      cur.root.position.copy(a.pos);control.root.position.copy(a.pos);
+      poseFighter(cur,a);placeGear(cur,a);
+      const miss={...a,struckAt:new Map()};
+      poseFighter(control,miss);placeGear(control,miss);
+      const chest=cur.rig.chest.quaternion,angle=chest.angleTo(control.rig.chest.quaternion);
+      const wrist=cur.rig.limbs[1].tip.getWorldPosition(v());
+      const edge=cur.gear[0].group.quaternion;
+      if(!a.struckAt.size) {assert.ok(angle<1e-5);continue;}
+      if(a.stop) {
+        firstPose??={chest:chest.clone(),wrist:wrist.clone(),edge:edge.clone()};
+        assert.ok(angle>.2 && firstPose.chest.angleTo(chest)<1e-6);
+        assert.ok(firstPose.wrist.distanceTo(wrist)<1e-6 && firstPose.edge.angleTo(edge)<1e-6);
+        held++;
+      } else if(a.frame-a.struckAt.values().next().value===6) {
+        assert.ok(wrist.distanceTo(control.rig.limbs[1].tip.getWorldPosition(v()))>.2);
+        const tip=rig=>rig.gear[0].blade.localToWorld(new Vector3(.08,.98,0));
+        assert.ok(tip(cur).distanceTo(tip(control))>.5);
+        const direction=new Vector3(0,1,0).applyQuaternion(edge);
+        assert.ok(direction.x>.75 && direction.y<-.15);
+        through=true;
+      }
+    }
+    assert.ok(samples>20);
+    assert.equal(through,range===7);
+    assert.equal(held,range===7 ? 15 : 0);
+  }
+});
 const profiles=[
   ["chloe","special_melee"],["chloe","special_melee.branch"],
   ["melody","special_shot"],["polearm_z","special_shot.branch"],["polearm_z","special_shot"],
@@ -67,7 +202,7 @@ test("beams, sniper sights, heavy spells and Chant read in the first six frames 
     }
   }
 });
-test("all sixteen base melee openings move the hand or head silhouette before F7",async()=>{
+test("all base melee openings move the hand or head silhouette before F7",async()=>{
   for(const id of new Set(casts.map(c=>c.id))) {
     const w=projectileDuel(id,25),[a,b]=w.f,cur=await model(id),camera=defendingLens(b,a);
     poseFighter(cur,a);const base=skeleton(cur,camera);

@@ -1762,5 +1762,89 @@
       "refill": 44,
       "firstAction": 45
     }
+  },
+  {
+    "id": "gi_lumine",
+    "form": "base",
+    "awake": false,
+    "type": "assault",
+    "capacity": 239,
+    "airBD": 4.567,
+    "coast": 1.607,
+    "stop": 22,
+    "turn90": 23,
+    "turn165": 39,
+    "turnOverrun": 4.38,
+    "cruise": 15.825,
+    "launchCost": 34,
+    "holdCost": 40,
+    "stepCost": 38,
+    "jumpRange": 13.443,
+    "apex": 3.15,
+    "apexFrame": 35,
+    "hover": 3,
+    "downFrames": 60,
+    "touchdown": 96,
+    "impact": 18,
+    "fallRebounds": 0,
+    "descendingBDDrop": 0,
+    "descendingBDHover": 12,
+    "green": {
+      "lag": 23,
+      "refill": 23,
+      "firstAction": 24
+    },
+    "low": {
+      "lag": 30,
+      "refill": 30,
+      "firstAction": 31
+    },
+    "red": {
+      "lag": 43,
+      "refill": 43,
+      "firstAction": 44
+    }
+  },
+  {
+    "id": "gi_lumine",
+    "form": "base",
+    "awake": true,
+    "type": "assault",
+    "capacity": 239,
+    "airBD": 5.382,
+    "coast": 1.892,
+    "stop": 22,
+    "turn90": 23,
+    "turn165": 39,
+    "turnOverrun": 5.164,
+    "cruise": 18.501,
+    "launchCost": 31,
+    "holdCost": 36,
+    "stepCost": 33,
+    "jumpRange": 15.829,
+    "apex": 3.15,
+    "apexFrame": 35,
+    "hover": 3,
+    "downFrames": 60,
+    "touchdown": 96,
+    "impact": 18,
+    "fallRebounds": 0,
+    "descendingBDDrop": 0,
+    "descendingBDHover": 12,
+    "green": {
+      "lag": 21,
+      "refill": 21,
+      "firstAction": 22
+    },
+    "low": {
+      "lag": 28,
+      "refill": 28,
+      "firstAction": 29
+    },
+    "red": {
+      "lag": 43,
+      "refill": 43,
+      "firstAction": 44
+    }
   }
 ]

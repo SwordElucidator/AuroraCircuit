@@ -324,6 +324,8 @@ test("the prepared barrel roll covers 11.5 m on its release bearing and spends f
   assert.ok(a.pos.distanceTo(v(11.5,0,0))<.00001);
   assert.equal(a.hitCount,0); assert.ok(w.weapons.every(s=>s.a!==a));
   until(w,()=>!a.move);
+  assert.equal(a.available("special_melee"),false);
+  until(w,()=>a.ammo.special_melee.cd===1);
   w.tick([{z:1,press:["special_melee"]}]);
   assert.equal(a.move.variant,"vectorRoll");
   until(w,()=>a.moveSpent); assert.equal(a.ammo.special_melee.n,0);

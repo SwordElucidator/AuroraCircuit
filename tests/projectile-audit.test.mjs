@@ -5,12 +5,12 @@ const casts=projectileCasts();
 const key=c=>[c.id,c.form,c.path].join("/");
 const byKey=new Map(casts.map(c=>[key(c),c]));
 
-test("all sixteen official kits and their secondary forms have a measured 15/25/35 m flight budget",()=>{
+test("all official kits and their secondary forms have a measured 15/25/35 m flight budget",()=>{
   const rows=auditProjectiles(),ids=new Set(rows.map(r=>r.id));
-  assert.equal(ids.size,16);
+  assert.equal(ids.size,17);
   assert.ok(rows.some(r=>r.form==="armor") && rows.some(r=>r.form==="sail") && rows.some(r=>r.form==="chant"));
   const fastRounds=new Map(Object.entries({
-    spiritThrust:55,meridianRecoil:81,guardSnipe:100,vsbrPair:126,zoomLauncher:96,twinRail:100,
+    travelerIceLance:78,travelerLightning:92,spiritThrust:55,meridianRecoil:81,guardSnipe:100,vsbrPair:126,zoomLauncher:96,twinRail:100,
     artsNeedle:145,chimera:132,chimeraFan:132
   }));
   for(const r of rows) {

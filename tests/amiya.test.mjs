@@ -27,7 +27,7 @@ function step(w,n) {
 test("bundled Arknights reserves both content IDs and the former EX package ID",()=>{
   const pkg={...json(pack+"package.json"),official:true};
   assert.ok(json("assets/packages/catalog.json").packages.includes("arknights"));
-  assert.deepEqual(pkg.fighters,["ak_amiya"]);assert.deepEqual(pkg.stages,["ak_chernobog"]);
+  assert.deepEqual(pkg.fighters,["ak_amiya","gi_lumine"]);assert.deepEqual(pkg.stages,["ak_chernobog","gi_mondstadt"]);
   assert.throws(()=>checkOwnership({...pkg,official:false},[pkg],true),/包 ID/);
   for(const key of ["fighters","stages"])
     assert.throws(()=>checkOwnership({...pkg,id:"other",fighters:[],stages:[],[key]:pkg[key]},[pkg]),/代号/);

@@ -109,6 +109,15 @@ export function poseMoonArray(cur,a) {
       blade.position.set(Math.cos(theta)*.61*m.shield_radius_m,1+Math.sin(theta)*.61*m.shield_radius_m,-.18+t*1.08);
       blade.rotation.set(Math.PI/2,0,theta-Math.PI/2,"ZXY");
       blade.scale.setScalar(.46);
+      if (m.ultimateName && t<1) {
+        // Open the upper petals like a fan while the arms gather, then seat
+        // every edge on the same ward disc at the first active frame.
+        const fan=Math.sin(Math.PI*t), outward=Math.sign(Math.cos(theta));
+        const upper=Math.sin(theta)>0;
+        blade.position.x+=outward*fan*(upper ? .82 : .32);
+        blade.position.y+=fan*(upper ? .46 : -.12);
+        blade.rotation.z+=outward*fan*(upper ? .78 : .31);
+      }
     } else if (m?.variant==="moonVault") {
       const t=T.MathUtils.clamp(age/m.active_ticks,0,1), coil=Math.sin(Math.PI*t);
       // Curl the petals around the somersaulting sleeves in the body's frame.

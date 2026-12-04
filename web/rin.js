@@ -6,6 +6,35 @@ const remainingFrames = (m, frame) => m.startup_ticks+m.active_ticks+m.recovery_
 const smooth = t => { t = Math.max(0,Math.min(1,t)); return t*t*(3-2*t); };
 const drawTicks = m => m.variant === "vaultCut" ? m.startup_ticks + m.travel.riseTicks*.6 : m.startup_ticks;
 
+export function thunderDraw(m) {
+  return m?.ultimateName && m.projectile_visual_style === "thunder_wave";
+}
+
+// The thunder opener clears the scabbard early, holds the high guard, then
+// sweeps across in the last few frames before the wave leaves.
+export function thunderSweep(m, frame) {
+  return smooth((frame - m.startup_ticks + 5) / 6);
+}
+
+export function isFireCutImpact(e) {
+  return e.type === "hit" && e.kind === "knockdown" && e.delivery === "contact" &&
+    e.attacker?.def?.character_id === "rin" && e.move?.variant === "flameRush";
+}
+
+// A confirmed fire cut stops the dash. The sword continues past the target
+// only as the attack clock resumes. A missed dash never enters this pose.
+export function fireCutContact(a) {
+  // A dash can also catch the other opponent in a team fight.
+  return a?.fireCutFrame ?? (a?.struckAt?.size ? a.struckAt.values().next().value : undefined);
+}
+export function fireCutAge(a) {
+  const hit=fireCutContact(a);
+  return hit===undefined ? Infinity : a.frame-hit;
+}
+export function fireCutFollow(age) {
+  return smooth(age / 6) * (1 - smooth((age - 12) / 12));
+}
+
 // Reach for the hilt on startup and let go after the blade is seated.
 export function gripAmount(a) {
   const m = a.move;
@@ -33,7 +62,8 @@ export function drawAmount(a) {
   const prev = a.canceledMove;
   const carried = (m.move_id.startsWith("melee") || m.variant === "flameRush") && prev && !prev.directional_dash
     ? (remainingFrames(prev,a.canceledFrame)-releaseTicks)/8 : 0;
-  const windup = Math.max(carried,(a.frame/drawTicks(m)-.25)/.52);
+  const draw = thunderDraw(m) ? (a.frame - 1) / 4 : (a.frame/drawTicks(m)-.25)/.52;
+  const windup = Math.max(carried,draw);
   return smooth(Math.min(windup,(remainingFrames(m,a.frame)-releaseTicks)/8));
 }
 

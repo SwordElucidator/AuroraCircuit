@@ -19,6 +19,13 @@ function key(motif, side, right, left, cue, flourish) {
 }
 
 export const directionalScores = {
+  gi_lumine:{
+    front:key(lift,1,"draw rise high","cover lead open","压低剑尖后由下向上挑起"),
+    left:key(drawCut,1,"back across open","reach cover guard","左脚踏出，转髋从左侧横切","crossStep"),
+    right:key(wheel,-1,"draw sweep high","open guard balance","右侧错步后回身扫过","crossStep"),
+    back:key(recoilCut,-1,"high cut guard","cover lead balance","先撤重心，迎着追击截斩"),
+    finish:key(hammer,1,"high cut low","reach guard open","举剑停半拍，再向下劈落"),
+  },
   sylvie:{
     front:key(lift,1,"low rise high","guard stab check","扬刃挑空"),
     left:key(drawCut,1,"draw across open","cover lead guard","左舷切入"),

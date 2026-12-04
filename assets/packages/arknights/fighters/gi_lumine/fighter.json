@@ -1,0 +1,18 @@
+{
+  "id": "gi_lumine",
+  "combat": "moves.json",
+  "assets": {
+    "standard": "models/lumine.glb",
+    "card": "art/card.webp",
+    "full": "art/full.webp",
+    "banner": "art/banner.webp"
+  },
+  "icons": {
+    "main_shot": "art/icons/main_shot.webp",
+    "charge_shot": "art/icons/charge_shot.webp",
+    "sub_shot": "art/icons/sub_shot.webp",
+    "special_shot": "art/icons/special_shot.webp",
+    "melee": "art/icons/melee.webp",
+    "special_melee": "art/icons/special_melee.webp"
+  }
+}

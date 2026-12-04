@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-starting>
   <head>
     <meta charset="utf-8" />
     <!-- Original Aurora Circuit work by SwordElucidator and contributors.
@@ -12,7 +12,26 @@
     <meta name="theme-color" content="#0a1026" />
     <link id="brand-icon" rel="icon" type="image/png" sizes="192x192" href="data:," />
     <title>Aurora Circuit · 极光回路</title>
-    <link rel="stylesheet" href="web/ui.css" />
+    <style>
+      html[data-starting], html[data-starting] body { margin: 0; background: #0a1026; }
+      html[data-starting] body > :not(#startup) { display: none !important; }
+      #startup { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center;
+        justify-items: center; gap: 1.2rem; color: #eff8ff; text-align: center;
+        background: radial-gradient(ellipse at 50% 62%, #17354e, #0a1026 65%);
+        font: 500 1rem/1.5 system-ui, sans-serif; }
+      #startup strong { font: italic 800 clamp(1.8rem, 6vw, 3.5rem)/1.1 system-ui, sans-serif; }
+      #startup [role=status] { color: #c5d8e8; }
+      #startup .track { width: 10rem; height: 3px; overflow: hidden; background: #35445c; }
+      #startup .track::after { content: ""; display: block; width: 40%; height: 100%;
+        background: #8bedff; animation: startup-scan 1.5s ease-in-out infinite alternate; }
+      @keyframes startup-scan { to { transform: translateX(150%); } }
+      @media (prefers-reduced-motion: reduce) { #startup .track::after { animation: none; width: 100%; } }
+      #startup button { font: inherit; color: inherit; background: #183451; border: 1px solid #7295ac;
+        border-radius: 3px; padding: .45rem 1.3rem; cursor: pointer; }
+      #startup button[hidden] { display: none; }
+    </style>
+    <link id="game-style" rel="stylesheet" href="web/ui.css" media="print"
+      onload="this.media='all'" onerror="this.dataset.failed='true'" />
     <script type="importmap">
       {
         "imports": {
@@ -23,6 +42,53 @@
     </script>
   </head>
   <body>
+    <section id="startup" aria-labelledby="startup-title">
+      <strong id="startup-title" lang="en">Aurora Circuit</strong>
+      <span class="track" aria-hidden="true"></span>
+      <span role="status">正在加载游戏…</span>
+      <button type="button" hidden>重新加载</button>
+      <noscript>请开启 JavaScript 后重新加载游戏。</noscript>
+    </section>
+    <script>
+      (() => {
+        const panel = document.getElementById("startup");
+        const messages = {
+          zh: ["正在加载游戏…", "加载时间较长，仍在等待资源…", "游戏资源加载失败，请重新加载。", "重新加载"],
+          en: ["Loading game…", "Still waiting for game assets…", "Game assets could not load. Please try again.", "Reload"],
+          ja: ["ゲームを読み込み中…", "ゲーム素材を待っています…", "ゲーム素材を読み込めませんでした。", "再読み込み"],
+          ko: ["게임 로딩 중…", "게임 리소스를 기다리는 중…", "게임 리소스를 불러오지 못했습니다.", "다시 로드"]
+        };
+        let saved;
+        try { saved = JSON.parse(localStorage.getItem("anime-fighters-web.1") || "{}").language; } catch {}
+        const lang = [saved, navigator.language, ...(navigator.languages || [])]
+          .map(tag => String(tag).toLowerCase().split("-")[0]).find(key => Object.hasOwn(messages, key)) || "zh";
+        panel.lang = lang;
+        const [loading, slow, failed, retry] = messages[lang];
+        const status = panel.querySelector("[role=status]"), button = panel.querySelector("button");
+        status.textContent = loading;
+        button.textContent = retry;
+        button.onclick = () => location.reload();
+        function report(message) { status.textContent = message; button.hidden = false; }
+        const timer = setTimeout(() => report(slow), 18000);
+        function onError(event) {
+          if (event.type === "unhandledrejection" || event.target === window ||
+              event.target?.matches?.('script[type="module"], #game-style')) {
+            clearTimeout(timer);
+            report(failed);
+          }
+        }
+        window.addEventListener("error", onError, true);
+        window.addEventListener("unhandledrejection", onError);
+        window.finishGameStartup = () => {
+          clearTimeout(timer);
+          window.removeEventListener("error", onError, true);
+          window.removeEventListener("unhandledrejection", onError);
+          delete document.documentElement.dataset.starting;
+          panel.remove();
+          delete window.finishGameStartup;
+        };
+      })();
+    </script>
     <header>
       <a class="wordmark" href="#home" aria-label="返回首页" data-i18n-label="返回首页"
         ><img id="brand-logo" alt="Aurora Circuit" lang="en" /></a

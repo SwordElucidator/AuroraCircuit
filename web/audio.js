@@ -1,4 +1,5 @@
 import {bladeBeat,contactStroke} from "./impact-timing.js";
+import {isFireCutImpact} from "./rin.js";
 import {stageEntry} from "./stage-packages.js";
 import {fighterEntry} from "./fighter-packages.js";
 import { earMix, moonEffect, fighterLineCandidates, candidatesForLine, availableLines, linePriority, shotTake } from "./fighter-audio.js";
@@ -737,11 +738,39 @@ export class AudioBus {
         else cue = e.attacker.def.character_id === "mecha_s" ? "whip_hit" : "metal";
       }
       if (accent * level >= .55) this.duckMusic(accent === 1 ? .48 : .65, accent === 1 ? .15 : .08);
+      if (isFireCutImpact(e)) {
+        const edge={important:true,limit:.09};
+        if (!native("fx_hit",.76,1.16,edge)) play("metal",pan,.76,1.16,edge);
+        play("heavy",pan,.66,.82,{important:true,limit:.21});
+        return;
+      }
       if (m?.variant === "meteorKick" && e.kind === "knockdown") {
         native("fx_hit", .52, variation, {important:true});
         play("punch",pan,.83,1.04,{important:true});
         if (!native("fx_heavy",.76,.84,{important:true})) play("heavy",pan,.77,.84,{important:true});
         return;
+      }
+      if (e.kind!=="armor" && e.type==="hit") {
+        if (e.impactProfile==="blast") {
+          if (!native("fx_hit",.70,1.16,{limit:.08})) play("metal",pan,.55,1.16,{limit:.08});
+          play("heavy",pan,.98,.75,{important:true,limit:.24});
+          return;
+        }
+        if (e.impactProfile==="drive") {
+          if (!native("fx_hit",.67,1.12,{limit:.11})) play("shot_hit",pan,.66,1.14,{limit:.11});
+          play("punch",pan,.65,.88,{important:true,limit:.16});
+          return;
+        }
+        if (e.impactProfile==="pulse") {
+          play("energy",pan,.54,.83,{limit:.17});
+          play("punch",pan,.53,.82,{limit:.14});
+          return;
+        }
+        if (e.impactProfile==="smash") {
+          if (!native("fx_hit",.58,.95,{limit:.12})) play("punch",pan,.59,.95,{limit:.12});
+          play("heavy",pan,.81,.84,{important:true,limit:.19});
+          return;
+        }
       }
       const stroke=e.delivery==="contact" ? contactStroke(m) : null;
       const stagePitch=stroke ? 1+.045*Math.min(4,bladeBeat(m)) : 1;
@@ -752,6 +781,13 @@ export class AudioBus {
       if(chainContact && e.kind==="knockdown"){
         if(!native("fx_hit",.76,pitch,{important:true}))play(e.attacker.form?"punch":"metal",pan,.58,pitch);
         if(!native("fx_heavy",.64,.81,{important:true}))play("heavy",pan,.66,.81,{important:true});
+      } else if (e.type==="hit" && e.kind!=="armor" && e.impactProfile==="jab") {
+        native("fx_hit",.63,pitch,{important:true,limit:.11});
+        play("punch",pan,.69,pitch,{important:true,limit:.11,dry:true});
+      } else if (e.type==="hit" && e.kind!=="armor" && (e.impactProfile==="heavy" || e.impactProfile==="slam")) {
+        if (!native("fx_hit",.94,pitch,{important:true,limit:.12})) play("metal",pan,.84,pitch,{important:true,limit:.12});
+        const slam=e.impactProfile==="slam";
+        play("heavy",pan,slam ? .88 : .73,slam ? .74 : .89,{important:true,limit:slam ? .23 : .16});
       } else if (native("fx_hit", (contact ? .52 : .25)+.42*accent,pitch,{important:true})) {
         if (cue === "heavy" || cue === "armor" || cue === "counter" || stroke==="thrust" || !contact)
           play(cue,pan,.23+.23*accent,pitch);

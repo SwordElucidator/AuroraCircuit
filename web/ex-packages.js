@@ -109,7 +109,7 @@ export function createExDefinition(entry,officialRoster) {
   return def;
 }
 
-async function checkModel(blob,alt,style) {
+async function embeddedModel(blob) {
   const header=new DataView(await blob.slice(0,20).arrayBuffer());
   if (header.byteLength!==20 || header.getUint32(0,true)!==0x46546c67 || header.getUint32(4,true)!==2 ||
       header.getUint32(8,true)!==blob.size || header.getUint32(16,true)!==0x4e4f534a) throw Error("GLB 文件头无效");
@@ -118,7 +118,13 @@ async function checkModel(blob,alt,style) {
   const doc=JSON.parse(await blob.slice(20,20+len).text());
   if ([...(doc.images??[]),...(doc.buffers??[])].some(item=>item.uri!=null))
     throw Error("GLB 的贴图和缓冲区必须内嵌");
-  if (!doc.skins?.length || !doc.meshes?.length) throw Error("GLB 缺少蒙皮或网格");
+  if (!doc.meshes?.length) throw Error("GLB 缺少网格");
+  return doc;
+}
+
+async function checkModel(blob,alt,style) {
+  const doc=await embeddedModel(blob);
+  if (!doc.skins?.length) throw Error("GLB 缺少蒙皮或网格");
   const names=new Set((doc.nodes??[]).map(n=>n.name));
   if (alt && !["IronAngel","IronAngelDistant",...["Left","Right"].flatMap(side=>
     ["Binder","Outlet","Muzzle"].map(part=>side+part))].every(k=>names.has(k))) throw Error("变身模型不符合 Iron Angel 骨架");
@@ -181,8 +187,9 @@ export async function importArchive(zip) {
         const h=new Uint8Array(await blob.slice(0,3).arrayBuffer());
         if (!(h[0]===0x49 && h[1]===0x44 && h[2]===0x33) && !(h[0]===0xff && (h[1]&0xe0)===0xe0))
           throw Error("无效的 MP3 · "+path);
-      } else await checkWebp(blob,path);
-      blobs[path]=blob.slice(0,blob.size,role==="music"?"audio/mpeg":"image/webp");
+      } else if (role==="landmark") await embeddedModel(blob);
+      else await checkWebp(blob,path);
+      blobs[path]=blob.slice(0,blob.size,role==="music"?"audio/mpeg":role==="landmark"?"model/gltf-binary":"image/webp");
     }
     stageEntries.push({...stage,folder:"ex/"+pkg.id+"/"+folder});
   }

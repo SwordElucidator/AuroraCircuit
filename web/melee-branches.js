@@ -9,6 +9,13 @@ const frost = { applies_freeze: true, freeze_duration_ticks: 110, freeze_speed_m
 const armor = { super_armor_start_tick: 7, super_armor_end_tick: 19 };
 const sidestepMetres = { dual_k:2.4, rin:1.6, pyro_f:1.9 };
 const styles = {
+  gi_lumine:{
+    front:strike("踏风挑剑","melee_2",close(7,1.15),[8,10,20],55,{launch_speed:3.8}),
+    left:strike("回身横切","melee",pass(7.4,1.1),[9,11,21],54),
+    right:strike("侧步回锋","melee_2",pass(7.4,-1.1),[9,11,21],54),
+    back:strike("撤步截斩","melee",withdraw(2.5),[10,9,22],60),
+    finish:strike("落星斩","melee_3",close(7,1.05),[11,11,26],92,{launch_speed:5}),
+  },
   sylvie:{
     front:strike("扬帆挑空","melee_2",close(8,1.2),[8,10,19],65,{launch_speed:4.3}),
     left:strike("左舷盾切","melee",pass(8.2,1.35),[8,13,22],58),

@@ -238,5 +238,20 @@
     "landingSlide": 0.072,
     "landingLag": 24,
     "rainbow": true
+  },
+  {
+    "id": "gi_lumine",
+    "bd": 4.653,
+    "opening": 0.545,
+    "coast": 1.637,
+    "cruise36": 9.754,
+    "step": 3.512,
+    "cancel": 12,
+    "jump": 12.558,
+    "apex": 3.15,
+    "airFrames": 74,
+    "landingSlide": 0.07,
+    "landingLag": 23,
+    "rainbow": true
   }
 ]

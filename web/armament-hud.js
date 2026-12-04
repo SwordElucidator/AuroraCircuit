@@ -1,3 +1,5 @@
+import {authoredDelivery} from "./impact-profiles.js";
+import {groundedHitstun} from "./impact-timing.js";
 import { t } from "./i18n.js";
 import { CHARGE_TICKS } from "./combat.js";
 import { MEPE_TICKS } from "./noel.js";
@@ -7,6 +9,7 @@ import { skillIconUrl, preloadSkillIcons } from "./ui-skin.js";
 
 export function skillRows(id, alternate = false) {
   const moveNames = {
+    gi_lumine:["水纹剑","水纹剑·喷发激流","风涡剑","雷影剑","异邦剑术","聚冰成锋"],
     ak_amiya:["术针","情绪迸发","战术咏唱·γ型","精神爆发","近身解围","奇美拉"],
     sylvie:["引航灯枪","裂潮刃波","破浪盾冲","掠海回旋","护航佩剑","满帆超载"],
     meridian:["银钉","双极裂线","坠星引","逆潮掌","量距拳","错拍共振"],
@@ -55,6 +58,7 @@ export function skillRows(id, alternate = false) {
     pyro_f: ["冰刃双弹", "冰链锁", "雪雾步", "霜华雪轮", "雪舞三段", "瞬霜闪袭"],
   };
   const combo = {
+    gi_lumine:["横切","上挑","终斩"],
     ak_amiya:["左掌格开","右掌术震"],
     sylvie:["起帆斩","返潮斩","焰轮击飞"],
     meridian:["点胸","挑肘","沉掌"],
@@ -97,8 +101,18 @@ const slotLabels = {
   special_melee: "特格",
 };
 const nominal = (ticks) => Number((ticks / 60).toFixed(2)) + "s";
-export function skillCombatInfo(m) {
+export function skillCombatInfo(m, detailed=false) {
   const details = [];
+  if (m.element || detailed) {
+    const delivery=authoredDelivery(m);
+    const stun=Math.max(m.applies_stun_ticks||0,groundedHitstun(m,delivery));
+    details.push(m.down_value>=DOWN_LIMIT ? t("伤害 {0}",m.damage) :
+      t("伤害 {0} · 地面受击硬直 {1} F",m.damage||m.shockwave_damage,stun));
+    if (m.elementField) details.push(t("展开 {0} F · 半径 {1} m · 每 18 F 一跳",m.field_windup,m.field_radius_m));
+    if (m.burst_count>1 && delivery==="shot") details.push(t("{0} 发 · 间隔 {1} F",m.burst_count,m.burst_interval_ticks));
+    if (m.shockwave_at==="impact") details.push(t("爆风伤害 {0} · 半径 {1} m",m.shockwave_damage,m.shockwave_radius_m));
+    if (m.move_id==="main_shot" && m.down_value===35) details.push(t("累计三次主射命中倒地"));
+  }
   if (m.down_value > 0) {
     const unit = m.spiritSword ? t("月牙") : m.is_beam ? t("每束每跳") : m.funnel_count ? t("每枚浮游弹") :
       m.variant === "satellites" ? t("每枚点射") : t("每次命中");
@@ -144,7 +158,8 @@ export function skillResources(move, def, alternate) {
       ? t("　弹数 {0}{1}", move.ammo_max, move.ammo_recover_ticks
           ? t("　每发装填 {0}", nominal(move.ammo_recover_ticks))
           : "")
-      : t("　无弹数限制"))
+      : t("　无弹数限制")) +
+    (move.reloadAfterWeapon ? t("　此武装的部署物在场时暂停装填") : "")
   );
 }
 // Solid silhouettes remain distinguishable at the smallest combat HUD size.

@@ -1,5 +1,6 @@
 import {chordActions,chordWindow,consumesMain,prepareChord} from "./combo-chords.js";
 import {ArenaTerrain} from "./arena-terrain.js";
+import {hitResponse,impactProfileFor} from "./impact-profiles.js";
 import {trackLevelFlight, carryLevelShot, releaseLevelShot, applyLevelFlight} from "./level-flight.js";
 import { balanceWeapon, comboDamage, MIN_COMBO_RATE, COMBO_RESET_TICKS } from "./damage-balance.js";
 import {freezeChimeraRay,zoomFinish} from "./weapons.js";
@@ -48,8 +49,9 @@ import { chloeDefinition, relayPair, needsDockedParts } from "./chloe.js";
 import { prepareLily, whipTouches } from "./lily.js";
 import { advanceTwinRush, releaseTwinRush, twistImpact } from "./kaiden-rush.js";
 import { prepareMeleeBranches, meleeBearing, meleeDirection, branchDistance, advanceMeleeSidestep } from "./melee-branches.js";
-import { bladeBeat,impactClass, impacts, torsoDrop, canAirRecover } from "./impact-timing.js";
+import { bladeBeat,contactStroke,impactClass, groundedHitstun, impacts, torsoDrop, canAirRecover } from "./impact-timing.js";
 import { applyCombatPacing } from "./combat-pacing.js";
+import { weaponResources } from "./weapon-resources.js";
 import {BurstInput} from "./burst-input.js";
 import { BURST_STOP_TICKS, ESCAPE_GUARD_TICKS, ESCAPE_RADIUS, gainAwakening, makeAwakeningSkill } from "./awakening.js";
 export const v = (x = 0, y = 0, z = 0) => new Vector3(x, y, z);
@@ -136,7 +138,7 @@ export function prepare(data, {legacyRoster = true} = {}) {
       const rig = def.has_mecha_form
         ? (kit === def.mecha ? "mecha_s_mecha" : "mecha_s_human") : def.character_id;
       for (const key of Object.keys(kit)) {
-        kit[key] = { ...data.defaults, ...kit[key] };
+        kit[key] = { ...data.defaults, ...kit[key], ...weaponResources[rig]?.[key] };
         // Imported kits give CS a magazine. In the web rules the held charge is its only resource.
         if (key === "charge_shot")
           Object.assign(kit[key], { ammo_max: 0, ammo_recover_ticks: 0, cooldown_ticks: 0 });
@@ -266,6 +268,7 @@ export class Fighter {
       lastStick: null,
       shieldHitFrame: -Infinity,
       stepDirection: v(),
+      stepCarryX: 0, stepCarryZ: 0,
       aimPoint: v(),
       castBearing: v(),
       gaitCycle: 0,
@@ -289,6 +292,7 @@ export class Fighter {
       hitWeight: 0,
       hitKind: null,
       hitDelivery: null,
+      hitStroke: null,
       flightBlend: 0,
       hitCount: 0,
       stats: { kills: 0, damage: 0, deaths: 0, assists: 0 },
@@ -712,7 +716,7 @@ export class Match {
       ...extra,
     });
   }
-  interrupt(victim, damage, incoming, kind, delivery = null) {
+  interrupt(victim, damage, incoming, kind, delivery = null, stroke = null) {
     const d = incoming.clone().setY(0);
     if (d.lengthSq() < 0.0001) d.copy(victim.face).negate();
     d.normalize();
@@ -722,6 +726,7 @@ export class Match {
     victim.hitWeight = clamp(0.65 + damage / 220, 0.65, 1.4);
     victim.hitKind = kind;
     victim.hitDelivery = delivery;
+    victim.hitStroke = stroke;
     victim.reactionAt = victim.time;
     victim.reactionDuration = Math.max(1, victim.stun);
     victim.move = null;
@@ -789,6 +794,8 @@ export class Match {
         impactPos: a.pos.clone(),
         direction,
         kind: "heavy",
+        impactProfile: impactProfileFor(guard,"counter",b.def.behaviorId ?? b.def.character_id,!!b.form),
+        response: "stun",
       });
       return false;
     }
@@ -811,6 +818,7 @@ export class Match {
     b.dv += m.down_value;
     const healed = Math.min(a.def.hp_max-a.hp, Math.round(hpLost*m.lifesteal_pct));
     a.hp += healed;
+    const airborneImpact=!b.ground;
     const weight=impactClass(m,delivery);
     const [baseStop,baseStun,launch,lift]=impacts[weight];
     const finish = contact && (b.dv >= DOWN_LIMIT || b.hp === 0);
@@ -847,7 +855,7 @@ export class Match {
     ) {
       b.stun = Math.max(
         b.stun,
-        (m.hitstun_ticks_override || baseStun) + (contact ? 2 : 1),
+        groundedHitstun(m,delivery,baseStun),
       );
       if (m.launch_speed) {
         b.vel.y = m.launch_speed;
@@ -866,7 +874,7 @@ export class Match {
           ? "heavy"
           : "light";
     if (b.stun || b.down) {
-      this.interrupt(b, dmg, direction, kind, delivery);
+      this.interrupt(b, dmg, direction, kind, delivery, contact ? contactStroke(m) : null);
       b.launchRecoverable = !b.down && m.launch_speed > 0 && !m.applies_stun_ticks && !m.applies_freeze;
     }
     if (m.wardPulse && b.stun) {
@@ -902,6 +910,9 @@ export class Match {
       move: m,
       delivery,
       kind,
+      impactProfile:impactProfileFor(m,delivery,a.def.behaviorId ?? a.def.character_id,!!a.form),
+      response:hitResponse(m,kind,b),
+      ...(airborneImpact && {airborneImpact:true}),
       direction,
       color: m.visual_color,
     });
@@ -1014,8 +1025,16 @@ export class Match {
     for (const a of this.f) {
       const stepAt=a.queue.get("step");
       openShieldCounter(this,a);
+      const fromThrust = a.mobility === "bd" || a.mobility === "coast";
       startMovement(this,a);
       if (stepAt!==undefined && a.mobility==="step" && a.motionFrame===0 && !a.queue.has("step")) {
+        // The feet start the new impulse now. The rig briefly carries the old
+        // heading above the hips, in proportion to the speed actually redirected.
+        const speed = Math.hypot(a.vel.x, a.vel.z);
+        const impulse = Math.hypot(a.impulse.x, a.impulse.z);
+        const scale = fromThrust && speed && impulse ? 1 / Math.max(speed, 3*a.def.move_speed_air) : 0;
+        a.stepCarryX = scale * (a.vel.x - speed * a.impulse.x / (impulse || 1));
+        a.stepCarryZ = scale * (a.vel.z - speed * a.impulse.z / (impulse || 1));
         if(a.clashStepUntil>=this.frame) this.emit("cancelSnap",a);
         // Simultaneous Step + strike can wait together through contact hitstop.
         for (const key of [...rangedInputs,"melee","special_melee"])
@@ -1338,6 +1357,10 @@ export class Match {
       if (a.move?.blinkTravelTicks && !a.move.ultimateName && a.move.move_id===k &&
           a.moveSpent && a.frame<a.move.startup_ticks) continue;
       if (r.cd) r.cd--;
+      // A second stocked round may still be fired. Only the shared refill
+      // waits for this pilot's last deployment from this slot to leave play.
+      if (r.n<m.ammo_max && m.reloadAfterWeapon && this.weapons.some(s=>
+        s.a===a && s.type===m.reloadAfterWeapon && s.m.move_id===k && !s.m.ultimateName)) continue;
       const reloadTicks=r.reloadTicks ?? m.ammo_recover_ticks;
       if (
         (m.emptyReload ? r.n===0 : r.n < m.ammo_max) &&
@@ -1761,7 +1784,11 @@ export class Match {
     }
     const floor = this.terrain.height?.(a.pos, old) || 0,
       was = a.ground;
-    a.ground = a.pos.y <= floor + 0.001 && a.vel.y <= 0;
+    // A pilot walking down a grass bank follows its grade without another landing recovery.
+    const onSlope = was && this.terrain.groundHeight &&
+      Math.abs(old.y-this.terrain.groundHeight(old.x,old.z))<.01;
+    const drop = onSlope ? .001+.55*Math.hypot(a.pos.x-old.x,a.pos.z-old.z) : .001;
+    a.ground = a.pos.y <= floor + drop && a.vel.y <= 0;
     if (was && !a.ground && a.mobility==="bd" && (a.def.behaviorId ?? a.def.character_id)==="pyro_f") movingState(a,"coast");
     if (a.ground) {
       a.levelFlight = null;

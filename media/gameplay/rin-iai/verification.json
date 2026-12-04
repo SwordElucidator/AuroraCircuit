@@ -1,0 +1,154 @@
+{
+  "opponent_camera": {
+    "range_m": 25,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "F4_sub_vs_ultimate_body_delta_px": {
+      "before": 1.59,
+      "after": 24.81
+    },
+    "opening_nodes": 26,
+    "first_4px_frame_counts": {
+      "1": 16,
+      "2": 10
+    }
+  },
+  "browser_duels": {
+    "own": {
+      "identical_simulation_frames": 100,
+      "events": [
+        {
+          "frame": 18,
+          "type": "moveRelease",
+          "move": "sub_shot"
+        },
+        {
+          "frame": 28,
+          "type": "hit",
+          "move": "sub_shot",
+          "damage": 98,
+          "kind": "heavy",
+          "del": "shot"
+        },
+        {
+          "frame": 34,
+          "type": "moveRelease",
+          "move": "flameRush"
+        },
+        {
+          "frame": 44,
+          "type": "hit",
+          "move": "flameRush",
+          "damage": 198,
+          "kind": "knockdown",
+          "del": "contact"
+        }
+      ],
+      "held_frames": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58
+      ]
+    },
+    "opponent": {
+      "identical_simulation_frames": 100,
+      "events": [
+        {
+          "frame": 18,
+          "type": "moveRelease",
+          "move": "sub_shot"
+        },
+        {
+          "frame": 28,
+          "type": "hit",
+          "move": "sub_shot",
+          "damage": 98,
+          "kind": "heavy",
+          "del": "shot"
+        },
+        {
+          "frame": 34,
+          "type": "moveRelease",
+          "move": "flameRush"
+        },
+        {
+          "frame": 44,
+          "type": "hit",
+          "move": "flameRush",
+          "damage": 198,
+          "kind": "knockdown",
+          "del": "contact"
+        }
+      ],
+      "held_frames": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58
+      ]
+    }
+  },
+  "offline": {
+    "chrome": "158.0.8127.89",
+    "sha": "afd4eed65ca9e76753a28e2182f43abe1071ef14a613bbe433f54f0b92e69da7",
+    "result": {
+      "ready": true,
+      "events": [
+        [
+          18,
+          "moveRelease",
+          "sub_shot",
+          null
+        ],
+        [
+          28,
+          "hit",
+          "sub_shot",
+          98
+        ],
+        [
+          34,
+          "moveRelease",
+          "flameRush",
+          null
+        ],
+        [
+          44,
+          "hit",
+          "flameRush",
+          198
+        ]
+      ],
+      "start": false,
+      "contactStop": 15,
+      "done": true
+    },
+    "http": 0,
+    "pageErrors": 0
+  }
+}

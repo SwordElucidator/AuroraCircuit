@@ -8,7 +8,7 @@ import { handShapes, scoreFor, sequenceAt, vaultGripWeight } from "./skill-chore
 import { posePolearm } from "./polearm-grip.js";
 import { gripArm } from "./arm-grip.js";
 import { cleaverBearing } from "./chloe.js";
-import { chiburiAmount, drawAmount, gripAmount, rinSayaGrip, rinSayaMouth } from "./rin.js";
+import { chiburiAmount, drawAmount, fireCutAge, fireCutFollow, gripAmount, rinSayaGrip, rinSayaMouth, thunderDraw, thunderSweep } from "./rin.js";
 import { jogStride } from "./locomotion.js";
 import { playGuitarPose } from "./cafe-guitar.js";
 import { aimFinger } from "./melody-art.js";
@@ -52,6 +52,7 @@ const dirs = {
   guardWrist: [-0.38, -0.18, 0.82],
 };
 const standing = {
+  gi_lumine:["elbow chamber","freeArm loose"],
   ak_amiya:["elbow guide","freeArm loose"],
   sylvie:["elbow chamber","freeArm guardWrist"],
   meridian:["elbow chamber","freeArm guardWrist"],
@@ -73,6 +74,7 @@ const standing = {
 // Width and lead are offsets in leg-length units. Run pitch and airborne bank
 // describe weight and posture without changing acceleration or turn authority.
 const carriage = {
+  gi_lumine:{width:.12,lead:.14,pitch:.065,waist:.14,bank:.96,carry:.35,free:.24},
   ak_amiya:{width:.055,lead:.058,pitch:-.035,waist:.065,bank:.80,carry:.32,free:.24},
   sylvie:{width:.14,lead:.16,pitch:.05,waist:.15,bank:.83,carry:.36,free:.21},
   meridian:{width:.14,lead:.19,pitch:.045,waist:.21,bank:.98,carry:.29,free:.21},
@@ -213,6 +215,11 @@ export function rigFor(model, id, animations = []) {
     limbs,
     feet,
     soles,
+    streamers:id==="gi_lumine" ? ["_AmiceB_L_A","_AmiceB_R_A","_HairS_L_B","_HairS_R_B","_SkirtB_L_B","_SkirtB_R_B"].flatMap((prefix,group)=>
+      (group<2 ? ["12","13","14","15"] : ["02","03"]).map((suffix,depth)=>{
+        const bone=joint(prefix+suffix);
+        return bone && {bone,bind:bone.quaternion.clone(),depth,group};
+      }).filter(Boolean)) : null,
     wristBinds:[limbs[1].tip.quaternion.clone(),limbs[5].tip.quaternion.clone()],
     chestBind: chest.quaternion.clone(),
     chestRestInverse: chest.getWorldQuaternion(new Quaternion()).invert(),
@@ -647,7 +654,10 @@ function solvePose(cur, a, beams) {
   const brace = a.stun ? ease(a.stun / Math.min(6, duration)) : 0;
   const snap = a.down ? 1 - ease(age / 13) : brace * Math.exp(-age / 5);
   const bound=a.stun && a.time<cur.paralyzedUntil ? brace*ease(age/6) : 0;
-  const recoil =
+  // A quick cut takes the shoulder back. Keep the full-body brace for a
+  // committed strike and let a knockdown own its complete fall trajectory.
+  const cut = a.hitStroke === "light" && !a.down;
+  const recoil = (cut ? .72 : 1) *
     ((heavy ? .78 : .69) * brace + (a.down ? 1.28 : heavy ? .79 : .65) * snap) *
     Math.min(1.3, a.hitWeight * (heavy ? 1.16 : 1));
   const hitPitch = recoil * a.hitFore,
@@ -762,6 +772,12 @@ function solvePose(cur, a, beams) {
   }
   // Keep aim and leg directions in the tilted body frame, limbs use each rig's own lengths.
   const orientation = body.getWorldQuaternion(fighterQ);
+  if (pushOff && (a.stepCarryX || a.stepCarryZ)) {
+    const fore = a.stepCarryX*a.face.x + a.stepCarryZ*a.face.z;
+    const side = a.stepCarryX*a.face.z - a.stepCarryZ*a.face.x;
+    rotateInFrame(rig.chest,lateralAxis,.33*fore*pushOff,orientation);
+    rotateInFrame(rig.chest,forwardAxis,-.33*side*pushOff,orientation);
+  }
   const waistPitch = character.waist * running * along + .060 * ready;
   if (rig.waist && waistPitch) {
     // Hinge above the hip. The dress hangs from the pelvis while the rib
@@ -1188,6 +1204,13 @@ function solvePose(cur, a, beams) {
     const jolt=Math.min(1.5,recoil)*(1-lying);
     rotateInFrame(rig.chest,lateralAxis,a.hitFore*jolt*(heavy ? .18 : .12),orientation);
     rotateInFrame(rig.head,axisY,a.hitSide*jolt*(heavy ? .18 : .15),orientation);
+    if (cur.contactTravel) {
+      const load=cur.contactTravel*(1-lying);
+      rotateInFrame(rig.chest,lateralAxis,a.hitFore*load,orientation);
+      rotateInFrame(rig.chest,forwardAxis,-a.hitSide*load,orientation);
+    }
+    if (a.hitStroke === "slam") rotateInFrame(rig.chest,lateralAxis,.27*snap*jolt,orientation);
+    if (a.hitStroke === "thrust") rotateInFrame(rig.chest,forwardAxis,-a.hitSide*.23*snap*jolt,orientation);
   }
   // Counter-rotate the head to stabilise the gaze while the shoulders bank.
   rig.head.parent.getWorldQuaternion(parentQ).invert();
@@ -1368,6 +1391,33 @@ function poseSaya(cur, a) {
   if (!grip) return;
   const ready = grip * (1 - drawAmount(a));
   cur.root.getWorldQuaternion(sayaRotation);
+  if (thunderDraw(a.move)) {
+    const sweep=thunderSweep(a.move,a.frame);
+    const drawn=drawAmount(a);
+    cur.root.worldToLocal(cur.rig.limbs[0].bone.getWorldPosition(sayaGrip));
+    sayaGrip.x+=-.30+.71*sweep;
+    sayaGrip.y+=.39-.55*sweep;
+    sayaGrip.z+=.14+.17*sweep;
+    gripArm(cur,0,sayaGrip,drawn,sayaRotation,point);
+    // The free hand pulls the scabbard back as the sword hand rises past the temple.
+    cur.root.worldToLocal(cur.rig.hips.localToWorld(sayaGrip.fromArray(rinSayaMouth)));
+    gripArm(cur,4,sayaGrip,drawn*(1-sweep),sayaRotation,point);
+  } else if (a.move.projectile_visual_style==="thunder_wave") {
+    const sweep=thunderSweep(a.move,a.frame);
+    cur.root.worldToLocal(cur.rig.hips.getWorldPosition(sayaGrip));
+    sayaGrip.x+=-.44+.83*sweep;
+    sayaGrip.y+=.10+.10*sweep;
+    sayaGrip.z+=.24+.14*sweep;
+    gripArm(cur,0,sayaGrip,drawAmount(a),sayaRotation,point);
+  } else if (a.move.variant==="flameRush") {
+    const through=fireCutFollow(fireCutAge(a));
+    if (through) {
+      cur.root.worldToLocal(cur.rig.limbs[0].bone.getWorldPosition(sayaGrip));
+      sayaGrip.x+=.46;
+      sayaGrip.y-=.20;sayaGrip.z+=.29;
+      gripArm(cur,0,sayaGrip,through,sayaRotation,point);
+    }
+  }
   if (a.move.butterflyThrust) {
     const m=a.move, age=a.frame-m.startup_ticks;
     const extend=ease((age+3)/4)*(1-ease((age-m.active_ticks+2)/6));
@@ -1570,6 +1620,16 @@ export function poseFighter(cur, a, beams = [], beat = null) {
   if (rig.id === "mecha_s_mecha") braceCannons(cur,a,beams,point);
   if (transition && rig.id === "dual_k" && !a.move?.travel?.roll) trackLock(rig,a,1,0,true);
   if (rig.id==="ak_amiya") poseAmiya(cur,a,beat);
+  if (rig.streamers) {
+    const speed=Math.min(1,Math.hypot(a.vel.x,a.vel.z)/10);
+    const swing=a.move ? Math.sin(Math.PI*Math.min(1,a.frame/(a.move.startup_ticks+a.move.active_ticks+8))) : 0;
+    for (const {bone,bind,depth,group} of rig.streamers){
+      const phase=a.time*.12-depth*.64+(group%2)*.67, weight=group<2 ? 1 : .48;
+      bone.quaternion.copy(bind);
+      bone.rotateX(weight*(speed*.12+swing*.12+(.025+.045*speed)*Math.sin(phase)));
+      bone.rotateZ(weight*((group%2?1:-1)*swing*.034+.024*Math.cos(phase*.82)));
+    }
+  }
   cur.heldProne = prone;
   return prone;
 }

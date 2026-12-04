@@ -147,6 +147,7 @@ export function castField(w,a,b,m,aim,type="gravityWell") {
   keepInsideArena(pos,w.stage.arena_radius||w.stage.radius);
   const floorY=w.terrain.height?.(pos,pos)??floor;
   if (type==="cafeStage") pos.y=floorY+.06;
+  if (m.elementField && m.element==="dendro") pos.y=floorY+.12;
   if (m.ultimateName && m.variant==="blackSun") m={...m,eclipseCast:a.eclipseCast};
   w.weapons.push({type,a,b,m,pos,floorY,age:0,radius:0,
     ...(type==="cafeStage" && m.ultimateName && {encoreCast:a.encoreCast})});
@@ -166,7 +167,7 @@ export function advanceField(w,s) {
     const target=eye(b), delta=pos.clone().sub(target), dist=delta.length();
     if(dist>s.radius) continue;
     if(dist>.001 && (w.terrain.clip?.(target,delta.clone().normalize(),dist)??dist)<dist-.001) continue;
-    if(dist>.04) {
+    if(dist>.04 && m.element!=="dendro") {
       delta.multiplyScalar(Math.min(dist,.11+.13*(1-dist/m.field_radius_m))/dist);
       const next=b.pos.clone().add(delta);
       w.terrain.slide?.(b.pos,next);

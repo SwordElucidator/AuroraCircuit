@@ -1,5 +1,6 @@
 import { Vector3 } from "three";
 import { signedHeading } from "./locomotion.js";
+import { fireCutContact } from "./rin.js";
 
 const continuous = [
   "time",
@@ -18,6 +19,7 @@ const poseKeys = [
   "frame",
   "mobility",
   "motionFrame",
+  "stepCarryX", "stepCarryZ",
   "land",
   "reactionAt",
   "dead",
@@ -32,6 +34,7 @@ const poseKeys = [
   "hitFore",
   "hitSide",
   "hitKind",
+  "hitStroke",
   "hitWeight",
   "reactionDuration",
   "hadAim",
@@ -64,6 +67,9 @@ function copyBeams(target, beams) {
   target.length = beams.length;
 }
 function copyPose(p, a) {
+  // A cancel clears the live hit map. The outgoing fire cut must keep
+  // its planted shoulder and blade angle throughout that short blend.
+  p.fireCutFrame=a.move?.variant==="flameRush" ? fireCutContact(a) : undefined;
   p.gazeTarget.copy(a.gazeTarget ?? a.opponent?.pos ?? a.aimPoint);
   for (const key of vectors) p[key].copy(a[key]);
   for (const key of poseKeys) p[key] = a[key];

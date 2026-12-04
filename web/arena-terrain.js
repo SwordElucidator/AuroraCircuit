@@ -1,3 +1,4 @@
+import {meadowHeight,meadowClearance} from "./mondstadt-ground.js";
 import { crossingPosts, courtyardTrees } from "./arena-structures.js";
 import * as T from "three";
 import { slideAgainstCover } from "./arena-collision.js";
@@ -14,6 +15,8 @@ export class ArenaTerrain {
   setStage(stage, id) {
     id = stage.theme ?? id;
     this.layout = stage;
+    this.groundHeight = stage.id==="gi_mondstadt" ? meadowHeight : null;
+    this.groundClearance = this.groundHeight ? meadowClearance : null;
     this.theme = id;
     this.breakableCover = new Map();
     const solids = [];
@@ -60,7 +63,7 @@ export class ArenaTerrain {
     return surface;
   }
   height(p, old) {
-    return this.supportAt(p, old)?.max.y ?? this.floorBase;
+    return Math.max(this.supportAt(p, old)?.max.y ?? this.floorBase, this.groundHeight?.(p.x,p.z) ?? this.floorBase);
   }
   slide(old, p) {
     slideAgainstCover(this.solids, old, p);
@@ -68,7 +71,7 @@ export class ArenaTerrain {
   clip(pos, dir, limit, contact) {
     if (contact) contact.box=null;
     clipRay.set(pos, dir);
-    let best = limit;
+    let best = this.groundClearance?.(pos,dir,limit) ?? limit;
     for (const box of this.solids) {
       if (box.containsPoint(pos)) {
         if (contact) contact.box=box;

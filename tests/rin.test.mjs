@@ -21,22 +21,28 @@ const duel = (range, terrain={}) => new Match(data,["rin","dual_k"],
   {P1Spawn:[0,0,0], EnemySpawn:[range,0,0], radius:80},terrain);
 const press = key => ({press:[key]});
 
-test("Rin can spend her shared special melee round again 60 ticks after either cut releases",()=>{
+test("Rin's shared round reloads in 60 ticks after a vault cut and 180 after a reverse cut",()=>{
   const published=JSON.parse(readFileSync(new URL("../assets/packages/base/fighters/rin/moves.json",import.meta.url)));
   const packaged=prepare({...data,roster:{...data.roster,rin:published}});
   const key="special_melee", forward=press(key), back={...press(key),specialMeleeAxis:{x:-1,z:0}};
-  for(const rules of [data,packaged])for(const reverse of [false,true]){
-    const w=new Match(rules,["rin","dual_k"],{P1Spawn:[0,0,0],EnemySpawn:[50,0,0],radius:80},{}),[a]=w.f;
-    w.tick([reverse?back:forward,{}]);
-    assert.equal(a.move?.variant,reverse?"reverseIai":"vaultCut");
-    for(let t=0;t<a.kit[key].branch.startup_ticks && a.ammo[key].n;t++)w.tick();
-    assert.equal(a.ammo[key].n,0);
-    for(let t=1;t<60;t++)w.tick();
-    assert.equal(a.available(key,a.kit[key]),false);
-    assert.equal(a.available(key,a.kit[key].branch),false);
-    w.tick([reverse?forward:back,{}]);
-    assert.equal(a.move?.variant,reverse?"vaultCut":"reverseIai");
-    assert.equal(a.frame,1);
+  const cuts=[[forward,"vaultCut",60],[back,"reverseIai",180]];
+  for(const rules of [data,packaged]) {
+    for(const [input,variant,ticks] of cuts) {
+      for(const [next,nextVariant] of cuts) {
+        const w=new Match(rules,["rin","dual_k"],{P1Spawn:[0,0,0],EnemySpawn:[50,0,0],radius:80},{}),[a]=w.f;
+        w.tick([input,{}]);
+        assert.equal(a.move?.variant,variant);
+        const startup=a.move.startup_ticks;
+        for(let t=0;t<startup && a.ammo[key].n;t++)w.tick();
+        assert.equal(a.ammo[key].n,0);
+        for(let t=1;t<ticks;t++)w.tick();
+        assert.equal(a.available(key,a.kit[key]),false);
+        assert.equal(a.available(key,a.kit[key].branch),false);
+        w.tick([next,{}]);
+        assert.equal(a.move?.variant,nextVariant);
+        assert.equal(a.frame,1);
+      }
+    }
   }
 });
 

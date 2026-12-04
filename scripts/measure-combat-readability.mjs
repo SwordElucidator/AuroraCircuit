@@ -29,7 +29,8 @@ function defendingLens(defender,attacker) {
 
 async function model(id) {
   const cur=await loadRig(id==="mecha_s" ? "mecha_s_human" : id,id==="ak_amiya" ?
-    "assets/packages/arknights/fighters/ak_amiya/models/standard/ak_amiya.glb" : undefined);
+    "assets/packages/arknights/fighters/ak_amiya/models/standard/ak_amiya.glb" : id==="gi_lumine" ?
+    "assets/packages/arknights/fighters/gi_lumine/models/lumine.glb" : undefined);
   cur.skillFx=buildSkillFx(id);cur.cue=attackCue();cur.palette=fighterPalette();
   cur.root.add(cur.skillFx.root,cur.cue);
   if(id==="melody") cur.spectrum=buildSpectrumWings(cur.root);

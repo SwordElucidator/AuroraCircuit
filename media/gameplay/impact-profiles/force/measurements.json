@@ -1,0 +1,320 @@
+{
+  "cases": [
+    {
+      "profile": "shot",
+      "simulationFramesCompared": 80,
+      "firstHit": 34,
+      "damage": 70,
+      "stop": 3,
+      "before": {
+        "firstDrawTravelCm": 0.4,
+        "peakZoomPercent": 0.5,
+        "contact160msRmsDbfs": -37.47
+      },
+      "after": {
+        "firstDrawTravelCm": 5.4,
+        "peakZoomPercent": 0.9,
+        "contact160msRmsDbfs": -37.35
+      }
+    },
+    {
+      "profile": "drive",
+      "simulationFramesCompared": 75,
+      "firstHit": 29,
+      "damage": 124,
+      "stop": 6,
+      "before": {
+        "firstDrawTravelCm": 0.7,
+        "peakZoomPercent": 2.7
+      },
+      "after": {
+        "firstDrawTravelCm": 16.0,
+        "peakZoomPercent": 4.1,
+        "contact160msRmsDbfs": -28.6
+      }
+    },
+    {
+      "profile": "beam",
+      "simulationFramesCompared": 90,
+      "firstHit": 44,
+      "damage": 24,
+      "stop": 1,
+      "before": {
+        "firstDrawTravelCm": 0.4,
+        "peakZoomPercent": 1.4
+      },
+      "after": {
+        "firstDrawTravelCm": 5.5,
+        "peakZoomPercent": 1.9,
+        "contact160msRmsDbfs": -30.98
+      }
+    },
+    {
+      "profile": "blast",
+      "simulationFramesCompared": 105,
+      "firstHit": 59,
+      "damage": 250,
+      "stop": 6,
+      "before": {
+        "firstDrawTravelCm": 1.19,
+        "peakZoomPercent": 4.1,
+        "contact160msRmsDbfs": -23.15
+      },
+      "after": {
+        "firstDrawTravelCm": 23.49,
+        "peakZoomPercent": 6.5,
+        "contact160msRmsDbfs": -22.01
+      }
+    },
+    {
+      "profile": "pulse",
+      "simulationFramesCompared": 75,
+      "firstHit": 29,
+      "damage": 128,
+      "stop": 6,
+      "before": {
+        "firstDrawTravelCm": 1.19,
+        "peakZoomPercent": 1.8
+      },
+      "after": {
+        "firstDrawTravelCm": 15.5,
+        "peakZoomPercent": 2.9,
+        "contact160msRmsDbfs": -25.96
+      }
+    },
+    {
+      "profile": "jab",
+      "simulationFramesCompared": 68,
+      "firstHit": 22,
+      "damage": 55,
+      "stop": 4,
+      "before": {
+        "firstDrawTravelCm": 0.93,
+        "peakZoomPercent": 1.2,
+        "contact160msRmsDbfs": -27.79
+      },
+      "after": {
+        "firstDrawTravelCm": 10.5,
+        "peakZoomPercent": 2.3,
+        "contact160msRmsDbfs": -25.61
+      }
+    },
+    {
+      "profile": "cut",
+      "simulationFramesCompared": 68,
+      "firstHit": 22,
+      "damage": 55,
+      "stop": 4,
+      "before": {
+        "firstDrawTravelCm": 0.93,
+        "peakZoomPercent": 1.2
+      },
+      "after": {
+        "firstDrawTravelCm": 11.5,
+        "peakZoomPercent": 2.1,
+        "contact160msRmsDbfs": -33.74
+      }
+    },
+    {
+      "profile": "thrust",
+      "simulationFramesCompared": 72,
+      "firstHit": 26,
+      "damage": 71,
+      "stop": 4,
+      "before": {
+        "firstDrawTravelCm": 1.27,
+        "peakZoomPercent": 2.3
+      },
+      "after": {
+        "firstDrawTravelCm": 16.0,
+        "peakZoomPercent": 3.6,
+        "contact160msRmsDbfs": -30.35
+      }
+    },
+    {
+      "profile": "heavy",
+      "simulationFramesCompared": 70,
+      "firstHit": 24,
+      "damage": 108,
+      "stop": 12,
+      "before": {
+        "firstDrawTravelCm": 2.0,
+        "peakZoomPercent": 3.7,
+        "contact160msRmsDbfs": -33.05
+      },
+      "after": {
+        "firstDrawTravelCm": 21.5,
+        "peakZoomPercent": 5.3,
+        "contact160msRmsDbfs": -25.63
+      }
+    },
+    {
+      "profile": "smash",
+      "simulationFramesCompared": 71,
+      "firstHit": 25,
+      "damage": 94,
+      "stop": 14,
+      "before": {
+        "firstDrawTravelCm": 2.0,
+        "peakZoomPercent": 3.9
+      },
+      "after": {
+        "firstDrawTravelCm": 23.0,
+        "peakZoomPercent": 5.9,
+        "contact160msRmsDbfs": -23.93
+      }
+    },
+    {
+      "profile": "slam",
+      "simulationFramesCompared": 87,
+      "firstHit": 41,
+      "damage": 128,
+      "stop": 6,
+      "before": {
+        "firstDrawTravelCm": 1.56,
+        "peakZoomPercent": 4.6
+      },
+      "after": {
+        "firstDrawTravelCm": 15.55,
+        "peakZoomPercent": 6.7,
+        "contact160msRmsDbfs": -26.15
+      }
+    }
+  ],
+  "performance": [
+    {
+      "run": "after-perf0",
+      "pixels": [
+        1280,
+        651
+      ],
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "frames": 309,
+      "seconds": 5.15,
+      "p99ms": 16.8,
+      "maxMs": 16.8,
+      "over20ms": 0,
+      "peakTick": 4,
+      "workBeforePeakMs": 1.5
+    },
+    {
+      "run": "after-perf1",
+      "pixels": [
+        1280,
+        651
+      ],
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "frames": 309,
+      "seconds": 5.15,
+      "p99ms": 16.8,
+      "maxMs": 16.8,
+      "over20ms": 0,
+      "peakTick": 66,
+      "workBeforePeakMs": 2
+    },
+    {
+      "run": "before-perf0",
+      "pixels": [
+        1280,
+        651
+      ],
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "frames": 309,
+      "seconds": 5.15,
+      "p99ms": 16.8,
+      "maxMs": 16.8,
+      "over20ms": 0,
+      "peakTick": 6,
+      "workBeforePeakMs": 2.4
+    },
+    {
+      "run": "before-perf1",
+      "pixels": [
+        1280,
+        651
+      ],
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "frames": 309,
+      "seconds": 5.15,
+      "p99ms": 16.8,
+      "maxMs": 16.8,
+      "over20ms": 0,
+      "peakTick": 29,
+      "workBeforePeakMs": 2.3
+    }
+  ],
+  "media": [
+    {
+      "file": "force-ab.mp4",
+      "videoFrames": 720,
+      "audio": "AAC stereo",
+      "fps": 60,
+      "chapters": 8
+    },
+    {
+      "file": "all-11.mp4",
+      "videoFrames": 990,
+      "audio": "AAC stereo",
+      "fps": 60,
+      "chapters": 11
+    },
+    {
+      "file": "rin-combo.mp4",
+      "videoFrames": 266,
+      "audio": "AAC stereo",
+      "fps": 60,
+      "chapters": 0
+    }
+  ],
+  "soloCombo": {
+    "inputs": [
+      6,
+      22,
+      55
+    ],
+    "framesCompared": 133,
+    "hits": [
+      {
+        "frame": 20,
+        "profile": "cut",
+        "damage": 64,
+        "stop": 4
+      },
+      {
+        "frame": 53,
+        "profile": "cut",
+        "damage": 61,
+        "stop": 4
+      },
+      {
+        "frame": 87,
+        "profile": "heavy",
+        "damage": 71,
+        "stop": 14
+      }
+    ]
+  },
+  "offline": {
+    "chrome": "158.0.8127.89",
+    "sha": "1e6aa3d2c8a1656d4726702078cc714336b47f2a83fbdba5ef16991e90327a99",
+    "result": {
+      "ready": true,
+      "events": [
+        [
+          47,
+          "blast",
+          "blowaway",
+          150,
+          6,
+          true,
+          3.951666666666664
+        ]
+      ],
+      "start": false,
+      "done": true
+    },
+    "http": 0,
+    "pageErrors": 0
+  },
+  "testsPassed": 1184
+}

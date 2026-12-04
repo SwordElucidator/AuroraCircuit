@@ -44,6 +44,7 @@ for (const entry of [
   "vfx",
   "credits/VFX.md",
   "credits/Audio.md",
+  "credits/Genshin.md",
   "credits/Night-Train-font.txt",
   "credits/Orbital-UI.md",
 ]) {

@@ -16,6 +16,8 @@ import { loadBlastField } from "./atomic-blast-art.js";
 import { installEmissiveGlow, awakeningWake, placeAwakeningWake } from "./emissive-glow.js";
 import { loadFighterLods, bindMainLod, shareLodHistory } from "./main-lod.js";
 import { installBlastPass } from "./blast-pass.js";
+import {blastViewer} from "./atomic-blast-art.js";
+import {sampleImpactCamera} from "./impact-camera-motion.js";
 import { bakeCavity } from "./cavity.js";
 import * as T from "three";
 import {BattleSurface,SplitPortrait} from "./split-portrait.js";
@@ -39,7 +41,7 @@ import { buildCostume } from "./costume-art.js";
 import { weaponArt, placeWeapon, attackCue, showCue } from "./weapon-art.js";
 import { vaultCrater } from "./rin-vfx.js";
 import { kaidenFlash, tickKaidenFlash } from "./kaiden-fx.js";
-import { buildEventBurst, fatalShatter, kaidenWake, tickEventBurst } from "./event-burst.js";
+import { travelerImpact, buildEventBurst, fatalShatter, kaidenWake, tickEventBurst } from "./event-burst.js";
 import { thunderBurst } from "./thunder-wave-art.js";
 import { motionFor, contactMove } from "./move-style.js";
 import { placeLilyPose, retireLilyPose, lilyBurst, advanceLilyBurst } from "./lily-wings-fx.js";
@@ -51,8 +53,10 @@ import {
 } from "./mobility-fx.js";
 import {
   anchorImpact,
+  applyContactLens,
   applyImpactKick,
   buildImpact,
+  contactTravel,
   placeImpact,
   triggerImpact,
 } from "./hit-impact.js";
@@ -108,6 +112,7 @@ const tracerAxis = new T.Vector3(0,1,0);
 const chaseFov = 46;
 const clearChaseGoal = v(), chaseTravel = v();
 const chaseLine = v(), chaseRight = v(), chaseGoal = v(), chaseAim = v(), chaseFocus = v(), lockChest = v(), chaseRay = v();
+const receiveMotion=v(), receiveAnchor=v(), receiveBefore=v(), receiveAfter=v();
 function holdsPassBearing(actor, target) {
   // An evasive move breaks the original approach. A confirmed knockdown also
   // changes the target's tracking epoch, but still belongs to this pass.
@@ -423,7 +428,7 @@ export class View extends ArenaTerrain {
           n.boundingSphere.radius*=1.45;
           n.frustumCulled=true;
         }
-        if (!custom && !definition.behaviorId) dressHuman(n, palette, anisotropy, id, this);
+        if (!custom && !definition.behaviorId && n.isSkinnedMesh) dressHuman(n, palette, anisotropy, id, this);
         if (!definition.behaviorId && bindHurtFace(n,id,compactFace)) faceMeshes.push(n);
         if (!bindMainLod(n,root,this)) prepareShadowLod(n);
         else if (!custom) {
@@ -788,6 +793,8 @@ export class View extends ArenaTerrain {
         if (e.type==="wall") continue;
       }
       if (e.type === "hit" || e.type === "counter") {
+        const elemental=travelerImpact(e);
+        if(elemental){this.scene.add(elemental.mesh);this.fx.push(elemental);}
         if (e.shatter && !ice) {
           const nova=buildEventBurst(e);
           this.scene.add(nova.mesh);
@@ -797,8 +804,10 @@ export class View extends ArenaTerrain {
         if (base) base.faceHit=faceOnHit(base.faceHit,e.kind,victim.time);
         const ticks = e.type === "counter" ? e.move?.counter_stun_ticks : e.move?.applies_stun_ticks;
         if (base && ticks && victim.stun) {
+          const thunder=e.move?.projectile_visual_style==="thunder_wave";
+          if (!(victim.time<base.paralyzedUntil) || base.thunderBind!==thunder) base.paralyzedAt=victim.time;
           base.paralyzedUntil=Math.max(base.paralyzedUntil ?? -Infinity, victim.time+ticks);
-          base.thunderBind=e.move?.projectile_visual_style==="thunder_wave";
+          base.thunderBind=thunder;
         }
         if (e.healed>0) {
           const caster=this.models[e.attacker.slot];
@@ -991,7 +1000,9 @@ export class View extends ArenaTerrain {
       if (base.alt) base.alt.root.visible = cur === base.alt && !a.dead;
       cur.root.position.copy(a.pos);
       const hitAge=frame-base.impact.frame;
-      if (!finish && a.stop && hitAge>=0 && hitAge<10 && !this.reducedMotion.matches) {
+      const showReaction=!finish && !a.dead && !this.reducedMotion.matches;
+      cur.contactTravel=showReaction && (a.stop || a.stun || a.down) ? contactTravel(base.impact,frame) : 0;
+      if (!base.impact.travel && showReaction && a.stop && hitAge>=0 && hitAge<10) {
         const stroke=base.impact.stroke;
         const recoil=stroke==="slam" ? .085 : stroke==="heavy" ? .064 : stroke==="thrust" ? .052 : .038;
         cur.root.position.addScaledVector(base.impact.direction,recoil*(base.impact.accent || 0)*Math.exp(-.48*hitAge)*Math.cos(hitAge*2.1));
@@ -1006,6 +1017,14 @@ export class View extends ArenaTerrain {
         : beats.get(i);
       cur.paralyzedUntil=base.paralyzedUntil;
       const prone = poseFighter(cur, a, beams, beat);
+      // A pose handoff restores the simulation root. Apply the visual load
+      // after solving the joints so an interrupted attack takes the same blow.
+      if (cur.contactTravel) {
+        const dir=base.impact.direction;
+        cur.root.position.x+=dir.x*cur.contactTravel;
+        cur.root.position.z+=dir.z*cur.contactTravel;
+        cur.root.position.y+=Math.max(0,dir.y)*cur.contactTravel;
+      }
       const submerged=icePilot ? frostSprintDepth(a) : 0;
       if(icePilot) {
         cur.body.scale.y=1-.94*submerged;
@@ -1030,7 +1049,7 @@ export class View extends ArenaTerrain {
         a,
         prone,
         this.supportAt(a.pos, a.pos),
-        this.floorBase,
+        this.groundHeight?.(a.pos.x,a.pos.z) ?? this.floorBase,
       );
       if (this.sun.castShadow) base.shadow.material.uniforms.opacity.value *= .48;
       anchorImpact(base.impact, cur);
@@ -1087,7 +1106,7 @@ export class View extends ArenaTerrain {
         shadowSword || cur.gear.some(g=>g.ribbon?.mesh.visible) || cur.moons?.trails.some(t=>t.ribbon.mesh.visible),
       );
       const fxChildren=cur.skillFx.root.children.length;
-      placeSkillFx(cur,a,base,w,w.f[i]);
+      placeSkillFx(cur,a,base,w,w.f[i],this.reducedMotion.matches);
       if (cur.rig.id==="suzune") {
         const dome=w.weapons.find(s=>s.type==="resonanceDome" && s.a===w.f[i] && !s.m.ultimateName);
         placeGuitarBeat(cur,a,disposeTransient,dome);
@@ -1628,6 +1647,7 @@ export class View extends ArenaTerrain {
     camera.updateMatrixWorld();
     let lens = camera;
     const actionCam = state.actionCam ??= createActionCamera();
+    let confirmedContact;
     const reduced = this.reducedMotion.matches;
     this.actionCameraEnabled ??= true;
     shot.suppressed = switchedFromCastTarget || (!followLock && (a.move || actionCam.weight > 0) && behindCover(focus, shot.partner, clip));
@@ -1638,6 +1658,8 @@ export class View extends ArenaTerrain {
       for (const model of this.models) {
         const fx = model.impact, age = frame - fx.frame;
         if (fx.attackerSlot !== a.slot || age < 0 || age >= 13) continue;
+        if (age<8 && fx.confirmed && followLock && this.actionCameraEnabled && model===this.models[b.slot])
+          confirmedContact=fx;
         const force = fx.accent * Math.exp(-age*.44);
         if (force > strongest) { strongest = force; strike = fx; }
       }
@@ -1744,6 +1766,11 @@ export class View extends ArenaTerrain {
         portraitModel = featured;
       }
     }
+    if (confirmedContact && !portraitModel) {
+      if (lens===camera) lens=copyChaseLens(this.renderCamera,camera);
+      const holdReticle=selectedRed && confirmedContact.delivery!=="contact";
+      applyContactLens(lens,confirmedContact,frame,holdReticle ? lockChest : undefined);
+    }
     const hitAge=frame-received.frame;
     const receivingKick=!reduced && !portraitModel && !received.kickMuted && received.accent &&
       hitAge>=0 && hitAge<13 && received.attackerSlot!==undefined && received.attackerSlot!==a.slot;
@@ -1784,14 +1811,40 @@ export class View extends ArenaTerrain {
     if (heroWeapon) heroWeapon.traverse(node=>node.layers.enable(1));
     if (closeUp) lens.layers.set(1);
     this.portraitSubject = portraitModel?.root;
-    // Keep the seat's control lens, reticle and remembered chase pose stable.
-    // Only the actual scene draw gets the short forward impulse.
+    // Compose the receiver's parallax for this draw and restore the control eye.
     const savedEye=receiver ? (state.preImpactEye??=v()).copy(lens.position) : null;
+    const projection=lens.projectionMatrix.elements, offsetX=projection[8], offsetY=projection[9];
+    let pinLock=false;
     try {
+      const viewer=this.models[a.slot], impact=viewer.impact;
+      if (!closeUp && !sharedCast && impact?.profile==="blast" && frame-impact.frame>=0 && frame-impact.frame<54) {
+        const torso=(viewer.alt?.root.visible ? viewer.alt : viewer).rig?.chest;
+        if (torso) {
+          torso.getWorldPosition(chaseAim);
+          blastViewer.set(chaseAim.x,chaseAim.y,chaseAim.z,1.15);
+        }
+      }
       if(receiver){
+        const styled=this.actionCameraEnabled && (state.slot===undefined || state.slot===a.slot) &&
+          sampleImpactCamera(receiver.received,frame,"receive",lens,receiveMotion);
+        if (styled) {
+          receiveAnchor.copy(b.pos).y+=1;
+          receiveBefore.copy(receiveAnchor).project(lens);
+          pinLock=a.lock && !b.dead && Math.abs(receiveBefore.x)<.98 && Math.abs(receiveBefore.y)<.98 &&
+            Math.abs(receiveBefore.z)<1;
+          lens.translateX(receiveMotion.x*.01);
+          lens.translateY(receiveMotion.y*.01);
+          lens.translateZ(receiveMotion.z*.01);
+        }
         applyImpactKick(lens,receiver.received,frame,.36);
         clipCameraEye(lens.position,receiver.focus,receiver.clip);
         lens.updateMatrixWorld();
+        if (pinLock) {
+          receiveAfter.copy(receiveAnchor).project(lens);
+          projection[8]+=receiveAfter.x-receiveBefore.x;
+          projection[9]+=receiveAfter.y-receiveBefore.y;
+          lens.projectionMatrixInverse.copy(lens.projectionMatrix).invert();
+        }
       }
       const showLock = !closeUp && a.lock && !a.dead && !b.dead;
       frameCameraWalls(this.cameraWalls,state,lens,showLock ? a : null,b,frame);
@@ -1806,6 +1859,11 @@ export class View extends ArenaTerrain {
       }
     }
     finally {
+      blastViewer.w=0;
+      if(pinLock){
+        projection[8]=offsetX;projection[9]=offsetY;
+        lens.projectionMatrixInverse.copy(lens.projectionMatrix).invert();
+      }
       if(savedEye){lens.position.copy(savedEye);lens.updateMatrixWorld();}
       this.portraitSubject = null;
       if (closeUp) lens.layers.mask = camera.layers.mask;
@@ -1829,7 +1887,9 @@ export class View extends ArenaTerrain {
         near.visible = this.splitCount !== 4 && pixels > (near.visible ? 96 : 125);
         far.visible = !near.visible;
       }
-      placeImpact(model.impact, frame, lens, Math.max(1, H), model===viewerModel);
+      placeImpact(model.impact,frame,lens,Math.max(1,H),model===viewerModel,
+        (armour?.root.visible ? armour : model).rig?.chest,
+        !!viewerModel && viewerModel===this.models[model.impact.attackerSlot]);
       if (this.reusingPose && model.impact.root.visible) model.impact.root.updateMatrixWorld(true);
     }
   }

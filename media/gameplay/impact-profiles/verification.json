@@ -1,0 +1,203 @@
+{
+  "skillRows": 462,
+  "hitRows": 452,
+  "simulatedContacts": 2663,
+  "distancesM": [
+    2,
+    7,
+    9,
+    16,
+    26
+  ],
+  "splitScreen": [
+    {
+      "move": "noel/main_shot",
+      "comparedFrames": 69,
+      "at": 34,
+      "delivery": "shot",
+      "profile": "shot",
+      "response": "stagger",
+      "firstDamage": 70,
+      "victimStop": 3,
+      "heightAtHitM": 0,
+      "peakHeightM": 0,
+      "attachedFlameFrames": 0,
+      "hits": 1
+    },
+    {
+      "move": "mecha_s/special_shot",
+      "comparedFrames": 94,
+      "at": 59,
+      "delivery": "shot",
+      "profile": "blast",
+      "response": "blowaway",
+      "firstDamage": 250,
+      "victimStop": 6,
+      "heightAtHitM": 0,
+      "peakHeightM": 1.085,
+      "attachedFlameFrames": 15,
+      "hits": 1
+    },
+    {
+      "move": "sylvie/charge_shot",
+      "comparedFrames": 64,
+      "at": 29,
+      "delivery": "shot",
+      "profile": "drive",
+      "response": "launch",
+      "firstDamage": 124,
+      "victimStop": 6,
+      "heightAtHitM": 0,
+      "peakHeightM": 0.258,
+      "attachedFlameFrames": 0,
+      "hits": 1
+    },
+    {
+      "move": "melody/special_shot",
+      "comparedFrames": 79,
+      "at": 44,
+      "delivery": "beam",
+      "profile": "beam",
+      "response": "stagger",
+      "firstDamage": 24,
+      "victimStop": 1,
+      "heightAtHitM": 0,
+      "peakHeightM": 0.6,
+      "attachedFlameFrames": 0,
+      "hits": 3
+    },
+    {
+      "move": "meridian/melee",
+      "comparedFrames": 57,
+      "at": 22,
+      "delivery": "contact",
+      "profile": "jab",
+      "response": "stagger",
+      "firstDamage": 55,
+      "victimStop": 4,
+      "heightAtHitM": 0,
+      "peakHeightM": 0,
+      "attachedFlameFrames": 0,
+      "hits": 1
+    },
+    {
+      "move": "sylvie+sail/melee",
+      "comparedFrames": 54,
+      "at": 19,
+      "delivery": "contact",
+      "profile": "cut",
+      "response": "stagger",
+      "firstDamage": 64,
+      "victimStop": 4,
+      "heightAtHitM": 0,
+      "peakHeightM": 0,
+      "attachedFlameFrames": 15,
+      "hits": 1
+    },
+    {
+      "move": "mecha_s/special_shot vs jump",
+      "comparedFrames": 87,
+      "at": 52,
+      "delivery": "wave",
+      "profile": "blast",
+      "response": "blowaway",
+      "firstDamage": 150,
+      "victimStop": 6,
+      "heightAtHitM": 3.952,
+      "peakHeightM": 5.037,
+      "attachedFlameFrames": 15,
+      "hits": 1
+    }
+  ],
+  "offline": {
+    "chrome": "158.0.8127.89",
+    "sha": "b625f90b2aa21c0dea5e96791e54fe057107e0c0a4d9e9886607af5e34aa27c0",
+    "result": {
+      "ready": true,
+      "events": [
+        [
+          47,
+          "blast",
+          "blowaway",
+          150,
+          6,
+          true,
+          3.951666666666664
+        ]
+      ],
+      "start": false,
+      "done": true
+    },
+    "http": 0,
+    "pageErrors": 0
+  },
+  "performance": {
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "drawingBuffer": [
+      1280,
+      651
+    ],
+    "trials": [
+      {
+        "version": "before",
+        "run": 1,
+        "frames": 309,
+        "seconds": 5.166,
+        "p99ms": 16.8,
+        "maxMs": 33.3,
+        "over25ms": 1,
+        "worstIntervalEndsAt": 60,
+        "priorCallbackMs": 13.4,
+        "hitTicks": [
+          59,
+          253
+        ]
+      },
+      {
+        "version": "before",
+        "run": 2,
+        "frames": 309,
+        "seconds": 5.15,
+        "p99ms": 16.8,
+        "maxMs": 16.8,
+        "over25ms": 0,
+        "worstIntervalEndsAt": 77,
+        "priorCallbackMs": 1.4,
+        "hitTicks": [
+          59,
+          253
+        ]
+      },
+      {
+        "version": "after",
+        "run": 1,
+        "frames": 309,
+        "seconds": 5.15,
+        "p99ms": 16.8,
+        "maxMs": 16.8,
+        "over25ms": 0,
+        "worstIntervalEndsAt": 16,
+        "priorCallbackMs": 1.4,
+        "hitTicks": [
+          59,
+          253
+        ]
+      },
+      {
+        "version": "after",
+        "run": 2,
+        "frames": 309,
+        "seconds": 5.15,
+        "p99ms": 16.8,
+        "maxMs": 16.8,
+        "over25ms": 0,
+        "worstIntervalEndsAt": 84,
+        "priorCallbackMs": 1.1,
+        "hitTicks": [
+          59,
+          253
+        ]
+      }
+    ]
+  }
+}

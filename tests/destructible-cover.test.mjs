@@ -247,6 +247,14 @@ test("both WebGL backends remove building fittings, lights and occluders, batch 
             for(const id of [...Object.keys(data.stages),"tidal_lock"]) {
               await view.load(data,ids,id);
               const w=new Match(data,ids,data.stages[id],view), [a,b]=w.f;
+              if(!w.terrain.breakableCover.size) {
+                const solids=w.terrain.solids.slice();
+                for(const box of solids) damageCover(w,a,box,1000);
+                view.events(w.events);view.draw(w,1/60,[0]);
+                if(!solids.length || solids.some(box=>!w.terrain.solids.includes(box)) || view.renderer.getContext().getError()!==0)
+                  throw Error("Permanent stage cover failed: "+id);
+                continue;
+              }
               const [index,station]=[...w.terrain.breakableCover].find(([i])=>w.stage.cover[i][5]==="station");
               const {box,maxHp}=station, center=box.getCenter(new T.Vector3()),length=box.max.z-box.min.z+8;
               a.pos.set(center.x,0,box.min.z-4);b.pos.set(center.x,0,box.max.z+4);

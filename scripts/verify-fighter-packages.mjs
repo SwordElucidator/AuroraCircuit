@@ -83,7 +83,7 @@ try {
   if (!game.startsWith("file:")) {
     await b.locator("button.match-picker").click();
     const allowed=b.locator(".match-roster button[data-choice]");
-    assert.equal(await allowed.evaluateAll(rows=>rows.filter(r=>!r.dataset.choice.startsWith("random")).length),16);
+    assert.equal(await allowed.evaluateAll(rows=>rows.filter(r=>!r.dataset.choice.startsWith("random")).length),17);
     assert.ok(await allowed.evaluateAll(rows=>rows.some(r=>r.dataset.choice==="ak_amiya")));
     assert.equal(await b.locator('.match-roster [data-choice="harbor_tide"]').count(),0);
     await b.keyboard.press("Escape");

@@ -652,7 +652,7 @@ export function dispatch(w, a, b, m) {
     for (const [i,yaw] of [0,-7,7].entries()) bolt(w,a,b,m,yaw,i);
     return;
   }
-  if (m.variant==="blackSun" || m.variant==="meridianWell") { castField(w,a,b,m,aim); return; }
+  if (m.elementField || m.variant==="blackSun" || m.variant==="meridianWell") { castField(w,a,b,m,aim); return; }
   if (m.variant==="starBall" || m.variant==="astralSweep") { startBarrage(w,a,b,m,muzzle,aim); return; }
   if (m.variant==="starCrown") { castStarCrown(w,a,b,m,muzzle(w,a),aim,bolt); return; }
   if (m.variant==="courtWard") {

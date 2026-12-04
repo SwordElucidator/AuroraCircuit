@@ -101,7 +101,16 @@ export function makeHomePosters(gallery, picker) {
   motion.addEventListener("change", sync);
   upright.addEventListener("change", () => { if (active) void select(requested); });
   markCurrent();
-  return onHome => {
+  async function preloadFirst() {
+    const {key, surface, light} = slides[0];
+    let portrait, image;
+    do {
+      portrait = upright.matches;
+      image = await loadPainting(portrait ? key + "-portrait" : key);
+    } while (portrait !== upright.matches);
+    surface.replaceChildren(image, light);
+  }
+  function setActive(onHome) {
     if (onHome) markCurrent();
     if (active === onHome) {
       if (onHome) sync();
@@ -117,5 +126,6 @@ export function makeHomePosters(gallery, picker) {
       ++request;
       sync();
     }
-  };
+  }
+  return {preloadFirst, setActive};
 }

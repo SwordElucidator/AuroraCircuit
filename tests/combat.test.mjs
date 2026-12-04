@@ -349,6 +349,47 @@ test("every kit pays on first activation, including a miss, and never per pellet
     }
   }
 });
+test("deployed traps, funnels and the staff field start reloading after the last unit leaves", () => {
+  for (const [id,slot,type,branch] of [
+    ["knight_x","sub_shot","trap"], ["caster_a","sub_shot","funnel"],
+    ["caster_a","sub_shot","funnel","frostOrbit"], ["suzune","special_shot","cafeStage"],
+  ]) {
+    const w=match(id,id), [a,b]=w.f;
+    b.pos.x=38;
+    const move=branch ? a.kit[slot].extraBranches.find(m=>m.variant===branch) : a.kit[slot];
+    const deployed=()=>w.weapons.some(s=>s.a===a && s.type===type);
+    assert.ok(a.begin(slot,move));
+    run(w,move.startup_ticks);
+    assert.ok(deployed());
+    const stock=a.ammo[slot];
+    let ticks=0;
+    while (deployed() && ticks++<900) {
+      w.tick();
+      assert.equal(stock.reload,0);
+      if (type==="trap" && ticks===90) {
+        assert.ok(a.available(slot)); // The remaining round has its own firing interval.
+        b.pos.copy(w.weapons.find(s=>s.a===a && s.type===type).pos);
+      }
+    }
+    assert.ok(!deployed());
+    run(w,move.ammo_recover_ticks-1);
+    assert.equal(stock.n,move.ammo_max-1);
+    w.tick();
+    assert.equal(stock.n,move.ammo_max);
+  }
+});
+
+test("a forward rush reloads while another pilot's trap remains on the field", () => {
+  const w=match("knight_x","knight_x"), [a,b]=w.f;
+  b.pos.x=38;
+  assert.ok(b.begin("sub_shot"));
+  assert.ok(a.begin("sub_shot",a.kit.sub_shot.branch));
+  run(w,320);
+  assert.ok(w.weapons.some(s=>s.type==="trap" && s.a===b));
+  assert.equal(a.ammo.sub_shot.n,2);
+  assert.equal(b.ammo.sub_shot.n,1);
+});
+
 test("last startup frame interruption keeps ammo, partial reload and cooldown in both player slots", () => {
   for (const slot of [0,1]) for (const committed of [false,true]) {
     const w=match("caster_a","caster_a"), a=w.f[slot], b=w.enemy(a);

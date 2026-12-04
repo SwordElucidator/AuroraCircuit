@@ -1,0 +1,35 @@
+{
+  "chrome": "158.0.8127.89",
+  "sha": "5117e48f088cea84072462965d07d413048e3c086f1c10ebd7e7841ecd51ac49",
+  "result": {
+    "ready": true,
+    "events": [
+      [
+        1,
+        "dash",
+        null
+      ],
+      [
+        19,
+        "step",
+        null
+      ],
+      [
+        33,
+        "moveRelease",
+        "弦月回廊"
+      ]
+    ],
+    "start": false,
+    "carry": [
+      -1.0000000000000002,
+      1
+    ],
+    "mode": "step",
+    "altitude": 1.5,
+    "reaction": "light",
+    "done": true
+  },
+  "http": 0,
+  "pageErrors": 0
+}

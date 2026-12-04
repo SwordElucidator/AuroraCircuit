@@ -313,8 +313,8 @@ test("the 12 m whip sweeps 240 degrees from either side and knocks targets outwa
     w.tick([{press:["sub_shot"],subAxis:{x:0,z}}]);assert.equal(a.move.variant,"phantomBash");
   }
 });
-test("the whip and harmonica are ready 60 ticks after release, even across full sail expiry",()=>{
-  for(const [slot,variant] of [["sub_shot","sailWhip"],["special_shot","harmonica"]]){
+test("whip and harmonica keep their own reload across full sail expiry",()=>{
+  for(const [slot,variant,sailTicks,normalTicks] of [["sub_shot","sailWhip",120,240],["special_shot","harmonica",150,270]]){
     const w=match(60),[a]=w.f;
     w.tick([{press:["special_melee"]}]);
     while(a.move)w.tick();
@@ -323,11 +323,11 @@ test("the whip and harmonica are ready 60 ticks after release, even across full 
       w.tick([input]);
       assert.equal(a.move?.variant,variant);
       while(!a.moveSpent)w.tick();
-      assert.deepEqual([a.ammo[slot].n,a.ammo[slot].cd],[0,60]);
+      assert.deepEqual([a.ammo[slot].n,a.ammo[slot].cd],[0,sailTicks]);
       const other=slot==="sub_shot" ? "special_shot" : "sub_shot";
       assert.ok(a.available(other));
       if(cast===1)a.phantomTicks=1;
-      for(let i=1;i<60;i++)w.tick();
+      for(let i=1;i<sailTicks;i++)w.tick();
       assert.deepEqual([a.ammo[slot].n,a.ammo[slot].cd],[0,1]);
       assert.equal(a.available(slot),false);
       w.tick();
@@ -338,7 +338,6 @@ test("the whip and harmonica are ready 60 ticks after release, even across full 
     // The normal shield/bird starts its own full reload on the next release.
     w.tick([{press:[slot]}]);
     while(!a.moveSpent)w.tick();
-    const normalTicks=slot==="sub_shot"?145:178;
     for(let i=1;i<normalTicks;i++)w.tick();
     assert.equal(a.ammo[slot].n,0);
     w.tick();assert.equal(a.ammo[slot].n,1);

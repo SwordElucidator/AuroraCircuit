@@ -6,6 +6,7 @@ export function contactMove(m) {
   return (
     !!m &&
     m.variant !== "horizon" && m.variant !== "horizonVertical" &&
+    !m.elementProjectile &&
     !m.chimeraCast && m.variant !== "meridianSync" &&
     m.variant !== "roseSnipe" &&
     m.variant !== "starCrown" &&
@@ -19,6 +20,7 @@ export function contactMove(m) {
   );
 }
 const combos = {
+  gi_lumine:["slash","reverse","thrust"],
   ak_amiya:["jab","punch","hammer"],
   sylvie:["sweep","reverse","overhead"],
   meridian:["jab","punch","hammer"],

@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Group, PerspectiveCamera, Quaternion } from "three";
-import { Match, prepare, v } from "../web/combat.js";
+import { Match, prepare, redReticle, v } from "../web/combat.js";
 import capture from "../scripts/capture-character-rsi.cjs";
 import { createActionCamera, sampleActionCamera } from "../web/action-camera.js";
 import { Cpu } from "../web/ai.js";
@@ -115,7 +115,7 @@ test("snow wheel parks on contact for five cuts and a knockdown bloom, with a sh
 test("Snow Mist Step leaves a stationary decoy at release, uses one round and keeps its evasion",()=>{
   const w=duel(), [a,b]=w.f, origin=a.pos.clone(), epoch=a.trackEpoch;
   const decoy=roll(w);
-  assert.deepEqual([a.frame,a.ammo.sub_shot.n,a.broken,a.trackEpoch-epoch],[4,1,120,1]);
+  assert.deepEqual([a.frame,a.ammo.sub_shot.n,a.broken,a.trackEpoch-epoch],[4,1,60,1]);
   assert.deepEqual([decoy.armTicks,decoy.radius,decoy.lifetime],[14,2.2,120]);
   assert.deepEqual(kit.sub_shot.cancel_routes,["main_shot","special_melee","charge_shot"]);
   assert.match(skillCombatInfo(kit.sub_shot),/冰影替身伤害 45.*倒地值 20/);
@@ -125,6 +125,50 @@ test("Snow Mist Step leaves a stationary decoy at release, uses one round and ke
   assert.equal(w.hit(b,a,b.kit.main_shot),false);
   w.tick();
   assert.equal(w.hit(b,a,b.kit.main_shot),true);
+});
+
+test("both sub inputs break lock for 60 ticks from release while their decoy can last 120",()=>{
+  for (const [axis,move] of [[{},kit.sub_shot],[{z:1},kit.sub_shot.branch]]) {
+    const w=duel(17), [a,b]=w.f;
+    w.tick([{...axis,press:["sub_shot"]}]);
+    assert.equal(a.move,move);
+    until(w,()=>a.frame===move.startup_ticks-1);
+    assert.equal(redReticle(b,a),true);
+    assert.ok(!w.weapons.some(s=>s.type==="frostDecoy"));
+    w.tick();
+    const decoy=w.weapons.find(s=>s.type==="frostDecoy");
+    assert.ok(decoy);
+    for (let elapsed=0;elapsed<=60;elapsed++) {
+      assert.ok(w.weapons.includes(decoy));
+      assert.equal(redReticle(b,a),elapsed>=60);
+      w.tick();
+    }
+    until(w,()=>!w.weapons.includes(decoy));
+    assert.equal(decoy.age,120);
+    assert.equal(redReticle(b,a),true);
+  }
+});
+
+test("the slide and roll share two stocks, a 150-tick cooldown and a 300-tick reload per round",()=>{
+  const w=duel(20), [a]=w.f;
+  assert.equal(a.ammo.sub_shot.n,2);
+  w.tick([{z:1,press:["sub_shot"]}]);
+  assert.equal(a.move,kit.sub_shot.branch);
+  until(w,()=>a.moveSpent);
+  const released=w.frame;
+  until(w,()=>w.frame===released+149);
+  assert.equal(a.ammo.sub_shot.n,1);
+  assert.equal(a.available("sub_shot"),false);
+  w.tick([{press:["sub_shot"]}]);
+  assert.equal(a.move,kit.sub_shot);
+  until(w,()=>a.moveSpent);
+  assert.equal(a.ammo.sub_shot.n,0);
+  for (const stock of [1,2]) {
+    while (w.frame<released+stock*300-1) w.tick();
+    assert.equal(a.ammo.sub_shot.n,stock-1);
+    w.tick();
+    assert.equal(a.ammo.sub_shot.n,stock);
+  }
 });
 
 test("the decoy gives fourteen ticks of warning, catches an approach at 2.2 metres, freezes and retires once",()=>{
@@ -578,10 +622,13 @@ test("only front sub slides 8.2 metres, breaks guidance and strikes upward at th
   until(w,()=>a.frame===slide.startup_ticks-1);
   assert.ok(inbound.locked); assert.equal(a.ammo.sub_shot.n,2);
   w.tick(); assert.equal(a.ammo.sub_shot.n,1); assert.equal(inbound.locked,false);
-  assert.equal(a.trackEpoch,epoch+1); assert.equal(a.broken,0);
+  assert.equal(a.trackEpoch,epoch+1); assert.equal(a.broken,60);
+  const decoys=w.weapons.filter(s=>s.type==="frostDecoy");
+  assert.equal(decoys.length,1);
+  assert.ok(decoys[0].pos.equals(origin));
   while(a.move===slide && a.frame<slide.startup_ticks+slide.active_ticks-1) {
     wakes.push(...w.events.filter(e=>e.type==="frostWake"));
-    assert.ok(w.weapons.every(s=>s.type!=="frostDecoy"));
+    assert.ok(decoys[0].pos.equals(origin));
     if (a.frame<slide.startup_ticks+slide.impactTick) assert.equal(b.hp,b.def.hp_max);
     if (w.events.some(e=>e.type==="hit" && e.move===slide)) {
       assert.equal(a.frame,18); assert.ok(b.frozen && b.vel.y>0 && !b.ground);
@@ -591,6 +638,11 @@ test("only front sub slides 8.2 metres, breaks guidance and strikes upward at th
   assert.equal(a.hitCount,1); assert.ok(b.frozen && !b.ground);
   assert.ok(Math.abs(a.pos.z-origin.z-8.2)<1e-6 && a.pos.y===0);
   assert.ok(wakes.length>=5 && wakes.every((e,i)=>!i || e.pos.z>wakes[i-1].pos.z));
+  crossfire.pos.copy(origin);
+  w.tick();
+  assert.equal(crossfire.def.hp_max-crossfire.hp,45);
+  assert.ok(crossfire.frozen && crossfire.ground);
+  assert.ok(!w.weapons.includes(decoys[0]));
   a.ammo.sub_shot.n=0;
   assert.ok(!a.available("sub_shot",slide) && !a.available("sub_shot",kit.sub_shot));
 });

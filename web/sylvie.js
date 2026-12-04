@@ -1,7 +1,6 @@
 // Old Harbour escort division. The shield faces the committed attack bearing.
 export const PHANTOM_TICKS=20*60;
 export const HEAT_TICKS=18*60;
-const SAIL_WEAPON_RELOAD_TICKS=60;
 // Final startup and recovery at 60 Hz. Contact and shield travel keep their active beats.
 export const sylvieTiming={
   butterflyBuster:[9,24], charge_shot:[13,21], phantomBash:[8,23], mirageBird:[8,28],
@@ -65,11 +64,11 @@ export function sailWeapons(defaults,kit) {
   return {
     whip:{...defaults,...technique("sub_shot",[8,13,19],120,100,{variant:"sailWhip",name:"翠焰横鞭",input:"side",
       whipReach:12,whipSweepDeg:240,is_ashidome:true,knockback_speed_mps:38,
-      ammo_max:shield.ammo_max,ammo_recover_ticks:SAIL_WEAPON_RELOAD_TICKS,cooldown_ticks:SAIL_WEAPON_RELOAD_TICKS,
+      ammo_max:shield.ammo_max,ammo_recover_ticks:120,cooldown_ticks:120,
       note:"与盾冲共用一发。由输入侧起鞭，以 12 米长鞭横扫 240°，扫中一击击倒，并将目标向外打飞。"})},
     fan:{...defaults,...technique("special_shot",[12,4,24],76,50,{variant:"harmonica",name:"七联口琴炮",is_ashidome:true,
       ...cannon,
-      ammo_max:bird.ammo_max,ammo_recover_ticks:SAIL_WEAPON_RELOAD_TICKS,cooldown_ticks:SAIL_WEAPON_RELOAD_TICKS,
+      ammo_max:bird.ammo_max,ammo_recover_ticks:150,cooldown_ticks:150,
       note:"七个射口同时扇射，覆盖前方横移路线。弹道在开火时固定，同一目标连中两束即倒地。"})},
     rush:{...defaults,...technique("special_melee",[12,30,24],54,34,{...cannon,variant:"harmonicaRush",name:"口琴炮冲锋散射",
       directional_dash:true,dash_direction_mode:"forward",dash_distance_m:14,is_ashidome:true,

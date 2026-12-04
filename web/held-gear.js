@@ -8,7 +8,7 @@ import { buildRibbon, traceEdge } from "./weapon-ribbon.js";
 import { scoreFor, sequenceAt, vaultGripWeight } from "./skill-choreography.js";
 import { actionPhase, contactMove } from "./move-style.js";
 import { whipAngle } from "./lily.js";
-import { chiburiAmount, drawAmount, rinSayaGrip, rinSayaMouth } from "./rin.js";
+import { chiburiAmount, drawAmount, fireCutAge, fireCutFollow, rinSayaGrip, rinSayaMouth, thunderDraw, thunderSweep } from "./rin.js";
 import { buildBladeFire } from "./rin-vfx.js";
 import { buildYingxiao, placeYingxiao } from "./yingxiao.js";
 import { radiantSteel } from "./oath-blade.js";
@@ -70,6 +70,15 @@ function guideEdge(axis,id,hand,actor,grip,root) {
   const m=actor.move, score=m && scoreFor(id,m);
   if (!score) return;
   const phase=actionPhase(m,actor.frame);
+  if (id==="rin" && m.projectile_visual_style==="thunder_wave") {
+    // Both release a level wave. Only the ultimate brings the steel up
+    // outside the face. The ordinary draw stays on the belt line.
+    const sweep=thunderSweep(m,actor.frame), arc=-1.12+2.40*sweep;
+    const elevation=thunderDraw(m) ? 1.08-1.16*sweep : -.14+.20*sweep;
+    edgeDirection.set(Math.sin(arc),elevation,Math.cos(arc)).normalize();
+    axis.lerp(edgeDirection,Math.max(phase.weight,drawAmount(actor))).normalize();
+    return;
+  }
   const timing=sequenceAt(score,m,actor.frame,phase,actor.flightBlend,id,actor.travelSide,actor);
   const keys=(timing.handKeys || score.hands)[hand];
   edgeDirection.fromArray(edgeLine[keys[0]]).lerp(edgeTarget.fromArray(edgeLine[keys[1]]),timing.wrist)
@@ -89,6 +98,9 @@ function guideEdge(axis,id,hand,actor,grip,root) {
   edgeDirection.x *= hand ? 1 : -1;
   edgeDirection.applyAxisAngle(edgeYaw,.48*(timing.hipYaw+timing.chestYaw)+timing.airTurn+(timing.spinYaw || 0));
   axis.lerp(edgeDirection.normalize(),phase.weight*.82).normalize();
+  if (id==="rin" && m.variant==="flameRush") {
+    axis.lerp(edgeTarget.set(.91,-.25,.39).normalize(),fireCutFollow(fireCutAge(actor))).normalize();
+  }
   const contact=timing.bladeContact?.[hand] ?? (hand ? timing.leftContact : timing.rightContact);
   if(contact) {
     edgeTarget.set(0,0,1.25);
@@ -377,6 +389,20 @@ export function buildGear(root, model, id) {
     });
     return group;
   };
+  if (id === "gi_lumine") {
+    const blade=model.getObjectByName("StarSword");
+    blade.traverse(n=>{
+      if(!n.isMesh)return;
+      const source=n.material;
+      n.material=new T.MeshToonMaterial({map:source.map,color:source.color,side:source.side});
+    });
+    const grip=add("Right");
+    grip.add(blade);
+    blade.position.set(0,0,0);
+    blade.scale.setScalar(1.15);
+    tools[0].ribbon=buildRibbon(root,id,0);
+    return tools;
+  }
   if (id === "meridian") return tools;
   if (id === "sylvie") {
     const hilt=add("Right"); tools[0].flame=buildBuster(hilt);
@@ -602,7 +628,7 @@ export function placeGear(cur, a, prone = 0) {
     if(id==="chloe") tip.set(-.37,.48,-.79).normalize();
     const transition = a.poseTransition;
     const retain = transition ? 1-T.MathUtils.smoothstep(a.time-transition.from.time,0,transition.duration) : 0;
-    if (id === "sylvie" || id === "rin" || id === "melody" || id === "dual_k" || id === "knight_x" || id === "pyro_f" || id === "chloe") {
+    if (id === "gi_lumine" || id === "sylvie" || id === "rin" || id === "melody" || id === "dual_k" || id === "knight_x" || id === "pyro_f" || id === "chloe") {
       restAxis.copy(tip);
       guideEdge(tip,id,index,a,group.position,cur.root);
       if (retain) {

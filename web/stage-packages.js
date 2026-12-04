@@ -1,7 +1,7 @@
 import {checkLabel,checkPath} from "./package-schema.js";
 import {vocalTracks} from "./vocal-tracks.js";
 
-const stageFiles = {preview:"webp",sky:"webp",skyCompact:"webp",reflection:"webp",architecture:"webp",music:"mp3"};
+const stageFiles = {preview:"webp",sky:"webp",skyCompact:"webp",reflection:"webp",architecture:"webp",landmark:"glb",music:"mp3"};
 const fields = new Set(["id","theme","name","callSign","brief","radius","palette","P1Spawn","EnemySpawn","cover","breakableCover","crossings","assets","musicTitle"]);
 const fittings = new Set(["station","screen","terrace","garden"]);
 const bounded = (v,min,max) => Number.isFinite(v) && v>=min && v<=max;

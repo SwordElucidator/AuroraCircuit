@@ -209,12 +209,36 @@ const shading = /* glsl */ `
     float lockBand=smoothstep(-.28,.26,nl)*(.35+.65*visibleKey);
     lit*=mix(vec3(1.),mix(vec3(.67,.65,.79),vec3(1.),lockBand),hair*.19);
     lit+=skin*paint*vec3(.13,.061,.035)*harborFill*(1.-band*visibleKey);
-    mediump float glove=(1.-smoothstep(0.,.025,vHeadRegion.x))*vHeadRegion.w*smoothstep(.20,.56,peak);
-    lit+=glove*paint*vec3(.089,.055,.043);
+    #ifdef BODY_COMPLEXION
+      // Neck and arms use the same warm fill as the cheeks, with their own
+      // surface normals and no facial projection or eye highlights.
+      vec3 bodyShadow=mix(vec3(.61,.44,.43),vec3(.85,.64,.59),districtLevel);
+      vec3 bodyLight=mix(daylight,vec3(1.08,.99,.95)*districtLevel,.50);
+      float bodyBand=(.23+.77*smoothstep(-.65,.63,nl))*mix(.63,1.,visibleKey);
+      lit=mix(lit,paint*mix(bodyShadow,bodyLight,bodyBand),vHeadRegion.w);
+    #else
+      mediump float glove=(1.-smoothstep(0.,.025,vHeadRegion.x))*vHeadRegion.w*smoothstep(.20,.56,peak);
+      lit+=glove*paint*vec3(.089,.055,.043);
+    #endif
     lit += circuitMask*(.012+.28*circuit.rgb)*mix(.70,1.,smoothstep(.18,.82,peak))*circuit.w*(.72+.35*(1.-visibleKey*band));
     #ifdef ATELIER_FACE
       float neckPigment=smoothstep(.055,.21,paint.r-paint.b)*smoothstep(.28,.66,paint.r);
       lit*=mix(vec3(1.),vec3(.80,.61,.66),throatShade*neckPigment*(.64+.36*portraitLight));
+    #endif
+    #ifdef TRAVELER_EYES
+    {
+      // Atlas pixels belonging to the iris, masked per vertex to exclude hair.
+      vec2 iris=(vMapUv-vec2(.6555,.9025))/vec2(.087,.091);
+      float cornea=(1.-vHairShell.w)*(1.-smoothstep(.95,1.02,length(iris)));
+      // Both native irises run in the same U direction, with one shared key reflection.
+      vec2 glint=iris-vec2(-.33,-.35);
+      float spot=length(glint/vec2(.139,.11));
+      float pin=length((iris-vec2(.40,.42))/vec2(.063,.052));
+      float aa=max(.08,fwidth(spot));
+      float highlights=(1.-smoothstep(1.-aa,1.+aa,spot))+.64*(1.-smoothstep(.62,1.38,pin));
+      vec3 pigment=paint*mix(vec3(.91,.80,.76),vec3(1.26,1.10,.98),smoothstep(-.3,.88,iris.y));
+      lit=mix(lit,mix(pigment,vec3(1.15,1.09,.94),clamp(highlights,0.,1.)),cornea);
+    }
     #endif
     lit += skin * .009 * pow(max(dot(diffuseNormal, halfDir),0.), 6.) * keyTint * visibleKey;
   #else
@@ -643,6 +667,8 @@ export function dressHuman(mesh, palette, anisotropy, id, owner) {
     mesh.material.userData.portraitPlateRect=source.userData.portraitPlateRect;
   }
   mesh.material.defines.FIGHTER_ATLAS = 1;
+  if(id==="gi_lumine" && mesh.geometry.userData.illustrationRegion==="hair")mesh.material.defines.TRAVELER_EYES=1;
+  if(mesh.geometry.userData.illustrationRegion==="outfit")mesh.material.defines.BODY_COMPLEXION=1;
   if(id==="rin")mesh.material.defines.SAYA_FRINGE=1;
   if(paintedPortrait(id))mesh.material.defines.ATELIER_FACE=1;
   if(owner && (!owner.renderer.capabilities.isWebGL2 || owner.renderer.capabilities.maxAttributes<9)){

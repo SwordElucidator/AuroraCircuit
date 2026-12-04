@@ -1,0 +1,1085 @@
+{
+  "stage": "tidal_lock",
+  "hz": 60,
+  "receiver": "melody",
+  "triggerFrame": 6,
+  "sound": "in-game stereo master bus, music/dialogue/announcer off",
+  "cases": [
+    {
+      "id": "shot",
+      "pilot": "noel",
+      "slot": "main_shot",
+      "branch": null,
+      "distanceMetres": 14,
+      "clip": "01-shot.mp4",
+      "simulationFramesCompared": 80,
+      "events": [
+        {
+          "frame": 34,
+          "kind": "light",
+          "delivery": "shot",
+          "response": "stagger",
+          "damage": 70,
+          "stop": 3
+        }
+      ],
+      "cameraAtDraw": [
+        {
+          "ageFromContact": 0,
+          "attack": [
+            0.005,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "ageFromContact": 1,
+          "attack": [
+            0.001,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "ageFromContact": 2,
+          "attack": [
+            0.0005,
+            0,
+            0
+          ]
+        }
+      ],
+      "peakNormalAudio": 0.08933,
+      "peakSlowAudio": 0.0
+    },
+    {
+      "id": "drive",
+      "pilot": "sylvie",
+      "slot": "charge_shot",
+      "branch": null,
+      "distanceMetres": 9,
+      "clip": "02-drive.mp4",
+      "simulationFramesCompared": 75,
+      "events": [
+        {
+          "frame": 29,
+          "kind": "heavy",
+          "delivery": "shot",
+          "response": "launch",
+          "damage": 124,
+          "stop": 6
+        }
+      ],
+      "cameraAtDraw": [
+        {
+          "ageFromContact": 0,
+          "attack": [
+            0.027,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            8
+          ]
+        },
+        {
+          "ageFromContact": 1,
+          "attack": [
+            0.027,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            13
+          ]
+        },
+        {
+          "ageFromContact": 2,
+          "attack": [
+            0.02025,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            11
+          ]
+        },
+        {
+          "ageFromContact": 3,
+          "attack": [
+            0.0135,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            7.333333
+          ]
+        },
+        {
+          "ageFromContact": 4,
+          "attack": [
+            0.00675,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            3.666667
+          ]
+        }
+      ],
+      "peakNormalAudio": 0.18152,
+      "peakSlowAudio": 0.0
+    },
+    {
+      "id": "beam",
+      "pilot": "melody",
+      "slot": "special_shot",
+      "branch": null,
+      "distanceMetres": 13,
+      "clip": "03-beam.mp4",
+      "simulationFramesCompared": 90,
+      "events": [
+        {
+          "frame": 44,
+          "kind": "light",
+          "delivery": "beam",
+          "response": "stagger",
+          "damage": 24,
+          "stop": 1
+        },
+        {
+          "frame": 50,
+          "kind": "light",
+          "delivery": "beam",
+          "response": "stagger",
+          "damage": 17,
+          "stop": 1
+        },
+        {
+          "frame": 56,
+          "kind": "light",
+          "delivery": "beam",
+          "response": "stagger",
+          "damage": 10,
+          "stop": 1
+        }
+      ],
+      "cameraAtDraw": [
+        {
+          "ageFromContact": 0,
+          "attack": [
+            0.01008,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            2.65
+          ]
+        },
+        {
+          "ageFromContact": 1,
+          "attack": [
+            0.014,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            4.5
+          ]
+        },
+        {
+          "ageFromContact": 2,
+          "attack": [
+            0.014,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            4.5
+          ]
+        },
+        {
+          "ageFromContact": 3,
+          "attack": [
+            0.00875,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            2.8125
+          ]
+        }
+      ],
+      "peakNormalAudio": 0.34858,
+      "peakSlowAudio": 0.0
+    },
+    {
+      "id": "blast",
+      "pilot": "mecha_s",
+      "slot": "special_shot",
+      "branch": null,
+      "distanceMetres": 15,
+      "clip": "04-blast.mp4",
+      "simulationFramesCompared": 105,
+      "events": [
+        {
+          "frame": 59,
+          "kind": "knockdown",
+          "delivery": "shot",
+          "response": "blowaway",
+          "damage": 250,
+          "stop": 6
+        }
+      ],
+      "cameraAtDraw": [
+        {
+          "ageFromContact": 0,
+          "attack": [
+            0.02911,
+            0,
+            0.007
+          ],
+          "receive": [
+            0,
+            4.5,
+            15.5
+          ]
+        },
+        {
+          "ageFromContact": 1,
+          "attack": [
+            0.041,
+            0,
+            0.014
+          ],
+          "receive": [
+            0,
+            7,
+            26
+          ]
+        },
+        {
+          "ageFromContact": 2,
+          "attack": [
+            0.016195,
+            0,
+            0.00375
+          ],
+          "receive": [
+            0,
+            2,
+            10
+          ]
+        },
+        {
+          "ageFromContact": 3,
+          "attack": [
+            -0.00861,
+            0,
+            -0.0065
+          ],
+          "receive": [
+            0,
+            -3,
+            -6
+          ]
+        },
+        {
+          "ageFromContact": 4,
+          "attack": [
+            -0.001845,
+            0,
+            -0.00225
+          ],
+          "receive": [
+            0,
+            -1,
+            -1.5
+          ]
+        },
+        {
+          "ageFromContact": 5,
+          "attack": [
+            0.00492,
+            0,
+            0.002
+          ],
+          "receive": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "ageFromContact": 6,
+          "attack": [
+            0.00246,
+            0,
+            0.001
+          ],
+          "receive": [
+            0,
+            0.5,
+            1.5
+          ]
+        }
+      ],
+      "peakNormalAudio": 0.30819,
+      "peakSlowAudio": 0.0
+    },
+    {
+      "id": "pulse",
+      "pilot": "meridian",
+      "slot": "special_shot",
+      "branch": null,
+      "distanceMetres": 12,
+      "clip": "05-pulse.mp4",
+      "simulationFramesCompared": 75,
+      "events": [
+        {
+          "frame": 29,
+          "kind": "knockdown",
+          "delivery": "wave",
+          "response": "blowaway",
+          "damage": 128,
+          "stop": 6
+        }
+      ],
+      "cameraAtDraw": [
+        {
+          "ageFromContact": 0,
+          "attack": [
+            -0.00936,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            -4
+          ]
+        },
+        {
+          "ageFromContact": 1,
+          "attack": [
+            0.00432,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            4.5
+          ]
+        },
+        {
+          "ageFromContact": 2,
+          "attack": [
+            0.018,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            13
+          ]
+        },
+        {
+          "ageFromContact": 3,
+          "attack": [
+            0.012,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            8.666667
+          ]
+        },
+        {
+          "ageFromContact": 4,
+          "attack": [
+            0.006,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            4.333333
+          ]
+        }
+      ],
+      "peakNormalAudio": 0.19302,
+      "peakSlowAudio": 0.0
+    },
+    {
+      "id": "jab",
+      "pilot": "meridian",
+      "slot": "melee",
+      "branch": null,
+      "distanceMetres": 3,
+      "clip": "06-jab.mp4",
+      "simulationFramesCompared": 68,
+      "events": [
+        {
+          "frame": 22,
+          "kind": "heavy",
+          "delivery": "contact",
+          "response": "stagger",
+          "damage": 55,
+          "stop": 4
+        }
+      ],
+      "cameraAtDraw": [
+        {
+          "ageFromContact": 0,
+          "attack": [
+            0.012,
+            0,
+            0.0045
+          ],
+          "receive": [
+            0,
+            1.5,
+            5
+          ]
+        },
+        {
+          "ageFromContact": 1,
+          "attack": [
+            -0.00168,
+            0,
+            -0.0025
+          ],
+          "receive": [
+            0,
+            -0.7,
+            -1.4
+          ]
+        },
+        {
+          "ageFromContact": 2,
+          "attack": [
+            -0.00084,
+            0,
+            -0.00125
+          ],
+          "receive": [
+            0,
+            -0.35,
+            -0.7
+          ]
+        }
+      ],
+      "peakNormalAudio": 0.18978,
+      "peakSlowAudio": 0.0
+    },
+    {
+      "id": "cut",
+      "pilot": "noel",
+      "slot": "melee",
+      "branch": null,
+      "distanceMetres": 3,
+      "clip": "07-cut.mp4",
+      "simulationFramesCompared": 68,
+      "events": [
+        {
+          "frame": 22,
+          "kind": "heavy",
+          "delivery": "contact",
+          "response": "stagger",
+          "damage": 55,
+          "stop": 4
+        }
+      ],
+      "cameraAtDraw": [
+        {
+          "ageFromContact": 0,
+          "attack": [
+            0.012,
+            -0.009155,
+            0
+          ],
+          "receive": [
+            4.5,
+            0,
+            2
+          ]
+        },
+        {
+          "ageFromContact": 1,
+          "attack": [
+            0.00696,
+            -0.016784,
+            0
+          ],
+          "receive": [
+            8,
+            0,
+            1
+          ]
+        },
+        {
+          "ageFromContact": 2,
+          "attack": [
+            0.00348,
+            -0.008392,
+            0
+          ],
+          "receive": [
+            4,
+            0,
+            0.5
+          ]
+        }
+      ],
+      "peakNormalAudio": 0.12748,
+      "peakSlowAudio": 0.0
+    },
+    {
+      "id": "thrust",
+      "pilot": "rin",
+      "slot": "melee",
+      "branch": "front",
+      "distanceMetres": 6,
+      "clip": "08-thrust.mp4",
+      "simulationFramesCompared": 72,
+      "events": [
+        {
+          "frame": 26,
+          "kind": "heavy",
+          "delivery": "contact",
+          "response": "stagger",
+          "damage": 71,
+          "stop": 4
+        }
+      ],
+      "cameraAtDraw": [
+        {
+          "ageFromContact": 0,
+          "attack": [
+            0.023,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            11
+          ]
+        },
+        {
+          "ageFromContact": 1,
+          "attack": [
+            0.023,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            11
+          ]
+        },
+        {
+          "ageFromContact": 2,
+          "attack": [
+            0.01242,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            6
+          ]
+        },
+        {
+          "ageFromContact": 3,
+          "attack": [
+            0.001227,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0.666667
+          ]
+        }
+      ],
+      "peakNormalAudio": 0.12257,
+      "peakSlowAudio": 0.0
+    },
+    {
+      "id": "heavy",
+      "pilot": "rin",
+      "slot": "melee_3",
+      "branch": null,
+      "distanceMetres": 3,
+      "clip": "09-heavy.mp4",
+      "simulationFramesCompared": 70,
+      "events": [
+        {
+          "frame": 24,
+          "kind": "heavy",
+          "delivery": "contact",
+          "response": "stagger",
+          "damage": 108,
+          "stop": 12
+        }
+      ],
+      "cameraAtDraw": [
+        {
+          "ageFromContact": 0,
+          "attack": [
+            0.037,
+            -0.007339,
+            0.007
+          ],
+          "receive": [
+            4.802405,
+            2,
+            9
+          ]
+        },
+        {
+          "ageFromContact": 1,
+          "attack": [
+            0.03256,
+            -0.016631,
+            0.00425
+          ],
+          "receive": [
+            10.08505,
+            0.5,
+            11.5
+          ]
+        },
+        {
+          "ageFromContact": 2,
+          "attack": [
+            0.02812,
+            -0.025919,
+            0.0015
+          ],
+          "receive": [
+            15.367695,
+            -1,
+            14
+          ]
+        },
+        {
+          "ageFromContact": 3,
+          "attack": [
+            0.01776,
+            -0.017112,
+            -0.0015
+          ],
+          "receive": [
+            10.56529,
+            -1.5,
+            9
+          ]
+        },
+        {
+          "ageFromContact": 4,
+          "attack": [
+            0.0074,
+            -0.008309,
+            -0.0045
+          ],
+          "receive": [
+            5.762885,
+            -2,
+            4
+          ]
+        },
+        {
+          "ageFromContact": 5,
+          "attack": [
+            0.004933,
+            -0.005538,
+            -0.003
+          ],
+          "receive": [
+            3.841924,
+            -1.333333,
+            2.666667
+          ]
+        },
+        {
+          "ageFromContact": 6,
+          "attack": [
+            0.002467,
+            -0.002768,
+            -0.0015
+          ],
+          "receive": [
+            1.920962,
+            -0.666667,
+            1.333333
+          ]
+        }
+      ],
+      "peakNormalAudio": 0.12421,
+      "peakSlowAudio": 0.0
+    },
+    {
+      "id": "smash",
+      "pilot": "meridian",
+      "slot": "melee",
+      "branch": "finish",
+      "distanceMetres": 3,
+      "clip": "10-smash.mp4",
+      "simulationFramesCompared": 71,
+      "events": [
+        {
+          "frame": 25,
+          "kind": "knockdown",
+          "delivery": "contact",
+          "response": "blowaway",
+          "damage": 94,
+          "stop": 14
+        }
+      ],
+      "cameraAtDraw": [
+        {
+          "ageFromContact": 0,
+          "attack": [
+            0.039,
+            0,
+            0.012
+          ],
+          "receive": [
+            0,
+            5,
+            23
+          ]
+        },
+        {
+          "ageFromContact": 1,
+          "attack": [
+            0.03666,
+            0,
+            0.01025
+          ],
+          "receive": [
+            0,
+            4.5,
+            22.5
+          ]
+        },
+        {
+          "ageFromContact": 2,
+          "attack": [
+            0.03432,
+            0,
+            0.0085
+          ],
+          "receive": [
+            0,
+            4,
+            22
+          ]
+        },
+        {
+          "ageFromContact": 3,
+          "attack": [
+            0.01287,
+            0,
+            0.00025
+          ],
+          "receive": [
+            0,
+            0.75,
+            9
+          ]
+        },
+        {
+          "ageFromContact": 4,
+          "attack": [
+            -0.00858,
+            0,
+            -0.008
+          ],
+          "receive": [
+            0,
+            -2.5,
+            -4
+          ]
+        },
+        {
+          "ageFromContact": 5,
+          "attack": [
+            -0.00572,
+            0,
+            -0.005333
+          ],
+          "receive": [
+            0,
+            -1.666667,
+            -2.666667
+          ]
+        },
+        {
+          "ageFromContact": 6,
+          "attack": [
+            -0.00286,
+            0,
+            -0.002667
+          ],
+          "receive": [
+            0,
+            -0.833333,
+            -1.333333
+          ]
+        }
+      ],
+      "peakNormalAudio": 0.1885,
+      "peakSlowAudio": 0.0
+    },
+    {
+      "id": "slam",
+      "pilot": "rin",
+      "slot": "special_melee",
+      "branch": null,
+      "distanceMetres": 6,
+      "clip": "11-slam.mp4",
+      "simulationFramesCompared": 87,
+      "events": [
+        {
+          "frame": 41,
+          "kind": "heavy",
+          "delivery": "contact",
+          "response": "stagger",
+          "damage": 128,
+          "stop": 6
+        }
+      ],
+      "cameraAtDraw": [
+        {
+          "ageFromContact": 0,
+          "attack": [
+            0.046,
+            0,
+            -0.028
+          ],
+          "receive": [
+            0,
+            -13,
+            8
+          ]
+        },
+        {
+          "ageFromContact": 1,
+          "attack": [
+            0.04048,
+            0,
+            -0.035
+          ],
+          "receive": [
+            0,
+            -18,
+            10
+          ]
+        },
+        {
+          "ageFromContact": 2,
+          "attack": [
+            0.02714,
+            0,
+            -0.01175
+          ],
+          "receive": [
+            0,
+            -6,
+            6.5
+          ]
+        },
+        {
+          "ageFromContact": 3,
+          "attack": [
+            0.0138,
+            0,
+            0.0115
+          ],
+          "receive": [
+            0,
+            6,
+            3
+          ]
+        },
+        {
+          "ageFromContact": 4,
+          "attack": [
+            0.01035,
+            0,
+            0.008625
+          ],
+          "receive": [
+            0,
+            4.5,
+            2.25
+          ]
+        },
+        {
+          "ageFromContact": 5,
+          "attack": [
+            0.0069,
+            0,
+            0.00575
+          ],
+          "receive": [
+            0,
+            3,
+            1.5
+          ]
+        },
+        {
+          "ageFromContact": 6,
+          "attack": [
+            0.00345,
+            0,
+            0.002875
+          ],
+          "receive": [
+            0,
+            1.5,
+            0.75
+          ]
+        }
+      ],
+      "peakNormalAudio": 0.12481,
+      "peakSlowAudio": 0.0
+    }
+  ],
+  "perf": [
+    {
+      "run": "after-perf0",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "pixels": [
+        1280,
+        651
+      ],
+      "hits": 2,
+      "n": 309,
+      "seconds": 5.15,
+      "p99ms": 16.8,
+      "maxMs": 16.8,
+      "over20ms": 0
+    },
+    {
+      "run": "after-perf1",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "pixels": [
+        1280,
+        651
+      ],
+      "hits": 2,
+      "n": 309,
+      "seconds": 5.15,
+      "p99ms": 16.8,
+      "maxMs": 16.8,
+      "over20ms": 0
+    },
+    {
+      "run": "before-perf0",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "pixels": [
+        1280,
+        651
+      ],
+      "hits": 2,
+      "n": 309,
+      "seconds": 5.15,
+      "p99ms": 16.8,
+      "maxMs": 16.8,
+      "over20ms": 0
+    },
+    {
+      "run": "before-perf1",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "pixels": [
+        1280,
+        651
+      ],
+      "hits": 2,
+      "n": 309,
+      "seconds": 5.15,
+      "p99ms": 16.8,
+      "maxMs": 16.8,
+      "over20ms": 0
+    }
+  ],
+  "cameraUnits": {
+    "attack": [
+      "fractional zoom",
+      "horizontal NDC offset",
+      "vertical NDC offset"
+    ],
+    "receive": [
+      "horizontal cm",
+      "vertical cm",
+      "backward cm"
+    ],
+    "receiveMeasurement": "authored draw impulse before wall clipping and the existing axial impulse"
+  },
+  "offline": {
+    "chrome": "158.0.8127.89",
+    "sha": "b954b297fc956d5bdd615c5d77004dd045b74429ba42c796ac7b01afd1d13858",
+    "result": {
+      "ready": true,
+      "events": [
+        [
+          47,
+          "blast",
+          "blowaway",
+          150,
+          6,
+          true,
+          3.951666666666664
+        ]
+      ],
+      "start": false,
+      "done": true
+    },
+    "http": 0,
+    "pageErrors": 0
+  },
+  "suite": {
+    "passed": 1183,
+    "failed": 0
+  }
+}

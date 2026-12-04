@@ -43,7 +43,11 @@ export function initUiSkin() {
     UI_SKIN_KEYS.map((key) => {
       const href = assetUrl("assets/skin/ui/" + key + ".webp");
       style.setProperty("--ui-" + key, 'url("' + href + '")');
-      return decodeAsset(href);
+      if (key.startsWith("mode-")) {
+        const image = new Image();
+        image.src = href;
+        return image.decode();
+      }
     }),
   );
 }

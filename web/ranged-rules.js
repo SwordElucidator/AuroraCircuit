@@ -4,6 +4,12 @@ export const DOWN_LIMIT = 100;
 const main = "main_shot", cs = "charge_shot", sub = "sub_shot";
 const special = "special_shot", art = "special_melee";
 
+const snowMist = {
+  ammo_recover_ticks:300, cooldown_ticks:150, lock_break_duration_ticks:60,
+  frostDecoy:{armTicks:14, lifetime:120, radius:2.2, damage:45, down_value:20, launch_speed:0,
+    applies_freeze:true, freeze_duration_ticks:140, freeze_speed_mult:.7, hitstun_ticks_override:26},
+};
+
 const rules = {
   yura: {
     [main]: {cancel_routes:[sub,special,art]},
@@ -83,10 +89,8 @@ const rules = {
   pyro_f: {
     [main]: {down_value:20, cancel_routes:[sub,special,art]},
     [cs]: {down_value:35, cancel_window_start:26, cancel_routes:[special,art]},
-    [sub]: {cancel_routes:[main,art,cs], frostDecoy:{armTicks:14, lifetime:120, radius:2.2,
-      damage:45, down_value:20, applies_freeze:true, freeze_duration_ticks:140,
-      freeze_speed_mult:.7, hitstun_ticks_override:26}},
-    frostSlideCut: {cancel_routes:["melee",art], bufferCancelRoutes:true},
+    [sub]: {...snowMist, cancel_routes:[main,art,cs]},
+    frostSlideCut: {...snowMist, cancel_routes:["melee",art], bufferCancelRoutes:true},
     frostFanVault: {cancel_routes:[special,cs]},
     twinKunai: {cancel_window_start:20, cancel_window_end:46, cancel_routes:[sub,art]},
     [art]: {cancel_window_start:22, cancel_window_end:50, cancel_routes:[special,sub], bufferCancelRoutes:true},

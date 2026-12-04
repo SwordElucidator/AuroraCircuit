@@ -61,6 +61,28 @@ function localizeShell() {
 }
 localizeShell();
 await enableAssetCache();
+const menu = $("menu");
+const menuBackground = new Image();
+menuBackground.src = assetUrl("assets/skin/nebula.webp");
+menu.style.setProperty("--nebula", 'url("' + menuBackground.src + '")');
+const logoUrl = assetUrl("assets/skin/arena-logo.webp");
+const monogramUrl = assetUrl("assets/skin/arena-mark.png");
+$("brand-logo").src = monogramUrl;
+$("brand-icon").href = monogramUrl;
+const {preloadFirst, setActive: setHomePostersActive} = makeHomePosters($("home-posters"), $("poster-picker"));
+menu.style.setProperty("--title-emblem", 'url("' + logoUrl + '")');
+const headingLogo = new Image();
+headingLogo.alt = "Aurora Circuit";
+headingLogo.src = logoUrl;
+function waitForStyles() {
+  const link = $("game-style");
+  if (!link || link.media === "all") return;
+  if (link.dataset.failed) throw Error("Game stylesheet failed to load");
+  return new Promise((resolve, reject) => {
+    link.addEventListener("load", resolve, {once:true});
+    link.addEventListener("error", reject, {once:true});
+  });
+}
 const readGameJson = async path => {
   const response=await fetch(assetUrl(path));
   if (!response.ok) throw Error(path+" · "+response.status);
@@ -68,6 +90,7 @@ const readGameJson = async path => {
 };
 const [official, legacyData] = await Promise.all([
   loadOfficialPackages(readGameJson),readGameJson("assets/game-data.json"),initUiSkin(),
+  waitForStyles(), $("brand-logo").decode(), headingLogo.decode(), menuBackground.decode(), preloadFirst(),
 ]);
 const officialData = prepare({defaults:legacyData.defaults,stages:stagesIn(official),
   roster:Object.fromEntries(official.flatMap(p=>p.entries.map(e=>[e.id,e.definition])))},{legacyRoster:false});
@@ -78,6 +101,7 @@ let persistent=true, exPackages=[];
 try { exPackages=await installedPackages(); } catch { persistent=false; }
 
 const fighterProfiles = {
+  gi_lumine:{title:"异乡的旅行者",role:"七元素剑士"},
   ak_amiya: {title:"罗德岛术师", role:"中距离压制"},
   caster_a: {title:"冰晶术师", role:"远射支援"},
   dual_k: {title:"双刀剑士", role:"近战突击"},
@@ -96,14 +120,6 @@ const fighterProfiles = {
   meridian: {title:"潮汐观测所 · 子午测量官", role:"空间控场"},
 };
 const difficultyTints = ["#78efb2", "#73ccff", "#ffcd68", "#ff828e", "#cf99ff"];
-const menu = $("menu");
-menu.style.setProperty("--nebula", 'url("' + assetUrl("assets/skin/nebula.webp") + '")');
-const logoUrl = assetUrl("assets/skin/arena-logo.webp");
-const monogramUrl = assetUrl("assets/skin/arena-mark.png");
-$("brand-logo").src = monogramUrl;
-$("brand-icon").href = monogramUrl;
-const setHomePostersActive = makeHomePosters($("home-posters"), $("poster-picker"));
-menu.style.setProperty("--title-emblem", 'url("' + logoUrl + '")');
 if (window.FontFace) {
   const face = new FontFace("Night Train UI", 'url("' + assetUrl("assets/skin/night-train.ttf") + '")', { weight: "100 900" });
   document.fonts.add(face);
@@ -355,9 +371,10 @@ function title(kind, head, sub = "", back = null) {
   $("page").innerHTML =
     (back ? `<button class="back">${t("← 返回")}</button>` : "") +
     (kind === "home"
-      ? '<h1 lang="en"><img src="' + logoUrl + '" alt="Aurora Circuit"></h1>'
+      ? '<h1 lang="en"></h1>'
       : '<div class="rubric"></div><h2></h2>');
-  if (kind !== "home") {
+  if (kind === "home") $("page").querySelector("h1").append(headingLogo);
+  else {
     $("page").querySelector(".rubric").textContent = head;
     $("page").querySelector("h2").textContent = sub;
   }
@@ -422,6 +439,7 @@ function home() {
   ]);
   refreshNoticeBadge();
   if (!checkedAnnouncements) {
+    window.finishGameStartup();
     checkedAnnouncements = true;
     if (shouldAutoOpenAnnouncement({storage:announcementStorage, inviteRoom})) openAnnouncements(document.activeElement);
   }
@@ -889,7 +907,7 @@ function moveGuide(id, back, alternate = false, player = 0) {
   }
   const box = document.createElement("div");
   box.className = "movesheet";
-  const listsBranches = ["ak_amiya","caster_a","polearm_z","knight_x","pyro_f","mecha_s","chloe","melody"].includes(id);
+  const listsBranches = ["gi_lumine","ak_amiya","caster_a","polearm_z","knight_x","pyro_f","mecha_s","chloe","melody"].includes(id);
   const guideRows = rows.flatMap(([k,name]) => {
     const move = set[k], branch = move.branch;
     const base = [k,move.variant==="horizonVertical" ? t(move.name) : name,move];
@@ -915,7 +933,7 @@ function moveGuide(id, back, alternate = false, player = 0) {
       m.active_ticks +
       " / " +
       m.recovery_ticks +
-      " F　" + skillCombatInfo(m) +
+      " F　" + skillCombatInfo(m,id==="gi_lumine") +
       "</small>";
     const resources = document.createElement("small");
     resources.className = "move-resources";
@@ -952,7 +970,14 @@ function moveGuide(id, back, alternate = false, player = 0) {
         if (branch.skillCancel) link += t("起手命中也可接 {0}「{1}」。", actionKey(branch.skillCancel), rows.find(r=>r[0]===branch.skillCancel)[1]);
         if (branch.cancel_window_end) link += t("起手取消 {0}–{1} F。", branch.cancel_window_start, branch.cancel_window_end-1);
         note.textContent = [branch.startup_ticks,branch.active_ticks,branch.recovery_ticks].join(" / ") +
-          " F　" + t(directionalScores[rig][dir].cue) + t("。") + travelDescription(branch,t) + link;
+          " F　" + (directionalScores[rig]?.[dir]?.cue ? t(directionalScores[rig][dir].cue) + t("。") : "") + travelDescription(branch,t) + link;
+        if (id==="gi_lumine") {
+          for(let step=branch;step;step=step.nextMelee) {
+            const frames=[step.startup_ticks,step.active_ticks,step.recovery_ticks].join("/");
+            link="　"+t(step.name)+" · "+frames+" F　"+skillCombatInfo(step,true);
+            note.append(document.createElement("br"),document.createTextNode(link));
+          }
+        }
         follow.append(title,keys,note);
         box.append(follow);
       }
@@ -966,7 +991,8 @@ function moveGuide(id, back, alternate = false, player = 0) {
     : t("觉醒时补满弹药和 Boost，重置冷却。");
   finisher.innerHTML = "<strong>" + hudGlyph("awaken") + t(ultimate.ultimateName) + `</strong><kbd>${t("觉醒中 ·")} ` +
     actionKey("awaken") + `</kbd><small class='move-resources'>${t("半槽可觉醒，持续时间随蓄量增加。受击或倒地时，E 觉半槽即可脱身，F / S 觉需要满槽。脱身会解除硬直并弹开近敌。")}` + resourceNote + t("觉醒发动时全场时停，再次按下可发动一次觉醒技。") +
-    t(ultimate.note) + "</small>";
+    t(ultimate.note) + (id==="gi_lumine" ? "　"+[ultimate,ultimate.nextStage,ultimate.nextStage?.nextStage]
+      .filter(Boolean).map(m=>[m.startup_ticks,m.active_ticks,m.recovery_ticks].join("/")+" F · "+skillCombatInfo(m)).join(" → ") : "") + "</small>";
   box.append(finisher);
   $("modal").querySelector(".menu-list").before(box);
 }

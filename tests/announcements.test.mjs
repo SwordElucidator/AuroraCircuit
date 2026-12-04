@@ -187,3 +187,41 @@ test("the real home screen opens unread notes once and keeps all versions access
   assert.equal(await guest.evaluate(key => localStorage.getItem(key), SEEN_ANNOUNCEMENT_KEY), null);
   assert.deepEqual(errors, []);
 });
+
+test("cold startup covers the shell until styles and the first decoded poster are ready, with a working retry", {timeout:90000}, async t => {
+  const url = await serve(t);
+  const browser = await chromium.launch(existsSync(chromium.executablePath()) ? {} : {channel:"chrome"});
+  t.after(() => browser.close());
+  const page = await browser.newPage({locale:"fr-FR", serviceWorkers:"block", viewport:{width:390,height:844}});
+  const css = "**/web/ui.css", poster = "**/poster-breakwater-portrait.webp*";
+  let releaseCss, rejectPoster;
+  const cssGate = new Promise(resolve => { releaseCss = resolve; });
+  const posterGate = new Promise(resolve => { rejectPoster = resolve; });
+  await page.route(css, async route => { await cssGate; await route.continue(); });
+  await page.route(poster, async route => { await posterGate; await route.abort(); });
+  const cssRequested = page.waitForRequest(css);
+  const posterRequested = page.waitForRequest(poster);
+  await page.goto(url, {waitUntil:"commit"});
+  await cssRequested;
+  const panel = page.locator("#startup");
+  await panel.waitFor({state:"visible"});
+  assert.equal(await panel.getByRole("status").innerText(), "正在加载游戏…");
+  assert.equal(await page.locator("header").isVisible(), false);
+  releaseCss();
+  await posterRequested;
+  assert.equal(await panel.isVisible(), true);
+  assert.equal(await page.locator("#menu").isVisible(), false);
+  rejectPoster();
+  const retry = panel.getByRole("button", {name:"重新加载"});
+  await retry.waitFor({state:"visible"});
+  assert.match(await panel.getByRole("status").innerText(), /失败/);
+  await page.unroute(css);
+  await page.unroute(poster);
+  await retry.click();
+  await page.locator(".dialog.announcements").waitFor();
+  assert.equal(await panel.count(), 0);
+  for (const selector of ["#brand-logo", "#page h1 img", ".home-poster.current img"]) {
+    assert.ok(await page.locator(selector).evaluate(image => image.complete && image.naturalWidth > 0), selector);
+  }
+  assert.match(await page.locator(".home-poster.current img").getAttribute("src"), /-portrait\.webp/);
+});

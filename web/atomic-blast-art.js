@@ -60,24 +60,31 @@ const dustBank = new T.LatheGeometry([
 ].map(([r,h])=>new T.Vector2(r,h)),112);
 volume.userData.reusable = dustBank.userData.reusable = true;
 
+// Updated only around the current seat's draw, including its low-resolution
+// raymarch. Values are world metres; a zero radius disables the cutaway.
+export const blastViewer=new T.Vector4(0,0,0,0);
 function fireballMaterial(native=false, low=false) {
   return new T.ShaderMaterial({
     transparent:true, depthWrite:false, side:T.BackSide, toneMapped:false,
     extensions:{fragDepth:!low}, blending:low?T.NoBlending:T.NormalBlending,
-    uniforms:{age:{value:0},ground:{value:0},field:{value:texture}, volumeField:{value:native?volumeField:null},
+    uniforms:{age:{value:0},ground:{value:0},field:{value:texture}, volumeField:{value:native?volumeField:null},blastViewer:{value:blastViewer},
       solidDepth:{value:null}, clipPlanes:{value:new T.Vector2()}, inverseSize:{value:new T.Vector2()}},
     vertexShader:`
       varying vec3 shell, eye;
+      uniform vec4 blastViewer;
+      varying vec4 pilot;
       varying float viewZ;
       void main() {
         shell = position;
         eye = (cameraPosition-modelMatrix[3].xyz)/length(modelMatrix[0].xyz);
+        pilot=vec4(blastViewer.xyz-modelMatrix[3].xyz,blastViewer.w)/length(modelMatrix[0].xyz);
         vec4 mv = modelViewMatrix*vec4(position,1.);
         viewZ = mv.z;
         gl_Position = projectionMatrix*mv;
       }`,
     fragmentShader:`
       varying vec3 shell, eye;
+      varying vec4 pilot;
       varying float viewZ;
       uniform mat4 projectionMatrix;
       uniform float age, ground;
@@ -166,6 +173,16 @@ function fireballMaterial(native=false, low=false) {
           light=mix(light,vec3(1.,.92,.65),wind);
           opacity+=wind*(1.-opacity);
           if(wind>.02)first=enter;
+        }
+        if(pilot.w>0. && length(pilot.xyz)<1.+pilot.w){
+          vec3 toPilot=pilot.xyz-eye;
+          float depth=dot(toPilot,ray);
+          if(depth>0.){
+            float across=length(toPilot-depth*ray)/pilot.w;
+            float reveal=mix(.13,1.,smoothstep(.35,1.45,across));
+            light*=reveal;
+            opacity*=reveal;
+          }
         }
         if(opacity<.008)discard;
         // Test the visible front against opaque scenery, even when a local

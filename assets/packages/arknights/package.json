@@ -1,12 +1,14 @@
 {
   "format": 1,
   "id": "arknights",
-  "name": "明日方舟（同人）",
-  "version": "1.0.3",
+  "name": "名角色（同人）",
+  "version": "1.2.1",
   "fighters": [
-    "ak_amiya"
+    "ak_amiya",
+    "gi_lumine"
   ],
   "stages": [
-    "ak_chernobog"
+    "ak_chernobog",
+    "gi_mondstadt"
   ]
 }

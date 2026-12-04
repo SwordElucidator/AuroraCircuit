@@ -23,7 +23,7 @@ try{
   const css=await readFile(new URL("web/ui.css",base),"utf8");
   const template=(await readFile(new URL("index.html",base),"utf8"))
     .replace(/<script type="application\/json" id="asset-versions">[^<]*<\/script>/, "").replace(
-    /<link rel="stylesheet" href="web\/ui.css"\s*\/?>/,()=>"<style>"+css+"</style>");
+    /<link id="game-style" rel="stylesheet" href="web\/ui.css"[^>]*>/,()=>"<style>"+css+"</style>");
   const parts=template.split('<script type="module" src="web/main.js"></script>');
   if(parts.length!==2)throw Error("Missing offline entry point");
   await output.writeFile(parts[0]);await embed("assets/");

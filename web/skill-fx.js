@@ -1,3 +1,4 @@
+import {placeTravelerCast} from "./lumine-art.js";
 import {chimeraSeed} from "./originium-art.js";
 import {buildChimeraArray,placeChimeraArray} from "./chimera-array.js";
 import {spatialCast} from "./meridian-fx.js";
@@ -16,6 +17,7 @@ import { quaver, fretBurst } from "./cafe-music-fx.js";
 import { fingerPosition } from "./melody-art.js";
 import { beamOrigin, prismSightTarget, sniperLanes } from "./weapons.js";
 import { CHARGE_TICKS } from "./combat.js";
+import {buildParalysis,placeParalysis} from "./paralysis-fx.js";
 
 const tau = Math.PI * 2;
 const clamp = n => Math.max(0, Math.min(1, n));
@@ -86,15 +88,6 @@ const seals = strokes(stroke => {
   for (let i=0;i<3;i++) stroke(24,t => {
     const a=tau*i/3 + 1.65*t, r=.47+.30*t;
     return [r*Math.cos(a),-.54+1.18*t,r*Math.sin(a),.042*Math.cos(a),.034,.042*Math.sin(a)];
-  });
-});
-const binding = strokes(stroke => {
-  // Irregular closed paths around the victim read as electricity at a distance.
-  for (let i=0;i<3;i++) stroke(16,t => {
-    const a = tau*t + i*1.81, corner=Math.round(t*16);
-    const r = .51 + .12*Math.sin(corner*2.57+i);
-    return [r*Math.cos(a),.36*i-.41+.17*Math.sin(a*2)+.12*Math.sin(corner*3.9),
-      r*Math.sin(a),.026*Math.cos(a),.033,.026*Math.sin(a)];
   });
 });
 const pressureFront = strokes(stroke => {
@@ -284,7 +277,7 @@ function lensStar() {
 
 export function buildSkillFx(id) {
   const root=new Group();
-  const fx={root, glint:lensStar(), guard:ink(guard), wake:ink(vanes), seal:ink(seals), bind:ink(binding), frost:ink(frost), drain:ink(id==="knight_x" ? sanguineThreads : threads)};
+  const fx={root, glint:lensStar(), guard:ink(guard), wake:ink(vanes), seal:ink(seals), bind:buildParalysis(), frost:ink(frost), drain:ink(id==="knight_x" ? sanguineThreads : threads)};
   fx.emitters=[ink(seals),ink(seals)];
   root.add(fx.glint,fx.guard,fx.wake,fx.seal,fx.bind,fx.frost,fx.drain,...fx.emitters);
   root.visible=false;
@@ -302,6 +295,8 @@ function lightHand(cur, glint, m, a) {
   // Casting hand for quick shots; the blade tip or barrel for a committed attack.
   const gear=cur.gear[0], barrel=cur.muzzles[0];
   if(m.variant==="fullSpectrum") cur.spectrum.iris.getWorldPosition(anchor);
+  else if(cur.rig.id==="rin" && m.projectile_visual_style==="thunder_wave" && gear?.group.visible)
+    gear.blade.localToWorld(anchor.set(.08,.98,0));
   else if(cur.rig.id==="sylvie" && gear?.group.visible && (m.move_id==="main_shot" || m.move_id==="charge_shot"))
     gear.group.localToWorld(anchor.set(0,.71,0));
   else if(cur.rig.id==="caster_a" && gear?.group.visible)
@@ -509,7 +504,7 @@ function placeArtsPalm(cur,a,age) {
   rim.material.opacity=(.16+.34*arc)*scale;
   group.visible=true;
 }
-export function placeSkillFx(cur,a,state,world,actor=a) {
+export function placeSkillFx(cur,a,state,world,actor=a,reducedMotion=false) {
   const fx=cur.skillFx, m=a.move;
   for (const mesh of fx.root.children) mesh.visible=false;
   const rim=cur.palette.skillRim.value;
@@ -524,6 +519,7 @@ export function placeSkillFx(cur,a,state,world,actor=a) {
   const shielding = a.mobility === "shield";
   fx.root.visible=!a.dead && !a.down && !!(actor.arts?.emotion || (actor.arts && (a.time<actor.arts.chantUntil || a.time-actor.arts.flashAt<20)) || cur.rig.id==="meridian" || a.mepeTicks || m || shielding || winged || bit || a.frozen || paralyzed || draining || a.broken || a.distracted || a.dispirited || priming);
   if (!fx.root.visible) return;
+  if (m?.element && cur.rig.id==="gi_lumine") placeTravelerCast(cur,a);
   if (actor.arts) placeAmiyaArts(cur,a,actor);
   if (cur.rig.id==="meridian") spatialCast(cur,a);
   if (cur.rig.id==="caster_a" && !a.stun) placeSeleneCast(cur,a);
@@ -635,13 +631,14 @@ export function placeSkillFx(cur,a,state,world,actor=a) {
     fx.wake.rotation.set(0,Math.PI,0);
     fx.wake.scale.set(.82,.75,.39);
   }
-  if (a.frozen || paralyzed) {
-    const frozen=a.frozen>0;
-    const mark=frozen ? fx.frost : fx.bind;
-    paint(mark,frozen || state.thunderBind ? ice : gold,.77);
-    mark.position.set(0,1,0);
-    mark.scale.setScalar(frozen ? .77 : 1);
-    mark.rotation.set(frozen ? .42 : .08, a.time*(frozen ? .027 : .16), frozen ? -.22 : 0);
+  if (a.frozen) {
+    paint(fx.frost,ice,.77);
+    fx.frost.position.set(0,1,0);
+    fx.frost.scale.setScalar(.77);
+    fx.frost.rotation.set(.42,a.time*.027,-.22);
+  } else if (paralyzed) {
+    const age=Math.max(0,a.time-(state.paralyzedAt ?? a.time));
+    placeParalysis(fx.bind,a.time,age,Math.min(a.stun,state.paralyzedUntil-a.time),state.thunderBind,reducedMotion);
   }
   if (shielding && !cur.phantom) {
     if (!fx.shieldPane) {

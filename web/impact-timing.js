@@ -42,3 +42,8 @@ export const impacts={
   rifle:[3,28,9,3.7], heavyShot:[6,38,20,6.4], beam:[2,16,15,4.8],
   lightMelee:[5,26,11,4.4], heavyMelee:[9,37,21,6.8], finisher:[13,42,28,8.2],
 };
+
+// Frames remaining on the defender after hitstop, for ordinary grounded hits.
+export function groundedHitstun(m,delivery,base=impacts[impactClass(m,delivery)][1]) {
+  return (m.hitstun_ticks_override || base)+(delivery==="contact"?2:1);
+}
